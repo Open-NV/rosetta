@@ -16264,6 +16264,152 @@
       }
     }
   },
+  "ios-nat44-server-output-filter": {
+    "native_sha256": "1fa99779829acfa9396e59a26941322cc75649e8ebf64d5ff84ded385918b973",
+    "statements": 18,
+    "syntax_sha256": "fe88de007343625128f0b1d2a4f6377792b51122fb642f7d31f33114232ec361",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.10"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.11"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 20,
+                  "source": {
+                    "host": "198.51.100.10"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "SERVER-OUT",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/1"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv4",
+                    "name": "SERVER-OUT",
+                    "platform": "ios"
+                  }
+                ],
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/0",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/1",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "nat44": {
+          "profile": "ios",
+          "static-mapping": [
+            {
+              "global-interface": "GigabitEthernet0/1",
+              "global-port": 8443,
+              "local-address": "192.0.2.10",
+              "local-port": 443,
+              "position": 1,
+              "protocol": "tcp"
+            },
+            {
+              "global-interface": "GigabitEthernet0/1",
+              "global-port": 8443,
+              "local-address": "192.0.2.11",
+              "local-port": 443,
+              "position": 2,
+              "protocol": "udp"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-EDGE"
+          }
+        }
+      }
+    }
+  },
   "ios-nat44-static-two-ports": {
     "native_sha256": "3664b710466383d67e54992731db17ab02dba4c85af013c082e5009d026e7dde",
     "statements": 2,

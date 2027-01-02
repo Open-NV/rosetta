@@ -1,0 +1,102 @@
+{
+  "case_set_id": "eos-nat44-static-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.10",
+    "198.51.100.10",
+    "198.51.100.20",
+    "192.0.2.20",
+    "198.51.100.30",
+    "192.0.2.30",
+    "192.0.2.40",
+    "198.51.100.40",
+    "ip nat source static",
+    "ip nat destination static"
+  ],
+  "cases": [
+    {
+      "id": "eos-nat44-static-ethernet-source",
+      "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
+      "assumption": "Try one static source rule on routed Ethernet1. Other cases use separate addresses on the same isolated interface. Check the command and its readback independently of packet delivery and hardware support.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "no switchport", "mode": "interface", "retries": 0},
+        {"command": "ip address 198.51.100.1/24", "mode": "interface", "retries": 0},
+        {"command": "ip nat source static 192.0.2.10 198.51.100.10", "mode": "interface", "retries": 2, "retry_delay": 5}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.10 198.51.100.10"
+      ],
+      "source_fixture_ids": [
+        "eos-nat44-static-ethernet"
+      ]
+    },
+    {
+      "id": "eos-nat44-static-ethernet-destination",
+      "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
+      "assumption": "Try one static destination rule on routed Ethernet1. Other cases use separate addresses on the same isolated interface. Check the command and its readback independently of packet delivery and hardware support.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "no switchport", "mode": "interface", "retries": 0},
+        {"command": "ip address 198.51.100.1/24", "mode": "interface", "retries": 0},
+        {"command": "ip nat destination static 198.51.100.20 192.0.2.20", "mode": "interface", "retries": 2, "retry_delay": 5}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat destination static 198.51.100.20 192.0.2.20"
+      ],
+      "source_fixture_ids": [
+        "eos-nat44-static-ethernet"
+      ]
+    },
+    {
+      "id": "eos-nat44-static-ports-destination",
+      "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
+      "assumption": "Try one static destination rule on routed Ethernet1. Other cases use separate addresses on the same isolated interface. Check the command and its readback independently of packet delivery and hardware support.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "no switchport", "mode": "interface", "retries": 0},
+        {"command": "ip address 198.51.100.1/24", "mode": "interface", "retries": 0},
+        {"command": "ip nat destination static 198.51.100.30 8443 192.0.2.30 443 protocol tcp", "mode": "interface", "retries": 2, "retry_delay": 5}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat destination static 198.51.100.30 8443 192.0.2.30 443 protocol tcp"
+      ],
+      "source_fixture_ids": [
+        "eos-nat44-static-ports"
+      ]
+    },
+    {
+      "id": "eos-nat44-static-ports-source",
+      "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
+      "assumption": "Try one static source rule on routed Ethernet1. Other cases use separate addresses on the same isolated interface. Check the command and its readback independently of packet delivery and hardware support.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "no switchport", "mode": "interface", "retries": 0},
+        {"command": "ip address 198.51.100.1/24", "mode": "interface", "retries": 0},
+        {"command": "ip nat source static 192.0.2.40 5300 198.51.100.40 1053 protocol udp", "mode": "interface", "retries": 2, "retry_delay": 5}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 198.51.100.1/24",
+        "   ip nat source static 192.0.2.40 5300 198.51.100.40 1053 protocol udp"
+      ],
+      "source_fixture_ids": [
+        "eos-nat44-static-ports"
+      ]
+    }
+  ]
+}

@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [663](../fixtures/research/ios.json) | 651 | 0 | 169 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [918](../fixtures/research/iosxe.json) | 881 | 0 | 189 |
+| ios | [256](../fixtures/typed/ios.json) | [664](../fixtures/research/ios.json) | 652 | 0 | 169 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [920](../fixtures/research/iosxe.json) | 883 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [536](../fixtures/research/nxos.json) | 514 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
-| eos | [274](../fixtures/typed/eos.json) | [730](../fixtures/research/eos.json) | 711 | 0 | 175 |
+| eos | [274](../fixtures/typed/eos.json) | [733](../fixtures/research/eos.json) | 714 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
 
@@ -682,6 +682,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-static-tagged-ethernet-standby | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-static-vrf-tagged-ethernet | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-bgp-provider-failover | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) |
+| ios-nat44-server-output-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 
 ## iosxe
 
@@ -1605,6 +1606,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-provider-failover | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) |
 | iosxe-vrf-static-overlap | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=7) |
 | iosxe-vrf-static-plus-overload | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=7) |
+| iosxe-nat44-server-output-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
+| iosxe-vrf-nat-wan-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 
 ## iosxe_sdwan
 
@@ -3858,6 +3861,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-vxlan-static-tenants | vxlan-vtep | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 | eos-vxlan-two-access-ports | vxlan-vtep | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 | eos-vxlan-flood-range | vxlan-vtep | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
+| eos-nat44-static-ethernet | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-nat) |
+| eos-nat44-static-ports | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-nat) |
+| eos-nat44-static-filter | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-ip-nat) |
 
 ## sonic
 

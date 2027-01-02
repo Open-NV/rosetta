@@ -51,6 +51,22 @@ cap="$ROSETTA_CACHE_DIR/captures"
 python -m lab.c8000v.replay_vrf_mixed "$cap/c8000v-readback-verified.txt" "$cap/vrf-mixed.json"
 ```
 
+## Remove and restore the WAN filter
+
+Use a fresh cache and a licensed image as described below. This test deliberately removes an output filter inside the isolated guest. Never run the sequence against a production router.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh vrf-filter
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_vrf_filter "$cap/c8000v-readback-verified.txt" "$cap/vrf-filter.json"
+```
+
+The [candidate](vrf-filter.cfg) adds a WAN output list to the mixed NAT example. The runner checks the interface state and both ACL directions with [show ip interface](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-xe-3se-3850-cr-book/ipaddr-xe-3se-3850-cr-book_chapter_010.pdf#page=72) before each round. It removes only the output binding on GigabitEthernet2 and then puts it back. The list and NAT rules stay in place.
+
+Each round sends 14 UDP probes with distinct payloads. Both translated clients must keep their assigned ports and all four hosts must receive the correct traffic on their VLAN. A probe from each excluded host should reach the WAN unchanged only during the middle round. The peer waits three seconds for each excluded probe and checks for late packets. This tests a single software release, two synthetic networks and a directly connected peer. Actual provider filtering and hardware capacity need separate tests.
+
 ## Reach two servers with the same private address
 
 The [static NAT configuration](vrf-static.cfg) puts one server in BLUE on VLAN 10 and the other in GREEN on VLAN 20. Both listen at `192.0.2.21:45000`. A client at `198.51.100.10:9500` initiates UDP traffic to two public addresses through GigabitEthernet2. The virtual router has no connection to a real provider.

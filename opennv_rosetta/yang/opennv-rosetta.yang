@@ -16,7 +16,8 @@ module opennv-rosetta {
        Keep Ethernet exits, route names and redistribution tags on IPv4 static paths.
        Model dynamic NAT selection by route map, ACL and outgoing Ethernet interface.
        Preserve global next-hop lookup for static IPv4 routes in IOS and IOS XE VRFs.
-       Preserve interface SNMP link notifications independently from link event logging.";
+       Preserve interface SNMP link notifications independently from link event logging.
+       Model static EOS source and destination NAT on the configured interface.";
   }
   revision 2027-01-01 {
     description
@@ -9860,6 +9861,21 @@ module opennv-rosetta {
           leaf linksec-policy {
             type enumeration { enum must-secure; enum should-secure; enum must-not-secure; }
             description "Classic IOS authentication linksec policy.";
+          }
+          list eos-static-nat {
+            key "position";
+            ordered-by user;
+            description
+              "Arista EOS interface rules in CLI order. Address order follows
+               the specified packet field before and after translation.";
+            leaf position { type uint32 { range "1..max"; } }
+            leaf direction { type enumeration { enum source; enum destination; } mandatory true; }
+            leaf original-address { type ip-literal; mandatory true; }
+            leaf translated-address { type ip-literal; mandatory true; }
+            leaf original-port { type uint16 { range "1..65535"; } must "../translated-port"; }
+            leaf translated-port { type uint16 { range "1..65535"; } must "../original-port"; }
+            leaf protocol { type enumeration { enum tcp; enum udp; } }
+            leaf access-list { type identifier; }
           }
           container nat44-role {
             presence "NAT side of this interface.";

@@ -1,6 +1,6 @@
 """Check which configured IOS NAT44 rule can select a new IPv4 flow."""
 
-from ipaddress import IPv4Address, IPv4Interface
+from ipaddress import IPv4Address, IPv4Interface, summarize_address_range
 
 from .model import ROOT, ConfigError
 from .native import decode_json
@@ -43,7 +43,18 @@ def _ip(value):
 
 def _case(flow):
     tag_keys = {"inside-vlan", "outside-vlan"}
-    _require(isinstance(flow, dict) and flow.keys() - tag_keys == _FIELDS)
+    _require(isinstance(flow, dict) and flow.keys() - tag_keys - {"egress-acl"} == _FIELDS)
+    if "egress-acl" in flow:
+        acl = flow["egress-acl"]
+        _require(isinstance(acl, dict) and acl.keys() - {"sequence"} == {"name", "action"})
+        _require(
+            isinstance(acl["name"], str)
+            and acl["name"]
+            and not any(c.isspace() for c in acl["name"])
+        )
+        _require(acl["action"] in ("permit", "deny"))
+        if "sequence" in acl:
+            _require(type(acl["sequence"]) is int and 1 <= acl["sequence"] <= 4294967295)
     for name in tag_keys & flow.keys():
         _require(type(flow[name]) is int and 1 <= flow[name] <= 4094)
     _require(flow["direction"] in ("inbound", "outbound"))
@@ -73,14 +84,33 @@ def _address_matches(rule, value):
     if "any" in rule:
         return True
     if "host" in rule:
-        return rule["host"] == value
-    _require(rule.keys() == {"address", "wildcard"})
-    # Cisco wildcard masks can have noncontiguous don't-care bits.
-    different = int(_ip(value)) ^ int(_ip(rule["address"]))
-    return different & ~int(_ip(rule["wildcard"])) == 0
+        address, mask = int(_ip(rule["host"])), 0xFFFFFFFF
+    else:
+        _require(rule.keys() == {"address", "wildcard"})
+        address = int(_ip(rule["address"]))
+        mask = 0xFFFFFFFF ^ int(_ip(rule["wildcard"]))
+    if isinstance(value, str):
+        return (int(_ip(value)) ^ address) & mask == 0
+
+    # For an address pool, examine its CIDR blocks without enumerating hosts.
+    # Bits fixed by both masks must agree. Any remaining checked bit that
+    # varies within the block lets the router pick addresses on either side.
+    matches = misses = False
+    for block in summarize_address_range(*value):
+        if (int(block.network_address) ^ address) & mask & int(block.netmask):
+            misses = True
+        else:
+            matches = True
+            if mask & int(block.hostmask):
+                misses = True
+        if matches and misses:
+            return None
+    return matches
 
 
 def _port_matches(rule, value):
+    if value is None:
+        return None  # A PAT binding supplies the source port at runtime.
     low = rule["first"]
     op = rule["operator"]
     if op == "range":
@@ -89,7 +119,7 @@ def _port_matches(rule, value):
     return {"eq": value == low, "neq": value != low, "lt": value < low, "gt": value > low}[op]
 
 
-def _permits(entries, flow):
+def _first_match(entries, flow):
     for entry in entries:
         if "remark" in entry:
             continue
@@ -110,18 +140,45 @@ def _permits(entries, flow):
         )
         if entry.get("protocol", "ip") not in ("ip", flow["protocol"]):
             continue
-        if any(
-            key in entry and not _address_matches(entry[key], flow[key])
+        tests = [
+            _address_matches(entry[key], flow[key])
             for key in ("source", "destination")
-        ):
-            continue
-        if any(
-            key in entry and not _port_matches(entry[key], flow[key])
+            if key in entry
+        ]
+        tests.extend(
+            _port_matches(entry[key], flow[key])
             for key in ("source-port", "destination-port")
-        ):
+            if key in entry
+        )
+        if False in tests:
             continue
-        return entry["action"] == "permit"
-    return False
+        _require(None not in tests)
+        return entry
+    return None
+
+
+def _permits(entries, flow):
+    entry = _first_match(entries, flow)
+    return entry is not None and entry["action"] == "permit"
+
+
+def _after_translation(flow, actual):
+    """Build the packet observed at the output ACL for a new routed flow."""
+    packet = flow.copy()
+    inbound = flow["direction"] == "inbound"
+    field = "destination" if inbound else "source"
+    if "address" in actual:
+        packet[field] = actual["address"]
+    elif "first" in actual:
+        packet[field] = (_ip(actual["first"]), _ip(actual["last"]))
+    elif inbound:
+        # No static destination. An existing session may select a different path.
+        raise ConfigError("Missing inbound translation for output ACL check")
+    if "port" in actual:
+        packet[field + "-port"] = actual["port"]
+    if actual["kind"].endswith("-overload"):
+        packet["source-port"] = None
+    return packet
 
 
 class _Rules:
@@ -223,6 +280,35 @@ class _Rules:
                 value["vrf"] = vrf
             yield rule["position"], value
 
+    def _egress(self, flow, actual, different):
+        want = flow["egress-acl"]
+        output = flow["inside" if flow["direction"] == "inbound" else "outside"]
+        bindings = [
+            binding["name"]
+            for binding in self.ports[output].get("access-group", [])
+            if binding["family"] == "ipv4" and binding["direction"] == "out"
+        ]
+        _require(len(bindings) <= 1)
+        name = bindings[0] if bindings else None
+        if name != want["name"]:
+            different.add("egress-acl.name")
+        if name is None:
+            result = {"action": "unbound"}
+        elif not any("action" in entry for entry in self.acls.get(name, [])):
+            # An absent or empty list must never count as an implicit denial.
+            result = {"action": "undefined"}
+        else:
+            entry = _first_match(self.acls[name], _after_translation(flow, actual))
+            result = {
+                "action": entry["action"] if entry else "deny",
+                "sequence": entry.get("sequence") if entry else None,
+                "implicit": entry is None,
+            }
+        for field in ("action", "sequence"):
+            if field in want and want[field] != result.get(field):
+                different.add("egress-acl." + field)
+        return result
+
     def check(self, flow, index):
         want = _case(flow)
         different = set()
@@ -254,6 +340,7 @@ class _Rules:
         different.update(k for k in want.keys() | actual.keys() if want.get(k) != actual.get(k))
         if actual.get("vrf") != vrf:
             different.add("vrf")
+        egress = self._egress(flow, actual, different) if "egress-acl" in flow else None
         result = {
             "row": index,
             "matched": not different,
@@ -261,7 +348,13 @@ class _Rules:
             "mapping": position,
             "different": sorted(different),
         }
-        if not choices:
+        if egress is not None:
+            result["egress-acl"] = egress
+        if not choices and egress and egress["action"] == "deny":
+            result["review"] = (
+                "The output ACL denies the untranslated packet. Verify on the device."
+            )
+        elif not choices:
             result["review"] = (
                 "No static mapping selected. Check active sessions and filtering separately."
                 if inbound
@@ -271,7 +364,7 @@ class _Rules:
 
 
 def check_nat_flows(platform, configuration, flows):
-    """Check configured address selection only. Do not echo any supplied addresses."""
+    """Check address selection and optional output filtering without echoing addresses."""
     _require(platform in ("ios", "iosxe"))
     _require(isinstance(configuration, str) and isinstance(flows, str))
     rows = decode_json(flows)

@@ -5108,5 +5108,26 @@
     "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
     "assumption": "Expand one contiguous per-VLAN flood list. Each VLAN has its own VNI and the same pair of remote endpoints.",
     "native": "vlan 120\n name TENANT-A\n!\nvlan 121\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 121 vni 10121\n vxlan vlan 120-121 flood vtep 192.0.2.99 192.0.2.102\n no shutdown\n!\n"
+  },
+  {
+    "id": "eos-nat44-static-ethernet",
+    "feature": "nat44",
+    "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
+    "assumption": "Preserve original and translated addresses for both source and destination rules on the same routed Ethernet interface. Confirm hardware support and reverse traffic separately.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 198.51.100.1/24\n   ip nat source static 192.0.2.10 198.51.100.10\n   ip nat destination static 198.51.100.20 192.0.2.20\n"
+  },
+  {
+    "id": "eos-nat44-static-ports",
+    "feature": "nat44",
+    "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
+    "assumption": "Keep destination TCP port forwarding and source UDP port translation distinct on a routed uplink. Test exact switch support, reverse paths and application reachability separately.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 198.51.100.1/24\n   ip nat destination static 198.51.100.30 8443 192.0.2.30 443 protocol tcp\n   ip nat source static 192.0.2.40 5300 198.51.100.40 1053 protocol udp\n"
+  },
+  {
+    "id": "eos-nat44-static-filter",
+    "feature": "nat44",
+    "source": "https://www.arista.com/en/um-eos/eos-ip-nat",
+    "assumption": "Bind a source translation to an IPv4 filter on a port channel. Preserve the ACL, its order and the original destination on a second VLAN rule. Check platform table scope independently.",
+    "native": "ip access-list PARTNERS\n   10 permit ip any 203.0.113.0/24\n!\ninterface Port-Channel10\n   no switchport\n   ip nat source static 192.0.2.12 access-list PARTNERS 198.51.100.12\n!\ninterface Vlan200\n   ip nat destination static 198.51.100.55 53 192.0.2.55 53 protocol udp\n"
   }
 ]

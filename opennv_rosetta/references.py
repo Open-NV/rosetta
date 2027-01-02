@@ -806,6 +806,13 @@ def check_references(
                     (zones["profile"], "ipv4", name) in acl_definitions,
                 )
     for index, interface in enumerate(interfaces, 1):
+        for mapping in interface["config"].get("eos-static-nat", []):
+            if "access-list" in mapping:
+                ref(
+                    "nat-access-list",
+                    index,
+                    ("eos", "ipv4", mapping["access-list"]) in acl_definitions,
+                )
         source = interface.get("config", {}).get("urpf", {})
         for family in ("ipv4", "ipv6"):
             if acl := source.get(family, {}).get("access-list"):

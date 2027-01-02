@@ -23811,6 +23811,152 @@
       }
     }
   },
+  "iosxe-nat44-server-output-filter": {
+    "native_sha256": "1fa99779829acfa9396e59a26941322cc75649e8ebf64d5ff84ded385918b973",
+    "statements": 18,
+    "syntax_sha256": "fe88de007343625128f0b1d2a4f6377792b51122fb642f7d31f33114232ec361",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.10"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.11"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 20,
+                  "source": {
+                    "host": "198.51.100.10"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "SERVER-OUT",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "GigabitEthernet0/0",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet0/1"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv4",
+                    "name": "SERVER-OUT",
+                    "platform": "iosxe"
+                  }
+                ],
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/0",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "nat44": {
+          "profile": "iosxe",
+          "static-mapping": [
+            {
+              "global-interface": "GigabitEthernet0/1",
+              "global-port": 8443,
+              "local-address": "192.0.2.10",
+              "local-port": 443,
+              "position": 1,
+              "protocol": "tcp"
+            },
+            {
+              "global-interface": "GigabitEthernet0/1",
+              "global-port": 8443,
+              "local-address": "192.0.2.11",
+              "local-port": 443,
+              "position": 2,
+              "protocol": "udp"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-EDGE"
+          }
+        }
+      }
+    }
+  },
   "iosxe-nat44-static-two-ports": {
     "native_sha256": "3664b710466383d67e54992731db17ab02dba4c85af013c082e5009d026e7dde",
     "statements": 2,
@@ -35532,6 +35678,208 @@
               "name": "PARTNER"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-vrf-nat-wan-filter": {
+    "native_sha256": "61f562de759c1eb48b02b07fce30d0a9347dd182bf678b146fc548790e3ab9bb",
+    "statements": 37,
+    "syntax_sha256": "48435aab48ecbfdef196276414dc6d5360341c2dee76b53f30a0b647313b8422",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "WAN-EGRESS",
+              "platform": "iosxe",
+              "type": "standard"
+            },
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.128",
+                    "wildcard": "0.0.0.127"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "OUTBOUND",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 10
+                },
+                "name": "GigabitEthernet1.10",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "BLUE"
+              },
+              "name": "GigabitEthernet1.10"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 20
+                },
+                "name": "GigabitEthernet1.20",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "GREEN"
+              },
+              "name": "GigabitEthernet1.20"
+            },
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "out",
+                    "family": "ipv4",
+                    "name": "WAN-EGRESS",
+                    "platform": "iosxe"
+                  }
+                ],
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "OUTBOUND",
+              "interface": "GigabitEthernet2",
+              "overload": true,
+              "position": 1,
+              "vrf": "BLUE"
+            },
+            {
+              "access-list": "OUTBOUND",
+              "interface": "GigabitEthernet2",
+              "overload": true,
+              "position": 2,
+              "vrf": "GREEN"
+            }
+          ],
+          "profile": "iosxe",
+          "static-mapping": [
+            {
+              "global-address": "198.51.100.21",
+              "local-address": "192.0.2.21",
+              "position": 1,
+              "vrf": "BLUE"
+            },
+            {
+              "global-address": "198.51.100.22",
+              "local-address": "192.0.2.21",
+              "position": 2,
+              "vrf": "GREEN"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "BLUE",
+                "route-distinguisher": "64512:10"
+              },
+              "name": "BLUE"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "GREEN",
+                "route-distinguisher": "64512:20"
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "global": true,
+              "next-hop": "198.51.100.10",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "vrf": "BLUE"
+            },
+            {
+              "global": true,
+              "next-hop": "198.51.100.10",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "vrf": "GREEN"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-C8000V"
+          }
         }
       }
     }

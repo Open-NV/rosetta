@@ -9,7 +9,7 @@ from lab.c8000v import vrf_mixed_peer as lab
 PORTS = {10: 5062, 20: 5063}
 
 
-def run(monkeypatch, fault):
+def run(monkeypatch, fault, phase=""):
     peer = lab.peer
     order = iter(lab.ORDER)
     now = [0.0]
@@ -41,7 +41,7 @@ def run(monkeypatch, fault):
                 return len(data)
             kind, vlan = next(order)
             assert tag == (0 if kind in lab.INBOUND else vlan)
-            assert data == lab.frame(kind, vlan, PORTS[vlan], routed=False)
+            assert data == lab.frame(kind, vlan, PORTS[vlan], routed=False, phase=phase)
             if fault == "silent" and kind == "boundary":
                 return len(data)
             if fault == "missing" and kind == "answer":
@@ -55,7 +55,7 @@ def run(monkeypatch, fault):
                 port = PORTS[10]
             if fault == "changed-port" and kind == "reuse":
                 port += 500
-            routed = lab.frame(kind, vlan, port, routed=True)
+            routed = lab.frame(kind, vlan, port, routed=True, phase=phase)
             output = links[1 - self.side]
             output.queue.append(routed)
             if fault == "late" and kind == "again" and vlan == 10:
@@ -75,7 +75,7 @@ def run(monkeypatch, fault):
     monkeypatch.setattr(peer.time, "monotonic", lambda: now[0])
     monkeypatch.setattr(peer.select, "select", select)
     report = lab.initial(b"filtered")
-    lab.exercise(links, report)
+    lab.exercise(links, report, phase=phase)
     assert next(order, None) is None
     return report
 
@@ -102,6 +102,16 @@ def test_same_source_port_stays_distinct_across_both_vrfs(monkeypatch, fault, co
 def test_fail_on_an_unexpected_packet_or_binding(monkeypatch, fault, error):
     with pytest.raises(ValueError, match=error):
         run(monkeypatch, fault)
+
+
+def test_acl_changes_do_not_reuse_previous_packet_evidence(monkeypatch):
+    expected = lab.expected_filter([5062, 5063], b"filtered")
+    for row in expected["phases"]:
+        fault = "silent" if row["outbound_acl"] else None
+        report = run(monkeypatch, fault, row["phase"])
+        assert report == row["packets"]
+    digests = [row["packets"]["observed"][0][2] for row in expected["phases"]]
+    assert len(set(digests)) == 3
 
 
 @pytest.mark.parametrize("vlan", [10, 20])

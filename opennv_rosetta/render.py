@@ -550,6 +550,7 @@ def _cli(
                 raise ConfigError("Nexus OSPF interface override requires NX-OS")
             prefix = " " if cfg["nxos-ospf-passive"] else " no "
             lines.append(prefix + "ip ospf passive-interface")
+        lines.extend(nat44.eos_interface_lines(cfg))
         if "nxos-ospf-timers" in cfg:
             if os != "nxos":
                 raise ConfigError("NX-OS interface timers require NX-OS")
@@ -1238,6 +1239,8 @@ def translate(platform, candidate):
         raise ConfigError("EOS spanning tree settings require EOS")
     if "bfd" in args[3]:
         bfd.validate(args[3]["bfd"], platform)
+    if platform != "eos" and any("eos-static-nat" in row["config"] for row in args[1]):
+        raise ConfigError("Static interface NAT requires EOS")
     translation = device.get("nat44")
     if (translation and translation["profile"] != platform) or any(
         role["profile"] != platform for row in args[1] if (role := row["config"].get("nat44-role"))

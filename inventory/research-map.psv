@@ -5293,3 +5293,9 @@ eos-vxlan-two-access-ports|VXLAN
 eos-vxlan-flood-range|VXLAN
 iosxe-vrf-static-overlap|NAT44
 iosxe-vrf-static-plus-overload|NAT44
+ios-nat44-server-output-filter|NAT44
+iosxe-nat44-server-output-filter|NAT44
+iosxe-vrf-nat-wan-filter|NAT44
+eos-nat44-static-ethernet|NAT44
+eos-nat44-static-ports|NAT44
+eos-nat44-static-filter|NAT44

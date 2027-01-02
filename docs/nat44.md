@@ -65,6 +65,22 @@ The command returns 0 for a match, 1 for a difference and 2 for an invalid or un
 
 These checks assume the supplied path and a new connection. Interface address selection assumes the configured primary IPv4 address when secondary addresses exist. DHCP-assigned public addresses need a runtime check. Verify routing, ACL enforcement, allocated ports, existing sessions, return traffic and live failover separately.
 
+## Verify the output filter after translation
+
+An address excluded from NAT can still reach the WAN. To check both decisions, add `"egress-acl": {"name": "WAN-EGRESS", "action": "deny", "sequence": 10}` next to `expected` in a flow. Omit `egress-acl` to check translation alone.
+
+```sh
+rosetta check-nat iosxe lab/c8000v/vrf-filter.cfg --flows examples/iosxe-nat-vrf-filter-flows.json
+rosetta check-nat ios examples/ios-nat-port-filter.cfg --flows examples/ios-nat-port-filter-flows.json
+```
+
+- On the [two customer VLANs](../examples/iosxe-nat-vrf-filter-flows.json), the WAN filter should allow the translated addresses and block both untranslated clients. Run the first command again with `vrf-mixed.cfg`. It has the same NAT rules and no WAN filter. All six outbound checks report `unbound` and the command exits with 1.
+- In the [port forwarding example](../examples/ios-nat-port-filter.cfg), outside clients connect to port 8443. The inside output filter sees port 443 and a different private server for TCP and UDP. [Four tests](../examples/ios-nat-port-filter-flows.json) cover allowed and denied clients.
+
+Rosetta follows the [Cisco order of operations](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) for a new transit packet on the supplied path. It checks the outgoing IPv4 list on the outside interface for outbound traffic and on the inside interface for inbound traffic. The first matching rule decides. Supply a sequence to require that exact rule. Without a sequence, an implicit denial at the end of a defined list can satisfy `deny`. A missing, empty or remarks-only definition reports `undefined`. The report omits access list names and packet addresses.
+
+If a decision depends on a port that the router allocates at runtime, which address a pool supplies, or an unknown inbound mapping, the check exits with 2. Verify actual delivery separately. These files are snapshots. [Define the full access list before applying it](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-create-ip-apply-0.html) when making live changes.
+
 ## Choose the public address for each WAN
 
 A router with two internet links can translate the same LAN differently depending on which link carries the packet. In this IOS or standalone IOS XE excerpt, both rules use ACL 101. The output interface selects the rule.
@@ -146,7 +162,7 @@ For a literal address, the [Cisco command reference](https://www.cisco.com/c/en/
 | [Managed IOS XE](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html) | Explicit inside and outside roles and interface overload for an IPv4 ACL | Manager preview, service VPN, forwarding path, centralized policy and readback after attachment |
 | [Nexus NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) | Explicit feature activation, interface roles, static addresses and pool with prefix length | SKU, ASIC table allocation, direction, capacity and rule installation |
 | [IOS XR CGN](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) | Service, optional active location, inside and outside VRFs, application name, public pool prefix and [per-VRF TCP sequence checks and return filters](iosxr-cgn-firewall.md) | Service card, VRFs, return routes, session capacity and standby failover |
-| [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | Dynamic source NAT profile with ACL and overload | Profile attachment, platform support and hardware counters |
+| [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | [Static interface translations](#arista-static-nat-on-an-interface) and dynamic source NAT profile with ACL and overload | Profile attachment, platform support and hardware counters |
 | [SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md) | STATIC_NAT, STATIC_NAPT, NAT_GLOBAL, NAT_POOL and NAT_BINDINGS | Confirm table schemas on the selected image, NAT zones, ACLs and ASIC programming |
 | [VyOS](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) | Numbered source and destination rules, masquerade, fixed address, source pool, translated port and paired hairpin rules | Rule execution order, route lookup, connection tracking, firewall direction and unintended matches |
 
@@ -243,6 +259,22 @@ A [live ISO trial](../lab/vyos/nat44/) verified the committed settings and
 three TCP request/reply exchanges over isolated links. The server checked
 the translated source on one flow, the unchanged address on an adjacent
 control flow and the translated inbound destination and port on the third.
+
+## Arista static NAT on an interface
+
+Rosetta keeps the original and translated values in the same order as the [EOS static NAT commands](https://www.arista.com/en/um-eos/eos-ip-nat). A source rule changes the source as traffic leaves. A destination rule changes the destination as traffic enters. The following [example](../fixtures/research/eos.json) publishes a TCP server and changes a UDP source port.
+
+```text
+interface Ethernet1
+   no switchport
+   ip address 198.51.100.1/24
+   ip nat destination static 198.51.100.30 8443 192.0.2.30 443 protocol tcp
+   ip nat source static 192.0.2.40 5300 198.51.100.40 1053 protocol udp
+```
+
+The interface's `eos-static-nat` list stores each rule in order, including its direction, addresses, optional pair of ports, named IPv4 access list and optional TCP or UDP selector. The [tests](../tests/opennv/test_eos_static_nat.py) also cover a port channel, a VLAN interface and unresolved filter names. A change to an existing list needs review. Grouped twice NAT is outside this translation.
+
+Verify the exact switch model, available translation resources, interactions with other rules and the return path. A configuration tied to an interface can still share hardware resources and matches with other ports. The IOS `check-nat` flow command does not evaluate EOS packet behavior.
 
 ## cEOS 4.35.8M limitation
 

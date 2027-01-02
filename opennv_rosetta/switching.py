@@ -99,6 +99,7 @@ def validate_tunnel(name, cfg):
         "eigrp",
         "isis",
         "nat44-role",
+        "eos-static-nat",
         "ip-helper-address",
     }
     if cfg.get("routed") is True or cfg.keys() & l3_attributes:

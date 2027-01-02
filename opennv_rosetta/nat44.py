@@ -398,6 +398,78 @@ def _sonic_conflicts(data):
                 )
 
 
+_EOS_STATIC = re.compile(
+    r"ip nat (source|destination) static (\S+)(?: ([0-9]+))?"
+    r"(?: access-list (\S+))? (\S+)(?: ([0-9]+))?(?: protocol (tcp|udp))?"
+)
+
+
+def eos_interface(cfg, line):
+    match = _EOS_STATIC.fullmatch(line)
+    if not match:
+        return False
+    rules = cfg.setdefault("eos-static-nat", [])
+    rule = {
+        "position": len(rules) + 1,
+        "direction": match[1],
+        "original-address": match[2],
+        "translated-address": match[5],
+    }
+    if match[3] or match[6]:
+        rule["original-port"] = _number(match[3])
+        rule["translated-port"] = _number(match[6])
+    if match[4]:
+        rule["access-list"] = match[4]
+    if match[7]:
+        rule["protocol"] = match[7]
+    rules.append(rule)
+    return True
+
+
+def _validate_eos_static(interface):
+    cfg = interface["config"]
+    rules = cfg["eos-static-nat"]
+    _check(rules)
+    _check(
+        re.fullmatch(
+            r"(?:Ethernet[0-9]+(?:/[0-9]+){0,2}|(?:Port-Channel|Vlan)[0-9]+)",
+            interface["name"],
+            re.I | re.ASCII,
+        )
+    )
+    seen = set()
+    for position, rule in enumerate(rules, 1):
+        _check(rule["position"] == position)
+        _check(("original-port" in rule) == ("translated-port" in rule))
+        for side in ("original", "translated"):
+            address = rule[side + "-address"]
+            _check(ip(address, family=4) == address)
+        key = (
+            rule["direction"],
+            rule["original-address"],
+            rule.get("original-port"),
+            rule.get("protocol"),
+            rule.get("access-list"),
+        )
+        _check(key not in seen)
+        seen.add(key)
+
+
+def eos_interface_lines(cfg):
+    for rule in cfg.get("eos-static-nat", []):
+        line = f" ip nat {rule['direction']} static {rule['original-address']}"
+        if "original-port" in rule:
+            line += f" {rule['original-port']}"
+        if "access-list" in rule:
+            line += " access-list " + rule["access-list"]
+        line += " " + rule["translated-address"]
+        if "translated-port" in rule:
+            line += f" {rule['translated-port']}"
+        if "protocol" in rule:
+            line += " protocol " + rule["protocol"]
+        yield line
+
+
 def validate(device):
     data = device.get("nat44", {})
     os = data.get("profile")
@@ -407,6 +479,10 @@ def validate(device):
         if "nat44-role" in row["config"]
     }
     _check(roles <= ROLES and len(roles) <= 1 and (not roles or not os or os in roles))
+    for interface in device.get("interfaces", {}).get("interface", []):
+        if "eos-static-nat" in interface["config"]:
+            _check(not roles and os in {None, "eos"})
+            _validate_eos_static(interface)
     policies = {r["route-map"] for r in data.get(DYNAMIC, []) if "route-map" in r}
     for group in device.get("routing-policy", {}).get("route-map", []):
         for statement in group["statement"]:

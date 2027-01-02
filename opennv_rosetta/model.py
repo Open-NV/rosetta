@@ -786,6 +786,7 @@ def validate(candidate):
             or "ospfv2" in cfg
             or "ospfv2-controls" in cfg
             or "ios-ospf-lfa" in cfg
+            or "eos-static-nat" in cfg
             or "ios-nat64-interface" in cfg
             or "xe-utd-enabled" in cfg
             or "nbar-protocol-discovery" in cfg
@@ -1616,7 +1617,7 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of translation settings separately")
         if member == "zone-member" and old != new:
             raise ConfigError("Review replacement of firewall zone membership separately")
-        if member in {"nat44", "nat44-role"} and old != new:
+        if member in {"nat44", "nat44-role", "eos-static-nat"} and old != new:
             raise ConfigError("Review replacement of NAT44 policy separately")
         if member == "nvgre" and old != new:
             raise ConfigError("Review NVGRE mapping changes separately")

@@ -1421,6 +1421,11 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if "snmp-notifications" in device:
         issues.add("snmp-notification-delivery-review-required")
     nat44 = device.get("nat44", {})
+    if profile == "eos" and any(
+        "eos-static-nat" in row["config"]
+        for row in device.get("interfaces", {}).get("interface", [])
+    ):
+        issues.add("eos-static-nat-platform-and-reverse-path-review-required")
     if profile in {"ios", "iosxe"} and nat44:
         from .nat44 import review_interfaces, review_route_maps
 

@@ -3,6 +3,7 @@
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -11,6 +12,8 @@ from lab.c8000v.replay_vrf_mixed import SOURCE as MIXED
 from lab.c8000v.replay_vrf_pat import SOURCE as UDP
 from lab.c8000v.replay_vrf_static import SOURCE as STATIC
 from lab.c8000v.replay_vrf_tcp import SOURCE as TCP
+
+FILTER = Path(__file__).parents[2] / "lab/c8000v/vrf-filter.cfg"
 
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
@@ -28,7 +31,9 @@ from lab.c8000v.replay_vrf_tcp import SOURCE as TCP
     ],
 )
 @pytest.mark.parametrize(
-    "source", [UDP, TCP, IDLE, STATIC, MIXED], ids=["udp", "tcp", "idle", "static", "mixed"]
+    "source",
+    [UDP, TCP, IDLE, STATIC, MIXED, FILTER],
+    ids=["udp", "tcp", "idle", "static", "mixed", "filter"],
 )
 def test_require_one_complete_response_before_saving(tmp_path, scenario, source):
     shutil.copyfile(source, tmp_path / source.name)

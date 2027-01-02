@@ -824,6 +824,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = Path(__file__).with_name("prefix-limits-v1.json")
     elif case_set_id == "eos-route-metric-v2":
         manifest_path = ROUTE_METRIC_CASE_SET_PATH.with_name("route-metric-v2.json")
+    elif case_set_id == "eos-nat44-static-v1":
+        manifest_path = Path(__file__).with_name("nat-static-v1.json")
     else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
@@ -1237,6 +1239,7 @@ def run_campaign(
         # each target immediately after its own CLI session and discard
         # the rest of the response before moving to the next case.
         per_case = case_set_id in {
+            "eos-nat44-static-v1",
             "eos-mirror-security-v1",
             "eos-https-disabled-v1",
             "eos-span-compact-v1",

@@ -130,6 +130,7 @@ puts [join $full_lines "\n"]
         "vrf-idle",
         "vrf-static",
         "vrf-mixed",
+        "vrf-filter",
         "edge-traffic",
         "link-alerts",
         "dual-wan",
@@ -148,7 +149,7 @@ def test_private_trunk_option_is_scoped_to_the_first_vrf_pat_nic(mode):
     args = run.stdout.splitlines()
     trunk = (
         ",ctrl_vlan=off"
-        if mode in {"vrf-pat", "vrf-tcp", "vrf-idle", "vrf-static", "vrf-mixed"}
+        if mode in {"vrf-pat", "vrf-tcp", "vrf-idle", "vrf-static", "vrf-mixed", "vrf-filter"}
         else ""
     )
     devices = [

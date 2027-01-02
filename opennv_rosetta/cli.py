@@ -356,7 +356,7 @@ def main():
     for part in ("hello", "request", "reply"):
         netconf_read.add_argument("--" + part, type=Path, required=True)
     nat = commands.add_parser(
-        "check-nat", help="Check IOS and standalone IOS XE NAT44 rules against example flows"
+        "check-nat", help="Check IOS and standalone IOS XE NAT44 rules and optional output ACLs"
     )
     nat.add_argument("platform", choices=("ios", "iosxe"))
     nat.add_argument("input", type=Path)
@@ -1248,7 +1248,9 @@ def main():
         if args.action in {"parse-sonic-frr-bgp", "translate-sonic-frr-bgp"}:
             cli.error("Cannot read or validate the standalone SONiC FRR BGP configuration")
         if args.action == "check-nat":
-            cli.error("Cannot check these NAT rules, interfaces or example flows")
+            cli.error(
+                "Cannot check the NAT rules, interfaces, ACLs or flows. Some filters require a live address or port."
+            )
         if args.action == "check-acl":
             cli.error("Cannot validate the ACL, traffic examples or requested binding")
         if args.action == "check-sonic-acl":

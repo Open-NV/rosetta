@@ -16417,6 +16417,156 @@
       }
     }
   },
+  "eos-nat44-static-ethernet": {
+    "native_sha256": "a2446681164a9fa5933911634f58449cffe2e9953eab0c134026010e1670a561",
+    "statements": 5,
+    "syntax_sha256": "8fd57417ea23f8a287def6a7ad584560f04580190bb6a04ef562fd3cdc1299e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "eos-static-nat": [
+                  {
+                    "direction": "source",
+                    "original-address": "192.0.2.10",
+                    "position": 1,
+                    "translated-address": "198.51.100.10"
+                  },
+                  {
+                    "direction": "destination",
+                    "original-address": "198.51.100.20",
+                    "position": 2,
+                    "translated-address": "192.0.2.20"
+                  }
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-nat44-static-filter": {
+    "native_sha256": "ccc626c6360efaee4a769034a3edd8df77a7453f5d2caaa53942a63e26b9bf59",
+    "statements": 7,
+    "syntax_sha256": "314d5ffecbff5393b622ee3d399d31240aaba7aed9e8c124e0071ba74da74121",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "203.0.113.0/24"
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "PARTNERS",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "eos-static-nat": [
+                  {
+                    "access-list": "PARTNERS",
+                    "direction": "source",
+                    "original-address": "192.0.2.12",
+                    "position": 1,
+                    "translated-address": "198.51.100.12"
+                  }
+                ],
+                "name": "Port-Channel10",
+                "routed": true
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "eos-static-nat": [
+                  {
+                    "direction": "destination",
+                    "original-address": "198.51.100.55",
+                    "original-port": 53,
+                    "position": 1,
+                    "protocol": "udp",
+                    "translated-address": "192.0.2.55",
+                    "translated-port": 53
+                  }
+                ],
+                "name": "Vlan200"
+              },
+              "name": "Vlan200"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-nat44-static-ports": {
+    "native_sha256": "01772837afd5018f3cc6d1229f764e29deb5149d718fb32e264e968c38f91a2f",
+    "statements": 5,
+    "syntax_sha256": "1d94aa1038c7e41f7cdddff5fa55769093d1a197262236c6275562024ef2d442",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "eos-static-nat": [
+                  {
+                    "direction": "destination",
+                    "original-address": "198.51.100.30",
+                    "original-port": 8443,
+                    "position": 1,
+                    "protocol": "tcp",
+                    "translated-address": "192.0.2.30",
+                    "translated-port": 443
+                  },
+                  {
+                    "direction": "source",
+                    "original-address": "192.0.2.40",
+                    "original-port": 5300,
+                    "position": 2,
+                    "protocol": "udp",
+                    "translated-address": "198.51.100.40",
+                    "translated-port": 1053
+                  }
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-nd-advertisement-window": {
     "native_sha256": "fdcc1a4d613a3497c10a723e5d7388394e4e40024c28903efc90b547a5afc649",
     "statements": 3,

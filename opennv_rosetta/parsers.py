@@ -1273,6 +1273,8 @@ class Projection:
                 return True
             if tunnels.cli(os, interface_name, line, cfg):
                 return True
+            if os == "eos" and nat44.eos_interface(cfg, line):
+                return True
             if os in nat44.ROLES and line in {"ip nat inside", "ip nat outside"}:
                 if "nat44-role" in cfg:
                     raise ConfigError("Duplicate NAT role")
