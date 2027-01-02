@@ -237,8 +237,8 @@ iosxe,API,RESTCONF,T,typed fragment,,,12,readback / deployment qualification,Rep
 iosxe,API,gNMI and OpenConfig,V,typed fragment,,local-rejection,1399,readback / review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,API,Vendor APIs,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,API,Telemetry,V,typed fragment,,local-readback,1398,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
-iosxe,Visibility,Syslog,V,typed fragment,,local-incomplete local-readback,1140 1181 1911 1912,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
-iosxe,Visibility,SNMP,V,typed fragment,,local-incomplete local-readback,1335 1911 1912,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+iosxe,Visibility,Syslog,V,typed fragment,,local-incomplete local-readback local-operation,1140 1181 1911 1912 1918 1919 1920 1921,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+iosxe,Visibility,SNMP,V,typed fragment,,local-incomplete local-readback local-operation,1335 1911 1912 1918 1919 1920 1921,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,Visibility,NetFlow and IPFIX,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,Visibility,sFlow,?,missing,,,1033,applicability / example / typed coverage / readback / deployment qualification,"Verify the autonomous release, platform and management mode. Isolated peer or service test if supported. Check agent address, sample direction and polling interval. Confirm collector receipt and interface indices under a known packet count.",,,,,,,,,
 iosxe,Visibility,SPAN and ERSPAN,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,fixtures/supplements/iosxe-smx-span.json

@@ -1,0 +1,43 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk and two isolated Ethernet links on container loopback",
+  "candidate": "lab/c8000v/edge.cfg",
+  "trial": 7,
+  "mode": "link-alerts",
+  "started_utc": "2027-01-02T09:03:09Z",
+  "finished_utc": "2027-01-02T09:33:07Z",
+  "container_image_id": "sha256:fe5e06a12207627c9ecd163d350f3359d53323a55cb95b4d2668c071d6ec703a",
+  "removed": true,
+  "runner_revision": "29100c4bc36c618251f05bd4f2429c695b5b8631",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "fe4a32ae7a78b2c32769db26def170479ec491298c28d2873be9f1f65426defd",
+    "lab/c8000v/run.sh": "65d522727eae8bf11c2288a87cb80e4ed5ef28612d1b6c4d01196d135cd3165a",
+    "lab/c8000v/run-container.sh": "b5c25e8da28fe09cf851474c055ed70f7ff2c9baa9cdeff7ca642eb4df75a090",
+    "lab/c8000v/run-c8000v.exp": "81914a5073446f47b273cf555340293e141c9d4ce7d4b56e9066e46ed78d56be",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-edge.exp": "ca26ce3208532bd64df774ec3c3dd7de34afad02868578825728adb2d8070bc7",
+    "lab/c8000v/run-c8000v-alerts.exp": "d407d67ded3bc5a6747277d0316738c4fbf12d3672d156c6cfd3b8511694e390",
+    "lab/c8000v/edge.cfg": "c14db7e44cf2b4cf243908ba90eff1c36862e3c40be678445e283218ad45eb8f",
+    "lab/c8000v/alert_peer.py": "b7a69acf1163d9c6984254776dc11c68481de0efee4130347c76647b1b5e4fe6",
+    "lab/c8000v/rip_peer.py": "572a9cf3042158fb67b57e985491b496f85bb1e12f69ca11c06279bd5a9e4f3d",
+    "lab/c8000v/replay_edge.py": "97f874cfba0d98b9fb829d1c16c549db8fb03c8c28a1516ee9cf2ee39a7f5a33",
+    "lab/eos/link/alert_packets.py": "76430dc0233a1559fc8b30488f6f643f543ec36d9bb65b6ac38967bf4b5478d8"
+  },
+  "filtered_sha256": "bf58b8cf48504e6c705ffbc5c268a3498b6a85f9b25cea731f3391f09e2fa242",
+  "filtered_reference": "../trial-3/filtered.txt",
+  "selected_lines": 24,
+  "runner_exit": 0,
+  "result": "matched",
+  "scope": "Ten changes of GigabitEthernet1 and ten probes on GigabitEthernet2 confirmed. Six SNMP link traps, six link syslogs and six line protocol syslogs matched including independent suppression and restoration. The first linkDown trap arrived after 57.523 seconds in a 120-second baseline window. The other nine windows lasted 45 seconds.",
+  "observations_sha256": "5a92ce83a232248de0ff564b35d728c591bd929c76b0c50518f60936f92488e3"
+}

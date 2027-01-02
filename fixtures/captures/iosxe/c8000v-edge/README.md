@@ -38,4 +38,26 @@ python -m lab.c8000v.replay_edge "$trial/filtered.txt" --traffic "$trial/edge-tr
 python -m pytest -q tests/opennv/test_c8000v_edge*.py tests/opennv/test_edge_traffic_replay.py
 ```
 
-All three disposable guests were removed. The [lab instructions](../../../../lab/c8000v/README.md#check-nat-with-isolated-traffic) describe how to repeat the experiment with a licensed image. Two port enable commands were outside the selected output. The lab did not measure traffic at scale, timeouts, failover, hardware forwarding, BGP route exchange, SNMP trap delivery or syslog delivery.
+All three disposable guests were removed. The [lab instructions](../../../../lab/c8000v/README.md#check-nat-with-isolated-traffic) describe how to repeat the experiment with a licensed image. Two port enable commands were outside the selected output. These NAT trials did not measure traffic at scale, timeouts, failover, hardware forwarding, BGP route exchange or alert delivery.
+
+## Ethernet alert delivery
+
+The [alert experiment](../../../../lab/c8000v/README.md#check-delivery-of-interface-alerts) changed the carrier on GigabitEthernet1 and sent notifications through GigabitEthernet2 to a receiver on a private Ethernet segment. Each run started with the same [24 selected settings](trial-3/filtered.txt). The receiver counted SNMP link traps and the two IOS XE syslog messages for link and line protocol changes separately. The console verified both directions even when messages were suppressed.
+
+| Trial | Time allowed per change | Observation |
+|---|---|---|
+| [4](trial-4/provenance.json) | 10 seconds | A late message stopped collection after the initial down and up. No delivery report was saved. |
+| [5](trial-5/link-alerts.json) | 15 seconds | All ten receiver probes arrived. Seven messages arrived outside the expected windows or in the wrong direction. One link-up trap arrived in a link-down window after traps had been disabled. Timing was inconclusive. |
+| [6](trial-6/link-alerts.json) | 45 seconds | The first link-down trap arrived during the initial link-up window. The subsequent eight changes matched, including restoration. The baseline timing check failed. |
+| [7](trial-7/link-alerts.json) | 120 seconds for the first down, then 45 seconds each | The first trap arrived after 57.523 seconds. All ten changes and receiver probes matched. No messages arrived outside the expected windows or in the wrong direction. |
+
+The [results by setting](../../../../docs/interface-logging.md#which-alerts-arrived-on-ios-xe) show which alerts arrived. [Trial 7 provenance](trial-7/provenance.json) lists the image, scripts and configuration checksums. The receiver ran outside the guest on an isolated virtual link. No physical cable, production collector or managed edge was involved. All four alert guests were removed.
+
+Replay the measurements from the repository root. The tests also check that earlier failed trials cannot be reported as passes.
+
+```sh
+base=fixtures/captures/iosxe/c8000v-edge
+python -m lab.c8000v.replay_edge "$base/trial-3/filtered.txt"
+python -m lab.c8000v.alert_peer --verify "$base/trial-7/link-alerts.json" "$base/trial-3/filtered.txt"
+python -m pytest -q tests/opennv/test_c8000v_alerts.py tests/opennv/test_c8000v_alert_console.py
+```

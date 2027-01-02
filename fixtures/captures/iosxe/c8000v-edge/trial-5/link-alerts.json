@@ -1,0 +1,135 @@
+{
+  "edge_sha256": "bf58b8cf48504e6c705ffbc5c268a3498b6a85f9b25cea731f3391f09e2fa242",
+  "seconds_per_transition": 15,
+  "ifindex": 1,
+  "quiet_seconds": 4,
+  "unexpected": [
+    {
+      "window": "before before/up",
+      "channel": "link",
+      "state": "down"
+    },
+    {
+      "window": "before before/up",
+      "channel": "lineproto",
+      "state": "down"
+    },
+    {
+      "window": "snmp-off/down",
+      "channel": "snmp",
+      "state": "up"
+    },
+    {
+      "window": "before snmp-off/up",
+      "channel": "link",
+      "state": "down"
+    },
+    {
+      "window": "before snmp-off/up",
+      "channel": "lineproto",
+      "state": "down"
+    },
+    {
+      "window": "before logging-off/down",
+      "channel": "link",
+      "state": "up"
+    },
+    {
+      "window": "before logging-off/down",
+      "channel": "lineproto",
+      "state": "up"
+    }
+  ],
+  "phases": {
+    "before": {
+      "snmp_enabled": true,
+      "logging_enabled": true,
+      "down": {
+        "confirmed": "down",
+        "echo": 1,
+        "snmp": 0,
+        "link": 0,
+        "lineproto": 0
+      },
+      "up": {
+        "confirmed": "up",
+        "echo": 1,
+        "snmp": 0,
+        "link": 1,
+        "lineproto": 1
+      }
+    },
+    "snmp-off": {
+      "snmp_enabled": false,
+      "logging_enabled": true,
+      "down": {
+        "confirmed": "down",
+        "echo": 1,
+        "snmp": 1,
+        "link": 0,
+        "lineproto": 0
+      },
+      "up": {
+        "confirmed": "up",
+        "echo": 1,
+        "snmp": 0,
+        "link": 0,
+        "lineproto": 0
+      }
+    },
+    "logging-off": {
+      "snmp_enabled": true,
+      "logging_enabled": false,
+      "down": {
+        "confirmed": "down",
+        "echo": 1,
+        "snmp": 1,
+        "link": 0,
+        "lineproto": 0
+      },
+      "up": {
+        "confirmed": "up",
+        "echo": 1,
+        "snmp": 1,
+        "link": 0,
+        "lineproto": 0
+      }
+    },
+    "both-off": {
+      "snmp_enabled": false,
+      "logging_enabled": false,
+      "down": {
+        "confirmed": "down",
+        "echo": 1,
+        "snmp": 0,
+        "link": 0,
+        "lineproto": 0
+      },
+      "up": {
+        "confirmed": "up",
+        "echo": 1,
+        "snmp": 0,
+        "link": 0,
+        "lineproto": 0
+      }
+    },
+    "restored": {
+      "snmp_enabled": true,
+      "logging_enabled": true,
+      "down": {
+        "confirmed": "down",
+        "echo": 1,
+        "snmp": 1,
+        "link": 1,
+        "lineproto": 1
+      },
+      "up": {
+        "confirmed": "up",
+        "echo": 1,
+        "snmp": 1,
+        "link": 1,
+        "lineproto": 1
+      }
+    }
+  }
+}

@@ -35,11 +35,25 @@ The [earlier EOS command reference](https://www.arista.com/assets/data/docs/Manu
 
 ## What the devices returned
 
-On [Catalyst 8000V IOS XE 17.18.5](../fixtures/captures/iosxe/c8000v-edge/README.md), GigabitEthernet1 returned `no snmp trap link-status` and GigabitEthernet2 returned `no logging event link-status`. The [recorded comparison](../tests/opennv/test_c8000v_edge.py) catches removal of either line. The lab did not verify actual trap or syslog delivery.
+On [Catalyst 8000V IOS XE 17.18.5](../fixtures/captures/iosxe/c8000v-edge/README.md), GigabitEthernet1 returned `no snmp trap link-status` and GigabitEthernet2 returned `no logging event link-status`. The [recorded comparison](../tests/opennv/test_c8000v_edge.py) catches removal of either line. The first three runs checked configuration and NAT. The separate delivery trials below used a receiver on the second link.
 
 On [cEOSarm 4.35.8M](../fixtures/captures/eos/interface-events/trial-1.json), Ethernet1 returned both suppression commands. Ethernet2 returned the requested SNMP setting and Ethernet3 the requested logging setting. This first trial collected only the requested lines.
 
 Replay the [stored checks](../tests/opennv/test_common_link_alerts.py) with `python -m pytest -q tests/opennv/test_common_link_alerts.py`. To repeat the [isolated switch experiment](../lab/eos/README.md), use `bash lab/eos/run.sh campaign-interface-events`.
+
+## Which alerts arrived on IOS XE?
+
+On a [Catalyst 8000V running standalone IOS XE 17.18.5](../fixtures/captures/iosxe/c8000v-edge/README.md#ethernet-alert-delivery), the lab took GigabitEthernet1 down and up five times. A receiver reached through GigabitEthernet2 saw all ten control packets, including when both alerts were disabled.
+
+| Settings on GigabitEthernet1 | SNMP traps | Link syslog | Line protocol syslog |
+|---|---|---|---|
+| Both enabled | Down and up | Down and up | Down and up |
+| `no snmp trap link-status` only | None | Down and up | Down and up |
+| `no logging event link-status` only | Down and up | None | None |
+| Both disabled | None | None | None |
+| Both enabled again | Down and up | Down and up | Down and up |
+
+[Trial 7](../fixtures/captures/iosxe/c8000v-edge/trial-7/link-alerts.json) recorded six SNMP traps and twelve syslog messages. The initial link-down trap took 57.523 seconds. The lab allowed two minutes for that first change and 45 seconds for each of the other nine. Three earlier attempts had timing problems and remain in the record. These results cover one virtual router, one image and a private Ethernet receiver. Test the actual monitoring system, physical ports and managed configuration separately.
 
 ## Which alerts arrived on Arista EOS?
 

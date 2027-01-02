@@ -29,6 +29,32 @@ python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt" --traffic "
 
 The report links the observations to the filtered configuration by its SHA-256 hash. It contains the two learned ports, test order and digests of matched datagrams. Replay reconstructs the expected headers and payloads. The check verifies IPv4 and transport checksums before excluding variable IP identifiers, IPv4 header checksums and Ethernet padding from the digests. No raw frames or complete console logs enter the report. An interrupted run can leave a partial report that fails replay. Use a fresh directory on the next run.
 
+## Check delivery of interface alerts
+
+Use a fresh cache and the licensed image described below. The `link-alerts` mode boots one isolated router. Run these commands from the repository root.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh link-alerts
+```
+
+After verifying the [edge configuration](edge.cfg), the [console script](run-c8000v-alerts.exp) sets up an isolated receiver at 198.51.100.10 on GigabitEthernet2. It enables global [SNMP link notifications](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) and [remote logging](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_reliable-del-filter-0.html). The temporary SNMP community stays out of the report. Keep the cache and any console output private.
+
+The [receiver](alert_peer.py) waits for the console to finish setup. After a two-minute startup allowance, the lab tests both settings enabled, each one disabled separately, both disabled, then both enabled again on GigabitEthernet1. It checks the interface configuration before each pair of carrier changes. The final phase restores the enabled baseline for the experiment. Removing the disposable guest discards all changes.
+
+- QEMU drops and restores the first link. The console independently checks port and line protocol state. A single ping request on the second link must reach the receiver during every change, including the silent ones.
+- Each change has a four-second quiet interval before it. The initial baseline link-down observation lasts 120 seconds. The receiver measures the delay of the first trap from the start of that observation in milliseconds. The other nine observations last 45 seconds each. The receiver checks link traps against the router's interface index. It counts link and line protocol syslog messages separately and checks the direction of each event.
+- Missing controls, duplicate or late messages, wrong directions and receive errors prevent a pass. An incomplete or failed run can leave a report. Replay the [recorded trials](../../fixtures/captures/iosxe/c8000v-edge/README.md#ethernet-alert-delivery) before interpreting the counts.
+
+The following commands check a new result without restarting the router.
+
+```sh
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt"
+python -m lab.c8000v.alert_peer --verify "$cap/link-alerts.json" "$cap/c8000v-readback-verified.txt"
+```
+
 ## Other router checks
 
 For IPv6 filters, [the two-port test](../../docs/iosxe-handoff.md#ipv6-filtering-on-two-ethernet-ports)

@@ -1,0 +1,42 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "emulator": "QEMU x86_64 TCG, snapshot disk and two isolated Ethernet links on container loopback",
+  "candidate": "lab/c8000v/edge.cfg",
+  "trial": 4,
+  "mode": "link-alerts",
+  "started_utc": "2027-01-02T07:42:00Z",
+  "finished_utc": "2027-01-02T08:03:34Z",
+  "container_image_id": "sha256:e3c9a28950f11980760c213cecf9d4c4ad7885388302f2293b02c96360ccbb0a",
+  "removed": true,
+  "runner_revision": "ce33ae67327a08cc48893f09b83e80fa4d317bb4",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "fe4a32ae7a78b2c32769db26def170479ec491298c28d2873be9f1f65426defd",
+    "lab/c8000v/run.sh": "65d522727eae8bf11c2288a87cb80e4ed5ef28612d1b6c4d01196d135cd3165a",
+    "lab/c8000v/run-container.sh": "b5c25e8da28fe09cf851474c055ed70f7ff2c9baa9cdeff7ca642eb4df75a090",
+    "lab/c8000v/run-c8000v.exp": "81914a5073446f47b273cf555340293e141c9d4ce7d4b56e9066e46ed78d56be",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-edge.exp": "ca26ce3208532bd64df774ec3c3dd7de34afad02868578825728adb2d8070bc7",
+    "lab/c8000v/run-c8000v-alerts.exp": "3a0cc7783bd6ce9027f678b10cc5b8d3f246b66a967a06088f130f71adc832ce",
+    "lab/c8000v/edge.cfg": "c14db7e44cf2b4cf243908ba90eff1c36862e3c40be678445e283218ad45eb8f",
+    "lab/c8000v/alert_peer.py": "b587423b5275c4501c99d6b281ade06f3042ec3bfe37a9c8b2faf8cab2b64fc6",
+    "lab/c8000v/rip_peer.py": "572a9cf3042158fb67b57e985491b496f85bb1e12f69ca11c06279bd5a9e4f3d",
+    "lab/c8000v/replay_edge.py": "97f874cfba0d98b9fb829d1c16c549db8fb03c8c28a1516ee9cf2ee39a7f5a33",
+    "lab/eos/link/alert_packets.py": "76430dc0233a1559fc8b30488f6f643f543ec36d9bb65b6ac38967bf4b5478d8"
+  },
+  "filtered_sha256": "bf58b8cf48504e6c705ffbc5c268a3498b6a85f9b25cea731f3391f09e2fa242",
+  "filtered_reference": "../trial-3/filtered.txt",
+  "selected_lines": 24,
+  "runner_exit": 1,
+  "result": "incomplete",
+  "scope": "The router confirmed baseline down and up. A message outside the first observation windows stopped the trial before the SNMP-only test. No delivery conclusion."
+}

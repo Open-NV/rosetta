@@ -61,8 +61,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [local-readback 1140](#source-1140) · [local-readback 1181](#source-1181) · [local-incomplete 1911](#source-1911) · [local-readback 1912](#source-1912) | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L2018) · [Strict 4](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
-| SNMP | V | [local-readback 1335](#source-1335) · [local-incomplete 1911](#source-1911) · [local-readback 1912](#source-1912) | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 14](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
+| Syslog | V | [local-readback 1140](#source-1140) · [local-readback 1181](#source-1181) · [local-incomplete 1911](#source-1911) · [local-readback 1912](#source-1912) · [local-incomplete 1918](#source-1918) · [local-incomplete 1919](#source-1919) · [local-incomplete 1920](#source-1920) · [local-operation 1921](#source-1921) | [Path](../schema/search.md#match-iosxe-syslog) | [Vector 3](../../fixtures/typed/iosxe.json#L2018) · [Strict 4](../../fixtures/research/iosxe.json#L157) | Buffer, severity, facility, remote transport, VRF, timestamps, rate limit and per-interface link event logging |
+| SNMP | V | [local-readback 1335](#source-1335) · [local-incomplete 1911](#source-1911) · [local-readback 1912](#source-1912) · [local-incomplete 1918](#source-1918) · [local-incomplete 1919](#source-1919) · [local-incomplete 1920](#source-1920) · [local-operation 1921](#source-1921) | [Path](../schema/search.md#match-iosxe-snmp) | [Vector 2](../../fixtures/typed/iosxe.json#L1799) · [Strict 14](../../fixtures/research/iosxe.json#L346) · [Inspect 1](../../fixtures/research/iosxe.json#L150) | v2c/v3, views, groups, contexts, trap targets, informs, source and per-interface link traps |
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxe-netflow-and-ipfix) | [Strict 5](../../fixtures/research/iosxe.json#L73) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
@@ -2064,3 +2064,27 @@ All 24 selected settings matched before traffic. The filtered output matched tri
 **local-software-forwarding** · [Catalyst 8000V 17.18.5 edge trial 3](../../fixtures/captures/iosxe/c8000v-edge/trial-3/provenance.json)
 
 Two concurrent UDP clients shared one public address and received reverse-order replies. TCP and UDP on 8443 reached different hosts on 443 and replied. No marked delivery on UDP 8444 during three seconds. Thirteen routed datagrams matched. Isolated software forwarding only.
+
+### Source 1918
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 Ethernet alerts trial 4](../../fixtures/captures/iosxe/c8000v-edge/trial-4/provenance.json)
+
+A late message stopped the first test after the baseline link changes. No delivery report.
+
+### Source 1919
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 Ethernet alerts trial 5](../../fixtures/captures/iosxe/c8000v-edge/trial-5/link-alerts.json)
+
+Ten changes and ten control probes. Seven events were outside the expected 15-second windows or directions. Suppression remains inconclusive in this run.
+
+### Source 1920
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 Ethernet alerts trial 6](../../fixtures/captures/iosxe/c8000v-edge/trial-6/link-alerts.json)
+
+A baseline linkDown trap arrived in the initial up window. All eight changes after the baseline matched. The run failed the 45-second timing check.
+
+### Source 1921
+
+**local-operation** · [Catalyst 8000V 17.18.5 Ethernet alerts trial 7](../../fixtures/captures/iosxe/c8000v-edge/trial-7/link-alerts.json)
+
+All ten carrier changes and ten receiver probes matched. Six SNMP link traps and twelve syslog messages arrived across baseline, independent suppression, both off and restoration. The first trap took 57.523 seconds in a 120-second baseline. Nine other windows lasted 45 seconds. Isolated virtual Ethernet only.
