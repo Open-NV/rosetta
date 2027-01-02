@@ -357,9 +357,10 @@ def main():
     for part in ("hello", "request", "reply"):
         netconf_read.add_argument("--" + part, type=Path, required=True)
     nat = commands.add_parser(
-        "check-nat", help="Check IOS and standalone IOS XE NAT44 rules and input and output ACLs"
+        "check-nat",
+        help="Check NAT44 on IOS, standalone IOS XE and VyOS, including IOS interface ACLs",
     )
-    nat.add_argument("platform", choices=("ios", "iosxe"))
+    nat.add_argument("platform", choices=("ios", "iosxe", "vyos"))
     nat.add_argument("input", type=Path)
     nat.add_argument("--flows", type=Path, required=True, help="JSON address selection cases")
     filters = commands.add_parser(

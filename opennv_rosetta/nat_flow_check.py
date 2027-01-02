@@ -1,6 +1,6 @@
-"""Check which configured IOS NAT44 rule can select a new IPv4 flow."""
+"""Check which configured NAT44 rule can select a new IPv4 flow."""
 
-from ipaddress import IPv4Address, IPv4Interface, summarize_address_range
+from ipaddress import IPv4Address, IPv4Interface, IPv4Network, summarize_address_range
 
 from .model import ROOT, ConfigError
 from .native import decode_json
@@ -42,10 +42,17 @@ def _ip(value):
         raise ConfigError("Expected an IPv4 address") from None
 
 
-def _case(flow):
+_VYOS_OUTCOMES = {
+    key: _OUTCOMES[key] for key in ("static", "static-port", "interface-overload", "no-match")
+}
+_VYOS_OUTCOMES.update({"excluded": set(), "address-range": {"first", "last"}})
+
+
+def _case(flow, *, vyos=False):
     tag_keys = {"inside-vlan", "outside-vlan"}
     filters = {"ingress-acl", "egress-acl"}
     _require(isinstance(flow, dict) and flow.keys() - tag_keys - filters == _FIELDS)
+    _require(not vyos or not filters.intersection(flow))
     for field in filters & flow.keys():
         acl = flow[field]
         _require(isinstance(acl, dict) and acl.keys() - {"sequence"} == {"name", "action"})
@@ -69,13 +76,21 @@ def _case(flow):
     want = flow["expected"]
     _require(isinstance(want, dict) and isinstance(want.get("kind"), str))
     kind = want["kind"]
-    _require(kind in _OUTCOMES and want.keys() - {"vrf", "kind"} == _OUTCOMES[kind])
+    if vyos:
+        optional = {"kind", "rule"}
+        if kind in {"interface-overload", "address-range"}:
+            optional.add("port")
+        _require(kind in _VYOS_OUTCOMES and want.keys() - optional == _VYOS_OUTCOMES[kind])
+    else:
+        _require(kind in _OUTCOMES and want.keys() - {"vrf", "kind"} == _OUTCOMES[kind])
     if kind == "blocked-at-ingress":
         _require(flow.get("ingress-acl", {}).get("action") == "deny" and "egress-acl" not in flow)
     elif "ingress-acl" in flow:
         _require(flow["ingress-acl"]["action"] == "permit")
     for key in want.keys() - {"kind"}:
-        if key == "port":
+        if key == "rule":
+            _require(kind != "no-match" and type(want[key]) is int and 1 <= want[key] <= 999999)
+        elif key == "port":
             _require(type(want[key]) is int and 1 <= want[key] <= 65535)
         elif key in ("address", "first", "last"):
             _ip(want[key])
@@ -407,12 +422,136 @@ class _Rules:
         return result
 
 
+def _vyos_port_matches(rule, key, port):
+    if key in rule:
+        return rule[key] == port
+    if key + "-range" in rule:
+        return any(
+            span["first"] <= port <= span.get("last", span["first"])
+            for span in rule[key + "-range"]
+        )
+    return True
+
+
+class _VyOSRules:
+    """Check the configured NAT decision on a supplied two-interface path."""
+
+    def __init__(self, model):
+        device = model[ROOT]
+        self.ports = {
+            item["name"]: item["config"]
+            for item in device.get("interfaces", {}).get("interface", [])
+        }
+        rules = device.get("nat44", {}).get("translation-rule", [])
+        _require(rules and not any(i.code.startswith("nat-") for i in check_references(model)))
+        self.chains = {"source": {}, "destination": {}}
+        for rule in sorted(rules, key=lambda r: r["number"]):
+            if rule.get("disable"):
+                continue
+            chain = rule["direction"]
+            side = "outbound-interface" if chain == "source" else "inbound-interface"
+            self.chains[chain].setdefault(rule[side], []).append(rule)
+
+    def _first(self, chain, interface, flow):
+        for rule in self.chains[chain].get(interface, []):
+            if rule.get("protocol", "tcp_udp") not in (flow["protocol"], "tcp_udp"):
+                continue
+            if not all(
+                _vyos_port_matches(rule, key, flow[key])
+                for key in ("source-port", "destination-port")
+            ):
+                continue
+            if any(
+                _ip(flow[field]) not in IPv4Network(rule[field + "-address"])
+                for field in ("source", "destination")
+                if field + "-address" in rule
+            ):
+                continue
+            return rule
+        return None
+
+    def _translate(self, rule, outside):
+        if rule is None:
+            return {"kind": "no-match"}
+        if rule.get("exclude"):
+            return {"kind": "excluded"}
+        value = rule["translation-address"]
+        if value == "masquerade":
+            port = self.ports[outside]
+            addresses = [str(IPv4Interface(s).ip) for s in port.get("address", []) if ":" not in s]
+            _require(len(addresses) == 1 and not port.get("address-client", {}).get("ipv4"))
+            actual = {"kind": "interface-overload", "interface": outside, "address": addresses[0]}
+        elif "-" in value:
+            first, last = value.split("-")
+            actual = {"kind": "address-range", "first": first, "last": last}
+        else:
+            actual = {
+                "kind": "static-port" if "translation-port" in rule else "static",
+                "address": value,
+            }
+        if "translation-port" in rule:
+            actual["port"] = rule["translation-port"]
+        return actual
+
+    def check(self, flow, index):
+        want = _case(flow, vyos=True)
+        different = set()
+        inside, outside = flow["inside"], flow["outside"]
+        _require(inside != outside)
+        for side in ("inside", "outside"):
+            interface = flow[side]
+            port = self.ports.get(interface)
+            _require(port and port.get("enabled", True) and "vrf" not in port)
+            parent = self.ports.get(interface.partition(".")[0], {})
+            _require(parent.get("enabled", True))
+            key = side + "-vlan"
+            if key in flow and port.get("dot1q") != {"outer-id": flow[key]}:
+                different.add(key)
+
+        # Destination translation runs before source selection. These cases
+        # describe one direction, so do not certify a second rewrite or hairpin.
+        if flow["direction"] == "outbound":
+            _require(self._first("destination", inside, flow) is None)
+            rule = self._first("source", outside, flow)
+        else:
+            rule = self._first("destination", outside, flow)
+            if inside in self.chains["source"]:
+                packet = flow.copy()
+                if rule and not rule.get("exclude"):
+                    _require("-" not in rule["translation-address"])
+                    packet["destination"] = rule["translation-address"]
+                    packet["destination-port"] = rule.get(
+                        "translation-port", flow["destination-port"]
+                    )
+                _require(self._first("source", inside, packet) is None)
+        actual = self._translate(rule, outside)
+        number = rule["number"] if rule else None
+        if "rule" in want:
+            actual["rule"] = number
+        different.update(
+            key for key in want.keys() | actual.keys() if want.get(key) != actual.get(key)
+        )
+        result = {
+            "row": index,
+            "matched": not different,
+            "actual": actual["kind"],
+            "rule": number,
+            "different": sorted(different),
+        }
+        if actual["kind"] in {"excluded", "no-match"}:
+            result["review"] = (
+                "No address translation selected. Check forwarding and firewall policy separately."
+            )
+        return result
+
+
 def check_nat_flows(platform, configuration, flows):
     """Check input filtering, NAT selection and optional output filtering without echoing addresses."""
-    _require(platform in ("ios", "iosxe"))
+    _require(platform in ("ios", "iosxe", "vyos"))
     _require(isinstance(configuration, str) and isinstance(flows, str))
     rows = decode_json(flows)
     _require(isinstance(rows, list) and rows)
-    rules = _Rules(parse(platform, configuration))
+    checker = _VyOSRules if platform == "vyos" else _Rules
+    rules = checker(parse(platform, configuration))
     results = [rules.check(flow, index) for index, flow in enumerate(rows, 1)]
     return {"passed_known_checks": all(r["matched"] for r in results), "results": results}

@@ -9,7 +9,7 @@ interface role require explicit replacement review.
 
 ## Test which address a new connection would use
 
-`check-nat` checks saved Cisco IOS and standalone IOS XE configurations. Supply the inside and outside interfaces, traffic details and expected translation. Try these three examples from the repository root. They run locally without a router.
+`check-nat` checks saved Cisco IOS, standalone IOS XE and [VyOS](#check-vyos-nat-rules) configurations. Supply the inside and outside interfaces, traffic details and expected translation. Try these three examples from the repository root. They run locally without a router.
 
 ```sh
 rosetta check-nat iosxe lab/c8000v/vrf-mixed.cfg --flows examples/iosxe-nat-vrf-mixed-flows.json
@@ -192,7 +192,7 @@ For a literal address, the [Cisco command reference](https://www.cisco.com/c/en/
 | [IOS XR CGN](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) | Service, optional active location, inside and outside VRFs, application name, public pool prefix and [per-VRF TCP sequence checks and return filters](iosxr-cgn-firewall.md) | Service card, VRFs, return routes, session capacity and standby failover |
 | [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | [Static interface translations](#arista-static-nat-on-an-interface) and dynamic source NAT profile with ACL and overload | Profile attachment, platform support and hardware counters |
 | [SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md) | STATIC_NAT, STATIC_NAPT, NAT_GLOBAL, NAT_POOL and NAT_BINDINGS | Confirm table schemas on the selected image, NAT zones, ACLs and ASIC programming |
-| [VyOS](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) | Numbered source and destination rules, masquerade, fixed address, source pool, translated port and paired hairpin rules | Rule execution order, route lookup, connection tracking, firewall direction and unintended matches |
+| [VyOS](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) | Numbered source and destination rules, exclusions, disabled rules, port lists, masquerade, fixed address, source pool, translated port and paired hairpin rules | Rule execution order, route lookup, connection tracking, firewall direction and unintended matches |
 
 ## Publish servers with overlapping private addresses
 
@@ -281,12 +281,41 @@ The isolated image returned [four additional exact database matches](../fixtures
 These cover a TCP/UDP pair, a pool binding, administrative disable with timeouts,
 and a twice NAT pair. None exercised conntrack, dynamic allocations or forwarding.
 
+## Check VyOS NAT rules
+
+Use the supplied packet path to check which rule a new connection matches. Run these examples from the repository root with Rosetta installed.
+
+```sh
+rosetta check-nat vyos lab/vyos/nat44_exempt/candidate.set --flows examples/vyos-nat-exempt-flows.json
+rosetta check-nat vyos examples/vyos-partner-nat.set --flows examples/vyos-partner-nat-flows.json
+```
+
+The first [configuration](../lab/vyos/nat44_exempt/candidate.set) exempts one client from a rule covering its entire subnet. The [three cases](../examples/vyos-nat-exempt-flows.json) check the following outcomes.
+
+| New connection | Selected rule | What to check |
+|---|---|---|
+| 192.0.2.2 outbound | 110 | Masquerade uses the address on eth1, 198.51.100.1. |
+| 192.0.2.3 outbound | 10 | The explicit exclusion leaves the source unchanged. |
+| TCP 8443 inbound | 210 | The destination becomes 192.0.2.2 port 2443. |
+
+[VyOS evaluates NAT rules in numerical order](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html). The [second example](../examples/vyos-partner-nat.set) deliberately lists rule 110 before rule 10. Its [eleven cases](../examples/vyos-partner-nat-flows.json) check source ports at the edges of a range, two destination ports, TCP and UDP, and a disabled port forward. Move the exclusion to 120 and four of the checks fail.
+
+For your own cases, supply `inside`, `outside`, the original addresses and ports, and TCP or UDP as in the examples. Use `outbound` for source NAT and `inbound` for destination NAT. Add `rule` inside `expected` to catch a change of rule even if the translated address stays the same. The result reports the first enabled matching rule. An [explicit exclusion](https://docs.vyos.io/en/rolling/configexamples/policy-based-ipsec-and-firewall.html) returns `excluded`. With no matching rule it returns `no-match` and a null rule number. Neither outcome says whether a firewall allowed the packet.
+
+Use `static` with `address`, `static-port` with `address` and `port`, or `interface-overload` with `interface` and `address` for masquerade. For an address range use `address-range` with `first` and `last`. Include `port` when the configuration explicitly translates it. The checker compares the configured range without predicting a live allocation. Masquerade requires one known IPv4 address on the outbound interface.
+
+This checks NAT rule selection on a supplied path. Check route lookup, firewall decisions, ownership of fixed addresses, connection tracking and return traffic on the target system. The checker rejects VRF paths, IOS ACL expectations and cases that need two translations. Hairpin configurations can be parsed separately.
+
 ## VyOS software forwarding
 
 A [live ISO trial](../lab/vyos/nat44/) verified the committed settings and
 three TCP request/reply exchanges over isolated links. The server checked
 the translated source on one flow, the unchanged address on an adjacent
 control flow and the translated inbound destination and port on the third.
+
+The [exemption trial](../lab/vyos/nat44_exempt/README.md#observed-result) repeated those exchanges after expanding the source rule to the entire subnet and explicitly exempting the second client. All 14 settings matched and all three TCP connections received replies.
+
+The [port range trial](../lab/vyos/nat44_ports/README.md#observed-result) matched 26 committed settings. Seven TCP and three UDP exchanges produced the predicted addresses and destination ports. The eleventh case, an inbound request for TCP 8444, was checked offline only.
 
 ## Arista static NAT on an interface
 

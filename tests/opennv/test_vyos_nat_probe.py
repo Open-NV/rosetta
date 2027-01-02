@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 
 from lab.vyos.nat44 import probe, report
+from lab.vyos.nat44_exempt import probe as exempt
+from lab.vyos.nat44_ports import probe as ports
 from opennv_rosetta import parse, translate
 from opennv_rosetta.references import require_resolved
 from opennv_rosetta.vyos_paths import require_valid
@@ -110,7 +112,10 @@ def test_incorrect_guest_identity_or_available_default_route_stops_probe():
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="needs Expect")
 @pytest.mark.parametrize("fail", [True, False])
-def test_four_nics_on_two_private_hubs_and_serial_allowlist(tmp_path, fail):
+@pytest.mark.parametrize(
+    ("phase", "spec"), [("nat44", probe), ("nat44-exempt", exempt), ("nat44-ports", ports)]
+)
+def test_four_nics_on_two_private_hubs_and_serial_allowlist(tmp_path, fail, phase, spec):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(
         f"#!{sys.executable}\n"
@@ -137,12 +142,12 @@ print("ROSETTA_EXIT")
     )
     fake.chmod(0o700)
     (tmp_path / "vyos-password").write_text("console-placeholder\n")
-    sample = f"ROSETTA_NAT_READBACK {MASKS}\n\nROSETTA_NAT_FLOW snat\n\n"
-    sample += (
-        "ROSETTA_NAT_RESULT fail control_address"
-        if fail
-        else "ROSETTA_NAT_FLOW control\n\nROSETTA_NAT_FLOW dnat\n\nROSETTA_NAT_RESULT pass"
-    )
+    mask = spec.encode_readback(spec.CANDIDATE.splitlines())
+    sample = f"ROSETTA_NAT_READBACK {mask}\n\n"
+    flows = spec.FLOWS[:1] if fail else spec.FLOWS
+    sample += "".join(f"ROSETTA_NAT_FLOW {flow[0]}\n\n" for flow in flows)
+    reason = "p02_exchange" if spec is ports else "control_address"
+    sample += "ROSETTA_NAT_RESULT " + ("fail " + reason if fail else "pass")
     proc = subprocess.run(
         [
             "expect",
@@ -153,7 +158,7 @@ print("ROSETTA_EXIT")
             "disk",
             "3200",
             SHA,
-            "nat44",
+            phase,
         ],
         capture_output=True,
         env=dict(os.environ, PATH=str(tmp_path) + os.pathsep + os.environ["PATH"], SAMPLE=sample),
@@ -163,7 +168,7 @@ print("ROSETTA_EXIT")
     assert not proc.stdout and not proc.stderr
     progress = (tmp_path / "progress").read_text()
     assert "private" not in progress
-    result, _ = report.decode(progress, SHA, proc.returncode)
+    result, _ = report.decode(progress, SHA, proc.returncode, spec)
     assert result["status"] == ("fail" if fail else "pass")
 
 

@@ -4835,5 +4835,19 @@
     "native": "set interfaces ethernet eth1 address '2001:db8:1::1/64'\nset interfaces ethernet eth2 address '2001:db8:2::1/64'\nset protocols ripng interface eth1 split-horizon disable\nset protocols ripng interface eth2 split-horizon poison-reverse\n",
     "source": "https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py",
     "assumption": "VyOS rolling RIPng interface definition and validation code. Verify the generated FRR command and updates on the target release. The IPv4 lab does not establish RIPng behavior."
+  },
+  {
+    "id": "vyos-nat44-exempt-before-masquerade",
+    "feature": "nat44",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth1 address 198.51.100.1/24\nset nat source rule 10 outbound-interface name eth1\nset nat source rule 10 source address 192.0.2.3\nset nat source rule 10 exclude\nset nat source rule 110 outbound-interface name eth1\nset nat source rule 110 source address 192.0.2.0/24\nset nat source rule 110 translation address masquerade\nset nat destination rule 210 inbound-interface name eth1\nset nat destination rule 210 destination address 198.51.100.1\nset nat destination rule 210 protocol tcp\nset nat destination rule 210 destination port 8443\nset nat destination rule 210 translation address 192.0.2.2\nset nat destination rule 210 translation port 2443\n",
+    "source": "https://docs.vyos.io/en/rolling/configexamples/policy-based-ipsec-and-firewall.html",
+    "assumption": "One host is exempt before a broader source rule on the WAN. Verify the unchanged source at the receiver and check the adjacent client and inbound TCP mapping independently. This example uses no tunnel."
+  },
+  {
+    "id": "vyos-nat44-partner-port-lists",
+    "feature": "nat44",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth1 address 198.51.100.1/24\nset protocols static route 203.0.113.0/24 next-hop 198.51.100.2\nset nat source rule 110 outbound-interface name eth1\nset nat source rule 110 source address 192.0.2.0/24\nset nat source rule 110 translation address masquerade\nset nat source rule 10 outbound-interface name eth1\nset nat source rule 10 source address 192.0.2.0/25\nset nat source rule 10 destination address 203.0.113.0/24\nset nat source rule 10 protocol tcp_udp\nset nat source rule 10 source port 40000-40002,40500\nset nat source rule 10 destination port 443,8443\nset nat source rule 10 exclude\nset nat destination rule 90 inbound-interface name eth1\nset nat destination rule 90 disable\nset nat destination rule 90 destination address 198.51.100.1\nset nat destination rule 90 protocol tcp\nset nat destination rule 90 destination port 8443\nset nat destination rule 90 translation address 192.0.2.4\nset nat destination rule 90 translation port 443\nset nat destination rule 210 inbound-interface name eth1\nset nat destination rule 210 destination address 198.51.100.1\nset nat destination rule 210 protocol tcp\nset nat destination rule 210 destination port 8443\nset nat destination rule 210 translation address 192.0.2.2\nset nat destination rule 210 translation port 2443\n",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat44.html",
+    "assumption": "The pinned rolling guest matched 26 settings and ten TCP or UDP exchanges with a low-numbered exclusion and a disabled redirect. Check other releases separately. An inbound request for port 8444 is an offline case only."
   }
 ]

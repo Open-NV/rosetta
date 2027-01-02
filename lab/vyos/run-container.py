@@ -75,6 +75,8 @@ def main() -> int:
         "qinq",
         "forwarding",
         "nat44",
+        "nat44-exempt",
+        "nat44-ports",
         "gre",
         "vxlan",
         "failover",
@@ -128,6 +130,8 @@ def main() -> int:
     guest_probe = (
         "dns_probe"
         if phase == "dns-probe"
+        else phase.replace("-", "_")
+        if phase in {"nat44-exempt", "nat44-ports"}
         else phase
         if phase
         in {
@@ -303,6 +307,7 @@ def main() -> int:
                 check=True,
             )
         if guest_probe in {
+            "nat44_ports",
             "packet_directions",
             "ethernet_tunnels",
             "lacp",

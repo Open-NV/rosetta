@@ -262,7 +262,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [Counters, thresholds and events](counters-and-events.md) describe RMON, IP SLA reactions, memory alarms, hardware counters and telemetry collection.
 - [Cisco zone-based firewall](cisco-zones.md) covers ordered inspection policies, directional pairs and Ethernet membership.
 - [Cisco stateful NAT64](cisco-nat64.md) covers Ethernet attachments, pool mappings and IOS XR service bindings. [Managed IOS XE](managed-iosxe-nat.md) has separate service VPN and NAT66 settings.
-- [NAT44 profiles](nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
+- [NAT44 profiles](nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings. [Check VyOS exemptions](nat44.md#check-vyos-nat-rules) before changing a broader source NAT rule.
 - [VyOS EVPN multihoming](vyos-evpn-bond.md) covers Ethernet segment IDs, designated forwarder preference and uplink tracking on a bond.
 - [MACsec peer checks](macsec-pair.md) and the [offline pair table](../inventory/macsec-pairs.csv) compare explicit link settings on autonomous and managed XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](sonic-macsec.md).
 - [MACsec variants](macsec-variants.md) include two offline examples for each of the eight profiles. The [configuration corpus](../fixtures/macsec-variants/variants.json) keeps platform limits and sources with the inputs.

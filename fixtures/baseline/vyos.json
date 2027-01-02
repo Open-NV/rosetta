@@ -11174,6 +11174,66 @@
       }
     }
   },
+  "vyos-nat44-exempt-before-masquerade": {
+    "native_sha256": "45cbc5fc7c3306477ac2a331024053ff3c65b407efe9170fae946be4ad8bd9f9",
+    "statements": 14,
+    "syntax_sha256": "ed3b41cd31e907a6863c3ea6eb4c1798d9dbd8ad27574800be311e3548e91eb2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "nat44": {
+          "profile": "vyos",
+          "translation-rule": [
+            {
+              "direction": "source",
+              "exclude": true,
+              "number": 10,
+              "outbound-interface": "eth1",
+              "source-address": "192.0.2.3"
+            },
+            {
+              "direction": "source",
+              "number": 110,
+              "outbound-interface": "eth1",
+              "source-address": "192.0.2.0/24",
+              "translation-address": "masquerade"
+            },
+            {
+              "destination-address": "198.51.100.1",
+              "destination-port": 8443,
+              "direction": "destination",
+              "inbound-interface": "eth1",
+              "number": 210,
+              "protocol": "tcp",
+              "translation-address": "192.0.2.2",
+              "translation-port": 2443
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-nat44-paired-loopback": {
     "native_sha256": "bb410423833fa7e371b19ddcc0727054dd41fc562701e96621930de8d47a0314",
     "statements": 11,
@@ -11201,6 +11261,104 @@
               "protocol": "tcp",
               "source-address": "192.0.2.0/24",
               "translation-address": "masquerade"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-nat44-partner-port-lists": {
+    "native_sha256": "8a40f3aa4c6140db86e5d361f08715a3d536f2a8c2878853ecca773b2e8f2860",
+    "statements": 26,
+    "syntax_sha256": "d355b9cad43867cdb44bee9632ff19d7810984f8fcd7e107dc72ab9a2407fcc7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "nat44": {
+          "profile": "vyos",
+          "translation-rule": [
+            {
+              "direction": "source",
+              "number": 110,
+              "outbound-interface": "eth1",
+              "source-address": "192.0.2.0/24",
+              "translation-address": "masquerade"
+            },
+            {
+              "destination-address": "203.0.113.0/24",
+              "destination-port-range": [
+                {
+                  "first": 443
+                },
+                {
+                  "first": 8443
+                }
+              ],
+              "direction": "source",
+              "exclude": true,
+              "number": 10,
+              "outbound-interface": "eth1",
+              "protocol": "tcp_udp",
+              "source-address": "192.0.2.0/25",
+              "source-port-range": [
+                {
+                  "first": 40000,
+                  "last": 40002
+                },
+                {
+                  "first": 40500
+                }
+              ]
+            },
+            {
+              "destination-address": "198.51.100.1",
+              "destination-port": 8443,
+              "direction": "destination",
+              "disable": true,
+              "inbound-interface": "eth1",
+              "number": 90,
+              "protocol": "tcp",
+              "translation-address": "192.0.2.4",
+              "translation-port": 443
+            },
+            {
+              "destination-address": "198.51.100.1",
+              "destination-port": 8443,
+              "direction": "destination",
+              "inbound-interface": "eth1",
+              "number": 210,
+              "protocol": "tcp",
+              "translation-address": "192.0.2.2",
+              "translation-port": 2443
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.0/24"
             }
           ]
         }

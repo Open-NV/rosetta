@@ -13,7 +13,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
 | eos | [274](../fixtures/typed/eos.json) | [737](../fixtures/research/eos.json) | 718 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
-| vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
+| vyos | [260](../fixtures/typed/vyos.json) | [693](../fixtures/research/vyos.json) | 682 | 0 | 191 |
 
 ## ios
 
@@ -5361,3 +5361,5 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ripng-horizon-poison | ripng | Typed | [Source](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py) |
 | vyos-ripng-horizon-mixed | ripng | Typed | [Source](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py) |
 | vyos-ripng-horizon-dual | ripng | Typed | [Source](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py) |
+| vyos-nat44-exempt-before-masquerade | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configexamples/policy-based-ipsec-and-firewall.html) |
+| vyos-nat44-partner-port-lists | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |

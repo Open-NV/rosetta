@@ -43,6 +43,7 @@ ATTRIBUTES = {
     ("description",): "description",
     ("source", "address"): "source-address",
     ("destination", "address"): "destination-address",
+    ("source", "port"): "source-port",
     ("destination", "port"): "destination-port",
     ("protocol",): "protocol",
     ("inbound-interface", "name"): "inbound-interface",
@@ -60,6 +61,17 @@ def _check(condition):
 def _number(value):
     _check(isinstance(value, str) and re.fullmatch(r"[1-9][0-9]{0,8}", value))
     return int(value)
+
+
+def _port_spans(text):
+    spans = []
+    for item in text.split(","):
+        first, dash, last = item.partition("-")
+        row = {"first": _number(first)}
+        if dash:
+            row["last"] = _number(last)
+        spans.append(row)
+    return spans
 
 
 def _assign(row, key, value):
@@ -258,14 +270,25 @@ class Parser:
     def vyos(self, words):
         if words[:2] != ("set", "nat"):
             return False
-        _check(len(words) >= 7 and words[2] in {"source", "destination"} and words[3] == "rule")
+        _check(len(words) >= 6 and words[2] in {"source", "destination"} and words[3] == "rule")
         key = words[2], _number(words[4])
-        name = ATTRIBUTES.get(tuple(words[5:-1]))
-        _check(name)
+        if len(words) == 6:
+            name = words[5]
+            _check(name in {"exclude", "disable"})
+            value = True
+        else:
+            name = ATTRIBUTES.get(tuple(words[5:-1]))
+            _check(name)
+            value = words[-1]
+            if name in {"source-port", "destination-port"} and ("," in value or "-" in value):
+                name += "-range"
+                value = _port_spans(value)
+            elif name.endswith("-port"):
+                value = _number(value)
         if key not in self.rules:
             self.rules[key] = {"direction": key[0], "number": key[1]}
             _append(self.data, RULES, self.rules[key])
-        _assign(self.rules[key], name, _number(words[-1]) if name.endswith("-port") else words[-1])
+        _assign(self.rules[key], name, value)
         return True
 
     def sonic(self, table, key, fields):
@@ -352,8 +375,32 @@ def _rule(row):
         if f in row:
             addr = row[f]
             _check(ip(addr, "network" if "/" in addr else "host", 4) == addr)
-    if "destination-port" in row or "translation-port" in row:
+    if any(
+        k in row
+        for k in (
+            "source-port",
+            "destination-port",
+            "translation-port",
+            "source-port-range",
+            "destination-port-range",
+        )
+    ):
         _check("protocol" in row)
+    for key in ("source-port-range", "destination-port-range"):
+        if key in row:
+            spans = row[key]
+            _check(len(spans) > 1 or (len(spans) == 1 and "last" in spans[0]))
+            previous = 0
+            for span in sorted(spans, key=lambda s: s["first"]):
+                _check(previous < span["first"])
+                previous = span.get("last", span["first"])
+    if "exclude" in row:
+        _check(
+            row["exclude"] is True
+            and not (row.keys() & {"translation-address", "translation-port"})
+        )
+        return
+    _check("translation-address" in row)
     if row["translation-address"] == "masquerade":
         _check(source)
     else:
@@ -758,8 +805,17 @@ def lines(data):
             )
     for row in data.get(RULES, []):
         prefix = f"set nat {row['direction']} rule {row['number']} "
+        for flag in ("disable", "exclude"):
+            if row.get(flag):
+                yield prefix + flag
         for words, key in ATTRIBUTES.items():
-            if key in row:
+            if key + "-range" in row:
+                value = ",".join(
+                    str(span["first"]) + ("-" + str(span["last"]) if "last" in span else "")
+                    for span in row[key + "-range"]
+                )
+                yield prefix + " ".join(words) + " " + value
+            elif key in row:
                 value = str(row[key])
                 if key == "description":
                     value = "'" + value + "'"

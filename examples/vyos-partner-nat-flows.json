@@ -1,0 +1,167 @@
+[
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "192.0.2.3",
+    "source-port": 39999,
+    "destination": "203.0.113.9",
+    "destination-port": 443,
+    "expected": {
+      "kind": "interface-overload",
+      "rule": 110,
+      "interface": "eth1",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "192.0.2.3",
+    "source-port": 40000,
+    "destination": "203.0.113.9",
+    "destination-port": 443,
+    "expected": {
+      "kind": "excluded",
+      "rule": 10
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "udp",
+    "source": "192.0.2.3",
+    "source-port": 40001,
+    "destination": "203.0.113.9",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "excluded",
+      "rule": 10
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "udp",
+    "source": "192.0.2.3",
+    "source-port": 40002,
+    "destination": "203.0.113.9",
+    "destination-port": 443,
+    "expected": {
+      "kind": "excluded",
+      "rule": 10
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "udp",
+    "source": "192.0.2.3",
+    "source-port": 40003,
+    "destination": "203.0.113.9",
+    "destination-port": 443,
+    "expected": {
+      "kind": "interface-overload",
+      "rule": 110,
+      "interface": "eth1",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "192.0.2.3",
+    "source-port": 40500,
+    "destination": "203.0.113.9",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "excluded",
+      "rule": 10
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "192.0.2.3",
+    "source-port": 40500,
+    "destination": "203.0.113.9",
+    "destination-port": 8444,
+    "expected": {
+      "kind": "interface-overload",
+      "rule": 110,
+      "interface": "eth1",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "192.0.2.128",
+    "source-port": 40000,
+    "destination": "203.0.113.9",
+    "destination-port": 443,
+    "expected": {
+      "kind": "interface-overload",
+      "rule": 110,
+      "interface": "eth1",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "192.0.2.3",
+    "source-port": 40000,
+    "destination": "198.51.100.2",
+    "destination-port": 443,
+    "expected": {
+      "kind": "interface-overload",
+      "rule": 110,
+      "interface": "eth1",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "198.51.100.2",
+    "source-port": 41000,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "rule": 210,
+      "address": "192.0.2.2",
+      "port": 2443
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "eth0",
+    "outside": "eth1",
+    "protocol": "tcp",
+    "source": "198.51.100.2",
+    "source-port": 41000,
+    "destination": "198.51.100.1",
+    "destination-port": 8444,
+    "expected": {
+      "kind": "no-match"
+    }
+  }
+]

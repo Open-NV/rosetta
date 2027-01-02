@@ -106,7 +106,7 @@ The [BGP peer group and redistribution trial](../../docs/vyos-bgp-redistribution
 - [VPN settings](vpn_policy/) covers disabled WireGuard, OpenVPN with temporary credentials and standalone IPsec remote-access pools.
 - [MACsec configuration changes](macsec_policy/) reads the public settings after changes to priority, addressing, description, MTU and replay window, then checks restoration.
 - [MACsec software traffic](macsec/) verifies the MKA channel and encrypted traffic counters with one namespace peer. This phase has no raw console capture.
-- [NAT44 forwarding](nat44/) checks masquerade, a neighboring address outside the source match and destination port translation across two private LANs.
+- [NAT44 forwarding](nat44/) checks masquerade, an adjacent unmatched address and port translation. [Source exemptions](nat44_exempt/) and [TCP and UDP port boundaries](nat44_ports/) test rule order on the same two private LANs.
 
 ### BFD and IS-IS
 

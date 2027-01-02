@@ -19,9 +19,9 @@ DIGEST = "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
 BOOT_FAILURES = {"sudo", "copy", "digest", "sudo_timeout", "copy_timeout", "digest_timeout"}
 
 
-def decode_readback(value):
+def decode_readback(value, spec=probe):
     masks = value.split(",")
-    lines = probe.CANDIDATE.splitlines()
+    lines = spec.CANDIDATE.splitlines()
     if len(masks) != len(lines):
         raise ValueError("Incomplete NAT readback")
     result = []
@@ -35,12 +35,12 @@ def decode_readback(value):
                 for index, word in enumerate(words)
             )
         )
-    if probe.encode_readback(result) != value:
+    if spec.encode_readback(result) != value:
         raise ValueError("Readback failed canonical comparison")
     return "\n".join(result) + "\n"
 
 
-def decode(progress, digest, code):
+def decode(progress, digest, code, spec=probe):
     milestones = ["start " + digest, "login", "shell", "verified", "started"]
     rows = progress.splitlines()
     if not re.fullmatch("[0-9a-f]{64}", digest) or not rows or rows[0] != milestones[0]:
@@ -60,14 +60,15 @@ def decode(progress, digest, code):
     }
     readback = None
     if stage == 5 and rows and rows[0].startswith("readback "):
-        readback = decode_readback(rows.pop(0)[9:])
+        readback = decode_readback(rows.pop(0)[9:], spec)
         report["last_step"] = "readback"
         report["matched_statements"] = len(readback.splitlines())
-        for label, _, source, requested, port, _, dest, server_port, observed in probe.FLOWS:
+        for label, _, source, requested, port, _, dest, server_port, observed in spec.FLOWS:
             if not rows or rows[0] != "flow " + label:
                 break
             rows.pop(0)
             report["last_step"] = label
+            protocol, src_port = getattr(spec, "TRANSPORT", {}).get(label, ("tcp", None))
             report["flows"].append(
                 {
                     "case": label,
@@ -75,17 +76,18 @@ def decode(progress, digest, code):
                     "requested": [requested, port],
                     "server_endpoint": [dest, server_port],
                     "verified_source_at_server": observed,
-                    "tcp_reply_verified": True,
+                    **({"client_port": src_port} if src_port is not None else {}),
+                    protocol + "_reply_verified": True,
                 }
             )
     if code == 0:
-        if rows != ["pass"] or report["last_step"] != "dnat":
+        if rows != ["pass"] or report["last_step"] != spec.FLOWS[-1][0]:
             raise ValueError("Incomplete VyOS NAT trial")
         report["status"] = "pass"
     else:
         reason = "timeout" if code == 124 else "incomplete"
         if rows:
-            allowed = BOOT_FAILURES if stage == 3 else probe.FAILURES if stage == 5 else set()
+            allowed = BOOT_FAILURES if stage == 3 else spec.FAILURES if stage == 5 else set()
             if len(rows) != 1 or rows[0] not in {"fail " + key for key in allowed}:
                 raise ValueError("Invalid NAT milestone")
             reason = rows[0][5:]
@@ -93,10 +95,14 @@ def decode(progress, digest, code):
     return report, readback
 
 
-def main():
+def main(spec=probe, payload=None):
     scratch, output = map(Path, sys.argv[1:3])
-    sha = hashlib.sha256(Path(__file__).with_name("probe.py").read_bytes()).hexdigest()
-    report, readback = decode((scratch / "progress").read_text("ascii"), sha, int(sys.argv[3]))
+    sha = hashlib.sha256(
+        payload if payload is not None else Path(spec.__file__).read_bytes()
+    ).hexdigest()
+    report, readback = decode(
+        (scratch / "progress").read_text("ascii"), sha, int(sys.argv[3]), spec
+    )
     report["capture_time_utc"] = datetime.now(timezone.utc).isoformat()
     if readback:
         with (output / "running-readback.set").open("x", encoding="ascii") as out:

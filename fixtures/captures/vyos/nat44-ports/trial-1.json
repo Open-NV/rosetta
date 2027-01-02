@@ -1,0 +1,163 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "0bb2e840cf45a422eb49fc49d9bef8eed5e779c194afe6687cd76dec40f127bb",
+  "topology": "two internal QEMU hubs, one VyOS live ISO, two namespace peers",
+  "last_step": "p10",
+  "flows": [
+    {
+      "case": "p01",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "203.0.113.9",
+        443
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        443
+      ],
+      "verified_source_at_server": "198.51.100.1",
+      "client_port": 39999,
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "p02",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "203.0.113.9",
+        443
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        443
+      ],
+      "verified_source_at_server": "192.0.2.3",
+      "client_port": 40000,
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "p03",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "203.0.113.9",
+        8443
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        8443
+      ],
+      "verified_source_at_server": "192.0.2.3",
+      "client_port": 40001,
+      "udp_reply_verified": true
+    },
+    {
+      "case": "p04",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "203.0.113.9",
+        443
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        443
+      ],
+      "verified_source_at_server": "192.0.2.3",
+      "client_port": 40002,
+      "udp_reply_verified": true
+    },
+    {
+      "case": "p05",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "203.0.113.9",
+        443
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        443
+      ],
+      "verified_source_at_server": "198.51.100.1",
+      "client_port": 40003,
+      "udp_reply_verified": true
+    },
+    {
+      "case": "p06",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "203.0.113.9",
+        8443
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        8443
+      ],
+      "verified_source_at_server": "192.0.2.3",
+      "client_port": 40500,
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "p07",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "203.0.113.9",
+        8444
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        8444
+      ],
+      "verified_source_at_server": "198.51.100.1",
+      "client_port": 40500,
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "p08",
+      "client_address": "192.0.2.128",
+      "requested": [
+        "203.0.113.9",
+        443
+      ],
+      "server_endpoint": [
+        "203.0.113.9",
+        443
+      ],
+      "verified_source_at_server": "198.51.100.1",
+      "client_port": 40000,
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "p09",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "198.51.100.2",
+        443
+      ],
+      "server_endpoint": [
+        "198.51.100.2",
+        443
+      ],
+      "verified_source_at_server": "198.51.100.1",
+      "client_port": 40000,
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "p10",
+      "client_address": "198.51.100.2",
+      "requested": [
+        "198.51.100.1",
+        8443
+      ],
+      "server_endpoint": [
+        "192.0.2.2",
+        2443
+      ],
+      "verified_source_at_server": "198.51.100.2",
+      "client_port": 41000,
+      "tcp_reply_verified": true
+    }
+  ],
+  "matched_statements": 26,
+  "status": "pass",
+  "capture_time_utc": "2027-01-02T16:50:07.477002+00:00"
+}

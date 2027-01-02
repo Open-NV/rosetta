@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} bridgepolicy bridgeaging bridgeisolation bridgeproxy urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 gre failover lacp vxlan dhcp-lease dns-probe cdp-wire ospfpaths pref64 pref64-wire rip rip-horizon rip-guard rip-static rip-export bfd-static bgp-transit relayprobe relayguard}} { exit 2 }
+if {$phase ni {{} bridgepolicy bridgeaging bridgeisolation bridgeproxy urpf observability ipfix rpfpolicy ethernet-tunnels vrrp macsec packet-monitor vpn-policy vpn-role macsec-policy macsec-recovery qos qinq forwarding nat44 nat44-exempt nat44-ports gre failover lacp vxlan dhcp-lease dns-probe cdp-wire ospfpaths pref64 pref64-wire rip rip-horizon rip-guard rip-static rip-export bfd-static bgp-transit relayprobe relayguard}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -20,7 +20,7 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
     -display none -serial stdio -monitor none -no-reboot]
 # MACsec, GRE and VXLAN endpoints use one isolated link. Forwarding, NAT and bond probes
 # pair 0 with 2 and 1 with 3 on separate guest-only hubs. No user networking, bridge, tap or host uplink.
-set count [expr {$phase in {vrrp qos qinq forwarding nat44 failover lacp rip rip-horizon} ? 4 : ($phase in {dhcp-lease dns-probe pref64} ? 1 : 2)}]
+set count [expr {$phase in {vrrp qos qinq forwarding nat44 nat44-exempt nat44-ports failover lacp rip rip-horizon} ? 4 : ($phase in {dhcp-lease dns-probe pref64} ? 1 : 2)}]
 if {$phase in {relayprobe relayguard}} { set count 4 }
 if {$phase eq "rip-guard"} { set count 6 }
 if {$phase eq "rip-static"} { set count 6 }
@@ -28,7 +28,7 @@ if {$phase in {rip-export bfd-static}} { set count 4 }
 if {$phase eq "bgp-transit"} { set count 4 }
 if {$phase in {bridgeaging urpf observability ipfix rpfpolicy bridgepolicy bridgeisolation bridgeproxy}} { set count 4 }
 for {set index 0} {$index < $count} {incr index} {
-    set hub [expr {$phase in {vrrp qos qinq forwarding nat44 failover lacp} ? $index % 2 : 0}]
+    set hub [expr {$phase in {vrrp qos qinq forwarding nat44 nat44-exempt nat44-ports failover lacp} ? $index % 2 : 0}]
     # Relay server on eth2 connects to eth0. The client on eth3 connects only to eth1.
     if {$phase in {relayprobe relayguard}} { set hub [expr {$index % 2}] }
     # RIP pairs eth0 with the peer eth1. The two exported networks have private hubs.
@@ -609,13 +609,13 @@ if {$phase eq "forwarding"} {
         eof { exit 1 }
     }
 }
-if {$phase eq "nat44"} {
+if {$phase in {nat44 nat44-exempt nat44-ports}} {
     expect {
-        -re {(^|\n)ROSETTA_NAT_READBACK ([0-9,]{1,60})\r*\n} {
+        -re {(^|\n)ROSETTA_NAT_READBACK ([0-9,]{1,160})\r*\n} {
             puts $out "readback $expect_out(2,string)"
             exp_continue -continue_timer
         }
-        -re {(^|\n)ROSETTA_NAT_FLOW (snat|dnat|control)\r*\n} {
+        -re {(^|\n)ROSETTA_NAT_FLOW (snat|dnat|control|p0[1-9]|p10)\r*\n} {
             puts $out "flow $expect_out(2,string)"
             exp_continue -continue_timer
         }
@@ -623,7 +623,7 @@ if {$phase eq "nat44"} {
             puts $out "pass"
             exit 0
         }
-        -re {(^|\n)ROSETTA_NAT_RESULT fail (preflight|isolation|configure|commit|show|readback|topology|cleanup|internal|(snat|control|dnat)_(listen|client|server|address))\r*\n} {
+        -re {(^|\n)ROSETTA_NAT_RESULT fail (preflight|isolation|configure|commit|show|readback|topology|cleanup|internal|p(0[1-9]|10)_exchange|(snat|control|dnat)_(listen|client|server|address))\r*\n} {
             puts $out "fail $expect_out(2,string)"
             exit 1
         }

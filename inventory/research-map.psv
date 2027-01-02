@@ -5306,3 +5306,5 @@ eos-evpn-tenant-peer|EVPN
 ios-nat44-server-dual-filter|NAT44
 iosxe-nat44-server-dual-filter|NAT44
 iosxe-nat44-edge-filter-stages|NAT44
+vyos-nat44-exempt-before-masquerade|NAT44
+vyos-nat44-partner-port-lists|NAT44
