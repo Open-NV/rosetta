@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | V | [local-mismatch 1161](#source-1161) · [local-mismatch 1201](#source-1201) · [local-readback 1355](#source-1355) | [Path](../schema/search.md#match-iosxe-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe.json#L1675) · [Strict 5](../../fixtures/research/iosxe.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | P | — | [Path](../schema/search.md#match-iosxe-fhrp-glbp) | [Vector 3](../../fixtures/typed/iosxe.json#L1591) · [Strict 2](../../fixtures/research/iosxe.json#L409) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | — | [Path](../schema/search.md#match-iosxe-anycast-gateway) | [Strict 2](../../fixtures/research/iosxe.json#L1158) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | T | [vendor-pass 12](#source-12) · [local-incomplete 1911](#source-1911) · [local-readback 1912](#source-1912) | [Path](../schema/search.md#match-iosxe-nat44) | [Strict 6](../../fixtures/research/iosxe.json#L38) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | T | [vendor-pass 12](#source-12) · [local-incomplete 1911](#source-1911) · [local-readback 1912](#source-1912) · [local-readback 1913](#source-1913) · [local-software-forwarding 1914](#source-1914) | [Path](../schema/search.md#match-iosxe-nat44) | [Strict 6](../../fixtures/research/iosxe.json#L38) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | [caveat 793](#source-793) · [local-readback 802](#source-802) · [local-mismatch 803](#source-803) · [local-rejection 804](#source-804) · [local-incomplete 816](#source-816) · [local-incomplete 824](#source-824) | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Strict 11](../../fixtures/research/iosxe.json#L2390) · [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | [documented 863](#source-863) · [documented 1404](#source-1404) | [Path](../schema/search.md#match-iosxe-carrier-grade-nat) | [Vector 2](../../fixtures/typed/iosxe.json#L4430) · [Strict 1](../../fixtures/research/iosxe.json#L2684) · [Plan 13](../../fixtures/hardware/iosxe.json#L138) | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | [local-readback 530](#source-530) · [local-incomplete 1088](#source-1088) · [local-incomplete 1094](#source-1094) · [local-incomplete 1095](#source-1095) · [local-incomplete 1096](#source-1096) | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Vector 9](../../fixtures/typed/iosxe.json#L5782) · [Strict 6](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
@@ -2052,3 +2052,15 @@ Extra data after the end marker invalidated this observation. No configuration r
 **local-readback** · [Catalyst 8000V 17.18.5 edge trial 2](../../fixtures/captures/iosxe/c8000v-edge/trial-2/provenance.json)
 
 All 24 selected settings matched on replay of the unchanged capture. Separate per-port suppression, interface overload and both TCP and UDP port forwards. The router listed UDP first. No live BGP, translation, port state or event delivery test.
+
+### Source 1913
+
+**local-readback** · [Catalyst 8000V 17.18.5 edge trial 3](../../fixtures/captures/iosxe/c8000v-edge/trial-3/provenance.json)
+
+All 24 selected settings matched before traffic. The filtered output matched trial 2 byte for byte. Fixed endpoint ARP entries were added after the readback.
+
+### Source 1914
+
+**local-software-forwarding** · [Catalyst 8000V 17.18.5 edge trial 3](../../fixtures/captures/iosxe/c8000v-edge/trial-3/provenance.json)
+
+Two concurrent UDP clients shared one public address and received reverse-order replies. TCP and UDP on 8443 reached different hosts on 443 and replied. No marked delivery on UDP 8444 during three seconds. Thirteen routed datagrams matched. Isolated software forwarding only.

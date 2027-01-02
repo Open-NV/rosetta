@@ -1,12 +1,17 @@
 """Exercise the isolated NAT peer without opening any host network sockets."""
 
+import json
 import socket
 import struct
+from hashlib import sha256
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 
 from lab.c8000v import edge_peer as peer
+from lab.c8000v import replay_edge
+from opennv_rosetta import ROOT, parse
 
 PORTS = [45000, 1025]
 FLOWS = {step.name: step for step in peer.exchanges(PORTS)}
@@ -122,3 +127,76 @@ def test_exercise_requires_matched_ordered_replies_and_a_quiet_control(scenario)
                 peer.exercise([], report)
             with pytest.raises(ValueError):
                 peer.verify(report)
+
+
+def test_iosxe_trial_three_observed_flows_match_the_saved_router_configuration():
+    root = Path(__file__).parents[2]
+    trial = root / "fixtures/captures/iosxe/c8000v-edge/trial-3"
+    record = json.loads((trial / "provenance.json").read_text())
+    assert record["mode"] == "edge-traffic" and record["release"] == "17.18.5"
+    assert record["runner_exit"] == 0 and record["removed"] and record["verified_readback"]
+    assert record["runner_revision"] == "25bb3cf93d50a977911012bc41076bde8b117868"
+    assert record["resources"]["network"] == "none" and not record["resources"]["host_mounts"]
+    assert (
+        sha256((root / record["candidate"]).read_bytes()).hexdigest()
+        == (record["runner_sha256"]["lab/c8000v/edge.cfg"])
+    )
+    raw = (trial / "filtered.txt").read_bytes()
+    assert raw == (trial.parent / "trial-2/filtered.txt").read_bytes()
+    assert sha256(raw).hexdigest() == record["filtered_sha256"]
+    body = replay_edge.verify(raw)
+    assert sha256(body.encode()).hexdigest() == record["readback_sha256"]
+    nat = parse("iosxe", body)[ROOT]["nat44"]
+    (overload,) = nat["dynamic-mapping"]
+    assert (overload["interface"], overload["access-list"], overload["overload"]) == (
+        "GigabitEthernet2",
+        "LAN",
+        True,
+    )
+    assert {
+        (
+            r["protocol"],
+            r["global-interface"],
+            r["global-port"],
+            r["local-address"],
+            r["local-port"],
+        )
+        for r in nat["static-mapping"]
+    } == {
+        ("tcp", "GigabitEthernet2", 8443, "192.0.2.10", 443),
+        ("udp", "GigabitEthernet2", 8443, "192.0.2.11", 443),
+    }
+    capture = (trial / "edge-traffic.json").read_bytes()
+    assert (
+        sha256(capture).hexdigest()
+        == record["traffic_sha256"]
+        == ("f6cd6b2a84e2b20ace52a7fd5f74414e29ab39c90fba823ad11b3d21e7022193")
+    )
+    result = json.loads(capture)
+    peer.verify(result, sha256(raw).hexdigest())
+    assert peer.encode(result) == capture
+    assert len(result["observed"]) == record["matched_datagrams"] == 13
+    assert result["ports"] == [5062, 5063]
+    assert record["unmapped_udp_port"] == 8444 and record["observation_seconds"] == 3
+
+
+def test_joint_replay_cli_rejects_unbound_or_incomplete_reports(tmp_path, monkeypatch, capsys):
+    import sys
+
+    trial = Path(__file__).parents[2] / "fixtures/captures/iosxe/c8000v-edge/trial-3"
+    path = tmp_path / "traffic.json"
+    source = (trial / "edge-traffic.json").read_bytes()
+    monkeypatch.setattr(
+        sys, "argv", ["replay_edge", str(trial / "filtered.txt"), "--traffic", str(path)]
+    )
+    path.write_bytes(source)
+    replay_edge.main()
+    assert "24 settings and 13 routed datagrams matched" in capsys.readouterr().out
+    report = json.loads(source)
+    report["readback_sha256"] = "0" * 64
+    for invalid in [peer.encode(report), source[:-5], b" " * 4097, source + b"\n"]:
+        path.write_bytes(invalid)
+        with pytest.raises(SystemExit) as exc:
+            replay_edge.main()
+        assert exc.value.code == 1
+        assert not capsys.readouterr().out

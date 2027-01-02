@@ -24,8 +24,7 @@ The runner checks both the returned configuration and traffic observations befor
 
 ```sh
 cap="$ROSETTA_CACHE_DIR/captures"
-python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt"
-python -I lab/c8000v/edge_peer.py --verify "$cap/edge-traffic.json" "$cap/c8000v-readback-verified.txt"
+python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt" --traffic "$cap/edge-traffic.json"
 ```
 
 The report links the observations to the filtered configuration by its SHA-256 hash. It contains the two learned ports, test order and digests of matched datagrams. Replay reconstructs the expected headers and payloads. The check verifies IPv4 and transport checksums before excluding variable IP identifiers, IPv4 header checksums and Ethernet padding from the digests. No raw frames or complete console logs enter the report. An interrupted run can leave a partial report that fails replay. Use a fresh directory on the next run.

@@ -1,0 +1,40 @@
+{
+  "observed": [
+    "660d5da258a2322ee1e7e2ae949748d774bdf83c72672ac9ac001aee4dc5a6c2",
+    "d26ac17aee23cc78cd7f54861651720df7e49f2c74ff80eb424003779c3b9847",
+    "6b2d17c35475e9dc7e58a2ab3fe4bbc9eef0e92d3e6277a3c5b205a803788063",
+    "9c53ba7aae933eb18fab3eff4b7339a1be8ea80a501072ea66f71a7bd2416301",
+    "5cfaecaa2e148f8e4e2dc461341a9123d4fa8921657d5d9b54069f4c4f386a16",
+    "25485b8f95986b09c85317a2f68122fd297131054a77290ae35eeebf95cb64c4",
+    "06edca9f039e1c3c54b6c20ca2412dc9df18bd80b2051410fb080a2d7d214815",
+    "10da94f7485247002be8c3799ba0b3604bbd4b76c2dd17547aceb5dbddbcdd83",
+    "2b27020db9bfb2215b65723821337147664bcf3d528bed5a12002c983feb6a2d",
+    "ea8e3c1c410eaeb66bef605688cdfbbb48f3db4e180b72bd22cff42492001c08",
+    "debfa9490e2fee92af81e00051cfe2ee7f311771a53d76cbec64a68b7e15d82f",
+    "89c4318231eab4a61912114387d0ea9972c5b56b0cb93348ca043b8b90b11453",
+    "f6fb7255c9a711343205cdcddd31fb8b2f6043a2c4ceabffda46fb33c8c42dc8"
+  ],
+  "ports": [
+    5062,
+    5063
+  ],
+  "readback_sha256": "bf58b8cf48504e6c705ffbc5c268a3498b6a85f9b25cea731f3391f09e2fa242",
+  "schema": "opennv-c8000v-nat-v1",
+  "steps": [
+    "client-a",
+    "client-b",
+    "reply-b",
+    "reply-a",
+    "udp-in",
+    "udp-out",
+    "tcp-syn",
+    "tcp-syn-ack",
+    "tcp-ack",
+    "tcp-data",
+    "tcp-response",
+    "tcp-final-ack",
+    "udp-control",
+    "udp-after-control"
+  ],
+  "unexpected": 0
+}

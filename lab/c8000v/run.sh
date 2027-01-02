@@ -374,8 +374,7 @@ PY
     docker cp "$OWNED_CID:/captures/edge-traffic.json" "$traffic" >/dev/null || return 1
     chmod 600 "$traffic"
     [[ "$start_status" == 0 ]] || return "$start_status"
-    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_edge "$edge_file" || return 1
-    python3 -I "$SCRIPT_DIR/edge_peer.py" --verify "$traffic" "$edge_file"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_edge "$edge_file" --traffic "$traffic"
     return $?
   fi
   if [[ "$readback_mode" == 'rip-peer' ]]; then

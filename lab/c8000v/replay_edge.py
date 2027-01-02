@@ -55,13 +55,29 @@ def verify(capture: bytes) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
+    parser.add_argument("--traffic", type=Path, help="Check packet observations from the same boot")
     args = parser.parse_args()
     try:
         with args.capture.open("rb") as source:
-            verify(source.read(4097))
+            capture = source.read(4097)
+        verify(capture)
     except (OSError, ConfigError, ValueError):
         parser.exit(1, "Missing or invalid edge readback.\n")
-    print("24 selected settings matched. Port state, events and traffic need separate tests.")
+    if args.traffic is None:
+        print("24 selected settings matched. Port state, events and traffic need separate tests.")
+        return
+    from . import edge_peer
+
+    try:
+        with args.traffic.open("rb") as source:
+            report = edge_peer.replay(source.read(4097), capture)
+    except (OSError, ValueError, RecursionError):
+        parser.exit(1, "Missing, invalid or mismatched traffic observations.\n")
+    a, b = report["ports"]
+    print(
+        f"24 settings and 13 routed datagrams matched. The clients used public ports {a} and {b}."
+    )
+    print("TCP and UDP replies matched. No marked UDP traffic reached the LAN on port 8444.")
 
 
 if __name__ == "__main__":

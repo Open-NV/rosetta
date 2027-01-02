@@ -242,15 +242,20 @@ def exercise(links, report):
         raise ValueError("late or duplicate datagram")
 
 
+def replay(raw, capture):
+    if len(raw) > 4096 or len(capture) > 4096:
+        raise ValueError("oversized result")
+    report = json.loads(raw)
+    if raw != encode(report):
+        raise ValueError("unexpected report representation")
+    verify(report, hashlib.sha256(capture).hexdigest())
+    return report
+
+
 def main():
     if len(sys.argv) == 4 and sys.argv[1] == "--verify":
-        raw = Path(sys.argv[2]).read_bytes()
-        if len(raw) > 4096:
-            raise ValueError("oversized result")
-        report = json.loads(raw)
-        if raw != encode(report):
-            raise ValueError("unexpected report representation")
-        verify(report, hashlib.sha256(Path(sys.argv[3]).read_bytes()).hexdigest())
+        with Path(sys.argv[2]).open("rb") as traffic, Path(sys.argv[3]).open("rb") as capture:
+            replay(traffic.read(4097), capture.read(4097))
         print("Two PAT clients, TCP and UDP service replies and the unmapped port check passed.")
         return
     if len(sys.argv) != 1 or REPORT.exists():

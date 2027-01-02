@@ -1,0 +1,61 @@
+Synthetic CLI input confirmed by IOS XE prompts:
+configure terminal
+hostname ROSETTA-C8000V
+no logging console
+interface GigabitEthernet1
+ip address 192.0.2.1 255.255.255.0
+ip nat inside
+no snmp trap link-status
+no shutdown
+exit
+interface GigabitEthernet2
+ip address 198.51.100.1 255.255.255.0
+ip nat outside
+no logging event link-status
+no shutdown
+exit
+ip access-list standard LAN
+10 permit 192.0.2.0 0.0.0.255
+exit
+ip nat inside source list LAN interface GigabitEthernet2 overload
+ip nat inside source static tcp 192.0.2.10 443 interface GigabitEthernet2 8443
+ip nat inside source static udp 192.0.2.11 443 interface GigabitEthernet2 8443
+ip route 0.0.0.0 0.0.0.0 198.51.100.2
+ip prefix-list LAB-IN seq 10 permit 203.0.113.0/24 le 28
+route-map LAB-IN permit 10
+match ip address prefix-list LAB-IN
+set local-preference 180
+exit
+router bgp 64512
+bgp router-id 198.51.100.1
+neighbor 198.51.100.2 remote-as 64513
+neighbor 198.51.100.3 remote-as 64514
+neighbor 198.51.100.2 route-map LAB-IN in
+exit
+end
+terminal length 0
+Allowlisted lines matched while streaming full show running-config output:
+hostname ROSETTA-C8000V
+interface GigabitEthernet1
+ ip address 192.0.2.1 255.255.255.0
+ ip nat inside
+ no snmp trap link-status
+interface GigabitEthernet2
+ ip address 198.51.100.1 255.255.255.0
+ ip nat outside
+ no logging event link-status
+router bgp 64512
+ bgp router-id 198.51.100.1
+ neighbor 198.51.100.2 remote-as 64513
+ neighbor 198.51.100.2 route-map LAB-IN in
+ neighbor 198.51.100.3 remote-as 64514
+ip route 0.0.0.0 0.0.0.0 198.51.100.2
+ip nat inside source list LAN interface GigabitEthernet2 overload
+ip nat inside source static udp 192.0.2.11 443 interface GigabitEthernet2 8443
+ip nat inside source static tcp 192.0.2.10 443 interface GigabitEthernet2 8443
+ip prefix-list LAB-IN seq 10 permit 203.0.113.0/24 le 28
+ip access-list standard LAN
+ 10 permit 192.0.2.0 0.0.0.255
+route-map LAB-IN permit 10
+ match ip address prefix-list LAB-IN
+ set local-preference 180

@@ -17,11 +17,25 @@ On IOS XE 17.18.5 the virtual router returned all 24 selected settings. The [inp
 
 In [trial 2](trial-2/provenance.json) the collector verified all 24 lines and the closing marker. The host check initially failed because it expected the hostname after the console command. The shared boot sequence sets the hostname first. The router also returned the UDP mapping before TCP. We corrected the host check and replayed the unchanged capture. Rosetta still preserves the supplied order on output. For IOS XE comparisons it keeps order within each protocol when all static entries use interface ports.
 
-Run this from the repository root without a router.
+## NAT traffic on two isolated links
+
+In [trial 3](trial-3/provenance.json) the virtual router returned the same [24 settings](trial-3/filtered.txt) as trial 2. We then added fixed ARP entries for five test hosts and sent traffic through the router. Thirteen routed datagrams matched the expected addresses, ports, Ethernet endpoints, checksums and payloads. The [observations](trial-3/edge-traffic.json) record the ports and the per-packet digests. No full packet capture is required for replay.
+
+| Traffic sent | Observed result |
+|---|---|
+| 192.0.2.21 and 192.0.2.22 both sent from UDP port 45000 to 198.51.100.10 port 9500 | The router used 198.51.100.1 ports 5062 and 5063. Replies sent in reverse order reached the two original clients on port 45000. |
+| TCP to 198.51.100.1 port 8443 | 192.0.2.10 port 443 received the handshake and data. The client received the response from public port 8443. |
+| UDP to 198.51.100.1 port 8443 | 192.0.2.11 port 443 received the request. The client received the reply from public port 8443. |
+| UDP to unconfigured port 8444 | No matching datagram reached the LAN in three seconds. Another UDP request to 8443 then arrived. |
+
+The allocated ports are observations from this run. Future runs can choose different ports. The test requires separate ports and correct delivery to each host.
+
+Run these checks from the repository root without a router.
 
 ```sh
-python -m lab.c8000v.replay_edge fixtures/captures/iosxe/c8000v-edge/trial-2/filtered.txt
-python -m pytest -q tests/opennv/test_c8000v_edge.py
+trial=fixtures/captures/iosxe/c8000v-edge/trial-3
+python -m lab.c8000v.replay_edge "$trial/filtered.txt" --traffic "$trial/edge-traffic.json"
+python -m pytest -q tests/opennv/test_c8000v_edge*.py tests/opennv/test_edge_traffic_replay.py
 ```
 
-Both guests used an isolated network and were removed. The [lab instructions](../../../../lab/c8000v/README.md) describe how to repeat the experiment with a licensed image. Two port enable commands were outside the selected output. This test did not send packets, establish peering, flap links, receive traps or collect syslog messages.
+All three disposable guests were removed. The [lab instructions](../../../../lab/c8000v/README.md#check-nat-with-isolated-traffic) describe how to repeat the experiment with a licensed image. Two port enable commands were outside the selected output. The lab did not measure traffic at scale, timeouts, failover, hardware forwarding, BGP route exchange, SNMP trap delivery or syslog delivery.
