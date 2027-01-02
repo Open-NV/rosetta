@@ -149,7 +149,8 @@ cdp_filter_run
 
 
 @pytest.mark.parametrize("reject", [False, True])
-def test_real_expect_prompt_and_scoped_readback(tmp_path, reject):
+@pytest.mark.parametrize("active", [False, True])
+def test_real_expect_prompt_and_scoped_readback(tmp_path, reject, active):
     """Run the unmodified prompt reader against a disposable serial console."""
     import shutil
     import subprocess
@@ -164,11 +165,18 @@ def test_real_expect_prompt_and_scoped_readback(tmp_path, reject):
         r"""
 import sys
 scope = "config"
+enabled = False
 reject = sys.argv[1] == "1"
 print("READY", flush=True)
 for raw in sys.stdin:
     line = raw.strip()
-    if line == "cdp tlv-list LAB-GLOBAL" and reject:
+    if line == "show cdp":
+        print("Sending CDP packets every 60 seconds" if enabled else "CDP is not enabled")
+    elif line == "cdp run":
+        enabled = True
+    elif line == "configure terminal":
+        scope = "config"
+    elif line == "cdp tlv-list LAB-GLOBAL" and reject:
         print("% Invalid input detected")
     elif line.startswith("cdp tlv-list "):
         scope = "config-tlv-list"
@@ -208,16 +216,24 @@ set capture result.psv
 log_user 0
 spawn -noecho [lindex $argv 0] -u fake.py [lindex $argv 1]
 expect "READY"
-cdp_filter_run
+cdp_filter_run [lindex $argv 2]
 """
     )
     subprocess.run(
-        ["expect", "-f", script.name, sys.executable, str(int(reject))],
+        ["expect", "-f", script.name, sys.executable, str(int(reject)), str(int(active))],
         cwd=tmp_path,
         timeout=12,
         check=True,
     )
     report = replay((tmp_path / "result.psv").read_text())
+    if active:
+        assert (report["before"], report["activation"], report["after"]) == (
+            "disabled",
+            "accepted",
+            "advertising-configured",
+        )
+    else:
+        assert "activation" not in report
     expected = list(SCOPED_LINES)[4:] if reject else list(SCOPED_LINES)
     assert report["readback"] == {"first": expected, "repeat": expected}
     assert report["by_status"]["rejected"] == (["global-list"] if reject else [])
@@ -266,3 +282,104 @@ def test_probe_runs_the_checked_in_iosxe_override_example():
     assert select_readback(config) == list(SCOPED_LINES)
     setup = [line.split("|")[1] for line in PLAN.read_text().splitlines()]
     assert setup == ["exit" if line == "!" else line.strip() for line in config.splitlines()]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "activation|disabled|accepted|unknown|extra",
+        "activation|invalid|accepted|disabled",
+        "activation|disabled|skipped|unknown",
+        "activation|unknown|accepted|invalid",
+    ],
+)
+def test_invalid_activation_header_is_rejected(line):
+    with pytest.raises(ValueError):
+        replay(line + "\n" + projection())
+
+
+def test_batch_distinguishes_an_activation_run_from_the_default(tmp_path):
+    from lab.batch import Job, case_counts
+
+    capture = tmp_path / "captures"
+    capture.mkdir()
+    for active in (True, False):
+        mode = "cdp-filter-active" if active else "cdp-filter"
+        job = Job("c8000v", (mode,))
+        path = capture / f"c8000v-{mode}.psv"
+        initial = projection()
+        enabled = "activation|disabled|accepted|advertising-configured\n" + initial
+        path.write_text(enabled if active else initial)
+        result = case_counts(job, tmp_path)
+        assert result["matched_twice"] == 0  # accepting the command does not establish a readback
+        assert result["accepted_without_two_matches"] == 10
+        assert ("activation" in result) == active
+        path.write_text(initial if active else enabled)
+        with pytest.raises(ValueError):
+            case_counts(job, tmp_path)
+
+
+def test_first_boot_saved_definitions_but_no_bindings():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    from lab.c8000v.replay_cdp_filter import SCOPED_LINES
+    from opennv_rosetta import check_device
+
+    fixtures = Path(__file__).parents[2] / "fixtures"
+    folder = fixtures / "captures/iosxe/c8000v-cdp-filter/trial-1"
+    data = (folder / "projection.psv").read_bytes()
+    metadata = json.loads((folder / "provenance.json").read_bytes())
+    assert hashlib.sha256(data).hexdigest() == metadata["capture_sha256"]
+    report = replay(data.decode("ascii"))
+    assert "activation" not in report
+    assert report["by_status"]["error"] == ["global-apply", "interface-apply"]
+    original = next(
+        item["native"]
+        for item in json.loads((fixtures / "research/iosxe.json").read_bytes())
+        if item["id"] == metadata["source_fixture_id"]
+    )
+    for ids in report["readback"].values():
+        assert set(ids) == SCOPED_LINES.keys() - {"global-apply", "interface-apply"}
+        lines = [
+            (("" if scope == "global" else " ") + text)
+            for scope, text in (SCOPED_LINES[key] for key in ids)
+        ]
+        observed = "\n".join(lines) + "\n"
+        assert select_readback(observed) == ids
+        verdict = check_device("iosxe", original, readback=observed)
+        assert verdict.comparison == "different"
+        assert set(verdict.changed_fields) == {
+            "interfaces/interface/config/cdp-filter-tlv-list",
+            "system/config/cdp-filter-tlv-list",
+        }
+
+
+def test_second_boot_distinguishes_acceptance_from_an_exact_readback():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    from lab.c8000v.replay_cdp_filter import SCOPED_LINES
+
+    fixtures = Path(__file__).parents[2] / "fixtures"
+    folder = fixtures / "captures/iosxe/c8000v-cdp-filter/trial-2"
+    data = (folder / "projection.psv").read_bytes()
+    metadata = json.loads((folder / "provenance.json").read_bytes())
+    assert hashlib.sha256(data).hexdigest() == metadata["capture_sha256"]
+    report = replay(data.decode("ascii"))
+    assert (report["before"], report["activation"], report["after"]) == (
+        "disabled",
+        "accepted",
+        "advertising-configured",
+    )
+    assert set(report["by_status"]["accepted"]) == {row[0] for row in ROWS}
+    entries = json.loads((fixtures / "research/iosxe.json").read_bytes())
+    original = next(
+        item["native"] for item in entries if item["id"] == metadata["source_fixture_id"]
+    )
+    assert original.startswith("cdp run\n")
+    assert select_readback(original) == list(SCOPED_LINES)
+    for ids in report["readback"].values():
+        assert set(ids) == SCOPED_LINES.keys() - {"interface-apply"}

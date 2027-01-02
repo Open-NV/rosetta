@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 212 feature families, **174** have primary examples, **158** have strict offline cases and **82** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **174** have primary examples, **158** have strict offline cases and **83** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -110,7 +110,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | P | [documented 1281](#source-1281) · [documented 1861](#source-1861) · [documented 1867](#source-1867) · [documented 1869](#source-1869) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2993) · [Strict 40](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/iosxe.json#L633) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | T | [vendor-pass 12](#source-12) · [documented 1879](#source-1879) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 15](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
+| CDP | T | [vendor-pass 12](#source-12) · [documented 1879](#source-1879) · [local-readback 1881](#source-1881) · [local-mismatch 1882](#source-1882) · [local-readback 1883](#source-1883) · [local-mismatch 1884](#source-1884) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 16](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 1142](#source-1142) · [local-readback 1183](#source-1183) | [Path](../schema/search.md#match-iosxe-lldp) | [Vector 6](../../fixtures/typed/iosxe.json#L1851) · [Strict 10](../../fixtures/research/iosxe.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-multichassis-aggregation) | [Strict 1](../../fixtures/research/iosxe.json#L1291) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
@@ -1980,3 +1980,27 @@ The per-VLAN shutdown command is separate from enabling recovery and selecting a
 **documented** · [IOS XE Secure CDP](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html)
 
 A port list takes precedence over a global list. Confirm member support, peer behavior and persistence after role changes or reload on the target image.
+
+### Source 1881
+
+**local-readback** · [Catalyst 8000V 17.18.05 CDP filter definitions trial 1](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-1/projection.psv)
+
+Both named lists and all six requested field names appeared in two reads. The router displayed capability before platform. This confirms the definitions only.
+
+### Source 1882
+
+**local-mismatch** · [Catalyst 8000V 17.18.05 CDP filter bindings trial 1](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-1/projection.psv)
+
+The request omitted explicit CDP activation. Both global and Ethernet filter commands returned errors. Neither binding appeared on either read. This trial did not establish the cause.
+
+### Source 1883
+
+**local-readback** · [Catalyst 8000V 17.18.05 CDP activation trial 2](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-2/projection.psv)
+
+After explicit cdp run on a fresh guest the status described an advertisement interval. Both lists, six members and the global filter binding appeared twice.
+
+### Source 1884
+
+**local-mismatch** · [Catalyst 8000V 17.18.05 CDP port binding trial 2](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-2/projection.psv)
+
+The router accepted the GigabitEthernet1 filter command but its exact line did not match on either scoped read. This trial measured no peer advertisements.

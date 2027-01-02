@@ -82,6 +82,18 @@ def replay(text: str) -> dict:
     if not text.endswith("\n") or any(ord(ch) < 32 and ch != "\n" for ch in text):
         raise ValueError("invalid CDP projection framing")
     lines = text[:-1].split("\n")
+    activation = {}
+    if lines[0].startswith("activation|"):
+        values = lines.pop(0).split("|")
+        states_allowed = {"disabled", "advertising-configured", "unknown"}
+        if (
+            len(values) != 4
+            or values[1] not in states_allowed
+            or values[2] not in {"accepted", "rejected", "error"}
+            or values[3] not in states_allowed
+        ):
+            raise ValueError("Invalid CDP activation record")
+        activation = {"before": values[1], "activation": values[2], "after": values[3]}
     if len(lines) != len(ROWS) + 2:
         raise ValueError("incomplete or extra CDP projection rows")
     states: dict[str, str] = {}
@@ -125,7 +137,7 @@ def replay(text: str) -> dict:
             elif expected != scope:
                 raise ValueError("CDP readback outside its configured scope")
         readback[stage] = ids
-    return {"by_status": by_status, "readback": readback}
+    return {"by_status": by_status, "readback": readback, **activation}
 
 
 def main() -> None:

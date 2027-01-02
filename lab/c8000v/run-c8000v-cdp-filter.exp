@@ -65,7 +65,29 @@ proc cdp_filter_readback {stage} {
     return $selected
 }
 
-proc cdp_filter_run {} {
+# Keep only a status label. Never retain neighbors, names or addresses.
+proc cdp_filter_status {} {
+    global timeout terms_prompt_pattern command_timeout_seconds
+    set_stage_timeout "CDP state" $command_timeout_seconds "show cdp"
+    set state unknown
+    send -- "show cdp\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {sending CDP packets every [0-9]+} {
+            set state advertising-configured
+            exp_continue -continue_timer
+        }
+        -nocase -re {CDP (is )?(not enabled|not running|disabled)} {
+            set state disabled
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V#[ \t]*$} { return $state }
+        timeout { exit 124 }
+        eof { qemu_failure "CDP state" }
+    }
+}
+
+proc cdp_filter_run {{active 0}} {
     global capture cdp_filter_allowed
     set f [open [file join [file dirname [info script]] cdp-filter.psv] r]
     set rows [split [string trimright [read $f]] "\n"]
@@ -96,6 +118,16 @@ proc cdp_filter_run {} {
     array set state {}
     foreach id $ids { set state($id) skipped }
 
+    if {$active} {
+        checked_command end {ROSETTA-C8000V# *$} "leave config for CDP baseline"
+        checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination"
+        set initial [cdp_filter_status]
+        checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter config for activation"
+        set activation [cdp_filter_probe activation "cdp run" config 0 config]
+        checked_command end {ROSETTA-C8000V# *$} "leave config to verify CDP"
+        set observed [cdp_filter_status]
+        checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "return for list definitions"
+    }
     set state(global-list) [cdp_filter_probe global-list [dict get $commands global-list] config 1 config-tlv-list]
     foreach id {global-platform global-capability global-cos} {
         if {$state(global-list) eq "accepted"} {
@@ -123,6 +155,7 @@ proc cdp_filter_run {} {
     checked_command end {ROSETTA-C8000V# *$} "close CDP filter probe"
     checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination"
     set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    if {$active} { puts $out "activation|$initial|$activation|$observed" }
     foreach id $ids { puts $out "command|$id|$state($id)" }
     foreach stage {first repeat} {
         after 2000

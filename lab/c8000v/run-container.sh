@@ -267,9 +267,10 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = appnav ]; then
     exit 0
 fi
 
-if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = cdp-filter ]; then
-    target=/captures/c8000v-cdp-filter.psv
-    status=/captures/c8000v-cdp-filter-status.txt
+cdp_trial=$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)
+if [ "$cdp_trial" = cdp-filter ] || [ "$cdp_trial" = cdp-filter-active ]; then
+    target="/captures/c8000v-$cdp_trial.psv"
+    status="/captures/c8000v-$cdp_trial-status.txt"
     test ! -e "$target"
     rm -f "$status" "$status.part"
     echo '5728a5b4631fa40ee1cabef23b6253469475d95e018f418e2e90eb2d3bb06c0d  /lab/cdp-filter.psv' | sha256sum -c - >/dev/null

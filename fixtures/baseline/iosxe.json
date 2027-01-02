@@ -8999,6 +8999,50 @@
       }
     }
   },
+  "iosxe-cdp-filter-override-active": {
+    "native_sha256": "e3414f997db162fb62ebbb4b69a72b203347f1a80a19ad6fe3511ba0e25a6d12",
+    "statements": 12,
+    "syntax_sha256": "d1f35dbe19605a4c659d4b5d7867f237276e0c27d5dd52f9d7045cfed2b316a9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-filter-tlv-list": "LAB-EDGE",
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-filter-tlv-list": "LAB-GLOBAL",
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "platform",
+                  "capability",
+                  "cos"
+                ],
+                "name": "LAB-GLOBAL"
+              },
+              {
+                "blocked-tlv": [
+                  "version",
+                  "native-vlan",
+                  "mgmt-address"
+                ],
+                "name": "LAB-EDGE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-cdp-filter-per-port": {
     "native_sha256": "b5cc51b3ca2e2b2955b61a0046fddd25f239c07cc2d8d1f6c29a7e41f2200e94",
     "statements": 8,

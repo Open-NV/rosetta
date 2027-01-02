@@ -1,0 +1,16 @@
+activation|disabled|accepted|advertising-configured
+command|global-list|accepted
+command|global-platform|accepted
+command|global-capability|accepted
+command|global-cos|accepted
+command|global-exit|accepted
+command|global-apply|accepted
+command|edge-list|accepted
+command|edge-version|accepted
+command|edge-native-vlan|accepted
+command|edge-mgmt-address|accepted
+command|edge-exit|accepted
+command|interface|accepted
+command|interface-apply|accepted
+read|first|global-list,global-capability,global-platform,global-cos,edge-list,edge-version,edge-native-vlan,edge-mgmt-address,global-apply,interface
+read|repeat|global-list,global-capability,global-platform,global-cos,edge-list,edge-version,edge-native-vlan,edge-mgmt-address,global-apply,interface

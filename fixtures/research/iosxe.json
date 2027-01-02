@@ -6060,5 +6060,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html",
     "assumption": "Resolve an out-of-order saved configuration fragment before rendering its definition ahead of the port binding. Pasting the input order into a router is untested.",
     "native": "interface GigabitEthernet1/0/11\n cdp filter-tlv-list LATER\n!\ncdp tlv-list LATER\n platform\n!\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-override-active",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html",
+    "assumption": "Request global CDP activation before defining the same two lists and bindings as the original handoff. Compare readings on the router and confirm actual field suppression on a separate receiving peer.",
+    "native": "cdp run\ncdp tlv-list LAB-GLOBAL\n platform\n capability\n cos\n!\ncdp filter-tlv-list LAB-GLOBAL\ncdp tlv-list LAB-EDGE\n version\n native-vlan\n mgmt-address\n!\ninterface GigabitEthernet1\n cdp filter-tlv-list LAB-EDGE\n"
   }
 ]

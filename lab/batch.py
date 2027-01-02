@@ -48,6 +48,7 @@ VYOS = (
 IOSXE = (
     "appnav",
     "cdp-filter",
+    "cdp-filter-active",
     "dhcpv6-pd",
     "eogre",
     "handoff",
@@ -404,7 +405,11 @@ def case_counts(job, folder):
         matched = report["counts"].get("matched", 0)
         total = sum(report["counts"].values())
         return {"passed": matched, "failed": total - matched}
-    elif job.profile == "c8000v" and job.args in {("appnav",), ("cdp-filter",)}:
+    elif job.profile == "c8000v" and job.args in {
+        ("appnav",),
+        ("cdp-filter",),
+        ("cdp-filter-active",),
+    }:
         if job.args == ("appnav",):
             from lab.c8000v.replay_appnav import replay
         else:
@@ -415,9 +420,16 @@ def case_counts(job, folder):
         )
         states = report["by_status"]
         first, repeat = (set(report["readback"][key]) for key in ("first", "repeat"))
+        extra = {}
+        if job.args != ("appnav",):
+            if ("activation" in report) != (job.args == ("cdp-filter-active",)):
+                raise ValueError("Unexpected CDP activation trial")
+            if "activation" in report:
+                extra = {key: report[key] for key in ("before", "activation", "after")}
         # Default interfaces and command-mode changes are not service settings.
         accepted = set(states["accepted"]) - {"interface", "global-exit", "edge-exit"}
         return {
+            **extra,
             "matched_twice": len(accepted & first & repeat),
             "accepted_without_two_matches": len(accepted - (first & repeat)),
             **{key: len(ids) for key, ids in states.items() if key != "accepted"},

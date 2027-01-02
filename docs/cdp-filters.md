@@ -63,11 +63,15 @@ Rosetta stores named lists under `system/config/cdp-tlv-list`. The `cdp-filter-t
 - Check the actual release. Cisco lists [IOS 15.4(1)T](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) and [IOS XE 3.10S](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html). The command reference describes one binding per interface, port precedence and limitations after reload or failover. Translation gives a complete configuration. Replacing an existing binding on a running router can require explicit removal first.
 - Observe the receiving peer before and after the change. Check phone VLAN selection, power negotiation and any topology tool that relies on the blocked fields. Repeat after reboot and after switching to the standby router if applicable.
 
-The [IOS](../fixtures/research/ios.json) and [IOS XE](../fixtures/research/iosxe.json) files each include twelve cases with `cdp-filter` in the ID. They cover 18 member names, activation, port ranges, standalone definitions and overrides. The comparison ignores member ordering and flags missing fields and changed bindings.
+The [IOS](../fixtures/research/ios.json) and [IOS XE](../fixtures/research/iosxe.json) files include twelve and thirteen cases respectively with `cdp-filter` in the ID. They cover 18 member names, activation, port ranges, standalone definitions and overrides. The comparison ignores member ordering and flags missing fields and changed bindings.
 
 ## What the Cisco image did
 
-The [isolated Cisco trial](../lab/c8000v/cdp-filter.psv) requests six blocked fields and compares two reads of the resulting configuration. The test does not measure outgoing packets.
+On a fresh Catalyst 8000V running IOS XE 17.18.05, the [first attempt](../fixtures/captures/iosxe/c8000v-cdp-filter/trial-1/projection.psv) saved both list definitions and all six fields. Both attempts to apply a list returned errors.
+
+On a [second boot](../fixtures/captures/iosxe/c8000v-cdp-filter/trial-2/projection.psv), `show cdp` reported that discovery was disabled. After `cdp run`, it reported an advertisement interval. This time the router accepted both bindings. The global binding appeared in two reads. The exact interface binding did not match either time.
+
+The [first command plan](../lab/c8000v/cdp-filter.psv) is unchanged between the two trials. To reproduce the second trial, use `python -m lab.batch --iosxe cdp-filter-active`. A command prompt alone cannot tell us what a neighbor sees.
 
 ## What the Arista image did
 

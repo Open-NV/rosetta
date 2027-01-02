@@ -1,0 +1,37 @@
+{
+  "platform": "iosxe",
+  "image": "Catalyst 8000V IOS XE 17.18.05",
+  "image_checksum": "sha512:4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "network": "none",
+  "cpus": 1,
+  "removed": true,
+  "command": "python -m lab.batch --iosxe cdp-filter-active",
+  "source_fixture_id": "iosxe-cdp-filter-override-active",
+  "capture_file": "projection.psv",
+  "capture_sha256": "b654b0c8288a8ed3a48a5ef3878ff9594942145e46212f729868068e178b9b4a",
+  "trial": {
+    "inputs": [
+      "cdp-filter-active"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1145.9,
+    "before": "disabled",
+    "activation": "accepted",
+    "after": "advertising-configured",
+    "matched_twice": 9,
+    "accepted_without_two_matches": 1,
+    "error": 0,
+    "rejected": 0,
+    "skipped": 0,
+    "unchanged": 0
+  },
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "9764d2afcdb281fcbc5a7271df954a168ca8da69fc60ec6b47368eca77f82321",
+    "lab/c8000v/cdp-filter.psv": "5728a5b4631fa40ee1cabef23b6253469475d95e018f418e2e90eb2d3bb06c0d",
+    "lab/c8000v/run-c8000v-cdp-filter.exp": "558f2fc95b34278cefd0784e9441aff84c45a20da40785da4f287ce07d232691",
+    "lab/c8000v/run-c8000v.exp": "1e816b9308bbd5e31f4b49bfa0b66d708638c3d132f2ef75b755666fbcf98e7f",
+    "lab/c8000v/run-container.sh": "1bb48686ea5886df1f038eee4395f51990327c9c8751f561e4a9adcac37a7464",
+    "lab/c8000v/run.sh": "8f3236bbb018746bb1b92ec22ba8832d17b651813d94fd202ac040697de2cce6"
+  },
+  "scope": "A fresh guest reported disabled before cdp run and described an advertising interval afterwards. The router accepted both bindings. Only the global one matched the exact scoped lines on both reads. No peer traffic was measured."
+}

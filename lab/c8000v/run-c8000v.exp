@@ -242,9 +242,9 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     appnav_run
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-filter"} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {cdp-filter cdp-filter-active}} {
     source [file join [file dirname [info script]] run-c8000v-cdp-filter.exp]
-    cdp_filter_run
+    cdp_filter_run [expr {$env(ROSETTA_C8000V_READBACK) eq "cdp-filter-active"}]
     exit 0
 }
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "survey"} {

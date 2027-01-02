@@ -1,0 +1,35 @@
+{
+  "platform": "iosxe",
+  "image": "Catalyst 8000V IOS XE 17.18.05",
+  "image_checksum": "sha512:4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "network": "none",
+  "cpus": 1,
+  "removed": true,
+  "command": "python -m lab.batch --iosxe cdp-filter",
+  "source_fixture_id": "iosxe-cdp-filter-override",
+  "capture_file": "projection.psv",
+  "capture_sha256": "f63116b61318b76fde67a5c980319f477c0b7b8142356352326d85101cf55963",
+  "trial": {
+    "inputs": [
+      "cdp-filter"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1127.9,
+    "matched_twice": 8,
+    "accepted_without_two_matches": 0,
+    "error": 2,
+    "rejected": 0,
+    "skipped": 0,
+    "unchanged": 0
+  },
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "9764d2afcdb281fcbc5a7271df954a168ca8da69fc60ec6b47368eca77f82321",
+    "lab/c8000v/cdp-filter.psv": "5728a5b4631fa40ee1cabef23b6253469475d95e018f418e2e90eb2d3bb06c0d",
+    "lab/c8000v/run-c8000v-cdp-filter.exp": "60e3a5b03ae7406292a67221a6c9558d424b2bcbe72a9379868a84ad6f593a3f",
+    "lab/c8000v/run-c8000v.exp": "7f8975ce49ea516e8c2a8bca199a102d367b269091ed2272536a601ff628bead",
+    "lab/c8000v/run-container.sh": "34ba4fdd20a872e54f4a55f671b782fbe18472d4c501337c0597119e2c6b4bf5",
+    "lab/c8000v/run.sh": "9250b3e81f03f338785d5713aa9768a19c6c2d6929a762a10cdf6a6bfed41d29"
+  },
+  "scope": "No explicit CDP activation. Both definitions and all six fields appeared twice. Both binding commands returned errors and neither binding appeared. The probe did not retain raw messages or inspect packets.",
+  "runner_revision": "808476b67abf7affba6b2a10629fc87d943431e1"
+}
