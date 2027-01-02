@@ -6,18 +6,20 @@ import sys
 
 import pytest
 
-from lab.c8000v.replay_vrf_pat import SOURCE
+from lab.c8000v.replay_vrf_pat import SOURCE as UDP
+from lab.c8000v.replay_vrf_tcp import SOURCE as TCP
 
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
 @pytest.mark.parametrize("scenario", ["clean", "retry", "repeated", "partial", "missing-header"])
-def test_discard_entire_trailing_response_before_fresh_query(tmp_path, scenario):
-    shutil.copyfile(SOURCE, tmp_path / SOURCE.name)
+@pytest.mark.parametrize("source", [UDP, TCP], ids=["udp", "tcp"])
+def test_discard_entire_trailing_response_before_fresh_query(tmp_path, scenario, source):
+    shutil.copyfile(source, tmp_path / source.name)
     stub = tmp_path / "router.py"
     stub.write_text(
         r"""import sys
 from pathlib import Path
-cfg = Path("vrf-pat.cfg").read_text().splitlines()
+cfg = Path(sys.argv[2]).read_text().splitlines()
 for attempt in range(1, 5):
     assert input() == "show running-config"
     if attempt == 1 or sys.argv[1] != "missing-header":
@@ -39,7 +41,7 @@ for attempt in range(1, 5):
         r"""log_user 0
 source run-c8000v-full-readback.exp
 source run-c8000v-edge.exp
-lassign $argv python stub scenario capture
+lassign $argv python stub scenario capture candidate
 set sent_commands {}
 set terms_prompt_pattern {NEVER_LAB_TERMS_MATCH}
 set readback_timeout_seconds 4
@@ -47,16 +49,16 @@ proc set_stage_timeout {key seconds msg} {set ::timeout $seconds}
 proc checked_command {cmd prompt desc} {lappend ::sent_commands $cmd}
 proc qemu_failure {step} {exit 5}
 proc after {ms} {}
-spawn -noecho $python -u $stub $scenario
-edge_readback vrf-pat.cfg
+spawn -noecho $python -u $stub $scenario $candidate
+edge_readback $candidate
 """
     )
     capture = tmp_path / "filtered.txt"
     run = subprocess.run(
-        ["expect", "-f", script, sys.executable, stub, scenario, capture],
+        ["expect", "-f", script, sys.executable, stub, scenario, capture, source.name],
         capture_output=True,
         text=True,
-        cwd=SOURCE.parent,
+        cwd=source.parent,
         timeout=10,
     )
     if scenario in {"retry", "clean"}:

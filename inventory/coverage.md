@@ -6,8 +6,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [656](../fixtures/research/ios.json) | 644 | 0 | 169 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [905](../fixtures/research/iosxe.json) | 868 | 0 | 189 |
+| ios | [256](../fixtures/typed/ios.json) | [658](../fixtures/research/ios.json) | 646 | 0 | 169 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [908](../fixtures/research/iosxe.json) | 871 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [534](../fixtures/research/nxos.json) | 512 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
@@ -675,6 +675,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-nat44-interface-pat-edge | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.html) |
 | ios-nat44-interface-forward | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=49) |
 | ios-vrf-shared-wan-backup | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-nat44-ethernet-pat-timers | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html) |
+| ios-nat44-explicit-never | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html) |
 
 ## iosxe
 
@@ -1585,6 +1587,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-nat44-vrf-interface-pat | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
 | iosxe-vrf-shared-wan-backup | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | iosxe-vrf-tagged-overlap | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
+| iosxe-vrf-tcp-pool-overlap | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
+| iosxe-nat44-ethernet-pat-timers | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
+| iosxe-nat44-explicit-never | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html) |
 
 ## iosxe_sdwan
 

@@ -1424,6 +1424,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         from .nat44 import review_interfaces
 
         review_interfaces(nat44, device.get("interfaces", {}).get("interface", []), issues)
+        if any(v in (0, "never") for v in nat44.get("translation-timeouts", {}).values()):
+            issues.add("nat44-timeout-expiry-review-required")
     for service in nat44.get("cgn-service", []):
         for row in service["vrf-map"]:
             if not row.keys() & {"tcp-sequence-check", "filter-policy"}:

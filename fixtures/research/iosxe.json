@@ -6333,5 +6333,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
     "assumption": "Two VLANs use the same client subnet in separate VRFs with one shared WAN gateway. Compare the VLAN and destination MAC on every reply and check distinct translated source ports.",
     "native": "hostname ROSETTA-C8000V\nvrf definition BLUE\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 64512:20\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n no shutdown\n!\ninterface GigabitEthernet1.10\n encapsulation dot1Q 10\n vrf forwarding BLUE\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.20\n encapsulation dot1Q 20\n vrf forwarding GREEN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf GREEN 0.0.0.0 0.0.0.0 198.51.100.10 global\nip nat inside source list LAN interface GigabitEthernet2 vrf BLUE overload\nip nat inside source list LAN interface GigabitEthernet2 vrf GREEN overload\n"
+  },
+  {
+    "id": "iosxe-vrf-tcp-pool-overlap",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "Four VRFs reuse an inside subnet and TCP tuple. Two VRFs share the outside interface and two use separate single-address pools. Verify the translated endpoint and check the return VLAN and destination MAC through close.",
+    "native": "hostname ROSETTA-C8000V\nvrf definition BLUE\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 64512:20\n address-family ipv4\n exit-address-family\n!\nvrf definition RED\n rd 64512:30\n address-family ipv4\n exit-address-family\n!\nvrf definition YELLOW\n rd 64512:40\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n no shutdown\n!\ninterface GigabitEthernet1.10\n encapsulation dot1Q 10\n vrf forwarding BLUE\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.20\n encapsulation dot1Q 20\n vrf forwarding GREEN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.30\n encapsulation dot1Q 30\n vrf forwarding RED\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.40\n encapsulation dot1Q 40\n vrf forwarding YELLOW\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf GREEN 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf RED 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf YELLOW 0.0.0.0 0.0.0.0 198.51.100.10 global\nip nat pool P30 198.51.100.31 198.51.100.31 netmask 255.255.255.0\nip nat pool P40 198.51.100.41 198.51.100.41 netmask 255.255.255.0\nip nat inside source list LAN interface GigabitEthernet2 vrf BLUE overload\nip nat inside source list LAN interface GigabitEthernet2 vrf GREEN overload\nip nat inside source list LAN pool P30 vrf RED overload\nip nat inside source list LAN pool P40 vrf YELLOW overload\n"
+  },
+  {
+    "id": "iosxe-nat44-ethernet-pat-timers",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "Synthetic Ethernet PAT with explicit timers in noncanonical order. Keep link logging and SNMP traps independent on the two interfaces. Check timer precedence and real expiry separately on the target release.",
+    "native": "interface GigabitEthernet0/0\n description LAN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n no snmp trap link-status\n!\ninterface GigabitEthernet0/1\n description Ethernet WAN\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no logging event link-status\n!\nip access-list standard INSIDE\n 10 permit 192.0.2.0 0.0.0.255\n!\nip nat inside source list INSIDE interface GigabitEthernet0/1 overload\nip nat translation udp-timeout 180\nip nat translation tcp-timeout 7200\nip nat translation timeout 86400\nip nat translation syn-timeout 30\nip nat translation finrst-timeout 45\nip nat translation icmp-timeout 20\nip nat translation dns-timeout 60\n"
+  },
+  {
+    "id": "iosxe-nat44-explicit-never",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html",
+    "assumption": "Preserve an explicitly non-expiring TCP timer and a finite UDP override without inserting a general timeout. Check target support, stale sessions and capacity before applying.",
+    "native": "ip nat translation tcp-timeout never\nip nat translation udp-timeout 120\n"
   }
 ]

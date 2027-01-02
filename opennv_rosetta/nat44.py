@@ -19,6 +19,17 @@ _PORT_INTERFACE = re.compile(
 )
 DYNAMIC = "dynamic-mapping"
 POOL = "address-pool"
+TIMERS = "translation-timeouts"
+# Render the general timer first and preserve explicit protocol overrides.
+TIMER_NAMES = (
+    "timeout",
+    "tcp-timeout",
+    "udp-timeout",
+    "dns-timeout",
+    "icmp-timeout",
+    "syn-timeout",
+    "finrst-timeout",
+)
 RULES = "translation-rule"
 CGN = "cgn-service"
 SONIC_TABLES = {"NAT_GLOBAL", "STATIC_NAT", "STATIC_NAPT", "NAT_POOL", "NAT_BINDINGS"}
@@ -103,6 +114,14 @@ class Parser:
             return False
         if s.parents or os not in ROLES:
             return False
+        if os in {"ios", "iosxe"} and (
+            m := re.fullmatch(r"ip nat translation (\S+) (never|0|[1-9][0-9]{0,5})", line)
+        ):
+            _check(m[1] in TIMER_NAMES)
+            _assign(
+                self.data.setdefault(TIMERS, {}), m[1], "never" if m[2] == "never" else int(m[2])
+            )
+            return True
         if os in POOLS and (
             m := re.fullmatch(r"ip nat pool (\S+) (\S+) (\S+) (prefix-length|netmask) (\S+)", line)
         ):
@@ -360,8 +379,8 @@ def validate(device):
     if "nat44" not in device:
         return
     allowed = {
-        "ios": {POOL, STATIC, DYNAMIC},
-        "iosxe": {POOL, STATIC, DYNAMIC},
+        "ios": {POOL, STATIC, DYNAMIC, TIMERS},
+        "iosxe": {POOL, STATIC, DYNAMIC, TIMERS},
         "iosxe_sdwan": {DYNAMIC},
         "nxos": {POOL, STATIC, DYNAMIC},
         "iosxr": {CGN},
@@ -498,6 +517,10 @@ def config_db(data):
 
 
 def lines(data):
+    timers = data.get(TIMERS, {})
+    for name in TIMER_NAMES:
+        if name in timers:
+            yield f"ip nat translation {name} {timers[name]}"
     for row in data.get(POOL, []):
         mask = "netmask" if "netmask" in row else "prefix-length"
         yield f"ip nat pool {row['name']} {row['first']} {row['last']} {mask} {row[mask]}"

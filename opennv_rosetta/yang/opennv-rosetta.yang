@@ -11,6 +11,7 @@ module opennv-rosetta {
       "Keep Nexus BGP sessions, unicast families and routing policy in their VRFs.
        Keep a static IOS port mapping bound to its global address or interface.
        Preserve the inside VRF on IOS XE dynamic pool and interface mappings.
+       Retain explicit IOS and IOS XE NAT44 timers, including never.
        Preserve global next-hop lookup for static IPv4 routes in IOS and IOS XE VRFs.
        Preserve interface SNMP link notifications independently from link event logging.";
   }
@@ -236,6 +237,15 @@ module opennv-rosetta {
       must "address-family or interface";
       must "profile = 'eos' or not(interface)";
     }
+  }
+  typedef nat44-translation-timeout {
+    type union {
+      type uint32 { range "0..536870"; }
+      type enumeration { enum never; }
+    }
+    description
+      "Seconds or an explicit never. The numeric bounds follow the IOS XE
+       17.18.1 NAT module. No release-specific default is inferred.";
   }
   typedef eos-thermal-action {
     type enumeration {
@@ -11005,6 +11015,18 @@ module opennv-rosetta {
     container nat44 {
       presence "Explicit IPv4 address translation rules, grouped by native profile.";
       leaf profile { type cli-profile; mandatory true; }
+      container translation-timeouts {
+        presence "Explicit global IOS or standalone IOS XE NAT44 timers.";
+        must "../profile='ios' or ../profile='iosxe'";
+        must "timeout or tcp-timeout or udp-timeout or dns-timeout or icmp-timeout or syn-timeout or finrst-timeout";
+        leaf timeout { type nat44-translation-timeout; }
+        leaf tcp-timeout { type nat44-translation-timeout; }
+        leaf udp-timeout { type nat44-translation-timeout; }
+        leaf dns-timeout { type nat44-translation-timeout; }
+        leaf icmp-timeout { type nat44-translation-timeout; }
+        leaf syn-timeout { type nat44-translation-timeout; }
+        leaf finrst-timeout { type nat44-translation-timeout; }
+      }
       container timeouts {
         presence "SONiC NAT_GLOBAL Values row.";
         leaf admin-mode { type enumeration { enum enabled; enum disabled; } }

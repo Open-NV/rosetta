@@ -5267,3 +5267,8 @@ iosxe-sdwan-service-gre-ethernet|Service VPNs
 ios-vrf-shared-wan-backup|Static routes
 iosxe-vrf-shared-wan-backup|Static routes
 iosxe-vrf-tagged-overlap|NAT44
+iosxe-vrf-tcp-pool-overlap|NAT44
+ios-nat44-ethernet-pat-timers|NAT44
+ios-nat44-explicit-never|NAT44
+iosxe-nat44-ethernet-pat-timers|NAT44
+iosxe-nat44-explicit-never|NAT44

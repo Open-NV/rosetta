@@ -7,6 +7,22 @@ profiles. Each operating system resolves packet matches, zones, routing and
 overlapping translations differently. Changes to an existing policy or
 interface role require explicit replacement review.
 
+## Keep explicit session timers
+
+On classic IOS and standalone IOS XE, this example sets three independent values.
+
+```text
+ip nat translation timeout 86400
+ip nat translation tcp-timeout 7200
+ip nat translation udp-timeout 180
+```
+
+Rosetta stores the settings in `nat44/translation-timeouts`. It writes the general timer first and preserves any explicit TCP and UDP overrides. It also supports `dns-timeout`, `icmp-timeout`, `syn-timeout` and `finrst-timeout`. An omitted value stays absent. The [IOS command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html) and [IOS XE router guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) describe different TCP defaults. Check the target release before relying on a default.
+
+The model uses the [IOS XE 17.18.1 NAT schema](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-nat.yang#L865-L878) as a shared input bound for both profiles. It accepts 0 through 536870 seconds or `never`. Rosetta keeps zero and `never` distinct and flags either for review. Verify support on the device, especially on classic IOS. A non-expiring translation can consume capacity long after a client disconnects.
+
+The [saved tests](../tests/opennv/test_common_nat_timers.py) include an Ethernet WAN with PAT, SNMP link traps disabled on the LAN and link logging disabled on the WAN. They detect removed overrides and changed port settings. Actual session expiry and table usage still need live tests. Per-service port timers, entry limits and SD-WAN Manager timers are outside these examples.
+
 ## Check the address used for overload
 
 In the [LAN and WAN tests](../tests/opennv/test_common_nat_overload.py), hosts on `192.0.2.0/24` share the outside address of `GigabitEthernet0/1`.

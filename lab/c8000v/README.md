@@ -50,6 +50,20 @@ cap="$ROSETTA_CACHE_DIR/captures"
 python -m lab.c8000v.replay_vrf_pat "$cap/c8000v-readback-verified.txt" "$cap/vrf-pat.json"
 ```
 
+## Check overlapping TCP sessions with interface and pool overload
+
+The [four-customer input](vrf-tcp.cfg) uses the same inside address, source port and remote service in four routing tables. BLUE and GREEN share the WAN address. RED and YELLOW use separate one-address pools. Each VLAN has its own Ethernet peer on the isolated LAN trunk.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh vrf-tcp
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_vrf_tcp "$cap/c8000v-readback-verified.txt" "$cap/vrf-tcp.json"
+```
+
+The [peer](vrf_tcp_peer.py) sends all four SYNs before answering any of them. It replies in reverse VLAN order, exchanges marked data in both directions and closes each connection with FIN and ACK. The verifier checks 53 selected configuration lines and 36 forwarded segments. Reusing a port on different public addresses is valid. Reusing the same public address and port for two connections to this server fails the check. Port 443 carries synthetic TCP data without TLS. This test ends after connection close and a three-second check for late packets. It does not measure translation expiry.
+
 ## Check delivery of interface alerts
 
 Use a fresh cache and the licensed image described below. The `link-alerts` mode boots one isolated router. Run these commands from the repository root.
