@@ -528,7 +528,17 @@ class Projection:
         return self.vlans.setdefault(key, {"vlan-id": key})
 
     def vrf_route(
-        self, vrf, prefix, hop, family, profile=None, distance=None, tracker=None, *, track=None
+        self,
+        vrf,
+        prefix,
+        hop,
+        family,
+        profile=None,
+        distance=None,
+        tracker=None,
+        *,
+        track=None,
+        global_lookup=False,
     ):
         row = {
             "vrf": vrf,
@@ -543,6 +553,8 @@ class Projection:
             row["tracker"] = tracker
         if track is not None:
             row["track"] = number(track)
+        if global_lookup:
+            row["global"] = True
         self.scoped_routes.append(row)
 
     def ntp(self, server, **options):
@@ -1044,6 +1056,14 @@ class Projection:
                 if not is_service_vpn(m[1]):
                     raise ConfigError("Tracked static route requires a managed service VPN")
                 self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, "iosxe_sdwan", m[5], m[6])
+            elif os == "iosxe" and (
+                m := re.fullmatch(
+                    r"ip route vrf (\S+) (\d+\.\d+\.\d+\.\d+) "
+                    r"(\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) global",
+                    line,
+                )
+            ):
+                self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, "iosxe", global_lookup=True)
             elif (
                 os in {"ios", "iosxe", "iosxe_sdwan"}
                 and (

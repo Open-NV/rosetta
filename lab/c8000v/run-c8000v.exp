@@ -65,6 +65,7 @@ set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C
 set cdp_wire [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-wire"}]
 set epc [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "epc"}]
 set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "edge-traffic"}]
+set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "vrf-pat"}]
 set link_alerts [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "link-alerts"}]
 set link_control {}
 if {$link_alerts} {
@@ -72,11 +73,11 @@ if {$link_alerts} {
 }
 set mac0 ""
 set mac1 ""
-if {$acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $link_alerts} {
+if {$acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $link_alerts} {
     set mac0 ",mac=52:54:00:12:34:56"
     set mac1 ",mac=52:54:00:12:34:57"
 }
-if {$rip_peer || $bfd_static || $acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $link_alerts} {
+if {$rip_peer || $bfd_static || $acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $link_alerts} {
     set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
     set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
 }
@@ -436,9 +437,17 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts"}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-pat"}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-edge.exp]
+    if {$vrf_pat} {
+        edge_readback vrf-pat.cfg
+        if {[catch {exec timeout 300 python3 -I /lab/vrf_pat_peer.py >&@ stderr}]} {
+            puts stderr "C8000V stage: VRF NAT traffic failed"
+            exit 1
+        }
+        exit 0
+    }
     edge_readback
     if {$edge_traffic} { edge_traffic_run }
     if {$link_alerts} {

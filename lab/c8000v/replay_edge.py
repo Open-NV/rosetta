@@ -13,9 +13,15 @@ SOURCE = Path(__file__).with_name("edge.cfg")
 
 
 def verify(capture: bytes) -> str:
+    return verify_projection(
+        capture, SOURCE, 24, ("link-status-defaults-and-event-delivery-review-required",)
+    )
+
+
+def verify_projection(capture: bytes, source: Path, count: int, reviews: tuple[str, ...]) -> str:
     if len(capture) > 4096 or not capture.isascii() or b"\r" in capture:
         raise ConfigError("Unexpected filtered capture encoding or length")
-    lines = SOURCE.read_text(encoding="ascii").splitlines()
+    lines = source.read_text(encoding="ascii").splitlines()
     commands = ["exit" if line == "!" else line.strip() for line in lines]
     header = "\n".join(
         [
@@ -34,20 +40,15 @@ def verify(capture: bytes) -> str:
         raise ConfigError("Unexpected command order or missing readback heading")
     observed = capture[len(header) :].decode("ascii")
     # The two enable commands can be absent from show running-config.
-    # Compare only the 24 settings that the collector explicitly selects.
+    # Compare only the settings that the collector explicitly selects.
     expected = [line for line in lines if line not in {"!", " no shutdown"}]
-    if len(expected) != 24 or sorted(observed.split("\n")) != sorted([*expected, ""]):
+    if len(expected) != count or sorted(observed.split("\n")) != sorted([*expected, ""]):
         raise ConfigError("Missing, unexpected or repeated edge setting")
     result = check_device("iosxe", "\n".join(expected) + "\n", readback=observed)
     if result.comparison not in {"identical", "equivalent-model"}:
         raise ConfigError("A setting moved to another interface, peer or policy")
     for side in (result.candidate, result.readback):
-        if (
-            not side
-            or not side.round_trip
-            or side.unresolved
-            or side.issues != ("link-status-defaults-and-event-delivery-review-required",)
-        ):
+        if not side or not side.round_trip or side.unresolved or side.issues != reviews:
             raise ConfigError("Unexpected review findings in the edge projection")
     return observed
 

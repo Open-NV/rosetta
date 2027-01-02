@@ -181,6 +181,8 @@ def render_vrf_routes(platform, rows):
                 command += f" {row['distance']}"
             if "track" in row:
                 command += f" track {row['track']}"
+            if row.get("global") is True:
+                command += " global"
             lines.append(command)
         elif "tracker" in row:
             if platform != "iosxe_sdwan" or row.get("profile") != "iosxe_sdwan":

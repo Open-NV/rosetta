@@ -1,6 +1,7 @@
 # One fixed, isolated edge-router configuration. Save only exact matches
 # from the expected parent scope. Never write the whole running config.
-proc edge_readback {} {
+proc edge_readback {{file_name edge.cfg}} {
+    if {$file_name ni {edge.cfg vrf-pat.cfg}} { full_mismatch "unknown-edge-input" }
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
     global edge_header edge_echo
     set edge_header 0
@@ -16,7 +17,7 @@ proc edge_readback {} {
     set prompt $global_prompt
     # Lab console only. This does not change either interface event setting.
     checked_command "no logging console" $global_prompt "quiet the isolated edge console"
-    set source [open [file join [file dirname [info script]] edge.cfg] r]
+    set source [open [file join [file dirname [info script]] $file_name] r]
     set rows [split [string trimright [read $source]] "\n"]
     close $source
     foreach line $rows {
@@ -33,11 +34,18 @@ proc edge_readback {} {
         if {[edge_block $line]} {
             set edge_parent $line
             switch -glob -- $line {
+                "vrf definition *" { set prompt {ROSETTA-C8000V\(config-vrf\)# *$} }
+                "interface GigabitEthernet1.*" { set prompt {ROSETTA-C8000V\(config-subif\)# *$} }
                 "interface *" { set prompt {ROSETTA-C8000V\(config-if\)# *$} }
                 "ip access-list *" { set prompt {ROSETTA-C8000V\(config-std-nacl\)# *$} }
                 "route-map *" { set prompt {ROSETTA-C8000V\(config-route-map\)# *$} }
                 "router bgp *" { set prompt {ROSETTA-C8000V\(config-router\)# *$} }
             }
+        }
+        if {$line eq " address-family ipv4"} {
+            set prompt {ROSETTA-C8000V\(config-vrf-af[^)]*\)# *$}
+        } elseif {$line eq " exit-address-family"} {
+            set prompt {ROSETTA-C8000V\(config-vrf\)# *$}
         }
         checked_command [string trim $line] $prompt "edge command [llength $::sent_commands]"
     }
@@ -46,7 +54,7 @@ proc edge_readback {} {
 }
 
 proc edge_block {line} {
-    return [regexp {^(interface |ip access-list |route-map |router bgp )} $line]
+    return [regexp {^(interface |ip access-list |route-map |router bgp |vrf definition )} $line]
 }
 
 proc edge_line {raw} {
@@ -101,9 +109,12 @@ proc edge_line {raw} {
         if {[edge_block $line]} { set edge_parent $line }
         return
     }
+    if {[string match "vrf definition *" $edge_parent] && $line eq " !"} { return }
+    if {$edge_parent eq "interface GigabitEthernet1" && $line eq " no ip address" &&
+        [list "" "interface GigabitEthernet1.10"] in $edge_need} { return }
     if {$edge_parent eq "router bgp 64512" && $line eq " bgp log-neighbor-changes"} { return }
     if {[string match "interface *" $edge_parent]} {
-        if {[regexp {^ +(shutdown|(no +)?(ip +(address|nat)|logging +event +link-status|snmp +trap +link-status))( |$)} $line]} {
+        if {[regexp {^ +(shutdown|(no +)?(ip +(address|nat)|vrf +forwarding|encapsulation|logging +event +link-status|snmp +trap +link-status))( |$)} $line]} {
             full_mismatch "unexpected-edge-interface-setting"
         }
     } elseif {$edge_parent ne "" || [regexp {^(hostname |ip nat |ip route |ip prefix-list LAB-IN |router bgp |route-map LAB-IN |ip access-list standard LAN$)} $line]} {

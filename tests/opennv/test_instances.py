@@ -33,6 +33,26 @@ def test_instances_do_not_collide_on_matching_route_keys():
         translate("eos", result)
 
 
+def test_iosxe_vrf_route_global_next_hop_lookup_round_trip():
+    native = """vrf definition BLUE
+ address-family ipv4
+ exit-address-family
+vrf definition GREEN
+ address-family ipv4
+ exit-address-family
+ip route vrf BLUE 198.51.100.10 255.255.255.255 198.51.100.10 global
+ip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.10 global
+ip route vrf GREEN 198.51.100.10 255.255.255.255 198.51.100.10 global
+ip route vrf GREEN 0.0.0.0 0.0.0.0 198.51.100.10 global
+"""
+    doc = parse("iosxe", native)
+    routes = doc[ROOT]["routing"]["vrf-static-route"]
+    assert len(routes) == 4 and all(r["global"] is True and r["profile"] == "iosxe" for r in routes)
+    assert parse("iosxe", translate("iosxe", doc)) == doc
+    with pytest.raises(ConfigError):
+        translate("ios", doc)
+
+
 def test_declaration_scope():
     doc = parse("nxos", "vrf context Lab\n rd 64512:99")
     assert translate("iosxe", doc) == "vrf definition Lab\n rd 64512:99\n!\n"
