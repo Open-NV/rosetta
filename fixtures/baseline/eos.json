@@ -26195,6 +26195,89 @@
       }
     }
   },
+  "eos-vxlan-flood-range": {
+    "native_sha256": "591723a799a4190559bfd38e12a9312c313d5dbde0ef010d4086d99940ad0ac3",
+    "statements": 13,
+    "syntax_sha256": "66a6f9e51e677c5d31a6948268a18249f53d578dd522dffefe942a299be87490",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback20",
+              "udp-port": 4789,
+              "vlan-flood": [
+                {
+                  "vlan": 120,
+                  "vtep": [
+                    "192.0.2.99",
+                    "192.0.2.102"
+                  ]
+                },
+                {
+                  "vlan": 121,
+                  "vtep": [
+                    "192.0.2.99",
+                    "192.0.2.102"
+                  ]
+                }
+              ],
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                },
+                {
+                  "vlan": 121,
+                  "vni": 10121
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 121
+              },
+              "vlan-id": 121
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-vxlan-static-her": {
     "native_sha256": "24347028f7b3187cbbdc59fad64d06c3d15096f7ab89cbe84591a490d4d37790",
     "statements": 8,
@@ -26252,6 +26335,200 @@
                 "vlan-id": 120
               },
               "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-vxlan-static-tenants": {
+    "native_sha256": "8db7bf688dc4be075905ea19d8b7de36d66c911e041d330eb2ac306ad29585e6",
+    "statements": 14,
+    "syntax_sha256": "7333e45b05b7edda36c129a170a92710cae46b27781023c590728ce17680e979",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback20",
+              "udp-port": 4789,
+              "vlan-flood": [
+                {
+                  "vlan": 120,
+                  "vtep": [
+                    "192.0.2.99",
+                    "192.0.2.102"
+                  ]
+                },
+                {
+                  "vlan": 130,
+                  "vtep": [
+                    "192.0.2.99",
+                    "192.0.2.100"
+                  ]
+                }
+              ],
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                },
+                {
+                  "vlan": 130,
+                  "vni": 10130
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-vxlan-two-access-ports": {
+    "native_sha256": "5f8203063df7fb2d7b01feff55a58e769169a690e41b260d045ca45865c514c6",
+    "statements": 23,
+    "syntax_sha256": "0fcf103e81e4e63ac5cad1c868becdcb5c24ab4566cb1393becd72752ecc6eb7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vxlan": {
+          "profile": "eos",
+          "vxlan-interface": [
+            {
+              "name": "Vxlan1",
+              "source-interface": "Loopback20",
+              "udp-port": 4789,
+              "vlan-flood": [
+                {
+                  "vlan": 120,
+                  "vtep": [
+                    "192.0.2.102"
+                  ]
+                },
+                {
+                  "vlan": 130,
+                  "vtep": [
+                    "192.0.2.100"
+                  ]
+                }
+              ],
+              "vlan-map": [
+                {
+                  "vlan": 120,
+                  "vni": 10120
+                },
+                {
+                  "vlan": 130,
+                  "vni": 10130
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "eos-portfast": "edge",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "access-vlan": 130,
+                "eos-portfast": "edge",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "name": "Vxlan1"
+              },
+              "name": "Vxlan1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
             }
           ]
         }

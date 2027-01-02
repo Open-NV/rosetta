@@ -1,0 +1,9 @@
+{
+  "received": {
+    "flood": 6,
+    "inbound": 6,
+    "unmapped": 0,
+    "return": 6
+  },
+  "readback_sha256": "0336624e764227fc3175e4ebe596a3f5069bd11ec54a094b41c52851226a41e9"
+}

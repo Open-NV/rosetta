@@ -20613,6 +20613,182 @@
       }
     }
   },
+  "nxos-vxlan-peer-range": {
+    "native_sha256": "237b6d4b6dab6a6bb4ddbf558a21741bc2507af05b8ec289a78ac49bfaa19c63",
+    "statements": 17,
+    "syntax_sha256": "4b0f7d6b314fa64e56552784cc9a233eb8ee7ca96783cb10d141868fc3dae88f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-vlan-vni": [
+            {
+              "vlan": 120,
+              "vni": 10120
+            },
+            {
+              "vlan": 130,
+              "vni": 10121
+            }
+          ],
+          "feature": [
+            "nv-overlay",
+            "vn-segment-vlan-based"
+          ],
+          "nve-interface": [
+            {
+              "member-vni": [
+                {
+                  "peer-ip": [
+                    "192.0.2.99",
+                    "192.0.2.102"
+                  ],
+                  "replication": "ingress-static",
+                  "vni": 10120
+                },
+                {
+                  "peer-ip": [
+                    "192.0.2.99",
+                    "192.0.2.102"
+                  ],
+                  "replication": "ingress-static",
+                  "vni": 10121
+                }
+              ],
+              "name": "nve1",
+              "source-interface": "Loopback20"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "nve1"
+              },
+              "name": "nve1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-vxlan-static-tenants": {
+    "native_sha256": "39ed95209fa0103ea2951b1ae0330837dfa607337f9f8e99408c43254cdf0cf0",
+    "statements": 21,
+    "syntax_sha256": "a10e3ba426c4f42fe9a8cc8e3c7ce5ccfe23ec74933d0e74109ab5ee0de4370d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-nve": {
+          "cisco-vlan-vni": [
+            {
+              "vlan": 120,
+              "vni": 10120
+            },
+            {
+              "vlan": 130,
+              "vni": 10130
+            }
+          ],
+          "feature": [
+            "nv-overlay",
+            "vn-segment-vlan-based"
+          ],
+          "nve-interface": [
+            {
+              "member-vni": [
+                {
+                  "peer-ip": [
+                    "192.0.2.99",
+                    "192.0.2.102"
+                  ],
+                  "replication": "ingress-static",
+                  "vni": 10120
+                },
+                {
+                  "peer-ip": [
+                    "192.0.2.99",
+                    "192.0.2.100"
+                  ],
+                  "replication": "ingress-static",
+                  "vni": 10130
+                }
+              ],
+              "name": "nve1",
+              "source-interface": "Loopback20"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.20/32"
+                ],
+                "name": "Loopback20"
+              },
+              "name": "Loopback20"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "nve1"
+              },
+              "name": "nve1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "name": "TENANT-B",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-wan-dot1q-subinterface-31": {
     "native_sha256": "68629c071f33caa04cd86f124c49f10ac96313e18eec7e322f1002da354eba44",
     "statements": 9,

@@ -1,0 +1,36 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "container_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 1,
+  "mode": "vxlan-traffic",
+  "started_utc": "2027-01-02T12:58:04Z",
+  "finished_utc": "2027-01-02T12:59:28Z",
+  "network": "none",
+  "cpus": 1,
+  "memory_gib": 3,
+  "host_mounts": false,
+  "removed": true,
+  "launch_revision": "c8cbf51df2ac7f9aef6ff4e10a5258fb9dc7cf61",
+  "runner_revision": "c8cbf51df2ac7f9aef6ff4e10a5258fb9dc7cf61",
+  "runner_sha256": {
+    "lab/eos/run.sh": "b54390304db129025b512582988f1ff2b794d0d44ebc26fc58f727f82fce9227",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "cbdb340ed093befb5ff88e62b9136ae656a54865a6630c8871c65407aedd9664",
+    "lab/eos/vxlan/probe.py": "b5ead667172259e9b39f7b56e5daa116c1ab3e17aec41c39f149cb7e02530f29",
+    "lab/eos/vxlan/wire.py": "3015c95824a04032066d3118bf9f19a118f6cb4ec396b6b49fb8485813c140ac",
+    "lab/eos/vxlan/peer.py": "469a67a49010883327053cd3d30e103394685a6804f2b90638d31f1a6f105f87",
+    "examples/eos-vxlan-tenants.cfg": "5f8203063df7fb2d7b01feff55a58e769169a690e41b260d045ca45865c514c6",
+    "opennv_rosetta/eos_vxlan.py": "f68c25b0fe42fd8f1fc06fab2ceb234b98fa9dc76fe9dddcb157f068779bb1bd",
+    "opennv_rosetta/yang/opennv-rosetta.yang": "e3b9414b9f9377728a0cfb04b167fb4a416d28f9b2313589d4515774ea393734",
+    "opennv_rosetta/render.py": "eb93e69eb78ad29ecaa6a2759497c26f9fcbc2475ef71133afc5c260f0ad09bf"
+  },
+  "result": "matched",
+  "scope": "The switch returned both tenant mappings and per-VLAN remote endpoints. Each VLAN sent three broadcasts to its own VTEP. Six inbound frames and six returns reached only the expected link. Six frames for an unmapped VNI yielded no deliveries. The single-peer lists alone do not distinguish learned unicast from flooding.",
+  "capture_sha256": {
+    "candidate.cfg": "5f8203063df7fb2d7b01feff55a58e769169a690e41b260d045ca45865c514c6",
+    "observed.cfg": "0336624e764227fc3175e4ebe596a3f5069bd11ec54a094b41c52851226a41e9",
+    "exchange.json": "f99c954f3d48c3528d410c0eb879deb65e0b24613919dbe6c6ba0c2e6e72f9f6"
+  }
+}

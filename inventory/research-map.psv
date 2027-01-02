@@ -5286,3 +5286,8 @@ iosxe-dual-wan-pat-failover|NAT44
 ios-bgp-provider-failover|Policy attachment
 iosxe-bgp-provider-failover|Policy attachment
 eos-bgp-provider-failover|Policy attachment
+nxos-vxlan-static-tenants|VXLAN
+nxos-vxlan-peer-range|VXLAN
+eos-vxlan-static-tenants|VXLAN
+eos-vxlan-two-access-ports|VXLAN
+eos-vxlan-flood-range|VXLAN

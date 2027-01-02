@@ -288,7 +288,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · [Route reflection](docs/openconfig-bgp-reflection.md) · RPKI · BGP monitoring · Link state |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
-| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect · [Nexus 7000 LISP ingress settings](docs/lisp-itr.md) · OTV · GENEVE hardware setting |
+| Overlay | GRE and IP tunnels · [VXLAN](docs/eos-vxlan.md#move-static-vxlan-between-nexus-and-arista) · EVPN · EVPN multihoming · DC interconnect · [Nexus 7000 LISP ingress settings](docs/lisp-itr.md) · OTV · GENEVE hardware setting |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · MACsec policy · MACsec forwarding · IPsec and IKE · TrustSec |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · Lossless Ethernet · TCAM and hardware profiles |
 | Platform | NX-OS feature activation |
@@ -341,7 +341,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | BGP | Instance and AS · Neighbors · Templates · Address families · Session protection · Timers and restart · Policy attachment · Prefix limits · Origination · Path selection · [Route reflection](docs/openconfig-bgp-reflection.md) · RPKI · BGP monitoring · FlowSpec · Link state |
 | Multicast | IGMP and MLD · Snooping · PIM · MSDP and anycast RP · VPN multicast |
 | Transport | MPLS forwarding · LDP · RSVP-TE · L2VPN · VPLS · L3VPN · SR-MPLS · SRv6 · SR policy and PCEP · Ethernet OAM |
-| Overlay | GRE and IP tunnels · VXLAN · EVPN · EVPN multihoming · DC interconnect |
+| Overlay | GRE and IP tunnels · [VXLAN](docs/eos-vxlan.md#move-static-vxlan-between-nexus-and-arista) · EVPN · EVPN multihoming · DC interconnect |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · MAC ACLs · ACL bindings · Control-plane policing · MACsec policy · MACsec forwarding · IPsec and IKE |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · [DCBX, ETS and priority flow control](docs/eos-dcbx.md) · TCAM and hardware profiles |
 | Platform | EOS extensions |

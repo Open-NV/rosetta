@@ -1,0 +1,40 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "container_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 2,
+  "mode": "vxlan-translated",
+  "started_utc": "2027-01-02T13:01:45Z",
+  "finished_utc": "2027-01-02T13:03:07Z",
+  "network": "none",
+  "cpus": 1,
+  "memory_gib": 3,
+  "host_mounts": false,
+  "removed": true,
+  "launch_revision": "e03153a6e352bc0ec1f39c0a4ce059830f7906bb",
+  "runner_revision": "e03153a6e352bc0ec1f39c0a4ce059830f7906bb",
+  "runner_sha256": {
+    "lab/eos/run.sh": "e7926bca0ca3a6a137daa4cbc3fc971b29e543d1761a151a5e2c22e4fbc8eb9c",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "cbdb340ed093befb5ff88e62b9136ae656a54865a6630c8871c65407aedd9664",
+    "lab/eos/vxlan/probe.py": "7e79a8e5599ac57ee216d6ed04a28af4b9caed1624970812e025a1a219e7c71f",
+    "lab/eos/vxlan/wire.py": "3015c95824a04032066d3118bf9f19a118f6cb4ec396b6b49fb8485813c140ac",
+    "lab/eos/vxlan/peer.py": "d4bc5d845fd743704c3b2c20eb3e8f9325eed07b1758adcc5cc301bfdad546eb",
+    "examples/eos-vxlan-tenants.cfg": "5f8203063df7fb2d7b01feff55a58e769169a690e41b260d045ca45865c514c6",
+    "opennv_rosetta/eos_vxlan.py": "f68c25b0fe42fd8f1fc06fab2ceb234b98fa9dc76fe9dddcb157f068779bb1bd",
+    "opennv_rosetta/yang/opennv-rosetta.yang": "e3b9414b9f9377728a0cfb04b167fb4a416d28f9b2313589d4515774ea393734",
+    "opennv_rosetta/render.py": "43967c8c3c85dfbf5ecb78bfda9020a4f857a6cee46ddea7dbab64b4d3c3ce59",
+    "opennv_rosetta/cisco_nve.py": "ea83a606691ef63619b0624a766c853e906fd68efab0d182c46fbc82de6179a5",
+    "opennv_rosetta/static_vxlan.py": "d90cb44f146dde120239f5b977118a9ea318b945cdb21402724290366560a65d",
+    "examples/nxos-vxlan-static.cfg": "39ed95209fa0103ea2951b1ae0330837dfa607337f9f8e99408c43254cdf0cf0",
+    "examples/eos-vxlan-static.cfg": "8db7bf688dc4be075905ea19d8b7de36d66c911e041d330eb2ac306ad29585e6"
+  },
+  "result": "matched",
+  "scope": "The switch returned both translated tenant mappings and both peer lists. Six broadcasts produced twelve copies. Six inbound frames reached the right VLAN, six unmapped probes yielded no deliveries, and six replies went only to the learned peers. The extra flood destination saw no replies.",
+  "capture_sha256": {
+    "candidate.cfg": "2870c600ab2bd9f14d2665d6f6658b2f64214bf900930ccf7b3218a2f467e65d",
+    "observed.cfg": "bcd1eaaa08a1ff36e286a422481b71e593b381f6e813862f1ae82dbd7e5db811",
+    "exchange.json": "fbd38d426f57e91db5a9fa488c96614582b274268c999367558030e989fb9b97"
+  }
+}

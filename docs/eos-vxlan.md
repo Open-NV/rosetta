@@ -11,6 +11,31 @@ The syntax follows the Arista EOS 4.37 VXLAN configuration and command guides, t
 - [EOS sample configurations](https://www.arista.com/en/um-eos/eos-sample-configurations)
 - [VRRP and VARP commands](https://www.arista.com/en/um-eos/eos-vrrp-and-varp)
 
+## Move static VXLAN between Nexus and Arista
+
+Convert the [two Nexus VLANs](../examples/nxos-vxlan-static.cfg) to [Arista EOS](../examples/eos-vxlan-static.cfg) and back. The final comparison should print nothing.
+
+```sh
+rosetta parse nxos examples/nxos-vxlan-static.cfg > nexus.json
+rosetta translate eos nexus.json > arista.cfg
+rosetta parse eos arista.cfg > arista.json
+rosetta translate nxos arista.json > nexus.cfg
+diff -u examples/nxos-vxlan-static.cfg nexus.cfg
+```
+
+Rosetta uses its own YANG model for these static peer lists. It matches each VLAN to a VXLAN network identifier (VNI) and finds that VNI's remote tunnel endpoints (VTEPs), even when the lists appear in different orders.
+
+| VLAN | VNI | Remote endpoints that receive broadcasts |
+|---|---|---|
+| 120 | 10120 | 192.0.2.99 and 192.0.2.102 |
+| 130 | 10130 | 192.0.2.99 and 192.0.2.100 |
+
+Supply just the mapped VLANs, one source loopback with an IPv4 /32 and one tunnel (`nve1` or `Vxlan1`). Set `shutdown` or `no shutdown` explicitly on the tunnel. Check that choice on the source device if its saved configuration omits a default. Include both Nexus feature commands shown in the example. Use UDP port 4789. Supply access ports, routes to remote endpoints and the appropriate MTU separately for the destination network.
+
+Rosetta expands [Nexus member ranges](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vxlan_93x.html) and [EOS VLAN flood ranges](https://www.arista.com/en/um-eos/eos-vxlan-configuration) into individual entries. On EOS, a [VLAN-specific list replaces the default list](https://www.arista.com/en/um-eos/eos-vxlan-commands). When converting to Nexus, Rosetta writes the effective list for each current VLAN. Revisit those lists when adding a VLAN. This conversion rejects dynamic EVPN, multicast replication, incomplete mappings and unrelated settings.
+
+In the [two virtual EOS trials](../fixtures/captures/eos/vxlan-tenants/README.md), both VLANs used the same client and server MAC addresses. Each reply went only to the remote endpoint that had sent traffic on that VLAN. The Nexus side has offline checks only.
+
 ## Compare two switches on the same Ethernet segment
 
 A server or switch can connect to two Arista switches for redundancy. Both switches must recognize the shared connection. Compare [leaf A](../examples/eos-esi-leaf-a.cfg) with [leaf B](../examples/eos-esi-leaf-b.cfg) offline.

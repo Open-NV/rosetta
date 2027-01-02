@@ -113,3 +113,11 @@ def test_static_routes_need_no_bgp_but_an_evpn_member_still_requires_the_family(
     assert "nve-bgp-evpn" in {issue.code for issue in check_references(model)}
     with pytest.raises(ConfigError):
         translate("eos", model)
+
+
+@pytest.mark.parametrize("source,profile,target", [(NX, "nxos", "eos"), (EOS, "eos", "nxos")])
+def test_empty_interfaces_are_reported_as_incomplete_input(source, profile, target):
+    model = parse(profile, source)
+    model[ROOT]["interfaces"] = {}
+    with pytest.raises(ConfigError, match="source loopback"):
+        translate(target, model)

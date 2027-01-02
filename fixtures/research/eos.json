@@ -5087,5 +5087,26 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "Each eBGP neighbor advertises two IPv4 prefixes. Prefer the longer primary path at 200 over the backup at 120 for the allowed /25. Neither provider should receive transit routes. Check withdrawal, recovery and the denied /25 independently.",
     "native": "ip prefix-list CUSTOMER seq 10 permit 203.0.113.0/25\nroute-map PRIMARY-IN permit 10\n match ip address prefix-list CUSTOMER\n set local-preference 200\n!\nroute-map BACKUP-IN permit 10\n match ip address prefix-list CUSTOMER\n set local-preference 120\n!\nroute-map NO-TRANSIT deny 10\n match ip address prefix-list CUSTOMER\n!\nrouter bgp 64512\n router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64513\n neighbor 192.0.2.106 remote-as 64514\n address-family ipv4\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-map PRIMARY-IN in\n  neighbor 192.0.2.102 route-map NO-TRANSIT out\n  neighbor 192.0.2.106 activate\n  neighbor 192.0.2.106 route-map BACKUP-IN in\n  neighbor 192.0.2.106 route-map NO-TRANSIT out\n!\n"
+  },
+  {
+    "id": "eos-vxlan-static-tenants",
+    "feature": "vxlan-vtep",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "Two VLANs use different VNIs and share one of two remote endpoints. Preserve both peer lists, explicit admin state and the loopback across static Layer 2 conversion. Check the underlay separately.",
+    "native": "vlan 120\n name TENANT-A\n!\nvlan 130\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 130 vni 10130\n vxlan vlan 120 flood vtep 192.0.2.99 192.0.2.102\n vxlan vlan 130 flood vtep 192.0.2.99 192.0.2.100\n no shutdown\n!\n"
+  },
+  {
+    "id": "eos-vxlan-two-access-ports",
+    "feature": "vxlan-vtep",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "Two access ports with overlapping host MAC addresses use distinct virtual networks and single remote peers. Test correct traffic delivery and an unmapped network separately.",
+    "native": "ip routing\nvlan 120\n name TENANT-A\n!\nvlan 130\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface Ethernet1\n no switchport\n ip address 192.0.2.101/29\n!\ninterface Ethernet2\n switchport access vlan 120\n spanning-tree portfast edge\n!\ninterface Ethernet3\n switchport access vlan 130\n spanning-tree portfast edge\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 130 vni 10130\n vxlan vlan 120 flood vtep 192.0.2.102\n vxlan vlan 130 flood vtep 192.0.2.100\n!\n"
+  },
+  {
+    "id": "eos-vxlan-flood-range",
+    "feature": "vxlan-vtep",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "Expand one contiguous per-VLAN flood list. Each VLAN has its own VNI and the same pair of remote endpoints.",
+    "native": "vlan 120\n name TENANT-A\n!\nvlan 121\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface Vxlan1\n vxlan source-interface Loopback20\n vxlan udp-port 4789\n vxlan vlan 120 vni 10120\n vxlan vlan 121 vni 10121\n vxlan vlan 120-121 flood vtep 192.0.2.99 192.0.2.102\n no shutdown\n!\n"
   }
 ]

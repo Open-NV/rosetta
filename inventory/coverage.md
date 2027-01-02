@@ -9,9 +9,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [256](../fixtures/typed/ios.json) | [663](../fixtures/research/ios.json) | 651 | 0 | 169 |
 | iosxe | [303](../fixtures/typed/iosxe.json) | [916](../fixtures/research/iosxe.json) | 879 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
-| nxos | [249](../fixtures/typed/nxos.json) | [534](../fixtures/research/nxos.json) | 512 | 0 | 155 |
+| nxos | [249](../fixtures/typed/nxos.json) | [536](../fixtures/research/nxos.json) | 514 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
-| eos | [274](../fixtures/typed/eos.json) | [727](../fixtures/research/eos.json) | 708 | 0 | 175 |
+| eos | [274](../fixtures/typed/eos.json) | [730](../fixtures/research/eos.json) | 711 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
 
@@ -2506,6 +2506,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-vrf-reflection | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-vrf-paired-policies | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-isis-ethernet-pair | is-is | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-vxlan-static-tenants | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vxlan_93x.html) |
+| nxos-vxlan-peer-range | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vxlan_93x.html) |
 
 ## iosxr
 
@@ -3851,6 +3853,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-inbound-policy-complete | bgp-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-isis-ethernet-pair | is-is | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-bgp-provider-failover | bgp-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-vxlan-static-tenants | vxlan-vtep | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
+| eos-vxlan-two-access-ports | vxlan-vtep | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
+| eos-vxlan-flood-range | vxlan-vtep | Typed | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
 
 ## sonic
 

@@ -65,7 +65,7 @@ def convert(device, target):
     ):
         raise ConfigError("Each declared VLAN needs exactly one VNI and at least one remote VTEP")
     source_port = vti["source-interface"]
-    ports = {row["name"]: row for row in result["interfaces"]["interface"]}
+    ports = {row["name"]: row for row in result["interfaces"].get("interface", [])}
     if set(ports) != {source_port, vti["name"]}:
         raise ConfigError("Supply the source loopback and the tunnel interface only")
     loop = ports[source_port]["config"]

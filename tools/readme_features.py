@@ -21,6 +21,10 @@ FEATURE_NAMES = {
     },
     ("ios", "CDP"): "[CDP and outgoing filters](docs/cdp-filters.md)",
     ("iosxe", "CDP"): "[CDP and outgoing filters](docs/cdp-filters.md)",
+    **{
+        (profile, "VXLAN"): "[VXLAN](docs/eos-vxlan.md#move-static-vxlan-between-nexus-and-arista)"
+        for profile in ("nxos", "eos")
+    },
     ("ios", "VXLAN"): "[Campus VXLAN border and control plane](docs/ios-campus.md)",
     ("iosxe", "Application optimization"): "[AppNav-XE and WAAS](docs/appnav.md)",
     ("iosxe_sdwan", "Application optimization"): "AppQoE · [WAAS interception](docs/appnav.md)",

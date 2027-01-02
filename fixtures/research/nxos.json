@@ -3736,5 +3736,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
     "assumption": "Two routed Ethernet ports in a level 2 process with startup overload for 60 seconds. Verify hello and metric settings on Ethernet1/31 only. The command order tests offline parsing.",
     "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2\n set-overload-bit on-startup 60\n address-family ipv4 unicast\ninterface ethernet 1/24\n no switchport\n ip address 192.0.2.1/30\n ip router isis LAB\ninterface ethernet 1/31\n no switchport\n ip address 198.51.100.1/30\n isis hello-interval 5 level-2\n isis hello-multiplier 3 level-2\n isis metric 20 level-2\n ip router isis LAB\n"
+  },
+  {
+    "id": "nxos-vxlan-static-tenants",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vxlan_93x.html",
+    "assumption": "Two VLANs use different VNIs and share one of two remote endpoints. Preserve both peer lists, explicit admin state and the loopback across static Layer 2 conversion. Check the underlay separately.",
+    "native": "feature nv overlay\nfeature vn-segment-vlan-based\nvlan 120\n vn-segment 10120\n name TENANT-A\n!\nvlan 130\n vn-segment 10130\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface nve1\n source-interface Loopback20\n member vni 10120\n  ingress-replication protocol static\n   peer-ip 192.0.2.99\n   peer-ip 192.0.2.102\n member vni 10130\n  ingress-replication protocol static\n   peer-ip 192.0.2.99\n   peer-ip 192.0.2.100\n no shutdown\n!\n"
+  },
+  {
+    "id": "nxos-vxlan-peer-range",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vxlan_93x.html",
+    "assumption": "A contiguous VNI range shares the same two static peers. Accept peer lines at member indentation and keep the VLAN identifiers independent of the VNI range.",
+    "native": "feature nv overlay\nfeature vn-segment-vlan-based\nvlan 120\n vn-segment 10120\n name TENANT-A\n!\nvlan 130\n vn-segment 10121\n name TENANT-B\n!\ninterface Loopback20\n ip address 192.0.2.20/32\n!\ninterface nve1\n source-interface Loopback20\n member vni 10120-10121\n  ingress-replication protocol static\n  peer-ip 192.0.2.99\n  peer-ip 192.0.2.102\n no shutdown\n!\n"
   }
 ]
