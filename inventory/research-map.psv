@@ -5254,3 +5254,6 @@ iosxe-nat44-interface-pat-edge|NAT44
 ios-nat44-interface-forward|NAT44
 iosxe-nat44-interface-forward|NAT44
 eos-bgp-inbound-policy-complete|Route maps
+iosxr-vxlan-shared-group|VXLAN
+iosxr-vxlan-individual-groups|VXLAN
+iosxr-vxlan-single-zero-suffix|VXLAN

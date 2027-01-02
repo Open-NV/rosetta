@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ipaddress
 import re
+from bisect import bisect_right
 
 from . import xr_etree
 from .model import ConfigError
@@ -66,6 +67,40 @@ def _once(row: dict, key: str, value) -> None:
     row[key] = value
 
 
+def _multicast(value: str) -> int:
+    _require(isinstance(value, str))
+    try:
+        address = ipaddress.IPv4Address(value)
+    except ipaddress.AddressValueError as exc:
+        raise ConfigError("Invalid IOS XR VXLAN multicast group") from exc
+    _require(address.is_multicast and address not in ipaddress.IPv4Network("224.0.0.0/24"))
+    return int(address)
+
+
+def _member_ranges(member: dict) -> tuple[int, int, int, int]:
+    """Keep the range as configured. IOS XR edits the complete interval as a unit."""
+    _require(
+        isinstance(member, dict)
+        and {"id", "multicast-group"}
+        <= set(member)
+        <= {"id", "end-id", "multicast-group", "end-multicast-group"}
+    )
+    start = member["id"]
+    end = member.get("end-id", start)
+    _require(type(start) is int and type(end) is int and 1 <= start <= end <= 16777215)
+    if "end-id" in member:
+        _require(end > start)
+    first_group = last_group = _multicast(member["multicast-group"])
+    if member.get("end-multicast-group") == "0.0.0.0":
+        # The ASR 9000 guide prints this suffix on single-VNI examples.
+        # It is not a second multicast address.
+        _require(start == end)
+    elif "end-multicast-group" in member:
+        last_group = _multicast(member["end-multicast-group"])
+        _require(last_group - first_group == end - start > 0)
+    return start, end, first_group, last_group
+
+
 def validate(data: dict) -> None:
     _require(isinstance(data, dict) and data.get("profile") == "iosxr")
     _require(
@@ -124,8 +159,8 @@ def validate(data: dict) -> None:
             _require(row["load-balancing-mode"] == "single-active")
     nve_names = set()
     nve_sources = set()
-    nve_vnis = set()
-    nve_groups = set()
+    nve_vnis = []
+    nve_groups = []
     for row in data.get("nve-interface", []):
         _require(
             isinstance(row, dict)
@@ -142,21 +177,18 @@ def validate(data: dict) -> None:
             _require(row["overlay-encapsulation"] == "vxlan")
         members = row["member-vni"]
         _require(isinstance(members, list) and bool(members))
-        local_vnis = set()
         for member in members:
-            _require(isinstance(member, dict) and set(member) == {"id", "multicast-group"})
-            vni, group = member["id"], member["multicast-group"]
-            _require(type(vni) is int and 1 <= vni <= 16777215 and vni not in local_vnis)
-            _require(vni not in nve_vnis)
-            local_vnis.add(vni)
-            nve_vnis.add(vni)
-            try:
-                address = ipaddress.IPv4Address(group)
-            except (ipaddress.AddressValueError, TypeError) as exc:
-                raise ConfigError("Invalid IOS XR VXLAN multicast group") from exc
-            _require(address.is_multicast and address not in ipaddress.IPv4Network("224.0.0.0/24"))
-            _require(str(address) not in nve_groups)
-            nve_groups.add(str(address))
+            start, end, first, last = _member_ranges(member)
+            nve_vnis.append((start, end))
+            nve_groups.append((first, last, name))
+    # Validate intervals without allocating one entry for every VNI.
+    nve_vnis.sort()
+    for previous, current in zip(nve_vnis, nve_vnis[1:]):
+        _require(previous[1] < current[0])
+    last_group, owner = -1, None
+    for first, last, name in sorted(nve_groups):
+        _require(first > last_group or name == owner)
+        last_group, owner = max(last_group, last), name
     bridges = set()
     standalone_vnis = set()
     for row in data.get("bridge-association", []):
@@ -182,7 +214,10 @@ def validate(data: dict) -> None:
             if "evi" not in row:
                 _require(vni not in standalone_vnis)
                 standalone_vnis.add(vni)
-    _require(standalone_vnis <= nve_vnis)
+    starts = [start for start, _ in nve_vnis]
+    for vni in standalone_vnis:
+        pos = bisect_right(starts, vni) - 1
+        _require(pos >= 0 and vni <= nve_vnis[pos][1])
 
 
 class Projection:
@@ -260,10 +295,15 @@ class Projection:
             if source := re.fullmatch(r"source-interface (\S+)", line):
                 _once(row, "source-interface", source[1])
                 return True
-            if member := re.fullmatch(r"member vni ([0-9]+) mcast-group (\S+)", line):
-                rows = row.setdefault("member-vni", [])
-                _require(all(item["id"] != int(member[1]) for item in rows))
-                rows.append({"id": int(member[1]), "multicast-group": member[2]})
+            if member := re.fullmatch(
+                r"member vni ([0-9]+)(?:-([0-9]+))? mcast-group (\S+)(?: (\S+))?", line
+            ):
+                mapping = {"id": _vni(member[1]), "multicast-group": member[3]}
+                if member[2]:
+                    mapping["end-id"] = _vni(member[2])
+                if member[4]:
+                    mapping["end-multicast-group"] = member[4]
+                row.setdefault("member-vni", []).append(mapping)
                 return True
             if line.startswith(("overlay-encapsulation ", "source-interface ", "member vni ")):
                 _require(False)
@@ -380,7 +420,7 @@ class Projection:
                 return True
             if match := re.fullmatch(r"member vni ([0-9]+)", line):
                 row = self._bridge(group, bridge)
-                _once(row, "member-vni", int(match[1]))
+                _once(row, "member-vni", _vni(match[1]))
                 return True
         if parents and parents[0] == "l2vpn" and line.startswith("member vni "):
             _require(False)
@@ -444,5 +484,11 @@ def render(profile: str, data: dict) -> str:
             lines.append(f" {row['overlay-encapsulation'] and 'overlay-encapsulation vxlan'}")
         lines.append(f" source-interface {row['source-interface']}")
         for member in row["member-vni"]:
-            lines.append(f" member vni {member['id']} mcast-group {member['multicast-group']}")
+            vnis = str(member["id"])
+            groups = member["multicast-group"]
+            if "end-id" in member:
+                vnis += f"-{member['end-id']}"
+            if "end-multicast-group" in member:
+                groups += f" {member['end-multicast-group']}"
+            lines.append(f" member vni {vnis} mcast-group {groups}")
     return "\n".join(lines) + "\n"

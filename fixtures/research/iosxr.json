@@ -1116,7 +1116,7 @@
     "id": "iosxr-vxlan-l2-gateway",
     "feature": "vxlan",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
-    "assumption": "ASR 9000 IOS XR VXLAN L2 gateway configuration. VNI, multicast underlay, NVE and EFP support are hardware/release dependent.",
+    "assumption": "Intentional rejection. The cited ASR 9000 release uses member vni in a bridge domain. This short example uses bare vni and omits the NVE and attachment definitions. Compare iosxr-vxlan-l2-gateway-complete.",
     "native": "l2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/12.100\n   vni 50100"
   },
   {
@@ -1529,7 +1529,7 @@
     "id": "iosxr-vxlan-l2-gateway-complete",
     "feature": "vxlan",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
-    "assumption": "IOS XR ASR 9000 24.1.x–24.4.x VXLAN L2 gateway shape. Includes a Loopback VTEP source, NVE member VNI and multicast mapping, and a VLAN subinterface in the bridge domain. Unicast reachability and PIM/Bidir-PIM underlay prerequisites are intentionally not modeled here. Current OpenNV XR typed projection does not yet cover interface nve, so this source-backed case remains outside typed coverage.",
+    "assumption": "ASR 9000 IOS XR 24.x configuration example. Includes a loopback source, one NVE member, a multicast group, a VLAN attachment and the matching bridge. Verify VTEP reachability, multicast routing and line-card support separately.",
     "native": "interface Loopback0\n ipv4 address 192.0.2.1/32\ninterface TenGigE0/0/0/12.100 l2transport\n encapsulation dot1q 100\ninterface nve 1\n member vni 50100 mcast-group 239.1.1.1\n overlay-encapsulation vxlan\n source-interface Loopback0\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/12.100\n   member vni 50100\n"
   },
   {
@@ -4226,5 +4226,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19",
     "assumption": "Bundle override only. No physical member behavior, SNMP trap change or working bundle is assumed.",
     "native": "interface Bundle-Ether10\n no logging events link-status\n!\ninterface Bundle-Ether20\n logging events link-status\n"
+  },
+  {
+    "id": "iosxr-vxlan-shared-group",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
+    "assumption": "ASR 9000 IOS XR 24.x documentation only. A single multicast group serves three consecutive VNIs. Preserve the original range when modifying membership.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1/32\ninterface TenGigE0/0/0/12.100 l2transport\n encapsulation dot1q 100\ninterface TenGigE0/0/0/12.101 l2transport\n encapsulation dot1q 101\ninterface TenGigE0/0/0/12.102 l2transport\n encapsulation dot1q 102\ninterface nve 1\n member vni 50100-50102 mcast-group 239.1.1.1\n overlay-encapsulation vxlan\n source-interface Loopback0\nl2vpn\n bridge group LAB-BG\n  bridge-domain BD-100\n   interface TenGigE0/0/0/12.100\n   member vni 50100\n  bridge-domain BD-101\n   interface TenGigE0/0/0/12.101\n   member vni 50101\n  bridge-domain BD-102\n   interface TenGigE0/0/0/12.102\n   member vni 50102\n"
+  },
+  {
+    "id": "iosxr-vxlan-individual-groups",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
+    "assumption": "ASR 9000 IOS XR 24.x documentation only. Three consecutive VNIs map to three multicast groups in order. Check the corresponding bridge and access VLAN for each VNI.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1/32\ninterface TenGigE0/0/0/12.100 l2transport\n encapsulation dot1q 100\ninterface TenGigE0/0/0/12.101 l2transport\n encapsulation dot1q 101\ninterface TenGigE0/0/0/12.102 l2transport\n encapsulation dot1q 102\ninterface nve 1\n member vni 50100-50102 mcast-group 239.1.1.1 239.1.1.3\n overlay-encapsulation vxlan\n source-interface Loopback0\nl2vpn\n bridge group LAB-BG\n  bridge-domain BD-100\n   interface TenGigE0/0/0/12.100\n   member vni 50100\n  bridge-domain BD-101\n   interface TenGigE0/0/0/12.101\n   member vni 50101\n  bridge-domain BD-102\n   interface TenGigE0/0/0/12.102\n   member vni 50102\n"
+  },
+  {
+    "id": "iosxr-vxlan-single-zero-suffix",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
+    "assumption": "ASR 9000 IOS XR 24.x documentation only. The single-VNI configuration example in the guide shows an explicit zero suffix. Retain it literally and verify the target release accepts it.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.1/32\ninterface TenGigE0/0/0/12.100 l2transport\n encapsulation dot1q 100\ninterface nve 1\n member vni 50100 mcast-group 239.1.1.1 0.0.0.0\n overlay-encapsulation vxlan\n source-interface Loopback0\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/12.100\n   member vni 50100\n"
   }
 ]

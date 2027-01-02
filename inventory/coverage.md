@@ -10,7 +10,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [303](../fixtures/typed/iosxe.json) | [901](../fixtures/research/iosxe.json) | 864 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [357](../fixtures/research/iosxe_sdwan.json) | 336 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [533](../fixtures/research/nxos.json) | 510 | 0 | 155 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [604](../fixtures/research/iosxr.json) | 529 | 52 | 149 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [607](../fixtures/research/iosxr.json) | 532 | 52 | 149 |
 | eos | [274](../fixtures/typed/eos.json) | [725](../fixtures/research/eos.json) | 706 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
@@ -3089,6 +3089,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rip-poison-and-split-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
 | iosxr-rip-two-port-explicit-opposites | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) |
 | iosxr-port-events-bundles | interface-link-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19) |
+| iosxr-vxlan-shared-group | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
+| iosxr-vxlan-individual-groups | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
+| iosxr-vxlan-single-zero-suffix | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
 
 ## eos
 

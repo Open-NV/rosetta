@@ -994,7 +994,7 @@ iosxr,Transport,SR policy and PCEP,V,,,,iosxr-sr-policy-binding-sid iosxr-sr-pol
 iosxr,Transport,Ethernet OAM,H,,,,,,,iosxr-ncs5500-hardware-cfm-continuity-check
 iosxr,Overlay,GRE and IP tunnels,V,,,,iosxr-gre-ipv4-encap,,,
 iosxr,Overlay,DMVPN and NHRP,-,,,,,,,
-iosxr,Overlay,VXLAN,P,,,,iosxr-vxlan-l2-gateway-complete,,iosxr-vxlan-l2-gateway,
+iosxr,Overlay,VXLAN,P,,,,iosxr-vxlan-individual-groups iosxr-vxlan-l2-gateway-complete iosxr-vxlan-shared-group iosxr-vxlan-single-zero-suffix,,iosxr-vxlan-l2-gateway,
 iosxr,Overlay,EVPN,V,Cisco 8000 EVPN E-Tree (documented) / NCS 5500 IOS XR 25.x E-Tree (documented) / NCS 5500 E-Tree command reference (documented),1659 1660 1661,evpn-activate evpn-ipv6-peer evpn-policy evpn-source evpn-two-peers,iosxr-etree-compact-targets iosxr-etree-domain-compact iosxr-etree-domain-nested iosxr-etree-instance-bvi iosxr-etree-instance-compact iosxr-etree-instance-nested iosxr-etree-only-root iosxr-etree-rt-root iosxr-etree-two-evis iosxr-evpn-advertise-mac iosxr-evpn-bgp-control-plane iosxr-evpn-bridge-domain-evi iosxr-evpn-bridge-domain-evi-complete-ac iosxr-evpn-bridge-member-vni iosxr-evpn-evi-route-targets iosxr-evpn-evi-rt-advertise iosxr-evpn-ibgp-source iosxr-evpn-vxlan-vni-bridge-association,,,iosxr-etree-traffic-irb iosxr-etree-traffic-remote
 iosxr,Overlay,EVPN multihoming,V,Cisco 8000 EVPN E-Tree (documented) / NCS 5500 E-Tree command reference (documented),1659 1661,,iosxr-etree-rt-control-word iosxr-etree-rt-multihoming iosxr-evpn-esi-single-active iosxr-evpn-multihoming-bundle-lacp,,iosxr-evpn-multihoming-single-active,
 iosxr,Overlay,DC interconnect,P,,,stitching-ipv4-import stitching-ipv6-export,iosxr-dci-evpn-stitching-rt,,,

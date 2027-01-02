@@ -3595,7 +3595,20 @@ module opennv-rosetta {
           key "id";
           min-elements 1;
           leaf id { type uint32 { range "1..16777215"; } }
+          leaf end-id {
+            type uint32 { range "1..16777215"; }
+            must ". > ../id";
+            description "Inclusive upper bound of a contiguous VNI range.";
+          }
           leaf multicast-group { type string; mandatory true; }
+          leaf end-multicast-group {
+            type string;
+            must "(../end-id and . != '0.0.0.0') or (not(../end-id) and . = '0.0.0.0')";
+            description
+              "Inclusive upper bound for one group per VNI. Omit this
+               leaf to share the first multicast group across the range.
+               A single VNI may retain the explicit 0.0.0.0 suffix.";
+          }
         }
       }
     }

@@ -22706,6 +22706,116 @@
       }
     }
   },
+  "iosxr-vxlan-individual-groups": {
+    "native_sha256": "66970432dce2593170286032e4f484a1d5674a7d3c42620e832558189b4e83f8",
+    "statements": 23,
+    "syntax_sha256": "b8320fccecafdb9a115b8ee29a4515c7627995e3a3b8d1510bb89bbe11f30b81",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "TenGigE0/0/0/12.100"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.101",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 101
+                }
+              },
+              "name": "TenGigE0/0/0/12.101"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.102",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 102
+                }
+              },
+              "name": "TenGigE0/0/0/12.102"
+            }
+          ]
+        },
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "BD-100",
+              "group": "LAB-BG",
+              "member-vni": 50100
+            },
+            {
+              "bridge-domain": "BD-101",
+              "group": "LAB-BG",
+              "member-vni": 50101
+            },
+            {
+              "bridge-domain": "BD-102",
+              "group": "LAB-BG",
+              "member-vni": 50102
+            }
+          ],
+          "nve-interface": [
+            {
+              "member-vni": [
+                {
+                  "end-id": 50102,
+                  "end-multicast-group": "239.1.1.3",
+                  "id": 50100,
+                  "multicast-group": "239.1.1.1"
+                }
+              ],
+              "name": "nve 1",
+              "overlay-encapsulation": "vxlan",
+              "source-interface": "Loopback0"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.100",
+              "kind": "bridge",
+              "name": "BD-100"
+            },
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.101",
+              "kind": "bridge",
+              "name": "BD-101"
+            },
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.102",
+              "kind": "bridge",
+              "name": "BD-102"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-vxlan-l2-gateway": {
     "native_sha256": "57a26c9decba8899d44b40f6362a7ba0e9b1c3ffb38811c5eade566f2f5d648a",
     "statements": 5,
@@ -22753,6 +22863,182 @@
             {
               "member-vni": [
                 {
+                  "id": 50100,
+                  "multicast-group": "239.1.1.1"
+                }
+              ],
+              "name": "nve 1",
+              "overlay-encapsulation": "vxlan",
+              "source-interface": "Loopback0"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.100",
+              "kind": "bridge",
+              "name": "LAB-BD"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-vxlan-shared-group": {
+    "native_sha256": "ccfc1e26d25be73929635c0394743d62d9da38aff9d023345c9a4dfd59b6ecf3",
+    "statements": 23,
+    "syntax_sha256": "dda79a0c6740b905b78e8a7a8ad846bff8a18965db5ece908edd539201ce4c7e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "TenGigE0/0/0/12.100"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.101",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 101
+                }
+              },
+              "name": "TenGigE0/0/0/12.101"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.102",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 102
+                }
+              },
+              "name": "TenGigE0/0/0/12.102"
+            }
+          ]
+        },
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "BD-100",
+              "group": "LAB-BG",
+              "member-vni": 50100
+            },
+            {
+              "bridge-domain": "BD-101",
+              "group": "LAB-BG",
+              "member-vni": 50101
+            },
+            {
+              "bridge-domain": "BD-102",
+              "group": "LAB-BG",
+              "member-vni": 50102
+            }
+          ],
+          "nve-interface": [
+            {
+              "member-vni": [
+                {
+                  "end-id": 50102,
+                  "id": 50100,
+                  "multicast-group": "239.1.1.1"
+                }
+              ],
+              "name": "nve 1",
+              "overlay-encapsulation": "vxlan",
+              "source-interface": "Loopback0"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.100",
+              "kind": "bridge",
+              "name": "BD-100"
+            },
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.101",
+              "kind": "bridge",
+              "name": "BD-101"
+            },
+            {
+              "group": "LAB-BG",
+              "interface": "TenGigE0/0/0/12.102",
+              "kind": "bridge",
+              "name": "BD-102"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-vxlan-single-zero-suffix": {
+    "native_sha256": "9d0e99fffea7019511808026f3ea63f010e3394de403e124671602efca100e33",
+    "statements": 13,
+    "syntax_sha256": "c5caeba0d0de7732e28b5ef4b22ac2162d0dac2ee9be3edfb90bc8587b9190f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "TenGigE0/0/0/12.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "TenGigE0/0/0/12.100"
+            }
+          ]
+        },
+        "xr-evpn": {
+          "bridge-association": [
+            {
+              "bridge-domain": "LAB-BD",
+              "group": "LAB-BG",
+              "member-vni": 50100
+            }
+          ],
+          "nve-interface": [
+            {
+              "member-vni": [
+                {
+                  "end-multicast-group": "0.0.0.0",
                   "id": 50100,
                   "multicast-group": "239.1.1.1"
                 }
