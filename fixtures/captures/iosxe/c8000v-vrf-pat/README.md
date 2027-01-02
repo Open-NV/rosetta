@@ -28,7 +28,7 @@ In [trial 3](trial-3/provenance.json) the router returned the same [29 selected 
 
 These public ports are observations from this boot. The [packet report](trial-3/vrf-pat.json) allows replay to check distinct ports and the correct reply for each customer. A separate packet sent to port 65529 produced no marked UDP delivery during three seconds. Both legitimate replies arrived after that check.
 
-This run covers interface overload with two simultaneous UDP translations on an isolated virtual router. It does not establish behavior for address pools, TCP sessions in overlapping VRFs, general isolation between customers, failover or physical hardware. All three guests were removed.
+This run covers interface overload with two simultaneous UDP translations on an isolated virtual router. It does not establish behavior for address pools, TCP sessions in overlapping VRFs, general isolation between customers, failover or physical hardware. All three guests were removed. A [separate TCP trial](../c8000v-vrf-tcp/README.md) checked four simultaneous connections using both interface and pool overload.
 
 ## Replay without Docker
 

@@ -4,15 +4,24 @@ import argparse
 from pathlib import Path
 
 from . import vrf_tcp_peer
+from .replay import OUTPUT
 from .replay_edge import verify_projection
 
 SOURCE = Path(__file__).with_name("vrf-tcp.cfg")
 
 
 def verify(capture: bytes, traffic: bytes) -> str:
-    observed = verify_projection(capture, SOURCE, 53, ())
+    # Only the two known pool masks in show running-config may change spelling.
+    # Keep the command stream, saved output and packet binding byte-exact.
+    sent, marker, observed = capture.partition((OUTPUT + "\n").encode("ascii"))
+    comparable = observed
+    for line in SOURCE.read_bytes().splitlines():
+        if line.startswith(b"ip nat pool "):
+            alias = line.replace(b"netmask 255.255.255.0", b"prefix-length 24")
+            comparable = comparable.replace(alias + b"\n", line + b"\n")
+    verify_projection(sent + marker + comparable, SOURCE, 53, ())
     vrf_tcp_peer.replay(traffic, capture)
-    return observed
+    return observed.decode("ascii")
 
 
 def main():

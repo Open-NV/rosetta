@@ -119,3 +119,44 @@ def test_packet_replay_rejects_modified_evidence(change):
         report["schema"] = peer.trunk.SCHEMA
     with pytest.raises(ValueError):
         peer.replay(peer.edge.encode(report), CAPTURE)
+
+
+def test_only_equivalent_pool_spelling_in_returned_lines_is_allowed():
+    body = BODY.replace("netmask 255.255.255.0", "prefix-length 24")
+    cap = (HEADER + body).encode()
+    assert verify(cap, peer.edge.encode(simulated_report(cap))) == body
+    with pytest.raises(ValueError):
+        verify(cap, peer.edge.encode(simulated_report(CAPTURE)))
+    for wrong in (
+        cap.replace(b"prefix-length 24", b"prefix-length 25", 1),
+        cap.replace(b"netmask 255.255.255.0", b"prefix-length 24", 1),
+    ):
+        with pytest.raises(ConfigError):
+            verify(wrong, peer.edge.encode(simulated_report(wrong)))
+
+
+def test_four_customer_trial_replays_with_original_readback_and_assignments():
+    folder = BASE / "fixtures/captures/iosxe/c8000v-vrf-tcp/trial-1"
+    cap = (folder / "filtered.txt").read_bytes()
+    observations = (folder / "vrf-tcp.json").read_bytes()
+    meta = json.loads((folder / "provenance.json").read_text())
+    assert meta["result"] == "matched" and meta["removed"] and meta["runner_exit"] == 0
+    assert meta["mode"] == "vrf-tcp" and meta["lan_ctrl_vlan"] == "off"
+    assert (
+        meta["runner_sha256"][meta["candidate"]] == hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+    )
+    assert meta["filtered_sha256"] == hashlib.sha256(cap).hexdigest()
+    assert meta["observations_sha256"] == hashlib.sha256(observations).hexdigest()
+    returned = verify(cap, observations)
+    assert returned == (folder / "running-readback.cfg").read_text()
+    assert len(returned.splitlines()) == meta["selected_lines"] == 53
+    report = peer.replay(observations, cap)
+    assert report["bindings"] == [
+        [10, "198.51.100.1", 5062],
+        [20, "198.51.100.1", 5063],
+        [30, "198.51.100.31", 45000],
+        [40, "198.51.100.41", 45000],
+    ]
+    assert len(report["observed"]) == 36
+    for step in ("syn-ack", "response", "fin-ack"):
+        assert [v for v, phase, _ in report["observed"] if phase == step] == [40, 30, 20, 10]
