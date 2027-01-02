@@ -141,13 +141,24 @@ def snapshot(remote, local):
         return json.loads(run("vtysh", "-c", cmd + " json"))
 
     result = {}
+    neighbors = vty("show bgp neighbors")
     for version, peer in ((4, "192.0.2.1"), (6, "2001:db8:12::1")):
-        summary = vty("show bgp neighbors " + peer)[peer]
+        summary = neighbors[peer]
+        afi = summary["addressFamilyInfo"][f"ipv{version}Unicast"]
+        counters = {}
+        for key in ("acceptedPrefixCounter", "sentPrefixCounter"):
+            value = afi.get(key)
+            require(type(value) is int and 0 <= value <= 2)
+            counters[key] = value
+        for key in ("inboundEbgpRequiresPolicy", "outboundEbgpRequiresPolicy"):
+            if key in afi:
+                counters[key] = True
         routes = vty(f"show bgp ipv{version} unicast")["routes"]
         kernel = json.loads(run("ip", "-j", f"-{version}", "route", "show"))
         result[str(version)] = {
             "established": summary.get("bgpState") == "Established"
             and summary.get("remoteAs") == 64513,
+            "neighbor": counters,
             "local": sorted(set(routes).intersection(local[version])),
             "learned": sorted(set(routes).intersection(remote[version])),
             "kernel": sorted(
