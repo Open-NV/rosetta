@@ -200,3 +200,71 @@ def test_module_errors_are_generic_and_do_not_echo_native_input():
         capture_setup.parse("iosxe", "monitor capture PRIVATE start\n")
     with pytest.raises(ConfigError, match="Unsupported capture setup profile"):
         capture_setup.render("nxos", {})
+
+
+def test_two_parameter_readbacks_redact_changed_values_and_require_both_reads(
+    tmp_path, monkeypatch, capsys
+):
+    requested = ROOT / "fixtures/captures/iosxe/c8000v-epc/trial-1/in1-setup.txt"
+    view = (
+        requested.read_text()
+        .replace("GigabitEthernet 1", "GigabitEthernet1")
+        .replace("buffer circular size 5", "buffer size 5 circular")
+    )
+    first, second = tmp_path / "first", tmp_path / "second"
+    first.write_text(view)
+    second.write_text(view)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "rosetta",
+            "check-capture-setup",
+            "iosxe",
+            str(requested),
+            "--readbacks",
+            str(first),
+            str(second),
+        ],
+    )
+    main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["matched"] and result["deployment_blocked"]
+    second.write_text(view.replace("192.0.2.53", "192.0.2.54").replace("size 5", "size 10"))
+    with pytest.raises(SystemExit) as stop:
+        main()
+    assert stop.value.code == 1
+    out, err = capsys.readouterr()
+    assert not err and "192.0.2." not in out and "IN1" not in out
+    result = json.loads(out)
+    fields = ["capture.buffer.size-mb", "capture.match.source.address"]
+    assert result["changed_fields"] == {"first": [], "second": fields, "between_reads": fields}
+    assert not result["matched"] and result["deployment_blocked"]
+    first.write_text(view + "monitor capture IN1 start\n")
+    with pytest.raises(SystemExit) as stop:
+        main()
+    assert stop.value.code == 2
+    out, err = capsys.readouterr()
+    assert not out and "IN1" not in err and "192.0.2." not in err
+
+
+def test_reordering_points_is_distinct_from_swapping_their_filters():
+    wanted = (ROOT / "docs/examples/cisco-capture/iosxe.txt").read_text()
+    extra = wanted.replace("IN1", "PRIVATE2").replace("Ethernet1 in", "Ethernet2 out")
+    result = capture_setup.compare("iosxe", wanted + extra, extra + wanted, wanted + extra)
+    assert result["matched"]
+    changed = capture_setup.compare("iosxe", wanted + extra, extra + wanted, wanted)
+    assert changed["changed_fields"]["second"] == ["capture.name"]
+    assert not changed["matched"] and "PRIVATE2" not in str(changed)
+
+
+def test_managed_selector_and_classic_association_comparisons():
+    for profile, label, old, new in (
+        ("ios", "ios", "LABBUF", "OTHER"),
+        ("iosxe_sdwan", "managed-xe", "eq 53", "eq 5353"),
+    ):
+        request = (ROOT / f"docs/examples/cisco-capture/{label}.txt").read_text()
+        changed = request.replace(old, new)
+        report = capture_setup.compare(profile, request, changed, changed)
+        assert not report["matched"] and not report["changed_fields"]["between_reads"]
+        assert report["changed_fields"]["first"] == report["changed_fields"]["second"]

@@ -1,0 +1,16 @@
+guest|version|xe-17.18.5|c8000v|autonomous
+wire|IN1|warm|1|0|1|0
+IN1|before|empty
+IN1|port|empty
+IN1|hosts|empty
+IN1|buffer|empty
+IN1|limit|empty
+IN1|first-parameters|config:IN1:interface:1:in|config:IN1:forward|config:IN1:buffer:size:5:circular|config:IN1:limit:duration:60
+IN1|first-status|unknown|point:IN1|section|interface:1:in|status:inactive|section|unknown|unknown|unknown|unknown|section|buffer:circular|size:5|section|unlimited|duration:60|unlimited|unlimited
+IN1|second-parameters|config:IN1:interface:1:in|config:IN1:forward|config:IN1:buffer:size:5:circular|config:IN1:limit:duration:60
+IN1|second-status|unknown|point:IN1|section|interface:1:in|status:inactive|section|unknown|unknown|unknown|unknown|section|buffer:circular|size:5|section|unlimited|duration:60|unlimited|unlimited
+IN1|start|unknown
+IN1|active|unknown|point:IN1|section|interface:1:in|status:active|section|unknown|unknown|unknown|unknown|section|unknown|buffer:circular|size:5|section|unlimited|duration:60|unlimited|unknown|unlimited
+wire|IN1|control|0|2|2|0
+IN1|control-count|kib:5120|statistic|packets:0|dropped:0|statistic
+wire|IN1|match|3|0|0|0

@@ -76,7 +76,7 @@ puts [join $facts \n]
         "diagnostic",
         "diagnostic",
         "unknown",
-        "transition",
+        "unknown",
     ]
     assert "PRIVATE-CANARY" not in result.stdout + result.stderr
 
@@ -182,3 +182,23 @@ close $f
     assert "packet" not in "\n".join(trace).lower()
     for phase in ("IN1", "OUT2", "REV2"):
         assert output.count(f"{phase}|before|empty") == 1
+
+
+def test_clear_confirmation_is_specific_to_the_temporary_buffers(tmp_path):
+    result = run_tcl(
+        tmp_path,
+        r"""
+set question {Captured data is deleted [clear]?[confirm]}
+foreach name {IN1 OUT2 REV2} {
+    puts [epc_clear_prompt "monitor capture $name clear" $question]
+}
+foreach cmd {{monitor capture IN1 stop} {monitor capture IN1 start} {monitor capture ACTUAL clear} {no monitor capture IN1}} {
+    puts [epc_clear_prompt $cmd $question]
+}
+foreach other {{[confirm]} {Do you agree? [yes/no]} {File deleted [clear]?[confirm]} {Captured data is deleted [clear]?[confirm] unexpected}} {
+    puts [epc_clear_prompt {monitor capture IN1 clear} $other]
+}
+""",
+    )
+    assert result.returncode == 0
+    assert result.stdout.splitlines() == ["1"] * 3 + ["0"] * 8

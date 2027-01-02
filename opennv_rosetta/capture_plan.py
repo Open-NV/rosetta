@@ -598,16 +598,18 @@ def _parse_iosxe(statements) -> dict:
                 _fail()
             capture["access-list"] = tail[1]
             continue
-        if (
-            len(tail) == 4
-            and tail[0].lower() == "buffer"
-            and tail[1].lower() in {"circular", "linear"}
-            and tail[2].lower() == "size"
-        ):
+        if len(tail) == 4 and tail[0].lower() == "buffer":
             if "buffer" in capture:
                 _fail()
-            size = _decimal(tail[3], 100)
-            capture["buffer"] = {"mode": tail[1].lower(), "size-mb": size}
+            # The autonomous 8000V reports the mode after the size in
+            # show monitor capture parameter, even if it was sent first.
+            if tail[1].lower() == "size":
+                raw, mode = tail[2], tail[3].lower()
+            elif tail[2].lower() == "size":
+                mode, raw = tail[1].lower(), tail[3]
+            else:
+                _fail()
+            capture["buffer"] = {"mode": mode, "size-mb": _decimal(raw, 100)}
             continue
         if len(tail) >= 3 and len(tail) % 2 == 1 and tail[0].lower() == "limit":
             for keyword, raw in zip(tail[1::2], tail[2::2], strict=True):

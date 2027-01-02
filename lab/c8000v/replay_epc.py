@@ -80,6 +80,8 @@ def _read(point, key, fields):
     facts = fields[2:]
     if len(facts) > 1 and {"empty", "absent"}.intersection(facts):
         raise ValueError("Conflicting EPC observation")
+    if key == "clear" and facts in (["confirmed-clear"], ["confirmed-clear", "transition"]):
+        return facts
     pattern = None
     if key.endswith("-parameters"):
         pattern = SETTINGS
@@ -106,7 +108,7 @@ def _report(name, data):
     exact = all(Counter(data[f"{which}-parameters"]) in parameters for which in ("first", "second"))
 
     def status(key, expected):
-        facts = [item for item in data[key] if item not in {"section", "unlimited"}]
+        facts = [item for item in data[key] if item not in {"section", "unlimited", "unknown"}]
         core = [f"point:{name}", interface, "buffer:circular", f"size:{size}", "duration:60"]
         return any(
             Counter(facts) == Counter(core + [f"status:{value}"] + extra)
@@ -121,7 +123,11 @@ def _report(name, data):
     def actions(*keys):
         return all(data[k] in (["empty"], ["transition"]) for k in keys)
 
+    # Preserve a separate failure when additional status text did not
+    # match a known label. Named fields and counters stand on their own.
+    unclassified = {key: row.count("unknown") for key, row in data.items() if "unknown" in row}
     checks = {
+        "all_lines_classified": not unclassified,
         "empty_before": data["before"] in (["empty"], ["absent"]),
         "setup": actions("port", "hosts", "buffer", "limit"),
         "parameters_twice": exact,
@@ -134,10 +140,28 @@ def _report(name, data):
         "matches_counted": counter("match-count", 3),
         "stopped": actions("stop") and status("stopped", ("inactive", "stopped")),
         "count_preserved": counter("final-count", 3),
-        "cleared": actions("clear") and counter("clear-count", 0),
+        "cleared": (
+            actions("clear")
+            or data["clear"] in (["confirmed-clear"], ["confirmed-clear", "transition"])
+        )
+        and counter("clear-count", 0),
         "removed": actions("remove") and data["after"] in (["empty"], ["absent"]),
     }
-    return {"checks": checks, "passed": all(checks.values())}
+    selection = (
+        "warm",
+        "active",
+        "controls_delivered",
+        "controls_excluded",
+        "matches_delivered",
+        "matches_counted",
+        "count_preserved",
+    )
+    return {
+        "checks": checks,
+        "traffic_counts_matched": all(checks[k] for k in selection),
+        "unclassified_lines": unclassified,
+        "passed": all(checks.values()),
+    }
 
 
 def summary(path: Path) -> dict:

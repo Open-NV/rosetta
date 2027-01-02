@@ -211,6 +211,10 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=fabric)
   elif [[ "$readback_mode" == 'links' || "$readback_mode" == 'transport' || "$readback_mode" == 'security' || "$readback_mode" == 'management' || "$readback_mode" == 'survey' || "$readback_mode" == 'levels' || "$readback_mode" == 'epc' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
+    if [[ "$readback_mode" == 'epc' && -e "$CAPTURE_DIR/c8000v-epc.psv.part" ]]; then
+      echo 'Use a fresh cache for EPC.' >&2
+      exit 1
+    fi
     if [[ "$readback_mode" == 'survey' && -e "$CAPTURE_DIR/c8000v-survey.psv.points" ]]; then
       echo 'Use a fresh cache for the survey.' >&2
       exit 1
@@ -364,6 +368,13 @@ PY
     return $?
   fi
   if [[ "$readback_mode" == 'links' || "$readback_mode" == 'transport' || "$readback_mode" == 'security' || "$readback_mode" == 'management' || "$readback_mode" == 'survey' || "$readback_mode" == 'levels' || "$readback_mode" == 'epc' ]]; then
+    if [[ "$readback_mode" == 'epc' && "$start_status" != 0 ]]; then
+      local partial="$CAPTURE_DIR/c8000v-epc.psv.part"
+      if docker cp "$OWNED_CID:/captures/c8000v-epc.psv.part" "$partial" >/dev/null 2>&1; then
+        chmod 600 "$partial"
+        echo 'Incomplete EPC run. Saved only the partial observations.' >&2
+      fi
+    fi
     if [[ "$readback_mode" == 'survey' && "$start_status" != 0 ]]; then
       local points="$CAPTURE_DIR/c8000v-survey.psv.points"
       if docker cp "$OWNED_CID:/captures/c8000v-survey.psv.points" "$points" >/dev/null 2>&1; then

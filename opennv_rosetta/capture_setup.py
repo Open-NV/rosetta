@@ -74,3 +74,42 @@ def render(profile: str, value: object) -> str:
     if parse(profile, text) != value:
         raise ConfigError("Unstable Cisco capture setup")
     return text
+
+
+def _differences(left, right, path=""):
+    """Only report schema field names. Point names and match values stay private."""
+    if isinstance(left, dict) and isinstance(right, dict):
+        for key in left.keys() | right.keys():
+            field = f"{path}.{key}" if path else key
+            if key not in left or key not in right:
+                yield field
+            else:
+                yield from _differences(left[key], right[key], field)
+    elif isinstance(left, list) and isinstance(right, list):
+        # Only autonomous XE uses a keyed list. Order can differ in a device display.
+        by_name = {item["name"]: item for item in left}
+        observed = {item["name"]: item for item in right}
+        if by_name.keys() != observed.keys():
+            yield f"{path}.name"
+        for name in by_name.keys() & observed.keys():
+            yield from _differences(by_name[name], observed[name], path)
+    elif left != right:
+        yield path
+
+
+def compare(profile: str, requested: str, first: str, second: str) -> dict:
+    """Compare two standalone parameter readbacks with the complete requested setup."""
+    expected, early, late = (
+        parse(profile, text)[ROOT][profile.replace("_", "-")] for text in (requested, first, second)
+    )
+    fields = {
+        "first": sorted(set(_differences(expected, early))),
+        "second": sorted(set(_differences(expected, late))),
+        "between_reads": sorted(set(_differences(early, late))),
+    }
+    return {
+        "platform": profile,
+        "matched": not any(fields.values()),
+        "changed_fields": fields,
+        "deployment_blocked": True,
+    }

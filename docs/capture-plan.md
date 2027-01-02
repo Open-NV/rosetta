@@ -24,6 +24,16 @@ The [OpenNV YANG model](../opennv_rosetta/yang/opennv-cisco-capture-setup.yang) 
 
 For full, fixed example procedures with cleanup, see the separate [Cisco EPC procedure guide](cisco-ethernet-capture.md).
 
+## Compare the setup with what the router reports
+
+For standalone IOS XE, save two parameter views from the same temporary point. Keep only complete setup commands. Exclude the terminal prompt, status text and packet output. The [first 8000V trial](../fixtures/captures/iosxe/c8000v-epc/trial-1/partial.txt) reported the buffer size before the word `circular`. The comparison recognizes both orders and the optional space in an Ethernet port name.
+
+```sh
+rosetta check-capture-setup iosxe setup.txt --readbacks first.txt second.txt
+```
+
+The command returns 0 if both views agree with the request, 1 if settings differ and 2 if an input cannot be checked. The report gives field names for each difference and for any change between the reads. It omits addresses and capture names. Two identical views can both be wrong. Their agreement alone never proves the requested filter is in effect.
+
 ## Classic IOS
 
 Each buffer has a size in KiB and a maximum packet size in bytes. The setup links one explicit buffer to one IPv4 or IPv6 CEF point on an Ethernet interface. Rosetta checks the association against both names. It supports circular and linear buffers and `in`, `out` and `both` directions. See the [IOS 15.1SG EPC guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/15-1sg/epc-15-1sg-book/nm-packet-capture.html) and [Cisco command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html). Process-switched points are outside this model.

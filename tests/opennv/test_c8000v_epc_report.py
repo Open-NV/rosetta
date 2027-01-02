@@ -134,3 +134,55 @@ def test_requested_setups_match_the_three_independent_canonical_examples():
             parse("iosxe", native)
         tree = capture_setup.parse("iosxe", native)
         assert capture_setup.render("iosxe", tree) == cases["iosxe-epc-c8000v-" + point.lower()]
+
+
+def test_clear_prompt_needs_the_zero_count_and_cannot_appear_on_other_steps(tmp_path):
+    path = tmp_path / "observations"
+    text = synthetic().replace("clear|empty", "clear|confirmed-clear|transition")
+    path.write_text(text)
+    assert replay_epc.summary(path)["IN1"]["checks"]["cleared"]
+    path.write_text(text.replace("clear-count|kib:5120", "clear-count|kib:10240"))
+    assert not replay_epc.summary(path)["IN1"]["checks"]["cleared"]
+    path.write_text(text.replace("stop|transition", "stop|confirmed-clear|transition"))
+    with pytest.raises(ValueError):
+        replay_epc.summary(path)
+
+
+def test_unknown_status_lines_keep_full_verification_open(tmp_path):
+    path = tmp_path / "observations"
+    path.write_text(synthetic().replace("active|point:IN1", "active|unknown|point:IN1"))
+    result = replay_epc.summary(path)["IN1"]
+    assert result["unclassified_lines"] == {"active": 1}
+    assert result["traffic_counts_matched"] and not result["passed"]
+
+
+def test_first_attempt_is_only_a_prefix_and_does_not_prove_a_positive_match():
+    path = ROOT / "fixtures/captures/iosxe/c8000v-epc/trial-1/partial.txt"
+    with pytest.raises(ValueError):
+        replay_epc.summary(path)
+    lines = path.read_text().splitlines()
+    assert len(lines) == 16
+    assert lines[0].split("|") == replay_epc.VERSION
+    records = {
+        key: replay_epc._read("IN1", key, line.split("|"))
+        for key, line in zip(replay_epc.ROWS[:15], lines[1:], strict=True)
+    }
+    assert (
+        records["first-parameters"]
+        == records["second-parameters"]
+        == [
+            "config:IN1:interface:1:in",
+            "config:IN1:forward",
+            "config:IN1:buffer:size:5:circular",
+            "config:IN1:limit:duration:60",
+        ]
+    )
+    assert records["control"] == [0, 2, 2, 0]
+    assert records["control-count"] == [
+        "kib:5120",
+        "statistic",
+        "packets:0",
+        "dropped:0",
+        "statistic",
+    ]
+    assert records["match"] == [3, 0, 0, 0] and "match-count" not in records

@@ -128,6 +128,7 @@ def main():
         "translate-cisco-epc",
         "parse-capture-setup",
         "translate-capture-setup",
+        "check-capture-setup",
         "parse-vyos-monitor-traffic",
         "translate-vyos-monitor-traffic",
         "parse-cnim-storm",
@@ -149,7 +150,7 @@ def main():
         cmd = commands.add_parser(name)
         if name in {"parse", "translate", "inspect", "audit", "check-device", "check-acl"}:
             cmd.add_argument("platform", choices=PLATFORMS)
-        if name in {"parse-capture-setup", "translate-capture-setup"}:
+        if name in {"parse-capture-setup", "translate-capture-setup", "check-capture-setup"}:
             cmd.add_argument("platform", choices=("ios", "iosxe", "iosxe_sdwan"))
         if name in _EIGRP_CONVERSIONS:
             cmd.add_argument("platform", choices=("ios", "iosxe"))
@@ -183,6 +184,10 @@ def main():
                 help="Repeat for every intended peer",
             )
         cmd.add_argument("input", type=Path)
+        if name == "check-capture-setup":
+            cmd.add_argument(
+                "--readbacks", nargs=2, type=Path, required=True, metavar=("FIRST", "SECOND")
+            )
         if name == "check-acl":
             cmd.add_argument(
                 "--flows",
@@ -612,14 +617,25 @@ def main():
             else:
                 sys.stdout.write(sonic_snooping.render(decode_json(text)))
             return
-        if args.action in {"parse-capture-setup", "translate-capture-setup"}:
+        if args.action in {"parse-capture-setup", "translate-capture-setup", "check-capture-setup"}:
             from . import capture_setup
 
-            with args.input.open("rb") as stream:
-                payload = stream.read(1048577)
-            if len(payload) > 1048576:
-                raise ConfigError("Oversized capture setup")
-            text = payload.decode("ascii")
+            def read_setup(path):
+                with path.open("rb") as stream:
+                    payload = stream.read(1048577)
+                if len(payload) > 1048576:
+                    raise ConfigError("Oversized capture setup")
+                return payload.decode("ascii")
+
+            text = read_setup(args.input)
+            if args.action == "check-capture-setup":
+                result = capture_setup.compare(
+                    args.platform, text, *(read_setup(p) for p in args.readbacks)
+                )
+                print(json.dumps(result, indent=2))
+                if not result["matched"]:
+                    raise SystemExit(1)
+                return
             if args.action == "parse-capture-setup":
                 print(json.dumps(capture_setup.parse(args.platform, text), indent=2))
             else:
@@ -1227,7 +1243,7 @@ def main():
             cli.error("Cannot read or validate an AsterNOS RIP input")
         if args.action in {"parse-cnim-snooping", "translate-cnim-snooping"}:
             cli.error("Cannot read or validate a bounded C-NIM DHCP snooping candidate")
-        if args.action in {"parse-capture-setup", "translate-capture-setup"}:
+        if args.action in {"parse-capture-setup", "translate-capture-setup", "check-capture-setup"}:
             cli.error("Cannot read or validate the Cisco capture setup")
         if args.action in {"parse-cisco-epc", "translate-cisco-epc"}:
             cli.error("Cannot read or validate a bounded Cisco EPC example")

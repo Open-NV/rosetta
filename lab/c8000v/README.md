@@ -1017,3 +1017,9 @@ python -m lab.c8000v.replay_epc "$ROSETTA_CACHE_DIR/captures/c8000v-epc.psv"
 ```
 
 The reader exits with status 1 for failed comparisons and status 2 for incomplete or unrecognized records. A successful boot alone does not qualify any filters.
+
+### First attempt
+
+The [saved prefix](../../fixtures/captures/iosxe/c8000v-epc/trial-1/partial.txt) contains 16 complete rows. The two parameter views agree on the port, filter, buffer and 60 second limit. The router reported the buffer as `size 5 circular`. Four excluded packets reached their peers while the capture stood at zero. Three matching packets then reached their peer. We recovered the partial report before a console timeout removed the guest. The counter for those three packets and later cleanup are unknown.
+
+Cisco's [capture example](https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/221087-configure-and-troubleshoot-a-dhcp-server.pdf#page=24) shows an additional confirmation when clearing a buffer. We could not identify the exact command that timed out in the first attempt. The revised reader writes each observation immediately, preserves incomplete runs separately and acknowledges only the specific clear prompt for the three temporary test buffers. An unrelated confirmation, login or license prompt cannot authorize a clear.

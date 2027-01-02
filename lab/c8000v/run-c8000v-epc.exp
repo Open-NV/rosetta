@@ -36,8 +36,15 @@ proc epc_fact {line} {
     if {[regexp {(^| )198\.51\.100\.10 .*192\.0\.2\.53( |$)} $line]} { return reverse-pair }
     if {[regexp {^%? *no capture (points?|configured|available|present)} $line]} { return absent }
     if {[regexp {^%|invalid |(not |un)supported|failed|ambiguous|incomplete|error|not found|--more--} $line]} { return diagnostic }
-    if {[regexp {^.*(capture|buffer).*(started|stopped|cleared|removed|deleted|created|activated|deactivated)} $line]} { return transition }
+    if {[regexp {^((started|stopped|removed|deleted) capture point|cleared buffer) *: *(in1|out2|rev2)$} $line]} { return transition }
     return unknown
+}
+
+# Only the fixed test point's clear command may confirm disposal. Never
+# respond to a bare confirm prompt, license question or a deletion of a file.
+proc epc_clear_prompt {command line} {
+    return [expr {[regexp {^monitor capture (IN1|OUT2|REV2) clear$} $command] &&
+        [regexp -nocase {^captured data (is|will be) deleted *\[clear\] *\? *\[confirm\]$} [string trim $line]]}]
 }
 
 proc epc_query {name command} {
@@ -46,9 +53,19 @@ proc epc_query {name command} {
     set_stage_timeout "EPC query" 120 "count or setting"
     set facts {}
     set count 0
+    set confirmed 0
     send -- "$command\r"
     expect {
         -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {^[ \t]*captured data (is|will be) deleted *\[clear\] *\? *\[confirm\][ \t]*$} {
+            if {$confirmed || ![epc_clear_prompt $command $expect_out(0,string)]} {
+                error "unexpected EPC confirmation"
+            }
+            set confirmed 1
+            lappend facts confirmed-clear
+            send -- "\r"
+            exp_continue -continue_timer
+        }
         -re {([^\r\n]*)[\r\n]+} {
             if {[incr count] > 256} { error "excess EPC output" }
             set line [string trim $expect_out(1,string)]
@@ -98,6 +115,7 @@ proc epc_run {name} {
     checked_command "terminal length 0" $exec "disable pagination"
     checked_command "terminal width 200" $exec "avoid line wrapping"
     set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    fconfigure $out -buffering line -translation lf
     puts $out "guest|version|[survey_query version {show version} $name]"
     checked_command "configure terminal" $cfg "enter configuration"
     checked_command "no logging console" $cfg "quiet test console"
@@ -134,9 +152,11 @@ proc epc_run {name} {
         puts $out "$point|control-count|[epc_query $name "show $prefix buffer"]"
         epc_wire $out $point match
         puts $out "$point|match-count|[epc_query $name "show $prefix buffer"]"
+        puts stderr "C8000V stage: EPC $point counts recorded"
         puts $out "$point|stop|[epc_query $name "$prefix stop"]"
         puts $out "$point|stopped|[epc_query $name "show $prefix"]"
         puts $out "$point|final-count|[epc_query $name "show $prefix buffer"]"
+        puts stderr "C8000V stage: EPC $point stopped counts recorded"
         puts $out "$point|clear|[epc_query $name "$prefix clear"]"
         puts $out "$point|clear-count|[epc_query $name "show $prefix buffer"]"
         puts $out "$point|remove|[epc_query $name "no $prefix"]"
