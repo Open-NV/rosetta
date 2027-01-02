@@ -147,3 +147,33 @@ def test_cli_reports_filter_loss_without_names_or_addresses(monkeypatch, capsys)
     rows = json.loads(output)["results"]
     assert sum(not r["matched"] for r in rows) == 6
     assert all(r["egress-acl"]["action"] == "unbound" for r in rows if not r["matched"])
+
+
+@pytest.mark.parametrize(
+    "platform, config, sample",
+    [("ios", SERVER, INBOUND), ("iosxe", SERVER, INBOUND), ("iosxe", WAN, OUTBOUND)],
+)
+def test_nat_match_warns_when_a_bound_output_filter_was_left_unchecked(platform, config, sample):
+    case = next(
+        row for row in json.loads(sample) if row.get("egress-acl", {}).get("action") == "deny"
+    )
+    requirement = case.pop("egress-acl")
+    report = check_nat_flows(platform, config, json.dumps([case]))
+    assert report["passed_known_checks"]
+    row = report["results"][0]
+    assert "egress-acl" not in row and "bound but unchecked" in row["review"]
+    assert requirement["name"] not in row["review"]
+    assert case["source"] not in row["review"]
+    if case["expected"]["kind"] == "no-match":
+        assert "without translation" in row["review"]
+    case["egress-acl"] = requirement
+    verified = check_nat_flows(platform, config, json.dumps([case]))["results"][0]
+    assert verified["egress-acl"]["action"] == "deny"
+    assert "unchecked" not in verified.get("review", "")
+
+
+def test_unbound_output_does_not_trigger_a_filter_warning():
+    flow = json.loads(INBOUND)[0]
+    del flow["egress-acl"]
+    row = single(SERVER.replace(" ip access-group SERVER-OUT out", ""), flow)
+    assert row["matched"] and "review" not in row

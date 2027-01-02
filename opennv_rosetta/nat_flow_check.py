@@ -286,10 +286,7 @@ class _Rules:
                 value["vrf"] = vrf
             yield rule["position"], value
 
-    def _filter(self, flow, different, *, translation=None):
-        ingress = translation is None
-        field = "ingress-acl" if ingress else "egress-acl"
-        want = flow.get(field, {})
+    def _binding(self, flow, *, ingress):
         direction = "in" if ingress else "out"
         source, destination = (
             ("outside", "inside") if flow["direction"] == "inbound" else ("inside", "outside")
@@ -301,7 +298,13 @@ class _Rules:
             if binding["family"] == "ipv4" and binding["direction"] == direction
         ]
         _require(len(bindings) <= 1)
-        name = bindings[0] if bindings else None
+        return bindings[0] if bindings else None
+
+    def _filter(self, flow, different, *, translation=None):
+        ingress = translation is None
+        field = "ingress-acl" if ingress else "egress-acl"
+        want = flow.get(field, {})
+        name = self._binding(flow, ingress=ingress)
         if not want and name is None:
             return None
         if want and name != want["name"]:
@@ -398,6 +401,9 @@ class _Rules:
                 if inbound
                 else "Traffic could leave without translation. Verify outbound filtering separately."
             )
+        if "egress-acl" not in flow and self._binding(flow, ingress=False) is not None:
+            warning = "An output IPv4 ACL is bound but unchecked. Include egress-acl to check it."
+            result["review"] = " ".join(filter(None, (result.get("review"), warning)))
         return result
 
 
