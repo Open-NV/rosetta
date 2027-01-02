@@ -11,6 +11,7 @@ from . import (
     ConfigError,
     check_acl_flows,
     check_device,
+    check_nat_flows,
     eos_license,
     eos_ztp_host,
     inspect,
@@ -354,6 +355,12 @@ def main():
     netconf_read.add_argument("input", type=Path)
     for part in ("hello", "request", "reply"):
         netconf_read.add_argument("--" + part, type=Path, required=True)
+    nat = commands.add_parser(
+        "check-nat", help="Check IOS and standalone IOS XE NAT44 rules against example flows"
+    )
+    nat.add_argument("platform", choices=("ios", "iosxe"))
+    nat.add_argument("input", type=Path)
+    nat.add_argument("--flows", type=Path, required=True, help="JSON address selection cases")
     filters = commands.add_parser(
         "check-bgp-filters", help="Test expected route decisions against saved BGP prefix filters"
     )
@@ -1104,6 +1111,12 @@ def main():
             if not report["passed_observation_checks"]:
                 raise SystemExit(1)
             return
+        if args.action == "check-nat":
+            report = check_nat_flows(args.platform, text, args.flows.read_text(encoding="utf-8"))
+            print(json.dumps(report, indent=2))
+            if not report["passed_known_checks"]:
+                raise SystemExit(1)
+            return
         if args.action == "check-acl":
             report = check_acl_flows(
                 args.platform, text, args.flows.read_text(encoding="utf-8"), args.interface
@@ -1234,6 +1247,8 @@ def main():
             cli.error("Cannot read or validate the SONiC FRR routing files or link settings")
         if args.action in {"parse-sonic-frr-bgp", "translate-sonic-frr-bgp"}:
             cli.error("Cannot read or validate the standalone SONiC FRR BGP configuration")
+        if args.action == "check-nat":
+            cli.error("Cannot check these NAT rules, interfaces or example flows")
         if args.action == "check-acl":
             cli.error("Cannot validate the ACL, traffic examples or requested binding")
         if args.action == "check-sonic-acl":

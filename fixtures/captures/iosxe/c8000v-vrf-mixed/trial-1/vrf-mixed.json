@@ -1,0 +1,86 @@
+{
+  "arp_confirmed": 7,
+  "complete": true,
+  "controls": [
+    "untranslated",
+    "untranslated"
+  ],
+  "observed": [
+    [
+      "open",
+      10,
+      "2449f2e69d44c603d0d6a7cf7ef142cf4f80ff29517197b463c8d2c9029ce618"
+    ],
+    [
+      "request",
+      20,
+      "a95c13d46adea3f2d136e3bcb864aa92da85ae3ce06fc5ac61214b1a34d11dd0"
+    ],
+    [
+      "open",
+      20,
+      "faac471004fbdb98160f34207ef7bd93882126c0e84af9dacec100cd16851445"
+    ],
+    [
+      "request",
+      10,
+      "3c932579d2a054da8e11d8053b0679e48d260d44ef421476576bfacb4a4001a9"
+    ],
+    [
+      "answer",
+      20,
+      "9e1bc188b73b08db483af711d64e1886c533818fb1338f15b87ca5e109110b8b"
+    ],
+    [
+      "return",
+      10,
+      "711ebbf555cd4c0b4a572f8d07c68cc730747711c397683ee63b1ea28f8db71a"
+    ],
+    [
+      "answer",
+      10,
+      "83800ffac9966467efda5a595d1c48f99ee0332a0f8b6540cf11d06d8171e75b"
+    ],
+    [
+      "return",
+      20,
+      "904ed984d9ba3243e03aa1d9d626089d538f1d313af53d8753bfdc3311222811"
+    ],
+    [
+      "boundary",
+      10,
+      "86e92490c58d20dd895c6fec8f0bfbc4b83a20907826deb2b801216bb3821a97"
+    ],
+    [
+      "boundary",
+      20,
+      "6d4192de9b7840e528af356f1e13045e79af17f1c96ea727ad1aeefb2bea51ed"
+    ],
+    [
+      "reuse",
+      20,
+      "8ae883b7bd4c4ef2a8b1a3e6b571864dfec6ce5fc028848200cef88b8a93e96b"
+    ],
+    [
+      "reuse",
+      10,
+      "4498deeb87830d68081b370635e08a4d602829dc0592e8ba810491b17cc512a0"
+    ],
+    [
+      "again",
+      20,
+      "3131e969a452254c0a9278c8d745d3c47b393e763b3bea534edbff6af7ae1a4d"
+    ],
+    [
+      "again",
+      10,
+      "6812c642f6890922058711285d6f0153035e11e235efe2459ac47c480a013258"
+    ]
+  ],
+  "ports": [
+    5062,
+    5063
+  ],
+  "readback_sha256": "ec64f27d0ef799f4f5062b1de0cad321c292b77c55ea9d94c6b8b7a42534bfcf",
+  "schema": "opennv-c8000v-vrf-mixed-v1"
+}

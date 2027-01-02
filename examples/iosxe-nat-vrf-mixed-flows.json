@@ -1,0 +1,130 @@
+[
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1.10",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 9500,
+    "destination": "198.51.100.21",
+    "destination-port": 45000,
+    "inside-vlan": 10,
+    "expected": {
+      "kind": "static",
+      "vrf": "BLUE",
+      "address": "192.0.2.21"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet1.10",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "192.0.2.21",
+    "source-port": 45000,
+    "destination": "198.51.100.10",
+    "destination-port": 9500,
+    "inside-vlan": 10,
+    "expected": {
+      "kind": "static",
+      "vrf": "BLUE",
+      "address": "198.51.100.21"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet1.10",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "192.0.2.128",
+    "source-port": 45000,
+    "destination": "198.51.100.10",
+    "destination-port": 9500,
+    "inside-vlan": 10,
+    "expected": {
+      "kind": "interface-overload",
+      "vrf": "BLUE",
+      "interface": "GigabitEthernet2",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet1.10",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "192.0.2.127",
+    "source-port": 45000,
+    "destination": "198.51.100.10",
+    "destination-port": 9500,
+    "inside-vlan": 10,
+    "expected": {
+      "kind": "no-match",
+      "vrf": "BLUE"
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1.20",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 9500,
+    "destination": "198.51.100.22",
+    "destination-port": 45000,
+    "inside-vlan": 20,
+    "expected": {
+      "kind": "static",
+      "vrf": "GREEN",
+      "address": "192.0.2.21"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet1.20",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "192.0.2.21",
+    "source-port": 45000,
+    "destination": "198.51.100.10",
+    "destination-port": 9500,
+    "inside-vlan": 20,
+    "expected": {
+      "kind": "static",
+      "vrf": "GREEN",
+      "address": "198.51.100.22"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet1.20",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "192.0.2.128",
+    "source-port": 45000,
+    "destination": "198.51.100.10",
+    "destination-port": 9500,
+    "inside-vlan": 20,
+    "expected": {
+      "kind": "interface-overload",
+      "vrf": "GREEN",
+      "interface": "GigabitEthernet2",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet1.20",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "192.0.2.127",
+    "source-port": 45000,
+    "destination": "198.51.100.10",
+    "destination-port": 9500,
+    "inside-vlan": 20,
+    "expected": {
+      "kind": "no-match",
+      "vrf": "GREEN"
+    }
+  }
+]

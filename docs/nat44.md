@@ -7,6 +7,64 @@ profiles. Each operating system resolves packet matches, zones, routing and
 overlapping translations differently. Changes to an existing policy or
 interface role require explicit replacement review.
 
+## Test which address a new connection would use
+
+`check-nat` checks saved Cisco IOS and standalone IOS XE configurations. Supply the inside and outside interfaces, traffic details and expected translation. Try these three examples from the repository root. They run locally without a router.
+
+```sh
+rosetta check-nat iosxe lab/c8000v/vrf-mixed.cfg --flows examples/iosxe-nat-vrf-mixed-flows.json
+rosetta check-nat iosxe lab/c8000v/dual-wan.cfg --flows examples/iosxe-nat-dual-wan-flows.json
+rosetta check-nat iosxe lab/c8000v/edge.cfg --flows examples/iosxe-nat-edge-flows.json
+```
+
+| Example | What a passing result checks |
+|---|---|
+| [Two customers with the same addresses](../examples/iosxe-nat-vrf-mixed-flows.json) | VLAN and routing table, each server's public address in both directions, and the two addresses on opposite sides of the outbound ACL boundary |
+| [Two WAN connections](../examples/iosxe-nat-dual-wan-flows.json) | The route map selects the expected address for the supplied outgoing interface |
+| [Two services on port 8443](../examples/iosxe-nat-edge-flows.json) | Inbound TCP and UDP select different servers. Port 8444 has no static mapping. |
+
+For example, this case asks whether a new outbound request from the BLUE network uses the WAN address.
+
+```json
+[
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet1.10",
+    "outside": "GigabitEthernet2",
+    "inside-vlan": 10,
+    "protocol": "udp",
+    "source": "192.0.2.128",
+    "source-port": 45000,
+    "destination": "198.51.100.10",
+    "destination-port": 9500,
+    "expected": {
+      "kind": "interface-overload",
+      "vrf": "BLUE",
+      "interface": "GigabitEthernet2",
+      "address": "198.51.100.1"
+    }
+  }
+]
+```
+
+Both addresses and ports describe the packet before translation. Use `inbound` for a new connection initiated outside, and `outbound` for one initiated inside. Supply the full interface names and both NAT roles in the configuration. Optionally set `inside-vlan` or `outside-vlan` to check a single 802.1Q tag. Rosetta reads the configured tag independently of the subinterface number. Include `vrf` in the expected result for a named inside routing table. The outside uses the global table.
+
+| Expected kind | Other fields to include |
+|---|---|
+| `static` | `address` after translation |
+| `static-port` | `address` and `port` after translation |
+| `interface-overload` | Address source `interface` and its primary IPv4 `address` |
+| `pool` or `pool-overload` | `pool` name and inclusive `first` and `last` addresses |
+| `no-match` | No additional fields apart from the inside VRF when present |
+
+A result of `no-match` means the supplied rules do not select a translation for that new flow. **It does not establish that a firewall dropped the packet.** For example, in the [mixed IOS XE test](../fixtures/captures/iosxe/c8000v-vrf-mixed/README.md) both excluded packets reached the simulated WAN untranslated. The report includes a `review` reminder even when `no-match` is expected.
+
+Inbound tests look for static mappings only. Outbound tests evaluate static mappings and [ACL-based source selection](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html), including [route maps that select a WAN interface](https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html). Use standard IPv4 ACLs or extended IPv4 rules with IP, TCP or UDP addresses and numeric port matches. Rule order matters. Multiple competing translations for the same example require review.
+
+The command returns 0 for a match, 1 for a difference and 2 for an invalid or unsupported check. Each result gives the input row, selected kind, mapping position within the corresponding static or dynamic list and differing field names. It omits the actual IP addresses and interface names. Run the same checks on a device readback to catch a change.
+
+These checks assume the supplied path and a new connection. Interface address selection assumes the configured primary IPv4 address when secondary addresses exist. DHCP-assigned public addresses need a runtime check. Verify routing, ACL enforcement, allocated ports, existing sessions, return traffic and live failover separately.
+
 ## Choose the public address for each WAN
 
 A router with two internet links can translate the same LAN differently depending on which link carries the packet. In this IOS or standalone IOS XE excerpt, both rules use ACL 101. The output interface selects the rule.
@@ -112,7 +170,7 @@ Each static rule maps the whole address. Review access controls separately befor
 
 A [virtual IOS XE 17.18.5 router](../fixtures/captures/iosxe/c8000v-vrf-static/README.md) delivered all four inbound UDP requests to the correct VLAN and all four replies with the expected public source. The client sent directly to the router's Ethernet address. Check public address discovery and provider routing separately.
 
-The [two saved examples](../fixtures/research/iosxe.json) cover static addresses alone (`iosxe-vrf-static-overlap`) and alongside separate outbound clients using overload (`iosxe-vrf-static-plus-overload`). The latter has offline checks only. See the [lab procedure](../lab/c8000v/README.md#reach-two-servers-with-the-same-private-address).
+The [two saved examples](../fixtures/research/iosxe.json) cover static addresses alone (`iosxe-vrf-static-overlap`) and alongside separate outbound clients using overload (`iosxe-vrf-static-plus-overload`). The [mixed traffic trial](../fixtures/captures/iosxe/c8000v-vrf-mixed/README.md) verified both kinds of translation at the same time. The two packets outside the NAT access list reached the simulated WAN with their original private addresses.
 
 The syntax follows [Cisco's VRF-aware NAT example](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=7). This profile covers a shared outside network. Rosetta rejects port-specific rules with `vrf` and the separate [same-VRF mode](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-match-vrf.html) that uses `match-in-vrf`.
 

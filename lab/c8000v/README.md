@@ -29,6 +29,28 @@ python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt" --traffic "
 
 The report links the observations to the filtered configuration by its SHA-256 hash. It contains the two learned ports, test order and digests of matched datagrams. Replay reconstructs the expected headers and payloads. The check verifies IPv4 and transport checksums before excluding variable IP identifiers, IPv4 header checksums and Ethernet padding from the digests. No raw frames or complete console logs enter the report. An interrupted run can leave a partial report that fails replay. Use a fresh directory on the next run.
 
+## Check static servers and outbound clients together
+
+Use the [mixed configuration](vrf-mixed.cfg) and [offline expectations](../../examples/iosxe-nat-vrf-mixed-flows.json) first. Then repeat the packet test with a locally licensed image.
+
+```sh
+rosetta check-nat iosxe lab/c8000v/vrf-mixed.cfg --flows examples/iosxe-nat-vrf-mixed-flows.json
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh vrf-mixed
+```
+
+The fixed candidate gives both customers a server at `192.0.2.21`, an outbound client at `192.0.2.128` and a comparison host at `192.0.2.127`. The two server addresses have distinct static translations. Both clients use the same private UDP port and the same remote service. Their public ports on GigabitEthernet2 must be different. The ACL includes the client and excludes the comparison host.
+
+The isolated peer first verifies each IP and MAC binding, including the VLAN tag. It opens the two outbound sessions while requesting each published service from outside. It checks each reply, sends the two probes excluded by the ACL, and uses both existing sessions again. Each excluded probe must either arrive with its original source address or produce no delivery during the three-second window. The saved result distinguishes those outcomes. An unexpected translation fails the run.
+
+In the [recorded trial](../../fixtures/captures/iosxe/c8000v-vrf-mixed/README.md) both excluded packets crossed the WAN with their original source address. Replay the filtered commands and traffic report from that boot together.
+
+```sh
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_vrf_mixed "$cap/c8000v-readback-verified.txt" "$cap/vrf-mixed.json"
+```
+
 ## Reach two servers with the same private address
 
 The [static NAT configuration](vrf-static.cfg) puts one server in BLUE on VLAN 10 and the other in GREEN on VLAN 20. Both listen at `192.0.2.21:45000`. A client at `198.51.100.10:9500` initiates UDP traffic to two public addresses through GigabitEthernet2. The virtual router has no connection to a real provider.

@@ -1,0 +1,32 @@
+[
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet2",
+    "outside": "GigabitEthernet1",
+    "protocol": "udp",
+    "source": "192.0.2.21",
+    "source-port": 45000,
+    "destination": "198.18.0.10",
+    "destination-port": 9500,
+    "expected": {
+      "kind": "interface-overload",
+      "interface": "GigabitEthernet1",
+      "address": "198.51.100.1"
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet2",
+    "outside": "GigabitEthernet3",
+    "protocol": "udp",
+    "source": "192.0.2.21",
+    "source-port": 45000,
+    "destination": "198.18.0.10",
+    "destination-port": 9500,
+    "expected": {
+      "kind": "interface-overload",
+      "interface": "GigabitEthernet3",
+      "address": "203.0.113.1"
+    }
+  }
+]

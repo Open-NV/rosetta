@@ -10,7 +10,7 @@ import pytest
 
 from opennv_rosetta import PLATFORMS
 from opennv_rosetta.cli import main
-from tools.readme_features import END, NAMES, START, readme_tables
+from tools.readme_features import END, LAB_END, LAB_START, NAMES, START, readme_tables
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -143,3 +143,17 @@ vyos,Overlay,GENEVE and GRETAP,typed fragment,V
     nexus = page.split("<strong>Cisco NX-OS</strong>")[1].split("</details>")[0]
     assert "GENEVE hardware setting" in nexus and "GRETAP" not in nexus
     assert "GENEVE and GRETAP" in page.split("<strong>VyOS</strong>")[1]
+
+
+def test_lab_counts_refresh_without_double_counting_shared_features():
+    text = f"For {LAB_START}old{LAB_END} Keep this.\n{START}tables{END}"
+    inventory = """platform,domain,feature,lab_plan,primary_case,local_observations
+ios,IP,NAT44,V,typed fragment,local-readback local-software-forwarding
+iosxe,IP,NAT44,V,typed fragment,local-readback local-software-forwarding
+eos,IP,IPv4 addressing,V,,local-readback
+sonic,IP,Other,N,,local-software-forwarding
+"""
+    page = readme_tables(text, inventory)
+    assert "[2 of 2 feature families]" in page
+    assert f"We checked traffic forwarding for 1.{LAB_END} Keep this." in page
+    assert readme_tables(page, inventory) == page

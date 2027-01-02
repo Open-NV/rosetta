@@ -15,7 +15,14 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
-    **{(profile, "NAT44"): "[NAT44](docs/nat44.md#platform-coverage)" for profile in NAMES},
+    **{
+        (profile, "NAT44"): (
+            "[NAT44 and rule checks](docs/nat44.md#test-which-address-a-new-connection-would-use)"
+            if profile in ("ios", "iosxe")
+            else "[NAT44](docs/nat44.md#platform-coverage)"
+        )
+        for profile in NAMES
+    },
     **{
         (profile, "STP edge protection"): "[STP port guards](docs/openconfig-stp.md)"
         for profile in ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos")
@@ -87,17 +94,28 @@ FEATURE_NAMES = {
 }
 START = "<!-- BEGIN OS TABLES -->"
 END = "<!-- END OS TABLES -->"
+LAB_START = "<!-- BEGIN LAB COUNTS -->"
+LAB_END = "<!-- END LAB COUNTS -->"
 
 
 def readme_tables(markdown, gaps):
-    """Replace just the OS tables. Only count modeled, in-scope examples."""
+    """Refresh the marked lab counts and the tables of modeled, in-scope examples."""
     if markdown.count(START) != 1 or markdown.count(END) != 1:
         raise ValueError("Expected one marked region for README feature tables")
     before, body = markdown.split(START)
     _, after = body.split(END)
     by_system = {key: {} for key in NAMES}
+    families, readbacks, traffic = set(), set(), set()
     for row in csv.DictReader(io.StringIO(gaps)):
-        if row["primary_case"] != "typed fragment" or row["lab_plan"] in {"-", "N"}:
+        if row["lab_plan"] in {"-", "N"}:
+            continue
+        families.add(row["feature"])
+        evidence = row.get("local_observations", "").split()
+        if "local-readback" in evidence:
+            readbacks.add(row["feature"])
+        if "local-software-forwarding" in evidence:
+            traffic.add(row["feature"])
+        if row["primary_case"] != "typed fragment":
             continue
         groups = by_system[row["platform"]]
         label = FEATURE_NAMES.get((row["platform"], row["feature"]), row["feature"])
@@ -105,6 +123,17 @@ def readme_tables(markdown, gaps):
         if (row["platform"], row["feature"]) == ("iosxe", "Application optimization"):
             domain = "Services"
         groups.setdefault(domain, []).append(label)
+
+    if LAB_START in before or LAB_END in before:
+        if before.count(LAB_START) != 1 or before.count(LAB_END) != 1:
+            raise ValueError("Expected one marked region for README lab counts")
+        prefix, section = before.split(LAB_START)
+        _, suffix = section.split(LAB_END)
+        before = (
+            f"{prefix}{LAB_START}[{len(readbacks)} of {len(families)} feature families]"
+            "(inventory/qualification.md), we confirmed that a virtual device kept at least "
+            f"one setting. We checked traffic forwarding for {len(traffic)}.{LAB_END}{suffix}"
+        )
 
     lines = [
         "| Operating system | Rosetta name | Features with examples |",

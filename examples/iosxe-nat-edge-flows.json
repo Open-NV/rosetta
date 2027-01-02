@@ -1,0 +1,45 @@
+[
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1",
+    "outside": "GigabitEthernet2",
+    "protocol": "tcp",
+    "source": "198.51.100.10",
+    "source-port": 55001,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.10",
+      "port": 443
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 55001,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.11",
+      "port": 443
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 55002,
+    "destination": "198.51.100.1",
+    "destination-port": 8444,
+    "expected": {
+      "kind": "no-match"
+    }
+  }
+]
