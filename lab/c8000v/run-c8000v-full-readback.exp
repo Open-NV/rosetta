@@ -196,8 +196,8 @@ proc stream_projection {consumer complete} {
     # Never reuse a partial response or send configuration during a retry.
     for {set attempt 1} {1} {incr attempt} {
         if {[read_projection $consumer $complete] ne "discard-and-reread"} { break }
-        if {$attempt >= 3} { full_mismatch "repeated-data-after-end" }
-        puts stderr "C8000V stage: discarded readback with trailing data, retrying the query"
+        if {$attempt >= 3} { full_mismatch "no-complete-readback-in-three-queries" }
+        puts stderr "C8000V stage: discarded incomplete or noisy readback, retrying the query"
         after 2000
     }
     set capture_handle [open $capture w]

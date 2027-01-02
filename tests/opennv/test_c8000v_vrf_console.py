@@ -12,9 +12,21 @@ from lab.c8000v.replay_vrf_tcp import SOURCE as TCP
 
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
-@pytest.mark.parametrize("scenario", ["clean", "retry", "repeated", "partial", "missing-header"])
+@pytest.mark.parametrize(
+    "scenario",
+    [
+        "clean",
+        "retry",
+        "repeated",
+        "partial",
+        "missing-header",
+        "missing-footer",
+        "different-omissions",
+        "bad-timer",
+    ],
+)
 @pytest.mark.parametrize("source", [UDP, TCP, IDLE], ids=["udp", "tcp", "idle"])
-def test_discard_entire_trailing_response_before_fresh_query(tmp_path, scenario, source):
+def test_require_one_complete_response_before_saving(tmp_path, scenario, source):
     shutil.copyfile(source, tmp_path / source.name)
     stub = tmp_path / "router.py"
     stub.write_text(
@@ -25,14 +37,23 @@ for attempt in range(1, 5):
     assert input() == "show running-config"
     if attempt == 1 or sys.argv[1] != "missing-header":
         print("Current configuration : 4100 bytes")
+    green = False
     for line in cfg:
+        if line.startswith("vrf definition "):
+            green = line == "vrf definition GREEN"
+        if sys.argv[1] == "missing-footer" and attempt == 1 and green and line == " exit-address-family":
+            continue
+        if sys.argv[1] == "different-omissions" and line == (" rd 64512:10" if attempt % 2 else " rd 64512:20"):
+            continue
+        if sys.argv[1] == "bad-timer" and line == "hostname ROSETTA-C8000V":
+            print("ip nat translation udp-timeout 9")
         if line == " no shutdown":
             continue
-        if attempt == 2 and sys.argv[1] == "partial" and line == " rd 64512:10":
+        if attempt >= 2 and sys.argv[1] == "partial" and line == " rd 64512:10":
             continue
         print(line)
     print("end")
-    if sys.argv[1] == "repeated" or (attempt == 1 and sys.argv[1] != "clean"):
+    if sys.argv[1] == "repeated" or (attempt == 1 and sys.argv[1] in {"retry", "partial", "missing-header"}):
         print("untrusted trailer")
     print("ROSETTA-C8000V#", end="", flush=True)
 """
@@ -62,15 +83,20 @@ edge_readback $candidate
         cwd=source.parent,
         timeout=10,
     )
-    if scenario in {"retry", "clean"}:
+    if scenario in {"retry", "clean", "missing-footer"}:
         assert run.returncode == 0, run.stderr
         saved = capture.read_text()
         assert "untrusted trailer" not in saved
         assert saved.count("terminal length 0\n") == 1
         assert saved.count(" rd 64512:10\n") == 1
-        assert run.stderr.count("retrying the query") == int(scenario == "retry")
+        assert saved.count(" exit-address-family\n") == source.read_text().count(
+            " exit-address-family\n"
+        )
+        assert run.stderr.count("retrying the query") == int(scenario != "clean")
     else:
         assert run.returncode == 1 and not capture.exists(), run.stderr
         assert "mismatch" in run.stderr
-        if scenario == "repeated":
+        if scenario == "bad-timer":
+            assert "retrying the query" not in run.stderr
+        if scenario in {"repeated", "different-omissions", "partial"}:
             assert run.stderr.count("retrying the query") == 2

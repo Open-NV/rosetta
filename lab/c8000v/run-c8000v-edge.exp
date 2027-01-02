@@ -4,7 +4,7 @@ proc edge_readback {{file_name edge.cfg}} {
     if {$file_name ni {edge.cfg vrf-pat.cfg vrf-tcp.cfg vrf-idle.cfg}} { full_mismatch "unknown-edge-input" }
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
     global edge_header edge_echo
-    set ::edge_retry_trailer [expr {$file_name in {"vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg"}}]
+    set ::edge_retry_readback [expr {$file_name in {"vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg"}}]
     set ::edge_trailer 0
     set edge_header 0
     set edge_echo 0
@@ -65,7 +65,7 @@ proc edge_line {raw} {
     if {$line eq ""} { return }
     global edge_header edge_echo
     if {$edge_end} {
-        if {![info exists ::edge_retry_trailer] || !$::edge_retry_trailer} {
+        if {![info exists ::edge_retry_readback] || !$::edge_retry_readback} {
             full_mismatch "data-after-end"
         }
         set ::edge_trailer 1
@@ -137,12 +137,20 @@ proc edge_line {raw} {
 proc edge_complete {} {
     global edge_banner edge_end edge_seen edge_need
     if {!$::edge_echo || !$::edge_header || !$edge_end || $edge_banner ne ""} { full_mismatch "missing-end-marker" }
+    set discard [expr {[info exists ::edge_trailer] && $::edge_trailer}]
     foreach key $edge_need {
         if {$key ni $edge_seen} {
-            full_mismatch "missing-edge-row-[lsearch -exact $edge_need $key]-of-[llength $edge_need]"
+            set category "missing-edge-row-[lsearch -exact $edge_need $key]-of-[llength $edge_need]"
+            if {![info exists ::edge_retry_readback] || !$::edge_retry_readback} {
+                full_mismatch $category
+            }
+            puts stderr "C8000V stage: incomplete readback ($category)"
+            set discard 1
+            break
         }
     }
-    if {[info exists ::edge_trailer] && $::edge_trailer} {
+    # Never splice rows from different responses, even when the omissions differ.
+    if {$discard} {
         set ::full_lines {}
         set ::edge_parent ""
         set edge_seen {}

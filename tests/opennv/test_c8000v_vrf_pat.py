@@ -101,7 +101,7 @@ proc stream_projection {consumer complete} {
     close $handle
     if {$::scenario eq "extra"} { $consumer "ip route 0.0.0.0 0.0.0.0 198.51.100.10" }
     $consumer end
-    $complete
+    if {[$complete] eq "discard-and-reread"} { full_mismatch "incomplete-test-readback" }
 }
 if {[catch {edge_readback vrf-pat.cfg}]} { exit 2 }
 puts [join $full_lines "\n"]
