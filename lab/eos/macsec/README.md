@@ -1,5 +1,7 @@
 # How EOS reports two MACsec settings
 
+[Attach, remove and reattach a translated profile](../../../docs/openconfig-macsec.md#what-happened-without-keys) with `python -m lab.batch --eos macsec-attachment`. The switch returned both keyless attachments and delivered unchanged Ethernet frames. The batch reports two failed isolation checks.
+
 [Translate seven Cisco policies in one cEOS boot](../../../docs/openconfig-macsec.md) with `python -m lab.batch --eos macsec-portable --sonic-macsec`.
 
 See the [license and status trials](../../../docs/eos-licensing.md) for a separate comparison of a saved profile, the license indicator and the number of secured interfaces.

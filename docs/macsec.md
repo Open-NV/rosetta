@@ -1,6 +1,6 @@
 # MACsec profile boundaries
 
-[Translate a Cisco policy to Arista EOS through OpenConfig](openconfig-macsec.md). The example carries the cipher, key server priority and SCI setting. It contains no keys.
+[Translate a Cisco policy to Arista EOS through OpenConfig](openconfig-macsec.md). The example carries the cipher, key server priority and SCI setting. It contains no keys. See [why a saved profile alone cannot establish protection](openconfig-macsec.md#what-happened-without-keys).
 
 [The Arista Ethernet WAN test](../lab/eos/l2_forwarding/README.md) found that a destination entered from a MACsec profile affected the entire switch. Rosetta separates EOS global EAPoL settings, flow control encryption and FIPS restrictions from profile-specific key retirement.
 

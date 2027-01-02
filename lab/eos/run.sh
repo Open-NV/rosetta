@@ -40,6 +40,7 @@ Commands:
   management  compare a detached role, local methods and a crash file declaration
   environment  check simulated cooling settings and their reset forms
   macsec-portable  read back translated OpenConfig policies in one boot
+  macsec-attachment  test a keyless profile on an isolated Ethernet port
   macsec-status  compare switch status with a detached MACsec profile
   dns-order      check resolver suffix order, source, host overrides and removal
   stp-filter     check explicit BPDU filter and guard overrides and removal
@@ -437,7 +438,7 @@ run_configuration() {
       run_bounded 420 "$management_dir/session.log" python3 "$SCRIPT_DIR/management/probe.py" "$cid" "$management_dir/observations.json" || return $?
       return 0
       ;;
-    transactions|timed-session|dns-order|stp-guard|stp-filter|license-help|macsec-status|macsec-portable|ospf-paths|environment)
+    transactions|timed-session|dns-order|stp-guard|stp-filter|license-help|macsec-status|macsec-portable|macsec-attachment|ospf-paths|environment)
       local probe=transactions/probe.py
       if [[ "$mode" == timed-session ]]; then probe=transactions/timed.py; fi
       if [[ "$mode" == ospf-paths ]]; then probe=ospf/paths.py; fi
@@ -447,6 +448,7 @@ run_configuration() {
       if [[ "$mode" == environment ]]; then probe=environment.py; fi
       if [[ "$mode" == macsec-status ]]; then probe=macsec/status.py; fi
       if [[ "$mode" == macsec-portable ]]; then probe=macsec/portable.py; fi
+      if [[ "$mode" == macsec-attachment ]]; then probe=macsec/attachment.py; fi
       local txn_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$txn_dir" || return 1
       run_bounded 420 "$txn_dir/session.log" python3 "$SCRIPT_DIR/$probe" "$cid" "$txn_dir/observations.json" || return $?
@@ -1012,7 +1014,7 @@ start_container() {
   if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec || "$scenario" == macsec-portable || "$scenario" == environment ]]; then mode=views; fi
-  if [[ "$scenario" == learning || "$scenario" == stp_live || "$scenario" == stp-recovery || "$scenario" == stp-precedence ]]; then mode=fdb; fi
+  if [[ "$scenario" == macsec-attachment || "$scenario" == learning || "$scenario" == stp_live || "$scenario" == stp-recovery || "$scenario" == stp-precedence ]]; then mode=fdb; fi
   if [[ "$scenario" == isis-exchange ]]; then mode=isis-peer; fi
   if [[ "$scenario" == ospf-portable || "$scenario" == pause-link || "$scenario" == pause-priority || "$scenario" == acl-portable ]]; then mode=rip-peer; fi
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == vmtracer || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
@@ -1277,7 +1279,7 @@ case "$command_name" in
   netconf-read) start_container netconf-read ;;
   apis) start_container apis ;;
   banners) start_container banners ;;
-  vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|timed-session|dns-order|stp-guard|stp-filter|license-help|macsec-status|macsec-portable|ospf-paths|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
+  vlan-restart|vlan-path|ethernet-security|source-guard|views|secondary|smart-relay|client-lease|static-paths|management|transactions|timed-session|dns-order|stp-guard|stp-filter|license-help|macsec-status|macsec-portable|macsec-attachment|ospf-paths|fdb|fdb-context|bfd-static|bfd-auto|bfd-distance|bfd-help|declarations|repositories|hierarchy|repo-update) start_container "$command_name" ;;
   fdb-openconfig) start_container fdb-context ;;
   static-traffic) start_container static-traffic ;;
   acl-traffic) start_container acl-traffic ;;

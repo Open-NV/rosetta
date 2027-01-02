@@ -242,8 +242,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | [local-incomplete 851](#source-851) · [local-incomplete 852](#source-852) · [local-incomplete 853](#source-853) · [local-incomplete 854](#source-854) · [local-rejection 855](#source-855) | — | [Vector 1](../../fixtures/typed/eos.json#L4827) · [Strict 6](../../fixtures/research/eos.json#L2131) · [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) · [documented 1558](#source-1558) · [local-readback 1559](#source-1559) · [documented 1690](#source-1690) · [local-incomplete 1693](#source-1693) · [local-incomplete 1694](#source-1694) · [local-rejection 1696](#source-1696) · [local-readback 1697](#source-1697) · [documented 1760](#source-1760) · [local-rejection 1764](#source-1764) · [local-mismatch 1765](#source-1765) · [local-operation 1766](#source-1766) · [local-readback 1767](#source-1767) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 24](../../fixtures/typed/eos.json#L515) · [Strict 29](../../fixtures/research/eos.json#L4014) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
-| MACsec forwarding | H | [documented 1263](#source-1263) · [documented 1691](#source-1691) · [local-rejection 1692](#source-1692) · [local-rejection 1695](#source-1695) | — | [Vector 2](../../fixtures/typed/eos.json#L5279) · [Strict 11](../../fixtures/research/eos.json#L3321) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
+| MACsec policy | P | [documented 1458](#source-1458) · [local-readback 1460](#source-1460) · [local-mismatch 1461](#source-1461) · [local-readback 1462](#source-1462) · [local-rejection 1463](#source-1463) · [documented 1558](#source-1558) · [local-readback 1559](#source-1559) · [documented 1690](#source-1690) · [local-incomplete 1693](#source-1693) · [local-incomplete 1694](#source-1694) · [local-rejection 1696](#source-1696) · [local-readback 1697](#source-1697) · [documented 1760](#source-1760) · [local-rejection 1764](#source-1764) · [local-mismatch 1765](#source-1765) · [local-operation 1766](#source-1766) · [local-readback 1767](#source-1767) · [local-readback 1888](#source-1888) | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 24](../../fixtures/typed/eos.json#L515) · [Strict 32](../../fixtures/research/eos.json#L4014) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec forwarding | H | [documented 1263](#source-1263) · [documented 1691](#source-1691) · [local-rejection 1692](#source-1692) · [local-rejection 1695](#source-1695) · [local-mismatch 1889](#source-1889) | — | [Vector 2](../../fixtures/typed/eos.json#L5279) · [Strict 11](../../fixtures/research/eos.json#L3321) · [Plan 3](../../fixtures/hardware/eos.json#L57) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | P | — | — | [Strict 2](../../fixtures/research/eos.json#L955) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | - | — | — | — | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
@@ -3209,3 +3209,15 @@ With the interface filter held on, the guarded port received zero, four and zero
 **local-rejection** · [cEOSarm-lab 4.35.8M VM Tracer interface command](../../fixtures/captures/eos/vmtracer/observations.json)
 
 The isolated switch rejected vmtracer vmware-esx on Ethernet1 without a VMware session. The peer counted three then two LLDP frames in two 12-second windows. No CDP appeared. Generic CDP remains unconfirmed.
+
+### Source 1888
+
+**local-readback** · [cEOSarm-lab 4.35.8M Ethernet2 keyless profile](../../fixtures/captures/eos/macsec-attachment/observations.json)
+
+Both reads matched at all six stages, including two attachments from the standalone and managed XE examples, removal and cleanup. No Cisco guest, Manager or peer keys were involved.
+
+### Source 1889
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M keyless delivery](../../fixtures/captures/eos/macsec-attachment/observations.json)
+
+With a profile attached and zero secured interfaces, all eight unchanged Ethernet frames reached the test port across two trials. The independent VLAN controls matched. No encrypted traffic was established.

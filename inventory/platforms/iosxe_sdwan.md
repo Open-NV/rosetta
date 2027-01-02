@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 212 feature families, **150** have primary examples, **121** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **150** have primary examples, **122** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -242,7 +242,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | C | [documented 182](#source-182) | [Path](../schema/search.md#match-iosxe_sdwan-control-plane-policing) | [Plan 6](../../fixtures/hardware/iosxe_sdwan.json#L597) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | C | [documented 207](#source-207) | [Path](../schema/search.md#match-iosxe_sdwan-firewall) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L626) | Zones, pairs, state, inspect, default actions, groups, logs, session timeouts, CGN TCP sequence checks and return filters |
 | Threat and content policy | C | [documented 203](#source-203) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L4958) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L619) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | C | [caveat 53](#source-53) · [caveat 779](#source-779) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Plan 7](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
+| MACsec policy | C | [caveat 53](#source-53) · [caveat 779](#source-779) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L2383) · [Plan 7](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | [caveat 53](#source-53) · [caveat 779](#source-779) | — | [Plan 5](../../fixtures/hardware/iosxe_sdwan.json#L66) | Endpoint key rollover, peer fallback, encrypted packet counters, replay drops, line rate and separate tagged frame transit |
 | IPsec and IKE | C | [documented 126](#source-126) | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L507) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD, rekey and OSPFv3 transport protection where applicable |
 | Remote access | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L745) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L738) | IKEv2, TLS VPNs, user pools, split routing, accounting and policy |

@@ -218,7 +218,37 @@ def parse_binding(platform, command):
     return None
 
 
+BINDING_FIELDS = {
+    "iosxe": {
+        "policy",
+        "key-chain",
+        "fallback-key-chain",
+        "access-control",
+        "replay-window",
+        "network-link",
+    },
+    "iosxe_sdwan": {
+        "enabled",
+        "policy",
+        "dot1q-in-clear",
+        "eapol-ethertype",
+        "eapol-destination",
+        "key-chain",
+        "fallback-key-chain",
+        "access-control",
+        "replay-window",
+    },
+    "eos": {"policy"},
+    "nxos": {"policy", "key-chain"},
+    "iosxr": {"policy", "key-chain", "fallback-key-chain"},
+}
+
+
 def lines(platform, binding):
+    if platform in BINDING_FIELDS and (unsupported := binding.keys() - BINDING_FIELDS[platform]):
+        raise ConfigError(
+            f"MACsec binding fields unavailable on {platform}: {', '.join(sorted(unsupported))}"
+        )
     if platform == "iosxe_sdwan":
         result = []
         if binding.get("enabled"):

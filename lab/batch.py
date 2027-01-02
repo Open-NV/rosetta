@@ -244,6 +244,7 @@ def arguments(argv=None):
                 "license-help",
                 "macsec-status",
                 "macsec-portable",
+                "macsec-attachment",
                 "fdb-openconfig",
                 "environment",
             }
@@ -498,6 +499,11 @@ def case_counts(job, folder):
         report = json.loads((folder / "captures/fdb-openconfig/observations.json").read_bytes())
         validate_report(report, WORKER, portable=True)
         passed = total = len(report["phases"])
+    elif job.profile == "eos" and job.args == ("macsec-attachment",):
+        from lab.eos.macsec.attachment import counts
+
+        report = json.loads((folder / "captures/macsec-attachment/observations.json").read_bytes())
+        passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("macsec-portable",):
         from lab.eos.macsec.portable import counts
 

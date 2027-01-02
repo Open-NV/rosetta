@@ -1,6 +1,6 @@
 # Move a MACsec policy from Cisco to Arista
 
-Rosetta translates selected MACsec Key Agreement (MKA) settings through OpenConfig. Start with a **policy definition**. Keep the keys and any port activation separate until you have checked the peer, hardware and software release.
+Rosetta translates selected MACsec Key Agreement (MKA) settings through OpenConfig. Start with a **policy definition**. The [port example](#move-a-policy-and-its-ethernet-port) also translates the attachment. Both examples omit keys.
 
 ## Try it offline
 
@@ -22,6 +22,46 @@ rosetta parse eos "$work/eos.cfg" --openconfig
 
 Expect an empty diff and the same structured values as the JSON example. The [saved trial](../fixtures/captures/eos/macsec-portable/observations.json) includes the input, OpenConfig data, commands sent to cEOS and both reads for each case.
 
+## Move a policy and its Ethernet port
+
+**An attached profile doesn’t prove encryption.** On our virtual switch all eight test frames reached the port unchanged while the profile was attached without keys. Use this example offline. Keep a live link out of service until you have verified the peers, keys and protected traffic.
+
+The [IOS XE input](../examples/iosxe-macsec-port.cfg) names the policy `LAB` and enables it on `GigabitEthernet1`. The [OpenConfig JSON](../examples/openconfig-macsec-port.json) records both the physical interface and its reference to that policy. Choose the target port explicitly.
+
+```sh
+work=$(mktemp -d)
+rosetta parse iosxe examples/iosxe-macsec-port.cfg --openconfig > "$work/port.json"
+rosetta translate eos "$work/port.json" --openconfig \
+  --rename-interface GigabitEthernet1=Ethernet2 > "$work/eos.cfg"
+diff -u examples/eos-macsec-port.cfg "$work/eos.cfg"
+rosetta parse eos "$work/eos.cfg" --openconfig > "$work/return.json"
+rosetta translate iosxe "$work/return.json" --openconfig \
+  --rename-interface Ethernet2=GigabitEthernet1 > "$work/xe.cfg"
+rosetta parse iosxe "$work/xe.cfg" --openconfig > "$work/check.json"
+diff -u "$work/port.json" "$work/check.json"
+```
+
+Both comparisons should be empty. The [EOS output](../examples/eos-macsec-port.cfg) attaches `LAB` to `Ethernet2` with the same XPN-256 cipher and priority 32. With `iosxe_sdwan` in place of `iosxe`, the same input exercises the managed syntax offline. Delivery through Cisco SD-WAN Manager still needs a controller test.
+
+Rosetta also checks two ports sharing a policy and two ports with different policies. It rejects port collisions and any IOS XE per-port replay window when translating to EOS, including an explicit zero. Moving that value to a shared profile could change other ports.
+
+## What happened without keys?
+
+We [tested one cEOSarm-lab 4.35.8M switch](../fixtures/captures/eos/macsec-attachment/provenance.json) with private Ethernet links. We read the configuration and status before and after sending four distinct Ethernet frames in each stage. The same-VLAN control received all four every time. The other VLAN received none.
+
+| Stage | Port kept the profile on both reads | Secured interfaces | Unchanged frames received on Ethernet2 |
+|---|---|---:|---:|
+| Before configuration | No | 0 | 4 of 4 |
+| Profile defined only | No | 0 | 4 of 4 |
+| Standalone XE translation attached | Yes | 0 | **4 of 4** |
+| Attachment removed | No | 0 | 4 of 4 |
+| Managed XE translation attached | Yes | 0 | **4 of 4** |
+| Attachment and profile removed | No | 0 | 4 of 4 |
+
+The switch reported zero active profiles throughout. Both attached stages failed our requirement to block clear traffic. The [saved observations](../fixtures/captures/eos/macsec-attachment/observations.json) keep these failures separate from the successful configuration checks. The result applies to this keyless virtual switch only. It leaves hardware behavior and key negotiation open.
+
+Run `python -m lab.batch --eos macsec-attachment` to repeat the isolated experiment. Expect a nonzero exit if either isolation check fails. The offline tests verify that the saved record still reports both failures.
+
 ## Which settings transfer?
 
 Rosetta validates the request against [OpenConfig MACsec 1.3.1](https://github.com/openconfig/public/blob/966c94ea195b33f7d597e438cd667bf1e98fe15c/release/models/macsec/openconfig-macsec.yang) and checks that the chosen target can express each setting. Missing values stay absent. A device may apply its own defaults.
@@ -32,7 +72,7 @@ Rosetta validates the request against [OpenConfig MACsec 1.3.1](https://github.c
 | [Managed IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) | Same fields plus SAK rekey interval, delay protection, ICV indicator and updated Ethernet header flag |
 | [NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) | Name, one cipher, priority, failure policy, confidentiality offset and SCI on or off |
 | [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/macsec-encryption-commands.html) | Name, one cipher, priority, failure policy and confidentiality offset |
-| [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | Name, XPN-128 or XPN-256, priority, SAK rekey interval and explicit SCI inclusion |
+| [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | Name, XPN-128 or XPN-256, priority, SAK rekey interval, explicit SCI inclusion and a named profile on a physical Ethernet port |
 
 For the two XE profiles, include the policy definition and both `macsec` and `mka policy NAME` on a physical Ethernet port. An optional replay window of 0 through 65,535 fits the OpenConfig interface field. Zero and omission remain distinct. Supply the target profile for this conversion. Use `--rename-interface` when port names change. Manager delivery and controller templates require separate checks.
 

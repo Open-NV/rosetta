@@ -5010,5 +5010,26 @@
     "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
     "assumption": "The global edge filter and explicit local guard are independent settings. Verify the effective behavior with a peer.",
     "native": "spanning-tree edge-port bpdufilter default\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "eos-macsec-shared-policy-two-ports",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "EOS MACsec profile LAB attached to two physical Ethernet ports. Verify target model, release and MACsec license; keys and peer negotiation are outside this fragment.",
+    "native": "mac security\n profile LAB\n  mka key-server priority 32\n !\n!\ninterface Ethernet1\n mac security profile LAB\n!\ninterface Ethernet2\n mac security profile LAB\n"
+  },
+  {
+    "id": "eos-macsec-distinct-policies-two-ports",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "EOS distinct MACsec profiles bind to separate physical Ethernet ports. Verify target model, release and MACsec license; keys and peer negotiation are outside this fragment.",
+    "native": "mac security\n profile LAB-A\n  mka key-server priority 16\n !\n profile LAB-B\n  mka key-server priority 32\n !\n!\ninterface Ethernet1\n mac security profile LAB-A\n!\ninterface Ethernet2\n mac security profile LAB-B\n"
+  },
+  {
+    "id": "eos-macsec-xpn256-lab-ethernet2",
+    "feature": "macsec-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "EOS single-port XPN-256 profile LAB on physical Ethernet2. Verify target model, release and MACsec license; no keys are included.",
+    "native": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n !\n!\ninterface Ethernet2\n mac security profile LAB\n"
   }
 ]

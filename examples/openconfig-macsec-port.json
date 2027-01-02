@@ -1,0 +1,47 @@
+{
+  "openconfig-macsec:macsec": {
+    "mka": {
+      "policies": {
+        "policy": [
+          {
+            "name": "LAB",
+            "config": {
+              "name": "LAB",
+              "key-server-priority": 32,
+              "macsec-cipher-suite": [
+                "GCM_AES_XPN_256"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "GigabitEthernet1",
+          "config": {
+            "name": "GigabitEthernet1",
+            "enable": true
+          },
+          "mka": {
+            "config": {
+              "mka-policy": "LAB"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet1",
+        "config": {
+          "name": "GigabitEthernet1",
+          "type": "iana-if-type:ethernetCsmacd"
+        }
+      }
+    ]
+  }
+}

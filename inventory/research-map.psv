@@ -5150,3 +5150,12 @@ iosxe-cdp-filter-wire-baseline|CDP
 iosxe-cdp-filter-wire-global|CDP
 iosxe-cdp-filter-wire-override|CDP
 iosxe-cdp-filter-wire-restored|CDP
+iosxe-macsec-shared-policy-two-ports|MACsec policy
+iosxe-macsec-distinct-policies-two-ports|MACsec policy
+iosxe-macsec-xpn256-lab-gigabitethernet1|MACsec policy
+iosxe-sdwan-macsec-shared-policy-two-ports|MACsec policy
+iosxe-sdwan-macsec-distinct-policies-two-ports|MACsec policy
+iosxe-sdwan-macsec-xpn256-lab-gigabitethernet1|MACsec policy
+eos-macsec-shared-policy-two-ports|MACsec policy
+eos-macsec-distinct-policies-two-ports|MACsec policy
+eos-macsec-xpn256-lab-ethernet2|MACsec policy

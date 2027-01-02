@@ -1,0 +1,31 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "network": "none",
+  "removed": true,
+  "command": "python -m lab.batch --eos macsec-attachment",
+  "source_fixture_ids": [
+    "iosxe-macsec-xpn256-lab-gigabitethernet1",
+    "iosxe-sdwan-macsec-xpn256-lab-gigabitethernet1"
+  ],
+  "capture_sha256": "558c34520673803de132b9c808f7850df3ce9a4d2601ffe828f3f8783ca4f5ee",
+  "trial": {
+    "inputs": [
+      "macsec-attachment"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 97.6,
+    "passed": 16,
+    "failed": 2
+  },
+  "scope": "Both keyless attachments matched on two reads. The guest reported zero secured interfaces. In each attached phase the Ethernet2 peer saw all four unchanged frames, failing both isolation checks. No physical link, key exchange, controller or Cisco guest was tested.",
+  "receivers": [
+    "Ethernet2 test",
+    "Ethernet4 same VLAN",
+    "Ethernet6 separate VLAN"
+  ],
+  "sender": "Ethernet3",
+  "frames_per_stage": 4
+}

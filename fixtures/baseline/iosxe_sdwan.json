@@ -6279,6 +6279,136 @@
       }
     }
   },
+  "iosxe-sdwan-macsec-distinct-policies-two-ports": {
+    "native_sha256": "da69d374ad44e5a69d7496f3aedcd2b23b1f861e84a9673b5db2be00024e887c",
+    "statements": 10,
+    "syntax_sha256": "d41c78182d85407b4899e06e8cf476811897d428592a35c02865c55725f4a860",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "enabled": true,
+                  "policy": "LAB-A"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "managed-macsec": {
+                  "enabled": true,
+                  "policy": "LAB-B"
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 16,
+                "name": "LAB-A"
+              },
+              "name": "LAB-A"
+            },
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB-B"
+              },
+              "name": "LAB-B"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-shared-policy-two-ports": {
+    "native_sha256": "4113b82356021171b344a4623b2875a7c3a246b327a247874b008be3ae2e8bda",
+    "statements": 8,
+    "syntax_sha256": "517e2a40cd7605317f0efb44d8358a41ca3b6fa31b0e1033f2bd66246f84f16f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "enabled": true,
+                  "policy": "LAB"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "managed-macsec": {
+                  "enabled": true,
+                  "policy": "LAB"
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-xpn256-lab-gigabitethernet1": {
+    "native_sha256": "206357ef3a3fc0ab987eb5d3d80dea2db318824ba614fbb529937bfdd96c1dcc",
+    "statements": 6,
+    "syntax_sha256": "aa19e9bdd997c84103e833dc34e9cf7b550bb3bf374d85e3ea90b58c25eb5761",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "enabled": true,
+                  "policy": "LAB"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-manager-mode-cli-template": {
     "native_sha256": "c96781ce00b4082440ecfb90bac4c14d02b3645e387b51f1bfa660f298ea250f",
     "statements": 3,

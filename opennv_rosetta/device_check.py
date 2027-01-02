@@ -1166,6 +1166,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             from .macsec import eos_global_reviews
 
             issues.update(eos_global_reviews(settings))
+        if any("macsec" in cfg for cfg in port_configs):
+            issues.add("eos-macsec-key-provisioning-and-secured-port-review-required")
         if any("macsec" in cfg and "." in cfg["name"] for cfg in port_configs):
             issues.add("eos-tagged-macsec-ceos-4-35-8m-rejection-review-required")
         for policy in device.get("macsec", {}).get("policy", []):

@@ -1,0 +1,284 @@
+{
+  "complete": true,
+  "peer_sha256": "2e2352fd6a51f5f7e5419ab3f4665946aaeb5a36949c5b44045e0b02c012b936",
+  "candidates": {
+    "iosxe": {
+      "source": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 32\n!\ninterface GigabitEthernet1\n macsec\n mka policy LAB\n!\n",
+      "openconfig": {
+        "openconfig-macsec:macsec": {
+          "mka": {
+            "policies": {
+              "policy": [
+                {
+                  "name": "LAB",
+                  "config": {
+                    "name": "LAB",
+                    "key-server-priority": 32,
+                    "macsec-cipher-suite": [
+                      "GCM_AES_XPN_256"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "interfaces": {
+            "interface": [
+              {
+                "name": "GigabitEthernet1",
+                "config": {
+                  "name": "GigabitEthernet1",
+                  "enable": true
+                },
+                "mka": {
+                  "config": {
+                    "mka-policy": "LAB"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "openconfig-interfaces:interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "type": "iana-if-type:ethernetCsmacd"
+              }
+            }
+          ]
+        }
+      },
+      "target": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n !\n!\ninterface Ethernet2\n mac security profile LAB\n!\n"
+    },
+    "iosxe_sdwan": {
+      "source": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 32\n!\ninterface GigabitEthernet1\n macsec\n mka policy LAB\n!\n",
+      "openconfig": {
+        "openconfig-macsec:macsec": {
+          "mka": {
+            "policies": {
+              "policy": [
+                {
+                  "name": "LAB",
+                  "config": {
+                    "name": "LAB",
+                    "key-server-priority": 32,
+                    "macsec-cipher-suite": [
+                      "GCM_AES_XPN_256"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "interfaces": {
+            "interface": [
+              {
+                "name": "GigabitEthernet1",
+                "config": {
+                  "name": "GigabitEthernet1",
+                  "enable": true
+                },
+                "mka": {
+                  "config": {
+                    "mka-policy": "LAB"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "openconfig-interfaces:interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "type": "iana-if-type:ethernetCsmacd"
+              }
+            }
+          ]
+        }
+      },
+      "target": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n !\n!\ninterface Ethernet2\n mac security profile LAB\n!\n"
+    }
+  },
+  "observations": {
+    "baseline": {
+      "reads": [
+        {
+          "configuration": "",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "disabled"
+          }
+        },
+        {
+          "configuration": "",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "disabled"
+          }
+        }
+      ],
+      "received": [
+        4,
+        4,
+        0
+      ]
+    },
+    "detached": {
+      "reads": [
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        },
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        }
+      ],
+      "received": [
+        4,
+        4,
+        0
+      ]
+    },
+    "attached": {
+      "reads": [
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n!\ninterface Ethernet2\n mac security profile LAB\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        },
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n!\ninterface Ethernet2\n mac security profile LAB\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        }
+      ],
+      "received": [
+        4,
+        4,
+        0
+      ]
+    },
+    "unbound": {
+      "reads": [
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        },
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        }
+      ],
+      "received": [
+        4,
+        4,
+        0
+      ]
+    },
+    "rebound": {
+      "reads": [
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n!\ninterface Ethernet2\n mac security profile LAB\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        },
+        {
+          "configuration": "mac security\n profile LAB\n  cipher aes256-gcm-xpn\n  mka key-server priority 32\n!\ninterface Ethernet2\n mac security profile LAB\n",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        }
+      ],
+      "received": [
+        4,
+        4,
+        0
+      ]
+    },
+    "clean": {
+      "reads": [
+        {
+          "configuration": "",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        },
+        {
+          "configuration": "",
+          "status": {
+            "Active Profiles": "0",
+            "Data Delay Protection": "no",
+            "FIPS Mode": "no",
+            "Secured Interfaces": "0",
+            "License": "enabled"
+          }
+        }
+      ],
+      "received": [
+        4,
+        4,
+        0
+      ]
+    }
+  }
+}

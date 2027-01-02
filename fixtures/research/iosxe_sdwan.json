@@ -2378,5 +2378,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html",
     "assumption": "An explicit root guard protects this downstream port from taking the root role. Review the topology and recovery on the target platform.",
     "native": "interface GigabitEthernet0/1/2\n switchport mode access\n switchport access vlan 53\n spanning-tree guard root\n"
+  },
+  {
+    "id": "iosxe-sdwan-macsec-shared-policy-two-ports",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "assumption": "Managed IOS XE SD-WAN MKA policy attached to two physical Ethernet ports. Cisco qualifies these MACsec commands for Manager templates from 17.12.1a; verify product, release, port support and rendered preview. Keys and peer negotiation are outside this fragment.",
+    "native": "mka policy LAB\n key-server priority 32\n!\ninterface GigabitEthernet1\n macsec\n mka policy LAB\n!\ninterface GigabitEthernet2\n macsec\n mka policy LAB\n"
+  },
+  {
+    "id": "iosxe-sdwan-macsec-distinct-policies-two-ports",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "assumption": "Managed IOS XE SD-WAN distinct MKA policies bind to separate physical Ethernet ports. Verify exact Manager/device releases, port support and rendered preview; keys and peer negotiation are outside this fragment.",
+    "native": "mka policy LAB-A\n key-server priority 16\n!\nmka policy LAB-B\n key-server priority 32\n!\ninterface GigabitEthernet1\n macsec\n mka policy LAB-A\n!\ninterface GigabitEthernet2\n macsec\n mka policy LAB-B\n"
+  },
+  {
+    "id": "iosxe-sdwan-macsec-xpn256-lab-gigabitethernet1",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "assumption": "Managed IOS XE SD-WAN single-port XPN-256 MKA policy on physical GigabitEthernet1. Verify exact Manager/device releases, port support and rendered preview; no keys are included.",
+    "native": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 32\n!\ninterface GigabitEthernet1\n macsec\n mka policy LAB\n"
   }
 ]

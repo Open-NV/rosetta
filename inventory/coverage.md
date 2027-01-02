@@ -7,11 +7,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [256](../fixtures/typed/ios.json) | [638](../fixtures/research/ios.json) | 630 | 0 | 167 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [871](../fixtures/research/iosxe.json) | 848 | 0 | 187 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [340](../fixtures/research/iosxe_sdwan.json) | 330 | 0 | 108 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [874](../fixtures/research/iosxe.json) | 851 | 0 | 187 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [343](../fixtures/research/iosxe_sdwan.json) | 333 | 0 | 109 |
 | nxos | [249](../fixtures/typed/nxos.json) | [517](../fixtures/research/nxos.json) | 493 | 0 | 153 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
-| eos | [274](../fixtures/typed/eos.json) | [716](../fixtures/research/eos.json) | 697 | 0 | 174 |
+| eos | [274](../fixtures/typed/eos.json) | [719](../fixtures/research/eos.json) | 700 | 0 | 174 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [682](../fixtures/research/vyos.json) | 671 | 0 | 189 |
 
@@ -1533,6 +1533,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-cdp-filter-wire-global | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
 | iosxe-cdp-filter-wire-override | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
 | iosxe-cdp-filter-wire-restored | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
+| iosxe-macsec-shared-policy-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html) |
+| iosxe-macsec-distinct-policies-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html) |
+| iosxe-macsec-xpn256-lab-gigabitethernet1 | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html) |
 
 ## iosxe_sdwan
 
@@ -1878,6 +1881,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-appnav-detach | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html) |
 | iosxe-sdwan-stp-protected-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html) |
 | iosxe-sdwan-stp-protected-downstream | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html) |
+| iosxe-sdwan-macsec-shared-policy-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) |
+| iosxe-sdwan-macsec-distinct-policies-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) |
+| iosxe-sdwan-macsec-xpn256-lab-gigabitethernet1 | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) |
 
 ## nxos
 
@@ -3724,6 +3730,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bpdu-recovery-filter-guard-enable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-bpdu-recovery-filter-guard-disable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-bpdu-recovery-global-filter | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-macsec-shared-policy-two-ports | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-distinct-policies-two-ports | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-macsec-xpn256-lab-ethernet2 | macsec-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 
 ## sonic
 

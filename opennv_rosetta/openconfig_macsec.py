@@ -1,4 +1,6 @@
-"""Explicit MKA policies and physical IOS XE WAN attachments, without key material."""
+"""Explicit MKA policies and physical IOS XE WAN and EOS attachments, without key material."""
+
+import re
 
 from . import macsec
 from .model import ConfigError
@@ -14,6 +16,7 @@ _COMMON = (
     "sak-rekey-interval",
 )
 _XE = {"iosxe", "iosxe_sdwan"}
+_EOS_PORT = re.compile(r"Ethernet[1-9][0-9]*(?:/[1-9][0-9]*){0,2}")
 _WAN = {"profile": "iosxe", "wan-enabled": True}
 
 
@@ -70,6 +73,12 @@ def take_ports(device, platform):
     ports = {}
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
+        if platform == "eos" and "macsec" in cfg:
+            binding = cfg.pop("macsec")
+            if not _EOS_PORT.fullmatch(row["name"]) or binding.keys() != {"policy"}:
+                raise ConfigError("Expected only an EOS MACsec profile on a physical Ethernet port")
+            ports[row["name"]] = binding
+            continue
         if "managed-macsec" in cfg:
             source = "iosxe_sdwan"
             binding = cfg.pop("managed-macsec")
@@ -123,10 +132,12 @@ def read(data, platform):
         macsec.policy_lines(platform, rows)
     ports = {}
     for row in data.get("interfaces", {}).get("interface", []):
-        if platform not in _XE or row["config"].get("enable") is not True:
-            raise ConfigError("Active MACsec attachments require an IOS XE WAN target")
+        if platform not in _XE | {"eos"} or row["config"].get("enable") is not True:
+            raise ConfigError("Active MACsec attachments require an IOS XE WAN or EOS target")
         binding = {"policy": row["mka"]["config"]["mka-policy"]}
         if "replay-protection" in row["config"]:
+            if platform == "eos":
+                raise ConfigError("Cannot move a port replay window to an EOS MACsec profile")
             binding["replay-window"] = row["config"]["replay-protection"]
         ports[row["name"]] = binding
     return {"policy": rows}, ports
@@ -138,6 +149,15 @@ def bind(device, ports, platform, interface_map):
     rows = {row["name"]: row["config"] for row in device["interfaces"]["interface"]}
     for source, binding in ports.items():
         target = interface_map.get(source, source)
+        if platform == "eos":
+            if (
+                target not in rows
+                or not _EOS_PORT.fullmatch(target)
+                or binding.keys() != {"policy"}
+            ):
+                raise ConfigError("Map each MACsec profile to a physical EOS Ethernet port")
+            rows[target]["macsec"] = binding
+            continue
         if target not in rows or not macsec.MANAGED_PORT.fullmatch(target):
             raise ConfigError("Map each MACsec attachment to an IOS XE Ethernet port")
         cfg = rows[target]

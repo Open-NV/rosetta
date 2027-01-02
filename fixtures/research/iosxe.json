@@ -6095,5 +6095,26 @@
     "native": "cdp run\ncdp advertise-v2\ncdp timer 5\ncdp tlv-list LAB-GLOBAL\n platform\n capability\n cos\n!\ncdp tlv-list LAB-EDGE\n version\n native-vlan\n mgmt-address\n!\ninterface GigabitEthernet1\n no shutdown\n cdp enable\n!\ninterface GigabitEthernet2\n no shutdown\n cdp enable\n!\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html",
     "assumption": "Keep both named lists after removing their bindings. Verify the two Ethernet ports return to baseline advertisements without deleting the lists."
+  },
+  {
+    "id": "iosxe-macsec-shared-policy-two-ports",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "assumption": "Standalone IOS XE MKA policy attached to two physical Ethernet ports. Check exact platform and port MACsec support; keys and peer negotiation are outside this fragment.",
+    "native": "mka policy LAB\n key-server priority 32\n!\ninterface GigabitEthernet1\n mka policy LAB\n macsec\n!\ninterface GigabitEthernet2\n mka policy LAB\n macsec\n"
+  },
+  {
+    "id": "iosxe-macsec-distinct-policies-two-ports",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "assumption": "Standalone IOS XE distinct MKA policies bind to separate physical Ethernet ports. Check exact platform and port support; keys and peer negotiation are outside this fragment.",
+    "native": "mka policy LAB-A\n key-server priority 16\n!\nmka policy LAB-B\n key-server priority 32\n!\ninterface GigabitEthernet1\n mka policy LAB-A\n macsec\n!\ninterface GigabitEthernet2\n mka policy LAB-B\n macsec\n"
+  },
+  {
+    "id": "iosxe-macsec-xpn256-lab-gigabitethernet1",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
+    "assumption": "Standalone IOS XE single-port XPN-256 MKA policy on physical GigabitEthernet1. Verify support and peer settings on the exact platform; no keys are included.",
+    "native": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 32\n!\ninterface GigabitEthernet1\n mka policy LAB\n macsec\n"
   }
 ]

@@ -26,7 +26,7 @@ A `local-operation` observation records a diagnostic command with a measured res
 
 - [eos · Zero-touch provisioning](platforms/eos.md) · [source rows 390 1576 1577 1578](virtual-evidence.psv)
 - [eos · Licensing](platforms/eos.md) · [source rows 1760 1761 1762 1763 1765 1766](virtual-evidence.psv)
-- [eos · MACsec policy](platforms/eos.md) · [source rows 1458 1460 1461 1462 1463 1558 1559 1690 1693 1694 1696 1697 1760 1764 1765 1766 1767](virtual-evidence.psv)
+- [eos · MACsec policy](platforms/eos.md) · [source rows 1458 1460 1461 1462 1463 1558 1559 1690 1693 1694 1696 1697 1760 1764 1765 1766 1767 1888](virtual-evidence.psv)
 - [sonic · ICMP and path discovery](platforms/sonic.md) · [source rows 753 756 861 1365 1366 1406 1407 1684 1686 1710 1721 1797](virtual-evidence.psv)
 - [vyos · Packet capture](platforms/vyos.md) · [source rows 1225 1231 1236 1364 1772](virtual-evidence.psv)
 

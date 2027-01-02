@@ -21906,6 +21906,63 @@
       }
     }
   },
+  "iosxe-macsec-distinct-policies-two-ports": {
+    "native_sha256": "d64e83579090a0e8018f418dd94e677acb433f58727d1def605dce848f3bb743",
+    "statements": 10,
+    "syntax_sha256": "df80bcc3f00339feb623761cc3d495057f2bb0292d053f28d9228fb6001c83ac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB-A"
+                },
+                "macsec-transport": {
+                  "profile": "iosxe",
+                  "wan-enabled": true
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB-B"
+                },
+                "macsec-transport": {
+                  "profile": "iosxe",
+                  "wan-enabled": true
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 16,
+                "name": "LAB-A"
+              },
+              "name": "LAB-A"
+            },
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB-B"
+              },
+              "name": "LAB-B"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-macsec-physical-link": {
     "native_sha256": "2621921e63cba51ef1668a7ffba1bab4e7bdf12d9efbe7365009f8630a02977c",
     "statements": 4,
@@ -21935,6 +21992,56 @@
     "statements": 10,
     "syntax_sha256": "b5105a7a41ba8464f333fb6683a15ba8298456e45820226f1c750930608a10be",
     "typed": null
+  },
+  "iosxe-macsec-shared-policy-two-ports": {
+    "native_sha256": "5fc196ff86c3dc29ec8e3286ed00546cf993d021ab1f54c7a8b5c71de57122a4",
+    "statements": 8,
+    "syntax_sha256": "d7f47732709f8203f8692a683c603c94972018100ea97e77482b21215a991e68",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB"
+                },
+                "macsec-transport": {
+                  "profile": "iosxe",
+                  "wan-enabled": true
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB"
+                },
+                "macsec-transport": {
+                  "profile": "iosxe",
+                  "wan-enabled": true
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-macsec-should-secure": {
     "native_sha256": "18798ebb8b1d74f9354b7ac6441f535839183cffb16f6991257e4d7d92767381",
@@ -21966,6 +22073,44 @@
                 "name": "LAB-MKA-POLICY"
               },
               "name": "LAB-MKA-POLICY"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-macsec-xpn256-lab-gigabitethernet1": {
+    "native_sha256": "42f22d9e00a63e3ec4b234634c57ab72180ddff4b0bb98307f9b164355c06168",
+    "statements": 6,
+    "syntax_sha256": "dfaf30a29ff10b74105c7d4a8fe3f55ca21711b8d8912a9a44db1e71d8db0e0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB"
+                },
+                "macsec-transport": {
+                  "profile": "iosxe",
+                  "wan-enabled": true
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "key-server-priority": 32,
+                "name": "LAB"
+              },
+              "name": "LAB"
             }
           ]
         }
