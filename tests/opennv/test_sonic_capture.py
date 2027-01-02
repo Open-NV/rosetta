@@ -278,6 +278,7 @@ CAMPAIGNS = [
     (json.loads((ROOT / "lab/sonic/campaign-thermal-4.json").read_text()), 4, 0),
     (json.loads((ROOT / "lab/sonic/campaign-telemetry-20.json").read_text()), 20, 0),
     (json.loads((ROOT / "lab/sonic/campaign-ntp-8.json").read_text()), 8, 0),
+    (json.loads((ROOT / "lab/sonic/campaign-dns-order-5.json").read_text()), 5, 0),
     (DHCP_SERVER, 6, 0),
     (FABRIC, 6, 0),
     (FABRIC_GLOBALS, 3, 0),
@@ -428,6 +429,26 @@ def test_selected_campaign_translation_matches_observed_fields_and_types(plan, k
     assert _READBACK._strict_equal(rendered, observed)
 
 
+def test_dns_search_campaign_preserves_ordered_suffixes_and_resolver_types():
+    folder = CAPTURES / "campaigns" / "sonic-dns-order-5"
+    for key, expected_search in (
+        ("sonic-dns-options-ordered-search", ["a.example.invalid", "b.example.invalid"]),
+        ("sonic-dns-options-singleton-list", ["a.example.invalid"]),
+        ("sonic-dns-options-nonalphabetical", ["z.lab.invalid", "a.lab.invalid"]),
+    ):
+        capture = json.loads((folder / f"{key}.json").read_text())
+        config = capture["sanitized_readback_config"]
+        assert config["DNS_OPTIONS"]["GLOBAL"]["search"] == expected_search
+        assert all(isinstance(suffix, str) for suffix in expected_search)
+        if key != "sonic-dns-options-nonalphabetical":
+            assert set(config["DNS_NAMESERVER"]) == {"192.0.2.53", "2001:db8::53"}
+    options = json.loads((folder / "sonic-dns-options-ordered-search.json").read_text())[
+        "sanitized_readback_config"
+    ]["DNS_OPTIONS"]["GLOBAL"]
+    assert options["timeout"] == "7"
+    assert type(options["timeout"]) is str
+
+
 def test_documented_database_ledger_matches_each_saved_manifest():
     """Keep the public evidence table in sync even when totals happen to match."""
     manifests = sorted(CAPTURES.rglob("manifest.json"))
@@ -466,8 +487,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 731
-    assert sum(row["status"] == "passed" for row in results) == 725
+    assert len(results) == len({row["case_id"] for row in results}) == 736
+    assert sum(row["status"] == "passed" for row in results) == 730
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

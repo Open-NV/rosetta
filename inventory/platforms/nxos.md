@@ -27,7 +27,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Hostname | V | — | [Path](../schema/search.md#match-nxos-hostname) | [Vector 3](../../fixtures/typed/nxos.json#L1441) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1480) · [Strict 5](../../fixtures/research/nxos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Domain and resolver | V | [documented 1853](#source-1853) | — | [Vector 2](../../fixtures/typed/nxos.json#L1480) · [Strict 12](../../fixtures/research/nxos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L1537) · [Strict 1](../../fixtures/research/nxos.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Path](../schema/search.md#match-nxos-clock) | [Strict 1](../../fixtures/research/nxos.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | — | — | [Vector 6](../../fixtures/typed/nxos.json#L1563) · [Strict 1](../../fixtures/research/nxos.json#L115) | Server, peer, prefer, polling, version, source VRF and authentication |
@@ -595,3 +595,9 @@ Applies across VLANs forwarding on the port and across a switched port channel. 
 **documented** · [Nexus 9000 10.5(x) port ACLs](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html)
 
 Ingress IPv4 and IPv6 port ACLs have distinct syntax from routed filters. Check platform, TCAM and forwarding on each targeted interface or port channel.
+
+### Source 1853
+
+**documented** · [Nexus 9000 NX-OS 10.7 DNS client](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html)
+
+The enclosing VRF owns the DNS client. A use-vrf qualifier specifies fallback. Source-interface availability depends on platform and DME support. Check static address family syntax on older versions.

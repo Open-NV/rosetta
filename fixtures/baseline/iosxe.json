@@ -10927,6 +10927,28 @@
     "syntax_sha256": "c20ae2927a67383bd9bd3c5d63b89df5b62e2595854b0be9d60571bc8148b1db",
     "typed": null
   },
+  "iosxe-dns-default-and-search": {
+    "native_sha256": "4b5c45e0e7a30c7718120daebcc26be2d407f5c32f0605359cd2f1d5023b1935",
+    "statements": 4,
+    "syntax_sha256": "72a7cf5be21706a08216bd016962a8c8289fb5cb6491eb9fe451eb71fca28792",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "branch.invalid",
+            "domain-search": [
+              "region.invalid",
+              "global.invalid"
+            ],
+            "name-server": [
+              "192.0.2.52",
+              "192.0.2.51"
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-dns-disabled-with-host": {
     "native_sha256": "f7299ae43a977379967eda9570b0f54677816647ba929d9eaac9650e7d2c2308",
     "statements": 2,
@@ -10974,6 +10996,42 @@
       }
     }
   },
+  "iosxe-dns-scoped-search": {
+    "native_sha256": "fd1a33f805f3aba4022b97bdf570977bc91b401d9d6cbcd3c0f37f58be30a384",
+    "statements": 5,
+    "syntax_sha256": "f6d8f7122c0b0c00c6eb528db9db1e53d5367a95f68ea642ab4055fde8fc4465",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE",
+                "route-distinguisher": "64512:51"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "domain-search": [
+              "shared.invalid"
+            ],
+            "ios-vrf-search": [
+              {
+                "suffix": [
+                  "z.lab.invalid",
+                  "a.lab.invalid"
+                ],
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-dns-server-cache": {
     "native_sha256": "b08be42fc06a6189813add0eaf6fcfb8838481eede57925aad8b76bfb0a4df74",
     "statements": 3,
@@ -10995,6 +11053,23 @@
           "config": {
             "name-server": [
               "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-dns-suffix-order": {
+    "native_sha256": "fac249199124da7afb5af68486f72c99033e371bf5f84626b576f7ea394ccb0f",
+    "statements": 2,
+    "syntax_sha256": "658066fff97ed964ae1596f1932d3f1276741bf8251b8da83d55f64e3ab9abc8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
             ]
           }
         }

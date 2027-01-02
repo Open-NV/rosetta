@@ -1,0 +1,10 @@
+{
+  "DNS_OPTIONS": {
+    "GLOBAL": {
+      "search": [
+        "z.lab.invalid",
+        "a.lab.invalid"
+      ]
+    }
+  }
+}

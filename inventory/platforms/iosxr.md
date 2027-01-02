@@ -26,7 +26,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Hostname | V | — | [Path](../schema/search.md#match-iosxr-hostname) | [Vector 3](../../fixtures/typed/iosxr.json#L1295) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | — | [Path](../schema/search.md#match-iosxr-domain-and-resolver) | [Vector 2](../../fixtures/typed/iosxr.json#L1334) · [Strict 1](../../fixtures/research/iosxr.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Domain and resolver | V | — | [Path](../schema/search.md#match-iosxr-domain-and-resolver) | [Vector 2](../../fixtures/typed/iosxr.json#L1334) · [Strict 3](../../fixtures/research/iosxr.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | — | [Path](../schema/search.md#match-iosxr-banners) | [Vector 2](../../fixtures/typed/iosxr.json#L1391) · [Strict 1](../../fixtures/research/iosxr.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Path](../schema/search.md#match-iosxr-clock) | [Strict 1](../../fixtures/research/iosxr.json#L2376) · [Candidate 1](../../fixtures/research/iosxr.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | — | [Path](../schema/search.md#match-iosxr-ntp) | [Vector 5](../../fixtures/typed/iosxr.json#L1443) · [Candidate 1](../../fixtures/research/iosxr.json#L122) | Server, peer, prefer, polling, version, source VRF and authentication |

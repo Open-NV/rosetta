@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Model IOS XE AppNav-XE controllers, service nodes and traffic policies.
+      "Keep resolver search order, source interfaces, per-VRF settings and host mappings.
+       Model IOS XE AppNav-XE controllers, service nodes and traffic policies.
        Distinguish managed WAAS interception from autonomous WAN attachment.
        Preserve ingress NX-OS port ACLs separately from routed filters.
        Model OSPFv2 Ethernet cost, point-to-point settings and VyOS interface areas.
@@ -656,6 +657,45 @@ module opennv-rosetta {
     description "Explicit delays before a tracking object announces a state change.";
     leaf delay-up { type uint8 { range "0..180"; } units seconds; }
     leaf delay-down { type uint8 { range "0..180"; } units seconds; }
+  }
+
+  grouping resolver-settings {
+    description "Ordered DNS resolver settings and explicit NX-OS lookup qualifiers.";
+    leaf-list domain-search { type string { length "1..253"; } ordered-by user; }
+    leaf domain-name { type string { length "1..253"; } }
+    leaf-list name-server { type ip-literal; ordered-by user; }
+    list nxos-name-server {
+      key "vrf";
+      ordered-by user;
+      must "not(../name-server)";
+      must "count(../nxos-name-server/address) <= 6";
+      description
+        "NX-OS ip name-server entries with a fallback reachability VRF.
+         Unscoped entries remain in the common name-server leaf-list.";
+      leaf vrf {
+        type identifier;
+        description "VRF selected by the NX-OS use-vrf keyword.";
+      }
+      leaf-list address {
+        type ip-literal;
+        min-elements 1;
+        max-elements 6;
+        ordered-by user;
+        description "Ordered DNS server addresses configured in this VRF row.";
+      }
+    }
+    leaf nxos-lookup-enabled { type boolean; }
+    leaf nxos-domain-vrf { type identifier; must "../domain-name"; }
+    list nxos-search-vrf {
+      key suffix;
+      leaf suffix { type leafref { path "../../domain-search"; } }
+      leaf vrf { type identifier; mandatory true; }
+    }
+    list nxos-dns-source {
+      key address;
+      leaf address { type ip-literal; }
+      leaf source-interface { type identifier; mandatory true; }
+    }
   }
 
   container device {
@@ -6597,7 +6637,22 @@ module opennv-rosetta {
     }
     container dns {
       presence "Explicit DNS resolver or forwarding configuration is present.";
-      leaf profile { type enumeration { enum ios; enum iosxe; enum eos; enum vyos; } mandatory true; }
+      leaf profile { type enumeration { enum ios; enum iosxe; enum nxos; enum eos; enum vyos; } mandatory true; }
+      list static-host {
+        key "family name";
+        must "../profile = 'eos' or ../profile = 'nxos'";
+        must "../profile != 'nxos' or count(address) <= 6";
+        ordered-by user;
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf name { type string { length "1..253"; } }
+        leaf-list address { type ip-literal; ordered-by user; min-elements 1; }
+      }
+      list lookup-source {
+        key vrf;
+        must "../profile = 'eos'";
+        leaf vrf { type identifier; }
+        leaf interface { type identifier; mandatory true; }
+      }
       leaf lookup { type boolean; }
       leaf server-enabled { type boolean; must "../profile = 'ios' or ../profile = 'iosxe'"; }
       leaf proxy-enabled { type boolean; }
@@ -7848,7 +7903,6 @@ module opennv-rosetta {
           leaf disabled { type boolean; description "Configured VRRP group excluded from participation."; }
         }
         leaf banner-state { type enumeration { enum enabled; enum disabled; } }
-        leaf-list domain-search { type string { length "1..253"; } ordered-by user; }
         list scoped-resolver {
           key "vrf address";
           leaf vrf { type identifier; }
@@ -7889,27 +7943,11 @@ module opennv-rosetta {
         }
         leaf ntp-admin-state { type enumeration { enum enabled; enum disabled; } }
         leaf-list ntp-source-interfaces { type identifier; ordered-by user; }
-        leaf domain-name { type string { length "1..253"; } }
-        leaf-list name-server { type ip-literal; ordered-by user; }
-        list nxos-name-server {
-          key "vrf";
-          ordered-by user;
-          must "not(../name-server)";
-          must "count(../nxos-name-server/address) <= 6";
-          description
-            "NX-OS ip name-server entries with a fallback reachability VRF.
-             Unscoped entries remain in the common name-server leaf-list.";
-          leaf vrf {
-            type identifier;
-            description "VRF selected by the NX-OS use-vrf keyword.";
-          }
-          leaf-list address {
-            type ip-literal;
-            min-elements 1;
-            max-elements 6;
-            ordered-by user;
-            description "Ordered DNS server addresses configured in this VRF row.";
-          }
+        uses resolver-settings;
+        list ios-vrf-search {
+          key vrf;
+          leaf vrf { type identifier; }
+          leaf-list suffix { type string { length "1..253"; } min-elements 1; ordered-by user; }
         }
         leaf snmp-contact { type string { length "1..240"; } }
         leaf snmp-location { type string { length "1..240"; } }
@@ -8187,6 +8225,11 @@ module opennv-rosetta {
         leaf name { type leafref { path "../config/name"; } }
         container config {
           leaf name { type identifier; mandatory true; }
+          container nxos-dns {
+            presence "Resolver settings owned by this NX-OS VRF context.";
+            uses resolver-settings;
+            must "domain-name or domain-search or name-server or nxos-name-server or nxos-lookup-enabled";
+          }
           leaf iosxe-sdwan-vrf {
             type boolean;
             description "Preserve managed IOS XE SD-WAN VRF profile identity, including RD-only VRFs.";

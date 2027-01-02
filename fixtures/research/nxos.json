@@ -3372,5 +3372,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
     "assumption": "Layer 2 ingress IPv6 port ACL. Verify port-channel eligibility, VLAN and membership requirements and available TCAM. The final deny is for an isolated test only. Check forwarding and control traffic independently.",
     "native": "ipv6 access-list PACL6\n 10 permit tcp 2001:db8:20::/64 any eq 443\n 90 deny ipv6 any any\n!\ninterface port-channel10\n switchport\n ipv6 port traffic-filter PACL6 in\n!\n"
+  },
+  {
+    "id": "nxos-dns-suffix-order",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Preserve the nonalphabetical suffix list across OpenConfig. Test an unqualified hostname under both suffixes with an isolated resolver before relying on the order of actual queries.",
+    "native": "ip domain-list z.lab.invalid\nip domain-list a.lab.invalid\n"
+  },
+  {
+    "id": "nxos-dns-lookup-disabled",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "The static mapping and disabled dynamic lookup are different controls. Check show hosts for both the explicit mapping and status on the target switch.",
+    "native": "no ip domain-lookup\nip host router.lab.invalid 192.0.2.51\n"
+  },
+  {
+    "id": "nxos-dns-vrf-owned",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "BLUE and RED have independent resolver settings. The same address can be reachable in different VRFs. A fallback selects where to try the lookup if it cannot be resolved in the owning VRF.",
+    "native": "vrf context BLUE\n ip domain-name blue.lab.invalid use-vrf management\n ip domain-list z.lab.invalid\n ip domain-list a.lab.invalid use-vrf management\n ip name-server 192.0.2.52 2001:db8::51 use-vrf management\n!\nvrf context RED\n ip domain-name red.lab.invalid\n ip name-server 192.0.2.52\n!\n"
+  },
+  {
+    "id": "nxos-dns-source-fallback",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Test the lookup source and fallback separately. Verify source-interface support on the chosen DME platform, local routing and replies. A declared source alone does not establish reachability.",
+    "native": "vrf context BLUE\n!\ninterface loopback51\n ip address 198.51.100.51/32\n!\nip domain-name site.lab.invalid use-vrf BLUE\nip domain-list z.lab.invalid use-vrf BLUE\nip domain-list a.lab.invalid\nip name-server 192.0.2.52 2001:db8::51 source-interface loopback51 use-vrf management\nip domain-lookup\n"
+  },
+  {
+    "id": "nxos-dns-source-only",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Unqualified and source-bound servers have distinct settings. Keep the intervening server in place. Supply the management interface and confirm support before testing lookups.",
+    "native": "ip name-server 192.0.2.50 source-interface mgmt0\nip name-server 192.0.2.51\nip name-server 192.0.2.52 source-interface mgmt0\n"
+  },
+  {
+    "id": "nxos-dns-six-servers",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Check the six-server limit across multiple unscoped commands. Verify timeout and negative-answer behavior separately on the target release.",
+    "native": "ip name-server 192.0.2.56 192.0.2.55 192.0.2.54\nip name-server 192.0.2.53 192.0.2.52 192.0.2.51\n"
+  },
+  {
+    "id": "nxos-dns-static-hosts",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "The 10.7 Nexus 9000 guide allows IPv6 under ip host. Check the actual address family syntax for older releases. Compare static mappings and address order with show hosts.",
+    "native": "ip host local.lab.invalid 192.0.2.52 192.0.2.51\nip host v6.lab.invalid 2001:db8::51\n"
   }
 ]

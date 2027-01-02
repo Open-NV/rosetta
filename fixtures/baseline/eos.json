@@ -6167,6 +6167,68 @@
       }
     }
   },
+  "eos-dns-explicit-default-source": {
+    "native_sha256": "8a7628198044bb404deca793b514d00d5178f6994c98fb570a1e1f726c2a9c26",
+    "statements": 1,
+    "syntax_sha256": "01488fe03aa8fdacf881245fdda8cc6ede87ab7375924cbe7c10421c188f08fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "lookup-source": [
+            {
+              "interface": "Management1",
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-dns-host-order": {
+    "native_sha256": "ccfc191cbf92fb248de02a1d110e7fa55cad72bd63c8b810f013d1dfde9b56c4",
+    "statements": 5,
+    "syntax_sha256": "7418500aabcdb66754b58f5def1e346c30d2438e2e81d0e5949b6e32b61cafb5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "lookup-source": [
+            {
+              "interface": "Loopback51",
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos",
+          "static-host": [
+            {
+              "address": [
+                "192.0.2.52",
+                "192.0.2.51"
+              ],
+              "family": "ipv4",
+              "name": "resolver.lab.invalid"
+            },
+            {
+              "address": [
+                "2001:db8::52",
+                "2001:db8::51"
+              ],
+              "family": "ipv6",
+              "name": "resolver6.lab.invalid"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
+            ]
+          }
+        }
+      }
+    }
+  },
   "eos-dns-proxy-disable": {
     "native_sha256": "9f8e96595d80ca24d976045f273833c117c99e2d8f3a3162dd1b29753c03a1e3",
     "statements": 1,
@@ -6176,6 +6238,76 @@
         "dns": {
           "profile": "eos",
           "proxy-enabled": false
+        }
+      }
+    }
+  },
+  "eos-dns-suffix-order": {
+    "native_sha256": "0464148c728d1c20f4619230cb5894fa9feace6ab23320c0d1094eeb94912d86",
+    "statements": 2,
+    "syntax_sha256": "fb40b523a93776e7fc8e957014463c4c74cce202a811f4aad222e15017204d27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-dns-vrf-source": {
+    "native_sha256": "33823606362ede959548fbb0c465f807e41993ebb999b774b825cdc765607706",
+    "statements": 6,
+    "syntax_sha256": "b7e0c21f04013fc6a79393a30301cb68f9e5f85f06d15b84bdc3b43db2a3a478",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "lookup-source": [
+            {
+              "interface": "Loopback51",
+              "vrf": "BLUE"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.51/32"
+                ],
+                "name": "Loopback51",
+                "vrf": "BLUE"
+              },
+              "name": "Loopback51"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "scoped-resolver": [
+              {
+                "address": "192.0.2.51",
+                "priority": 1,
+                "vrf": "BLUE"
+              }
+            ]
+          }
         }
       }
     }

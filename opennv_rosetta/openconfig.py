@@ -22,7 +22,7 @@ from . import openconfig_sonic_policy as sonic_policy
 from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import (
-    check_time_profile,
+    check_system_profile,
     expand_default_ports,
     export_system,
     import_system,
@@ -387,7 +387,7 @@ def to_openconfig(candidate, *, platform=None, eos_switchports=None, vrf_tables=
     if platform is not None and platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     model = validate(candidate)
-    check_time_profile(model[ROOT].get("system", {}).get("config", {}), platform)
+    check_system_profile(model[ROOT].get("system", {}).get("config", {}), platform)
     _require_ipv4_roles(model[ROOT], platform)
     _vrf_settings(model[ROOT], platform, vrf_tables, exporting=True)
     if eos_switchports is not None:
@@ -692,7 +692,7 @@ def from_openconfig(
             device["routing-policy"] = policy.import_policy(data[policy.ROOT], platform)
         if SYSTEM in data:
             device["system"] = import_system(data[SYSTEM], platform)
-            check_time_profile(device["system"]["config"], platform)
+            check_system_profile(device["system"]["config"], platform)
         if lldp.LLDP in data:
             global_cfg, port_cfg = lldp.import_lldp(data[lldp.LLDP], platform)
             if global_cfg:

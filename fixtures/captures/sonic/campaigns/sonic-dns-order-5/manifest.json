@@ -1,0 +1,37 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-dns-order-5",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-dns-options-ordered-search",
+      "status": "passed",
+      "input_sha256": "08c17eda9eb38d4eebd18048ed0a38729202fc06a412f7171a23aa09a39b7139"
+    },
+    {
+      "case_id": "sonic-dns-options-singleton-list",
+      "status": "passed",
+      "input_sha256": "89032ea42a9f49226e85bf9667f50d09f5234bd3bac5f7bc10f58bbd0a0992fd"
+    },
+    {
+      "case_id": "sonic-dns-options-low",
+      "status": "passed",
+      "input_sha256": "414236f9773964afb4367d717661cdd574179505b69c17286c28fa72bd618d1d"
+    },
+    {
+      "case_id": "sonic-dns-options-high",
+      "status": "passed",
+      "input_sha256": "272e9ac0fcbde2b4194a3d4b0de6f0a6c733a2bc8a0b9d50429b4b2a58578f12"
+    },
+    {
+      "case_id": "sonic-dns-options-nonalphabetical",
+      "status": "passed",
+      "input_sha256": "83862f283d7bcfee1182bbf0cd549a15170807652c5a59c5864e0f069b3bd7b4"
+    }
+  ]
+}

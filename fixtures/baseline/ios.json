@@ -7922,6 +7922,28 @@
       }
     }
   },
+  "ios-dns-default-and-search": {
+    "native_sha256": "4b5c45e0e7a30c7718120daebcc26be2d407f5c32f0605359cd2f1d5023b1935",
+    "statements": 4,
+    "syntax_sha256": "72a7cf5be21706a08216bd016962a8c8289fb5cb6491eb9fe451eb71fca28792",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "branch.invalid",
+            "domain-search": [
+              "region.invalid",
+              "global.invalid"
+            ],
+            "name-server": [
+              "192.0.2.52",
+              "192.0.2.51"
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-dns-proxy-cache-forwarder": {
     "native_sha256": "56f670e01805b915ea5af048e4ab61150f42810a05dbe525513d36c80eaf03e8",
     "statements": 2,
@@ -7936,6 +7958,76 @@
           "config": {
             "name-server": [
               "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-dns-scoped-search": {
+    "native_sha256": "d79217900b96b5e9bf8da81ea58b8da857b1a05e7f4016f2661c4dca76fe924e",
+    "statements": 5,
+    "syntax_sha256": "df33d8e517d56ebd0f785ee07e6e2aa245f995205cb682b30e79b4890c94e6c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE",
+                "route-distinguisher": "64512:51"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "domain-search": [
+              "shared.invalid"
+            ],
+            "ios-vrf-search": [
+              {
+                "suffix": [
+                  "z.lab.invalid",
+                  "a.lab.invalid"
+                ],
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-dns-suffix-legacy-spelling": {
+    "native_sha256": "64ebd02c4a0e57f315119615a5942d8bbf9b561c6afd67f74a6998e9a7c741bf",
+    "statements": 2,
+    "syntax_sha256": "6491555f9ffdaad9959e3472aa26b548230ab9de2309026b2ff9c458b165d43d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "staff.lab.invalid",
+              "lab.invalid"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-dns-suffix-order": {
+    "native_sha256": "fac249199124da7afb5af68486f72c99033e371bf5f84626b576f7ea394ccb0f",
+    "statements": 2,
+    "syntax_sha256": "658066fff97ed964ae1596f1932d3f1276741bf8251b8da83d55f64e3ab9abc8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
             ]
           }
         }

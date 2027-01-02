@@ -4613,6 +4613,23 @@
       }
     }
   },
+  "vyos-dns-suffix-order": {
+    "native_sha256": "e683b4c0f0c0b62469f436aeea01e5dc70bc21e2386c46be77252e9bad6e719d",
+    "statements": 2,
+    "syntax_sha256": "4f1c6f80fa862efaf70a671f7b0cb126f88b7b2860a839acfd32f949b1f98496",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
+            ]
+          }
+        }
+      }
+    }
+  },
   "vyos-eapol-ca-client-pki-references": {
     "native_sha256": "21471bcc53dd464c74955183a5bf079d159fc0bc20fa4a68c5418688c00bbcc0",
     "statements": 2,

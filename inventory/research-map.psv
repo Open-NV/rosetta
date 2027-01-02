@@ -4946,3 +4946,25 @@ iosxe-sdwan-appnav-detach|Application optimization
 iosxe-appnav-port-channel-swap|Application optimization
 iosxe-appnav-port-channel-restore|Application optimization
 iosxe-appnav-c8000v-probe|Application optimization
+sonic-dns-options-nonalphabetical|Domain and resolver
+ios-dns-suffix-order|Domain and resolver
+ios-dns-scoped-search|Domain and resolver
+ios-dns-default-and-search|Domain and resolver
+ios-dns-suffix-legacy-spelling|Domain and resolver
+iosxe-dns-suffix-order|Domain and resolver
+iosxe-dns-scoped-search|Domain and resolver
+iosxe-dns-default-and-search|Domain and resolver
+iosxr-dns-suffix-order|Domain and resolver
+iosxr-dns-default-and-search|Domain and resolver
+eos-dns-suffix-order|Domain and resolver
+eos-dns-host-order|Domain and resolver
+eos-dns-vrf-source|Domain and resolver
+eos-dns-explicit-default-source|Domain and resolver
+nxos-dns-suffix-order|Domain and resolver
+nxos-dns-lookup-disabled|Domain and resolver
+nxos-dns-vrf-owned|Domain and resolver
+nxos-dns-source-fallback|Domain and resolver
+nxos-dns-source-only|Domain and resolver
+nxos-dns-six-servers|Domain and resolver
+nxos-dns-static-hosts|Domain and resolver
+vyos-dns-suffix-order|Domain and resolver

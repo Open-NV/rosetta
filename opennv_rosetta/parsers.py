@@ -51,6 +51,7 @@ from . import (
     nbar,
     neighbor_discovery,
     netconf,
+    nexus_mgmt_vrf,
     object_tracking,
     ospf,
     ospfv3,
@@ -1157,6 +1158,8 @@ class Projection:
             return True
         if len(s.parents) == 1 and (name := declaration(os, parent)):
             cfg = self.instances[name]
+            if os == "nxos" and line.startswith(("ip domain-", "no ip domain-", "ip name-server ")):
+                return nexus_mgmt_vrf.consume(cfg.setdefault("nxos-dns", {}), line)
             if (
                 os == "nxos"
                 and name == "management"

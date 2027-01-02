@@ -231,6 +231,7 @@ def arguments(argv=None):
                 "lldp",
                 "timed-session",
                 "ospf-paths",
+                "dns-order",
                 "license-help",
                 "macsec-status",
                 "macsec-portable",
@@ -481,6 +482,11 @@ def case_counts(job, folder):
         from lab.eos.peer.reflect_session import counts
 
         report = json.loads((folder / "captures/bgp-reflector/observations.json").read_bytes())
+        passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("dns-order",):
+        from lab.eos.dns_order import counts
+
+        report = json.loads((folder / "captures/dns-order/observations.json").read_bytes())
         passed, total = counts(report)
     elif job.profile == "eos" and job.args == ("license-help",):
         from lab.eos.macsec.licensing import counts

@@ -22,8 +22,12 @@ def _is_address(value):
         return False
 
 
-def check_time_profile(system, platform):
+def check_system_profile(system, platform):
     """Check target capabilities before promising an OpenConfig conversion."""
+    if platform == "iosxe_sdwan" and "domain-search" in system:
+        raise ConfigError("Managed IOS XE DNS search list support is unverified")
+    if platform == "nxos" and len(system.get("name-server", [])) > 6:
+        raise ConfigError("NX-OS supports up to six DNS servers per context")
     if "ntp-admin-state" in system and platform not in (None, "sonic"):
         raise ConfigError("The explicit NTP service state needs a SONiC target")
     if "sonic-ntp-association" in system and platform != "sonic":

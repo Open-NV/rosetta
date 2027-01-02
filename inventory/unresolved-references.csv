@@ -677,6 +677,8 @@ nxos,research,nxos-capture-cpu-physical-rx,mirror-source-interface,1
 nxos,research,nxos-continue-clause,route-map-prefix-list,1
 nxos,research,nxos-continue-clause,route-map-prefix-list,2
 nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
+nxos,research,nxos-dns-source-only,nxos-dns-source-interface,1
+nxos,research,nxos-dns-source-only,nxos-dns-source-interface,2
 nxos,research,nxos-erspan-source-session,mirror-source-interface,1
 nxos,research,nxos-evpn-anycast-gateway-feature-complete,interface-vrf,1
 nxos,research,nxos-explicit-deny-sequence,route-map-prefix-list,1
@@ -1018,6 +1020,8 @@ eos,research,eos-core-loopback-v6,eos-isis-sr-activation,1
 eos,research,eos-dci-multidomain-vrf,eos-dci-external-bgp-neighbor-or-group,1
 eos,research,eos-dci-multidomain-vrf,eos-dci-external-bgp-neighbor-or-group,2
 eos,research,eos-dci-multidomain-vrf,eos-dci-vrf,1
+eos,research,eos-dns-explicit-default-source,eos-dns-source-interface,1
+eos,research,eos-dns-host-order,eos-dns-source-interface,1
 eos,research,eos-dot1x-authenticator-edge,dot1x-radius-server,1
 eos,research,eos-event-handler-link-delay,eos-event-handler-ethernet,1
 eos,research,eos-event-handler-link-replace,eos-event-handler-ethernet,1

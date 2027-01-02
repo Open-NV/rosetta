@@ -26,7 +26,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Hostname | V | [local-readback 920](#source-920) | [Path](../schema/search.md#match-sonic-hostname) | [Vector 3](../../fixtures/typed/sonic.json#L1022) · [Strict 3](../../fixtures/research/sonic.json#L2719) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | [local-readback 82](#source-82) · [local-readback 265](#source-265) · [local-readback 266](#source-266) · [local-readback 267](#source-267) | [Path](../schema/search.md#match-sonic-domain-and-resolver) | [Vector 2](../../fixtures/typed/sonic.json#L1061) · [Strict 8](../../fixtures/research/sonic.json#L311) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Domain and resolver | V | [local-readback 82](#source-82) · [local-readback 265](#source-265) · [local-readback 266](#source-266) · [local-readback 267](#source-267) · [local-readback 1852](#source-1852) | [Path](../schema/search.md#match-sonic-domain-and-resolver) | [Vector 2](../../fixtures/typed/sonic.json#L1061) · [Strict 9](../../fixtures/research/sonic.json#L311) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | P | [local-readback 85](#source-85) | [Path](../schema/search.md#match-sonic-banners) | [Strict 1](../../fixtures/research/sonic.json#L332) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | [local-readback 347](#source-347) | [Path](../schema/search.md#match-sonic-clock) | [Strict 1](../../fixtures/research/sonic.json#L1221) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 44](#source-44) · [local-readback 84](#source-84) · [local-readback 310](#source-310) · [local-readback 1785](#source-1785) | [Path](../schema/search.md#match-sonic-ntp) | [Vector 5](../../fixtures/typed/sonic.json#L1144) · [Strict 11](../../fixtures/research/sonic.json#L157) | Server, peer, prefer, polling, version, source VRF and authentication |
@@ -3492,3 +3492,9 @@ All 240 packets arrived, including the 60 expected to be denied, with active rul
 **local-control-plane** · [SONiC VS master.1318746-cbd805516 ICMPv6 header bytes](../../fixtures/captures/sonic/acl-icmp/trial.json)
 
 One L3V6 egress table and seven active rules on Ethernet0. The simulated entries retained next header, type and code with exact byte masks, including explicit code zero, after removal and installation. Packet delivery remains unverified.
+
+### Source 1852
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 DNS options](../../fixtures/captures/sonic/campaigns/sonic-dns-order-5/manifest.json)
+
+Five exact comparisons including nonalphabetical suffixes, singleton and two-item arrays and low and high option values. CONFIG_DB storage leaves actual query behavior open.

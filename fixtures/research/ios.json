@@ -4072,5 +4072,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-sy/iro-15-sy-book/iro-cfg.pdf",
     "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Verify adjacency on the intended release.",
     "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.252\n ip ospf 42 area 7\n ip ospf cost 90\n!\n"
+  },
+  {
+    "id": "ios-dns-suffix-order",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "Preserve the nonalphabetical suffix list across OpenConfig. Test an unqualified hostname under both suffixes with an isolated resolver before relying on the order of actual queries.",
+    "native": "ip domain list z.lab.invalid\nip domain list a.lab.invalid\n"
+  },
+  {
+    "id": "ios-dns-scoped-search",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "Two ordered VRF-specific suffixes and a separate default search list. Confirm the DNS request uses the intended routing table. The two lists need separate client tests.",
+    "native": "ip vrf BLUE\n rd 64512:51\n!\nip domain list vrf BLUE z.lab.invalid\nip domain list shared.invalid\nip domain list vrf BLUE a.lab.invalid\n"
+  },
+  {
+    "id": "ios-dns-default-and-search",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "An explicit list takes precedence over the configured domain for unqualified host lookups. Keep both values and verify the primary and secondary server path on this release.",
+    "native": "ip domain name branch.invalid\nip domain list region.invalid\nip domain list global.invalid\nip name-server 192.0.2.52 192.0.2.51\n"
+  },
+  {
+    "id": "ios-dns-suffix-legacy-spelling",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "The older hyphenated IOS spelling renders as ip domain list. Both entries retain their relative order.",
+    "native": "ip domain-list staff.lab.invalid\nip domain-list lab.invalid\n"
   }
 ]

@@ -209,7 +209,7 @@ Use the native model for member priority, fallback, hash policy, LACP keys and o
 
 | OpenConfig model | What Rosetta can translate |
 |---|---|
-| [System](../ntc_rosetta/yang/openconfig/release/models/system/openconfig-system.yang) | Hostname, domain name, ordered DNS search domains, DNS and NTP server addresses, [NTP pools and selected options](vyos-ntp.md), explicit NTP enablement on supporting targets |
+| [System](../ntc_rosetta/yang/openconfig/release/models/system/openconfig-system.yang) | Hostname, domain name, [ordered DNS search domains](dns.md#translate-an-ordered-list), DNS and NTP server addresses, [NTP pools and selected options](vyos-ntp.md), explicit NTP enablement on supporting targets |
 | [Interfaces](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-interfaces.yang) | Recognized Ethernet and loopback names, type, description and explicit administrative state. A tagged unit can have its own description and state. |
 | [Interface IP](../ntc_rosetta/yang/openconfig/release/models/interfaces/openconfig-if-ip.yang) | IPv4 and IPv6 addresses and prefix lengths, primary and secondary IPv4 roles, and [DHCP clients](#move-a-dhcp-client-from-vyos-to-eos). Physical ports use unit 0. |
 | [VLAN](../ntc_rosetta/yang/openconfig/release/models/vlan/openconfig-vlan.yang) | VLAN declarations and names, access ports, trunk lists and native VLANs on switched ports. One exact 802.1Q tag on routed Ethernet. Standalone IOS XE and IOS XR also support an exact pair of 802.1Q tags in outer and inner order. |

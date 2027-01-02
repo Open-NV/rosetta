@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from ipaddress import ip_network
 
-from . import vpn
+from . import nexus_mgmt_vrf, vpn
 from .management import ROUTING_FLAGS
 from .model import ConfigError, ip
 
@@ -77,6 +77,8 @@ def instances(platform, rows, scoped_routes=()):
     for row in rows:
         cfg = row["config"]
         name = row["name"]
+        if "nxos-dns" in cfg and platform != "nxos":
+            raise ConfigError("Per-VRF resolver settings require NX-OS")
         if cfg.get("iosxe-sdwan-vrf"):
             if platform != "iosxe_sdwan":
                 raise ConfigError("Managed IOS XE SD-WAN VRF cannot render in another profile")
@@ -89,6 +91,8 @@ def instances(platform, rows, scoped_routes=()):
         elif platform in HEADERS:
             lines.append(f"{HEADERS[platform]} {name}")
             lines.extend(by_name.pop(name, ()))
+            if "nxos-dns" in cfg:
+                lines.extend(" " + cmd for cmd in nexus_mgmt_vrf.client_lines(cfg["nxos-dns"]))
             if "route-distinguisher" in cfg:
                 if platform not in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
                     raise ConfigError("No route distinguisher mapping in this context")

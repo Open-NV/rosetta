@@ -4765,5 +4765,12 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
     "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Assumes rolling CLI support for direct interface membership without a network statement. Verify adjacency on the intended release.",
     "native": "set interfaces ethernet eth1 address '203.0.113.1/30'\nset protocols ospf interface eth1 area 7\nset protocols ospf interface eth1 cost 90\nset protocols ospf parameters router-id '192.0.2.1'\n"
+  },
+  {
+    "id": "vyos-dns-suffix-order",
+    "feature": "domain-and-resolver",
+    "source": "https://docs.vyos.io/en/1.5/configuration/system/name-server.html",
+    "assumption": "Preserve the nonalphabetical suffix list across OpenConfig. Test an unqualified hostname under both suffixes with an isolated resolver before relying on the order of actual queries.",
+    "native": "set system domain-search z.lab.invalid\nset system domain-search a.lab.invalid\n"
   }
 ]

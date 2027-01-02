@@ -8908,6 +8908,23 @@
       }
     }
   },
+  "sonic-dns-options-nonalphabetical": {
+    "native_sha256": "83862f283d7bcfee1182bbf0cd549a15170807652c5a59c5864e0f069b3bd7b4",
+    "statements": 1,
+    "syntax_sha256": "c4ded8cfc33cec981e854b554e7df3df3b78e0242bbe8f9da12b9252d1a30be3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-dns-options-ordered-search": {
     "native_sha256": "62c33bce5f9b7724aa4e6e52f95b74ca2b137de98579a1de3049996633d2c4f7",
     "statements": 3,

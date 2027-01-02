@@ -1,0 +1,121 @@
+{
+  "plan": "ea78119699049f2033b7f64f4c78d8614e1e840a129a5c45fdeca28eb07975e9",
+  "baseline": {
+    "selected": [],
+    "unknown": 0
+  },
+  "phases": {
+    "ordered": {
+      "commands": [
+        "accepted",
+        "accepted"
+      ],
+      "first": {
+        "selected": [
+          "ip domain-list z.lab.invalid",
+          "ip domain-list a.lab.invalid"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "ip domain-list z.lab.invalid",
+          "ip domain-list a.lab.invalid"
+        ],
+        "unknown": 0
+      }
+    },
+    "selected": {
+      "commands": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "first": {
+        "selected": [
+          "ip domain lookup source-interface Loopback51",
+          "ip domain-list z.lab.invalid",
+          "ip domain-list a.lab.invalid",
+          "ip host resolver.lab.invalid 192.0.2.51 192.0.2.52",
+          "ipv6 host resolver6.lab.invalid 2001:db8::51 2001:db8::52"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "ip domain lookup source-interface Loopback51",
+          "ip domain-list z.lab.invalid",
+          "ip domain-list a.lab.invalid",
+          "ip host resolver.lab.invalid 192.0.2.51 192.0.2.52",
+          "ipv6 host resolver6.lab.invalid 2001:db8::51 2001:db8::52"
+        ],
+        "unknown": 0
+      }
+    },
+    "withdraw-first": {
+      "commands": [
+        "accepted"
+      ],
+      "first": {
+        "selected": [
+          "ip domain lookup source-interface Loopback51",
+          "ip domain-list a.lab.invalid",
+          "ip host resolver.lab.invalid 192.0.2.51 192.0.2.52",
+          "ipv6 host resolver6.lab.invalid 2001:db8::51 2001:db8::52"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "ip domain lookup source-interface Loopback51",
+          "ip domain-list a.lab.invalid",
+          "ip host resolver.lab.invalid 192.0.2.51 192.0.2.52",
+          "ipv6 host resolver6.lab.invalid 2001:db8::51 2001:db8::52"
+        ],
+        "unknown": 0
+      }
+    },
+    "append-first": {
+      "commands": [
+        "accepted"
+      ],
+      "first": {
+        "selected": [
+          "ip domain lookup source-interface Loopback51",
+          "ip domain-list a.lab.invalid",
+          "ip domain-list z.lab.invalid",
+          "ip host resolver.lab.invalid 192.0.2.51 192.0.2.52",
+          "ipv6 host resolver6.lab.invalid 2001:db8::51 2001:db8::52"
+        ],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [
+          "ip domain lookup source-interface Loopback51",
+          "ip domain-list a.lab.invalid",
+          "ip domain-list z.lab.invalid",
+          "ip host resolver.lab.invalid 192.0.2.51 192.0.2.52",
+          "ipv6 host resolver6.lab.invalid 2001:db8::51 2001:db8::52"
+        ],
+        "unknown": 0
+      }
+    },
+    "clear": {
+      "commands": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "first": {
+        "selected": [],
+        "unknown": 0
+      },
+      "repeat": {
+        "selected": [],
+        "unknown": 0
+      }
+    }
+  }
+}

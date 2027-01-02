@@ -4648,6 +4648,45 @@
     "syntax_sha256": "00b342bd0fee764f52a6270766fe741bf478db84670a61d83d7c170230a0f856",
     "typed": null
   },
+  "iosxr-dns-default-and-search": {
+    "native_sha256": "e2923f5f70a5300413e806a5fa30b1b883d8ac38186095bd9ee0e40208f72506",
+    "statements": 5,
+    "syntax_sha256": "293c9cba6ff8eb7216bbbc8e2c34dd7d2bf8d926505529b155b7eb61e5bd2b51",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "site.invalid",
+            "domain-search": [
+              "department.invalid",
+              "lab.invalid"
+            ],
+            "name-server": [
+              "192.0.2.52",
+              "192.0.2.51"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-dns-suffix-order": {
+    "native_sha256": "223d139442cd5b754d596c94ff18317884ae9d15faf55bbf10e8eba55a47f338",
+    "statements": 2,
+    "syntax_sha256": "bb223002cee2a045bf9303cb0fdba886677fbc156516022ed3d35197a9ac6370",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-ecmp-static-next-hops": {
     "native_sha256": "e8c3e51c4d15de209cf0ced6adef9c04e31521cf5251eb6151af4ae5ec1bddd6",
     "statements": 4,

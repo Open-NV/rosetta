@@ -27,7 +27,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Hostname | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L1483) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L1522) · [Strict 1](../../fixtures/research/ios.json#L332) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Domain and resolver | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L1522) · [Strict 5](../../fixtures/research/ios.json#L332) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L1579) · [Strict 1](../../fixtures/research/ios.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | — | [Strict 1](../../fixtures/research/ios.json#L346) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [documented 2](#source-2) | — | [Vector 5](../../fixtures/typed/ios.json#L1759) · [Strict 1](../../fixtures/research/ios.json#L122) | Server, peer, prefer, polling, version, source VRF and authentication |

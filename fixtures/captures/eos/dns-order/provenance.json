@@ -1,0 +1,15 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "network": "none",
+  "removed": true,
+  "plan": "lab/eos/dns_order.py",
+  "command": "python -m lab.batch --eos dns-order --sonic campaign-dns-order-5.json",
+  "capture_file": "observations.json",
+  "capture_sha256": "a499484474f7042a2797104e97cc1203f4a926b68aad63d5ee48b9d6a3c57e64",
+  "plan_sha256": "ea78119699049f2033b7f64f4c78d8614e1e840a129a5c45fdeca28eb07975e9",
+  "source_fixture_id": "eos-dns-host-order",
+  "matched_phases": 2,
+  "changed_phases": 3,
+  "scope": "Selected running configuration on one isolated virtual switch. Both reads retained suffix order. Each static host address list returned in ascending order. No resolver traffic, active source interface or service restart test."
+}

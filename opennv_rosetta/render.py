@@ -54,6 +54,7 @@ from . import (
     nbar,
     neighbor_discovery,
     netconf,
+    nexus_mgmt_vrf,
     nxos_fabric,
     nxos_l2vpn,
     object_tracking,
@@ -197,7 +198,18 @@ def _cli(
         inspection=inspection,
     )
     lines.extend(globals_)
-    lines.extend(management.lines(os, system))
+    # Keep the entire DNS list together when a later suffix or server
+    # depends on a VRF or source interface declared below.
+    client_after_ports = []
+    for line in management.lines(os, system):
+        if (
+            os == "nxos"
+            and system.keys() & nexus_mgmt_vrf.NXOS_KEYS
+            and line.startswith(("ip domain-", "no ip domain-", "ip name-server "))
+        ) or (os in {"ios", "iosxe"} and line.startswith("ip domain list vrf ")):
+            client_after_ports.append(line)
+        else:
+            lines.append(line)
     lines.extend(managed_switching.global_lines(system))
     if "lacp" in system:
         lines.extend(lacp.global_lines(os, system))
@@ -548,6 +560,7 @@ def _cli(
             lines.pop()
         else:
             lines.append("!")
+    lines.extend(client_after_ports)
     lines.extend(sdwan.lines(overlay, flow_commands=flow_commands))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
     lines.extend(eigrp.settings(os, routing.get("eigrp-process", [])))
@@ -1045,6 +1058,10 @@ def translate(platform, candidate):
             raise ConfigError("Voice VLAN rendering requires the source Catalyst profile")
         if port.get("config", {}).get("address-client", {}).get("profile", platform) != platform:
             raise ConfigError("DHCP client requires its source profile")
+    if platform not in {"ios", "iosxe"} and "ios-vrf-search" in device.get("system", {}).get(
+        "config", {}
+    ):
+        raise ConfigError("IOS scoped domain search requires IOS or autonomous IOS XE")
     nxos_fabric.require_profile(platform, device)
     nbar.validate_device(platform, device.get("interfaces", {}).get("interface", []))
     system_config = device.get("system", {}).get("config", {})
@@ -1053,7 +1070,11 @@ def translate(platform, candidate):
     lldp.require_profile(platform, system_config)
     object_tracking.require_profile(platform, system_config)
     if platform != "nxos" and (
-        "nxos-name-server" in system_config
+        system_config.keys() & nexus_mgmt_vrf.NXOS_KEYS
+        or any(
+            "nxos-dns" in vrf["config"]
+            for vrf in device.get("network-instances", {}).get("network-instance", [])
+        )
         or any(row.keys() & {"severity", "facility"} for row in system_config.get("log-server", []))
     ):
         raise ConfigError("NX-OS scoped DNS and syslog facilities require NX-OS")

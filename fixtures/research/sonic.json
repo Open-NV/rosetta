@@ -5409,5 +5409,12 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
     "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. The zero-address key selects the entire interface. Check the pinned template separately from protocol operation. Verify adjacency on the intended release.",
     "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|203.0.113.1/30\": {}\n  },\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.1\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet0|0.0.0.0\": {\n      \"area-id\": \"0.0.0.7\",\n      \"metric\": \"90\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dns-options-nonalphabetical",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Keep the two suffixes in user order. Verify array ordering in CONFIG_DB separately from resolver behavior or service reload.",
+    "native": "{\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\n      \"search\": [\n        \"z.lab.invalid\",\n        \"a.lab.invalid\"\n      ]\n    }\n  }\n}\n"
   }
 ]

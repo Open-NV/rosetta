@@ -708,12 +708,24 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     ):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
-    if "nxos-name-server" in system:
+    if system.keys() & {
+        "nxos-name-server",
+        "nxos-domain-vrf",
+        "nxos-search-vrf",
+        "nxos-dns-source",
+    } or any(
+        "nxos-dns" in vrf["config"]
+        for vrf in device.get("network-instances", {}).get("network-instance", [])
+    ):
         issues.add("nxos-dns-fallback-vrf-and-order-review-required")
     if profile == "nxos" and any(
         "facility" in row or "vrf" in row for row in system.get("log-server", [])
     ):
         issues.add("nxos-syslog-facility-and-reachability-review-required")
+    if device.get("dns", {}).get("lookup-source"):
+        issues.add("eos-dns-interface-vrf-and-reachability-review-required")
+    if any(len(h["address"]) > 1 for h in device.get("dns", {}).get("static-host", [])):
+        issues.add("dns-static-host-address-order-review-required")
     if "interface-logging" in device:
         issues.add("link-status-defaults-and-event-delivery-review-required")
     if "otv" in system.get("nxos-feature", []):

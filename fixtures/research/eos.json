@@ -4758,5 +4758,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
     "assumption": "The area was removed. The previously configured cost and network type remained on the port. Selected cEOS 4.35.8M configuration. The lab did not trigger overload or establish a neighbor relationship.",
     "native": "interface Ethernet1\n   no switchport\n   ip address 203.0.113.1/30\n   ip ospf cost 90\n   ip ospf network point-to-point\nrouter ospf 42\n   router-id 192.0.2.1\n   max-lsa 12000\n"
+  },
+  {
+    "id": "eos-dns-suffix-order",
+    "feature": "domain-and-resolver",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Preserve the nonalphabetical suffix list across OpenConfig. Test an unqualified hostname under both suffixes with an isolated resolver before relying on the order of actual queries.",
+    "native": "ip domain-list z.lab.invalid\nip domain-list a.lab.invalid\n"
+  },
+  {
+    "id": "eos-dns-host-order",
+    "feature": "domain-and-resolver",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "The cEOS switch accepted these lines without an active source interface. It returned the static addresses in ascending order and kept the suffix order. Verify real lookups separately.",
+    "native": "ip domain-list z.lab.invalid\nip domain-list a.lab.invalid\nip domain lookup source-interface Loopback51\nip host resolver.lab.invalid 192.0.2.52 192.0.2.51\nipv6 host resolver6.lab.invalid 2001:db8::52 2001:db8::51\n"
+  },
+  {
+    "id": "eos-dns-vrf-source",
+    "feature": "domain-and-resolver",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "The VRF on the DNS lookup command selects the client. The source interface and the resolver must be reachable in the appropriate VRF. This example needs an independent lookup and reply test.",
+    "native": "vrf instance BLUE\n!\ninterface Loopback51\n vrf BLUE\n ip address 198.51.100.51/32\n!\nip domain lookup vrf BLUE source-interface Loopback51\nip name-server vrf BLUE 192.0.2.51 priority 1\n"
+  },
+  {
+    "id": "eos-dns-explicit-default-source",
+    "feature": "domain-and-resolver",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "The explicit default VRF renders using the unqualified spelling. Verify the interface exists and is in the default VRF before use.",
+    "native": "ip domain lookup vrf default source-interface Management1\n"
   }
 ]

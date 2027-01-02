@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [582](../fixtures/research/ios.json) | 574 | 0 | 166 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [815](../fixtures/research/iosxe.json) | 792 | 0 | 187 |
+| ios | [256](../fixtures/typed/ios.json) | [586](../fixtures/research/ios.json) | 578 | 0 | 166 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [818](../fixtures/research/iosxe.json) | 795 | 0 | 187 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [338](../fixtures/research/iosxe_sdwan.json) | 328 | 0 | 107 |
-| nxos | [249](../fixtures/typed/nxos.json) | [482](../fixtures/research/nxos.json) | 458 | 0 | 152 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [596](../fixtures/research/iosxr.json) | 521 | 52 | 147 |
-| eos | [274](../fixtures/typed/eos.json) | [680](../fixtures/research/eos.json) | 661 | 0 | 174 |
-| sonic | [147](../fixtures/typed/sonic.json) | [773](../fixtures/research/sonic.json) | 761 | 0 | 212 |
-| vyos | [260](../fixtures/typed/vyos.json) | [681](../fixtures/research/vyos.json) | 670 | 0 | 189 |
+| nxos | [249](../fixtures/typed/nxos.json) | [489](../fixtures/research/nxos.json) | 465 | 0 | 152 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
+| eos | [274](../fixtures/typed/eos.json) | [684](../fixtures/research/eos.json) | 665 | 0 | 174 |
+| sonic | [147](../fixtures/typed/sonic.json) | [774](../fixtures/research/sonic.json) | 762 | 0 | 212 |
+| vyos | [260](../fixtures/typed/vyos.json) | [682](../fixtures/research/vyos.json) | 671 | 0 | 189 |
 
 ## ios
 
@@ -601,6 +601,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-eigrp-ethernet-explicit-minimum | eigrp-path-selection | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-sy/iro-15-sy-book/iro-cfg.pdf) |
 | ios-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-sy/iro-15-sy-book/iro-cfg.pdf) |
+| ios-dns-suffix-order | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
+| ios-dns-scoped-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
+| ios-dns-default-and-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
+| ios-dns-suffix-legacy-spelling | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
 
 ## iosxe
 
@@ -1421,6 +1425,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-appnav-port-channel-swap | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
 | iosxe-appnav-port-channel-restore | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
 | iosxe-appnav-c8000v-probe | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-dns-suffix-order | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_vrf_aware_dns.html) |
+| iosxe-dns-scoped-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_vrf_aware_dns.html) |
+| iosxe-dns-default-and-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
 
 ## iosxe_sdwan
 
@@ -2251,6 +2258,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-pacl-ipv4-port-channel | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 | nxos-pacl-ipv6-ethernet | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 | nxos-pacl-ipv6-port-channel | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-dns-suffix-order | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-dns-lookup-disabled | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-dns-vrf-owned | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-dns-source-fallback | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-dns-source-only | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-dns-six-servers | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-dns-static-hosts | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
 
 ## iosxr
 
@@ -2852,6 +2866,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rr-interchange-limit | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
 | iosxr-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
+| iosxr-dns-suffix-order | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/m-host-service-and-application-commands-fretta.html#domain-list) |
+| iosxr-dns-default-and-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/m-host-service-and-application-commands-fretta.html#domain-list) |
 
 ## eos
 
@@ -3537,6 +3553,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ospf-ethernet-initial | ospfv2-ethernet-readback | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 | eos-ospf-ethernet-override | ospfv2-ethernet-readback | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 | eos-ospf-ethernet-remove-membership | ospfv2-ethernet-readback | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
+| eos-dns-suffix-order | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-dns-host-order | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-dns-vrf-source | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-dns-explicit-default-source | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
 
 ## sonic
 
@@ -4315,6 +4335,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-ntp-numeric-burst | ntp-association | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
 | sonic-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
 | sonic-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-dns-options-nonalphabetical | domain-and-resolver | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
 
 ## vyos
 
@@ -5001,3 +5022,4 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ntp-filtered-transport | ntp-over-ptp | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_ntp.xml.in) |
 | vyos-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-dns-suffix-order | domain-and-resolver | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/system/name-server.html) |

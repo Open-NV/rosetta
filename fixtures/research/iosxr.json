@@ -4170,5 +4170,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html",
     "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. The area owns the interface, including any explicit cost or network type. Verify adjacency on the intended release.",
     "native": "router ospf 42\n router-id 192.0.2.1\n area 0.0.0.7\n  interface GigabitEthernet0/0/0/1\n   cost 90\n!\ninterface GigabitEthernet0/0/0/1\n ipv4 address 203.0.113.1 255.255.255.252\n!\n"
+  },
+  {
+    "id": "iosxr-dns-suffix-order",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/m-host-service-and-application-commands-fretta.html#domain-list",
+    "assumption": "Preserve the nonalphabetical suffix list across OpenConfig. Test an unqualified hostname under both suffixes with an isolated resolver before relying on the order of actual queries.",
+    "native": "domain list z.lab.invalid\ndomain list a.lab.invalid\n"
+  },
+  {
+    "id": "iosxr-dns-default-and-search",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/m-host-service-and-application-commands-fretta.html#domain-list",
+    "assumption": "IOS XR resolves a short name using the list when present. The default domain remains in the configuration. Verify the two resolver addresses independently.",
+    "native": "domain name site.invalid\ndomain list department.invalid\ndomain list lab.invalid\ndomain name-server 192.0.2.52\ndomain name-server 192.0.2.51\n"
   }
 ]

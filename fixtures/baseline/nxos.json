@@ -3366,6 +3366,32 @@
     "syntax_sha256": "68043c5b467d8a0c2b027f5671dba8cd621a49013a877d5625083efc9bb314c3",
     "typed": null
   },
+  "nxos-dns-lookup-disabled": {
+    "native_sha256": "2f3826f0fdba3fff5b8bf6c52d8524c19ec93ebd68da8313c9ec28dda074ebce",
+    "statements": 2,
+    "syntax_sha256": "eba13baa90925df7848fc6c852970d5340221098e012a3da4238ab89a69dbc99",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "profile": "nxos",
+          "static-host": [
+            {
+              "address": [
+                "192.0.2.51"
+              ],
+              "family": "ipv4",
+              "name": "router.lab.invalid"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-lookup-enabled": false
+          }
+        }
+      }
+    }
+  },
   "nxos-dns-name-server-management-vrf": {
     "native_sha256": "8e42f30d3e44b1ded874460f90960ee3d75a7f1d670b8c6e429fd59a1e62794f",
     "statements": 2,
@@ -3384,6 +3410,223 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "nxos-dns-six-servers": {
+    "native_sha256": "2310f881f39686f0f07f530597e2324d21a11ca093e8390d3ff2935bdb0f9163",
+    "statements": 2,
+    "syntax_sha256": "ca089e7a50a56945f51af6faa8d598110f5a789dda1c5acf2a1ddfafcc049b6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.56",
+              "192.0.2.55",
+              "192.0.2.54",
+              "192.0.2.53",
+              "192.0.2.52",
+              "192.0.2.51"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-dns-source-fallback": {
+    "native_sha256": "e2c7406fff7bb22d6423b974f8667f1f68655a9c7c6c532af9d850b9bf2f12f4",
+    "statements": 8,
+    "syntax_sha256": "873d056a97b9d93a47b4deb631be9ca203eec91207ebb559cbc73061bd9887c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.51/32"
+                ],
+                "name": "loopback51"
+              },
+              "name": "loopback51"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "domain-name": "site.lab.invalid",
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
+            ],
+            "nxos-dns-source": [
+              {
+                "address": "192.0.2.52",
+                "source-interface": "loopback51"
+              },
+              {
+                "address": "2001:db8::51",
+                "source-interface": "loopback51"
+              }
+            ],
+            "nxos-domain-vrf": "BLUE",
+            "nxos-lookup-enabled": true,
+            "nxos-name-server": [
+              {
+                "address": [
+                  "192.0.2.52",
+                  "2001:db8::51"
+                ],
+                "vrf": "management"
+              }
+            ],
+            "nxos-search-vrf": [
+              {
+                "suffix": "z.lab.invalid",
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-dns-source-only": {
+    "native_sha256": "1893253a06f6c5e1b874d32dda2f42cc2619cc6f58f902765e194940951dbf9a",
+    "statements": 3,
+    "syntax_sha256": "d7b340a651de75857b5052cfa6ff68ed65222f6b052125152d98556df52b6b61",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.50",
+              "192.0.2.51",
+              "192.0.2.52"
+            ],
+            "nxos-dns-source": [
+              {
+                "address": "192.0.2.50",
+                "source-interface": "mgmt0"
+              },
+              {
+                "address": "192.0.2.52",
+                "source-interface": "mgmt0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-dns-static-hosts": {
+    "native_sha256": "9eafa42b15f86a9ceaf250cca49c051d6b74cfe86f30dc70c4b4736f15a20f44",
+    "statements": 2,
+    "syntax_sha256": "aaf6f95d8216403dd6e982e27caee92899038aad671ece79ab22f6cff6f3616b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dns": {
+          "profile": "nxos",
+          "static-host": [
+            {
+              "address": [
+                "192.0.2.52",
+                "192.0.2.51"
+              ],
+              "family": "ipv4",
+              "name": "local.lab.invalid"
+            },
+            {
+              "address": [
+                "2001:db8::51"
+              ],
+              "family": "ipv6",
+              "name": "v6.lab.invalid"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-dns-suffix-order": {
+    "native_sha256": "0464148c728d1c20f4619230cb5894fa9feace6ab23320c0d1094eeb94912d86",
+    "statements": 2,
+    "syntax_sha256": "fb40b523a93776e7fc8e957014463c4c74cce202a811f4aad222e15017204d27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "z.lab.invalid",
+              "a.lab.invalid"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-dns-vrf-owned": {
+    "native_sha256": "bda46a58efe0fb364162fb7ebe722e08275855212c102aaae987571fe2669f01",
+    "statements": 8,
+    "syntax_sha256": "da54f5342e9c0430f610eb256dfb7eeb117cf6c8b8ce95766e1b4c777b55cd51",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE",
+                "nxos-dns": {
+                  "domain-name": "blue.lab.invalid",
+                  "domain-search": [
+                    "z.lab.invalid",
+                    "a.lab.invalid"
+                  ],
+                  "nxos-domain-vrf": "management",
+                  "nxos-name-server": [
+                    {
+                      "address": [
+                        "192.0.2.52",
+                        "2001:db8::51"
+                      ],
+                      "vrf": "management"
+                    }
+                  ],
+                  "nxos-search-vrf": [
+                    {
+                      "suffix": "a.lab.invalid",
+                      "vrf": "management"
+                    }
+                  ]
+                }
+              },
+              "name": "BLUE"
+            },
+            {
+              "config": {
+                "name": "RED",
+                "nxos-dns": {
+                  "domain-name": "red.lab.invalid",
+                  "name-server": [
+                    "192.0.2.52"
+                  ]
+                }
+              },
+              "name": "RED"
+            }
+          ]
         }
       }
     }

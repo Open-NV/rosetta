@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 from .model import ConfigError
 
-PROFILES = {"ios", "iosxe", "eos", "vyos"}
+PROFILES = {"ios", "iosxe", "eos", "nxos", "vyos"}
 _NAME = re.compile(
     r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.?\Z"
 )
@@ -42,6 +42,29 @@ def _hostname(value):
     return value.rstrip(".").lower()
 
 
+def _vrf(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}", value):
+        _fail("Invalid DNS lookup VRF")
+    return value
+
+
+def _source_interface(value):
+    if not isinstance(value, str) or not re.fullmatch(
+        r"(?:Ethernet[0-9]+(?:/[0-9]+){0,2}|Management[0-9]+|Loopback[0-9]+|Port-Channel[0-9]+|Vlan[0-9]+)",
+        value,
+        re.IGNORECASE,
+    ):
+        _fail("Invalid DNS lookup source interface")
+    return value
+
+
+def _family(value):
+    try:
+        return "ipv4" if ipaddress.ip_address(value).version == 4 else "ipv6"
+    except (ValueError, TypeError):
+        _fail("Invalid DNS address family")
+
+
 def validate(data: dict) -> None:
     if not isinstance(data, dict) or data.get("profile") not in PROFILES:
         _fail()
@@ -49,7 +72,8 @@ def validate(data: dict) -> None:
     allowed = {
         "ios": {"profile", "lookup", "server-enabled"},
         "iosxe": {"profile", "lookup", "server-enabled", "dns-host-map"},
-        "eos": {"profile", "proxy-enabled"},
+        "eos": {"profile", "proxy-enabled", "static-host", "lookup-source"},
+        "nxos": {"profile", "static-host"},
         "vyos": {"profile", "forwarding"},
     }[profile]
     if set(data) == {"profile"} or set(data) - allowed:
@@ -79,6 +103,47 @@ def validate(data: dict) -> None:
         if name in host_seen:
             _fail("Duplicate static DNS hostname")
         host_seen.add(name)
+
+    static_hosts = data.get("static-host", [])
+    if not isinstance(static_hosts, list) or (static_hosts and profile not in {"eos", "nxos"}):
+        _fail("Static DNS hosts are EOS and NX-OS-only")
+    static_seen = set()
+    for row in static_hosts:
+        if not isinstance(row, dict) or set(row) != {"family", "name", "address"}:
+            _fail("Invalid static DNS host row")
+        family = row["family"]
+        name = _hostname(row["name"])
+        addresses = row["address"]
+        if family not in {"ipv4", "ipv6"} or name != row["name"]:
+            _fail("Static DNS host values must be canonical")
+        if (
+            not isinstance(addresses, list)
+            or not addresses
+            or (profile == "nxos" and len(addresses) > 6)
+        ):
+            _fail("Invalid static DNS host address list")
+        key = (family, name)
+        if key in static_seen:
+            _fail("Duplicate static DNS host")
+        static_seen.add(key)
+        normalized = [_address(address) for address in addresses]
+        if normalized != addresses or any(_family(address) != family for address in addresses):
+            _fail("Static DNS addresses do not match their family")
+        if len(set(addresses)) != len(addresses):
+            _fail("Duplicate static DNS host address")
+
+    lookup_sources = data.get("lookup-source", [])
+    if not isinstance(lookup_sources, list) or (lookup_sources and profile != "eos"):
+        _fail("DNS lookup source is EOS-only")
+    seen_vrfs = set()
+    for row in lookup_sources:
+        if not isinstance(row, dict) or set(row) != {"vrf", "interface"}:
+            _fail("Invalid DNS lookup source row")
+        vrf = _vrf(row["vrf"])
+        interface = _source_interface(row["interface"])
+        if vrf != row["vrf"] or interface != row["interface"] or vrf in seen_vrfs:
+            _fail("Duplicate or noncanonical DNS lookup source")
+        seen_vrfs.add(vrf)
 
     if "forwarding" in data:
         if profile != "vyos":
@@ -137,6 +202,20 @@ class Projection:
         row["sequence"] = len(rows) + 1
         rows.append(row)
 
+    def _append_static_host(self, family, name, addresses):
+        rows = self.config.setdefault("static-host", [])
+        row = next(
+            (item for item in rows if item["family"] == family and item["name"] == name), None
+        )
+        if row is None:
+            rows.append({"family": family, "name": name, "address": list(addresses)})
+            return
+        if any(address in row["address"] for address in addresses):
+            _fail("Duplicate static DNS host address")
+        if self.platform == "nxos" and len(row["address"]) + len(addresses) > 6:
+            _fail("NX-OS static DNS host exceeds six addresses")
+        row["address"].extend(addresses)
+
     def consume(self, statement) -> bool:
         if statement.parents:
             return False
@@ -158,8 +237,45 @@ class Projection:
                 return True
             return False
         if p == "eos":
+            if line.startswith(("ip host ", "ipv6 host ")):
+                m = re.fullmatch(r"(ip|ipv6) host (\S+) (.+)", line)
+                if not m:
+                    _fail("Malformed static DNS host command")
+                family = "ipv4" if m[1] == "ip" else "ipv6"
+                name = _hostname(m[2])
+                addresses = [_address(value) for value in m[3].split()]
+                if not addresses or any(_family(value) != family for value in addresses):
+                    _fail("Static DNS addresses do not match command family")
+                self._append_static_host(family, name, addresses)
+                return True
+            if line.startswith("ip domain lookup"):
+                m = re.fullmatch(r"ip domain lookup(?: vrf (\S+))? source-interface (\S+)", line)
+                if not m:
+                    _fail("Malformed DNS lookup source command")
+                vrf = _vrf(m[1] or "default")
+                interface = _source_interface(m[2])
+                rows = self.config.setdefault("lookup-source", [])
+                if any(row["vrf"] == vrf for row in rows):
+                    _fail("Duplicate DNS lookup source")
+                rows.append({"vrf": vrf, "interface": interface})
+                return True
             if line in {"ip domain proxy", "no ip domain proxy"}:
                 self._put("proxy-enabled", line == "ip domain proxy")
+                return True
+            return False
+        if p == "nxos":
+            if line.startswith("ip host "):
+                m = re.fullmatch(r"ip host (\S+) (.+)", line)
+                if not m:
+                    _fail("Malformed static DNS host command")
+                name = _hostname(m[1])
+                addresses = [_address(value) for value in m[2].split()]
+                if not addresses or len(addresses) > 6:
+                    _fail("NX-OS static DNS hosts require one to six addresses")
+                families = {_family(value) for value in addresses}
+                if len(families) != 1:
+                    _fail("NX-OS static DNS host command cannot mix address families")
+                self._append_static_host(families.pop(), name, addresses)
                 return True
             return False
         if p == "vyos":
@@ -210,6 +326,14 @@ def render(profile: str, data: dict) -> str:
             lines.append(f"ip host {row['name']} {row['address']}")
     if p == "eos" and "proxy-enabled" in data:
         lines.append("ip domain proxy" if data["proxy-enabled"] else "no ip domain proxy")
+    if p in {"eos", "nxos"}:
+        for row in data.get("static-host", []):
+            command = "ipv6 host" if row["family"] == "ipv6" and p == "eos" else "ip host"
+            lines.append(f"{command} {row['name']} {' '.join(row['address'])}")
+    if p == "eos":
+        for row in data.get("lookup-source", []):
+            vrf = "" if row["vrf"] == "default" else f" vrf {row['vrf']}"
+            lines.append(f"ip domain lookup{vrf} source-interface {row['interface']}")
     if p == "vyos":
         forwarding = data.get("forwarding", {})
         for key in ("listen-address", "allow-from", "name-server"):

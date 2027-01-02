@@ -25,7 +25,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Hostname | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | [Path](../schema/search.md#match-eos-hostname) | [Vector 3](../../fixtures/typed/eos.json#L1560) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | [local-readback 905](#source-905) | [Path](../schema/search.md#match-eos-domain-and-resolver) | [Vector 2](../../fixtures/typed/eos.json#L1599) · [Strict 1](../../fixtures/research/eos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Domain and resolver | V | [local-readback 905](#source-905) · [local-readback 1850](#source-1850) · [local-mismatch 1851](#source-1851) · [documented 1854](#source-1854) | [Path](../schema/search.md#match-eos-domain-and-resolver) | [Vector 2](../../fixtures/typed/eos.json#L1599) · [Strict 5](../../fixtures/research/eos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | [local-readback 1106](#source-1106) | [Path](../schema/search.md#match-eos-banners) | [Vector 2](../../fixtures/typed/eos.json#L1656) · [Strict 12](../../fixtures/research/eos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | [local-readback 905](#source-905) | — | [Strict 1](../../fixtures/research/eos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 51](#source-51) | [Path](../schema/search.md#match-eos-ntp) | [Vector 3](../../fixtures/typed/eos.json#L1784) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
@@ -3119,3 +3119,21 @@ All 168 routed ICMPv6 and UDP outcomes matched expectations. The receiver saw 12
 **local-mismatch** · [cEOSarm-lab 4.35.8M switch-originated IPv6 solicitation](../../fixtures/captures/eos/link/acl-icmp/observations.json)
 
 A switch-generated neighbor solicitation still reached the new peer when the port egress ACL explicitly denied it. Transit packet decisions alone cannot establish what the switch will send locally. The test did not isolate advertisements.
+
+### Source 1850
+
+**local-readback** · [cEOSarm-lab 4.35.8M DNS suffix precedence](../../fixtures/captures/eos/dns-order/observations.json)
+
+Two reads per phase preserved the suffix order. Removing and adding the first entry moved it to the end. The source setting was retained without an active loopback. All selected settings cleared. No name resolution or restart test.
+
+### Source 1851
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M static host addresses](../../fixtures/captures/eos/dns-order/provenance.json)
+
+Static IPv4 and IPv6 address lists returned in the opposite order on both reads in all three phases with host entries. Keep this difference visible until actual answer selection is verified.
+
+### Source 1854
+
+**documented** · [EOS DNS client configuration](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+The switch administration reference distinguishes search suffixes from default domains and lookup-source selection. Address order in host overrides needs readback verification.

@@ -1945,8 +1945,34 @@ def check_references(
     ):
         ref("resolver-vrf", index, row["vrf"] in vrfs)
     resolver_cfg = device.get("system", {}).get("config", {})
-    for index, row in enumerate(resolver_cfg.get("nxos-name-server", []), 1):
-        ref("nxos-dns-fallback-vrf", index, row["vrf"] in vrfs | {"default", "management"})
+    for index, row in enumerate(resolver_cfg.get("ios-vrf-search", []), 1):
+        ref("ios-dns-search-vrf", index, row["vrf"] in vrfs)
+    for index, row in enumerate(device.get("dns", {}).get("lookup-source", []), 1):
+        ref("eos-dns-source-interface", index, row["interface"] in interface_names)
+        ref("eos-dns-source-vrf", index, row["vrf"] in vrfs | {"default"})
+        if row["interface"] in interface_names:
+            owner = next(
+                i["config"].get("vrf", "default")
+                for i in interfaces
+                if i["name"] == row["interface"]
+            )
+            ref("eos-dns-source-vrf-membership", index, owner == row["vrf"])
+    clients = [resolver_cfg] + [
+        r["config"]["nxos-dns"] for r in instances if "nxos-dns" in r["config"]
+    ]
+    resolver_vrfs = vrfs | {"default", "management"}
+    fallback = []
+    sources = []
+    for client in clients:
+        fallback.extend(r["vrf"] for r in client.get("nxos-name-server", []))
+        if "nxos-domain-vrf" in client:
+            fallback.append(client["nxos-domain-vrf"])
+        fallback.extend(r["vrf"] for r in client.get("nxos-search-vrf", []))
+        sources.extend(r["source-interface"] for r in client.get("nxos-dns-source", []))
+    for index, name in enumerate(fallback, 1):
+        ref("nxos-dns-fallback-vrf", index, name in resolver_vrfs)
+    for index, name in enumerate(sources, 1):
+        ref("nxos-dns-source-interface", index, name in interface_names)
     for index, row in enumerate(resolver_cfg.get("log-server", []), 1):
         if "severity" in row and "vrf" in row:
             ref("nxos-log-server-vrf", index, row["vrf"] in vrfs | {"default", "management"})

@@ -1,0 +1,12 @@
+{
+  "openconfig-system:system": {
+    "dns": {
+      "config": {
+        "search": [
+          "z.lab.invalid",
+          "a.lab.invalid"
+        ]
+      }
+    }
+  }
+}

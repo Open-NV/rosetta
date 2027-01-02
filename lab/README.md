@@ -19,6 +19,8 @@ The [two-router IS-IS lab](extranet/isis/) runs Arista and SONiC FRR together. A
 
 ## Parallel lab batches
 
+The [DNS order trial](../docs/dns.md#what-the-virtual-devices-returned) ran cEOS and SONiC together. Use `python -m lab.batch --eos dns-order --sonic campaign-dns-order-5.json`. Both guests preserved search order. Arista reordered two static host address lists.
+
 [Time service and recovery](../docs/vyos-ntp.md) runs a VyOS router alongside eight SONiC database checks. Use `python -m lab.batch --vyos ntp-recovery --sonic campaign-ntp-8.json`. Two saved configurations left chrony unresponsive in the virtual router. The test checks that removing each setting restores it.
 
 [Static MAC translation](../docs/openconfig-fdb.md) checks the EOS port status, MAC table and traffic after adding and removing IOS XE access and NX-OS trunk entries. Run `python -m lab.batch --eos fdb-openconfig`. The [recording](../fixtures/captures/eos/fdb/openconfig/) includes both Cisco inputs, the OpenConfig data and EOS commands.

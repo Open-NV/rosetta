@@ -5703,5 +5703,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
     "assumption": "The test requests interception on one Ethernet port and deliberately leaves the context disabled. Only the fixed command results and repeated reads can establish what this Catalyst image understands.",
     "native": "interface Loopback0\n ip address 192.0.2.1 255.255.255.255\n!\nservice-insertion appnav-controller-group LAB-AC\n appnav-controller 192.0.2.1\n!\nservice-insertion service-node-group LAB-SN\n service-node 198.51.100.11\n!\nclass-map type appnav match-any LAB-MAPI\n match protocol mapi\n!\npolicy-map type appnav LAB-OPT\n class LAB-MAPI\n  distribute service-node-group LAB-SN\n!\nservice-insertion service-context waas/1\n appnav-controller-group LAB-AC\n service-node-group LAB-SN\n service-policy LAB-OPT\n!\ninterface GigabitEthernet1\n service-insertion waas\n!\n"
+  },
+  {
+    "id": "iosxe-dns-suffix-order",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_vrf_aware_dns.html",
+    "assumption": "Preserve the nonalphabetical suffix list across OpenConfig. Test an unqualified hostname under both suffixes with an isolated resolver before relying on the order of actual queries.",
+    "native": "ip domain list z.lab.invalid\nip domain list a.lab.invalid\n"
+  },
+  {
+    "id": "iosxe-dns-scoped-search",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_vrf_aware_dns.html",
+    "assumption": "Two ordered VRF-specific suffixes and a separate default search list. Confirm the DNS request uses the intended routing table. The two lists need separate client tests.",
+    "native": "vrf definition BLUE\n rd 64512:51\n!\nip domain list vrf BLUE z.lab.invalid\nip domain list shared.invalid\nip domain list vrf BLUE a.lab.invalid\n"
+  },
+  {
+    "id": "iosxe-dns-default-and-search",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
+    "assumption": "An explicit list takes precedence over the configured domain for unqualified host lookups. Keep both values and verify the primary and secondary server path on this release.",
+    "native": "ip domain name branch.invalid\nip domain list region.invalid\nip domain list global.invalid\nip name-server 192.0.2.52 192.0.2.51\n"
   }
 ]

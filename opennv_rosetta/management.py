@@ -19,6 +19,14 @@ _NX_SOURCE = re.compile(
 )
 CAMPUS = {"ios", "iosxe", "nxos"}
 NAMES = {"iosxr": "domain name", "eos": "ip domain-name", "nxos": "ip domain-name"}
+SEARCH = {
+    "ios": "ip domain list",
+    "iosxe": "ip domain list",
+    "iosxr": "domain list",
+    "nxos": "ip domain-list",
+    "eos": "ip domain-list",
+    "vyos": "set system domain-search",
+}
 SSH = {
     "ios": "ip ssh version 2",
     "iosxe": "ip ssh version 2",
@@ -141,9 +149,15 @@ def validate(cfg):
     for row in cfg.get("scoped-resolver", []):
         if ip(row["address"]) != row["address"]:
             raise ConfigError("Noncanonical scoped resolver")
-    for domain in ([cfg["domain-name"]] if "domain-name" in cfg else []) + cfg.get(
-        "domain-search", []
-    ):
+    search = list(cfg.get("domain-search", []))
+    for row in cfg.get("ios-vrf-search", []):
+        if (
+            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}", row["vrf"])
+            or row["vrf"].lower() == "all"
+        ):
+            raise ConfigError("Invalid IOS DNS search VRF")
+        search.extend(row["suffix"])
+    for domain in ([cfg["domain-name"]] if "domain-name" in cfg else []) + search:
         if len(domain) > 253 or any(
             not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
             for label in domain.split(".")
@@ -297,6 +311,21 @@ def cli(platform, cfg, line):
         if m[1] not in SEVERITIES:
             return False
         store(cfg, "log-all-level", m[1])
+    elif platform in {"ios", "iosxe"} and (
+        m := re.fullmatch(r"ip domain[- ]list vrf (\S+) (\S+)", line)
+    ):
+        rows = cfg.setdefault("ios-vrf-search", [])
+        row = next((item for item in rows if item["vrf"] == m[1]), None)
+        if row is None:
+            row = {"vrf": m[1]}
+            rows.append(row)
+        append_unique(row, "suffix", m[2])
+    elif m := re.fullmatch(r"(ip domain[- ]list|domain list) (\S+)", line):
+        if m[1] != SEARCH.get(platform) and not (
+            platform in {"ios", "iosxe"} and m[1] == "ip domain-list"
+        ):
+            return False
+        append_unique(cfg, "domain-search", m[2])
     elif m := re.fullmatch(r"(ip domain[- ]name|domain name) (\S+)", line):
         if m[1] != NAMES.get(platform, "ip domain name") and not (
             platform in IOS and m[1] == "ip domain-name"
@@ -476,7 +505,7 @@ def vyos(cfg, fields):
 def lines(platform, cfg):
     out = []
     vy = platform == "vyos"
-    if "nxos-name-server" in cfg and platform != "nxos":
+    if cfg.keys() & nexus_mgmt_vrf.NXOS_KEYS and platform != "nxos":
         raise ConfigError("NX-OS scoped DNS name servers require NX-OS")
     _validate_vyos_recovery(cfg)
     recovery_fields = {"vyos-commit-confirm-action", "vyos-commit-revisions", "vyos-watchdog"}
@@ -517,21 +546,29 @@ def lines(platform, cfg):
         out.append("spanning-tree mode " + mode)
     for item in cfg.get("vlan-priority", []):
         out.append(f"spanning-tree vlan {item['vlan-id']} priority {item['priority']}")
-    if vy:
-        out.extend("set system domain-search " + d for d in cfg.get("domain-search", []))
+    if "ios-vrf-search" in cfg:
+        if platform not in {"ios", "iosxe"}:
+            raise ConfigError("IOS scoped domain search requires IOS or autonomous IOS XE")
+        for row in cfg["ios-vrf-search"]:
+            out.extend(f"ip domain list vrf {row['vrf']} {d}" for d in row["suffix"])
+    if "domain-search" in cfg and platform != "nxos":
+        if platform not in SEARCH:
+            raise ConfigError("Unsupported DNS search list for target")
+        out.extend(SEARCH[platform] + " " + d for d in cfg["domain-search"])
     for row in cfg.get("scoped-resolver", []):
         if platform != "eos":
             raise ConfigError("No scoped resolver mapping")
         out.append(f"ip name-server vrf {row['vrf']} {row['address']} priority {row['priority']}")
-    if name := cfg.get("domain-name"):
+    if platform != "nxos" and (name := cfg.get("domain-name")):
         out.append(
             ("set system domain-name" if vy else NAMES.get(platform, "ip domain name")) + " " + name
         )
-    for addr in cfg.get("name-server", []):
-        start = "set system" if vy else "domain" if platform == "iosxr" else "ip"
-        out.append(f"{start} name-server {addr}")
     if platform == "nxos":
-        out.extend(nexus_mgmt_vrf.render(cfg))
+        out.extend(nexus_mgmt_vrf.client_lines(cfg))
+    else:
+        for addr in cfg.get("name-server", []):
+            start = "set system" if vy else "domain" if platform == "iosxr" else "ip"
+            out.append(f"{start} name-server {addr}")
     for key in ("contact", "location"):
         if value := cfg.get("snmp-" + key):
             out.append(

@@ -551,6 +551,11 @@ def validate(candidate):
     for row in device.get("network-instances", {}).get("network-instance", []):
         cfg = row["config"]
         vpn.validate_targets(cfg)
+        if "nxos-dns" in cfg:
+            resolver = cfg["nxos-dns"]
+            validate_management(resolver)
+            if len(resolver.get("name-server", [])) > 6:
+                raise ConfigError("NX-OS supports up to six DNS servers per context")
         target_profile = cfg.get("vpn-targets", {}).get("profile")
         if "iosxe-sdwan-vrf" in cfg:
             from .sdwan import is_service_vpn
@@ -1192,6 +1197,11 @@ KEYS = {
     "vyos-lldp-location": ("name",),
     "scoped-resolver": ("vrf", "address"),
     "nxos-name-server": ("vrf",),
+    "nxos-dns-source": ("address",),
+    "nxos-search-vrf": ("suffix",),
+    "ios-vrf-search": ("vrf",),
+    "static-host": ("family", "name"),
+    "lookup-source": ("vrf",),
     "log-server": ("address",),
     "access-list": ("name",),
     "sonic-table-type": ("name",),
