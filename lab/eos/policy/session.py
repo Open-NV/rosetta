@@ -160,7 +160,12 @@ def main() -> int:
             else line
             for line in EXPECTED
         }
+        expected_name = HOSTNAME
         if preference:
+            # Keep the guest's original prompt throughout the preference test.
+            steps.remove(("hostname " + HOSTNAME, "global"))
+            expected.remove("hostname " + HOSTNAME)
+            expected_name = initial_name
             expected.add("set local-preference 150")
         session.command("configure", "global", initial_name)
         candidate = []
@@ -168,7 +173,7 @@ def main() -> int:
             stage = f"applying allowlisted command {index}"
             for attempt in range(7):
                 try:
-                    session.command(command, mode, HOSTNAME)
+                    session.command(command, mode, expected_name)
                     candidate.append(command)
                     break
                 except RuntimeError as exc:
@@ -178,7 +183,7 @@ def main() -> int:
                         raise
                     time.sleep(15)
         stage = "checking exact running-config subset"
-        running = session.command("show running-config", "exec", HOSTNAME)
+        running = session.command("show running-config", "exec", expected_name)
         pattern = [re.compile(r"^" + re.escape(line) + r"$") for line in expected]
         readback = {
             line.strip()
