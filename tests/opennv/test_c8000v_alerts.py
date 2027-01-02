@@ -89,7 +89,9 @@ def report():
     return {
         "phases": phases,
         "ifindex": 1,
-        "seconds_per_transition": 10,
+        "seconds_per_transition": 15,
+        "quiet_seconds": 4,
+        "unexpected": [],
         "edge_sha256": hashlib.sha256(b"readback").hexdigest(),
     }
 
@@ -125,3 +127,30 @@ def test_require_correct_interface_and_configuration():
     result["ifindex"] = True
     with pytest.raises(ValueError):
         peer.verify(result, b"readback")
+
+
+def test_late_messages_are_recorded_but_never_credited(monkeypatch):
+    class Receiver:
+        def recv(self, size):
+            return udp(LINE)
+
+    ready = iter([([1], [], []), ([], [], [])])
+    monkeypatch.setattr(peer.select, "select", lambda *_: next(ready))
+    unexpected = []
+    counts = peer.observe(Receiver(), KEY, 1, None, 4, unexpected, "before snmp-off/down")
+    assert not any(counts.values())
+    assert unexpected == [{"window": "before snmp-off/down", "channel": "lineproto", "state": "up"}]
+    sample = report()
+    sample["unexpected"] = unexpected
+    with pytest.raises(ValueError):
+        peer.verify(sample, b"readback")
+
+
+def test_device_assigned_interface_index_can_vary():
+    sample = report()
+    sample["ifindex"] = 101
+    peer.verify(sample, b"readback")
+    for value in (0, -1, 2147483648, None, "1"):
+        sample["ifindex"] = value
+        with pytest.raises(ValueError):
+            peer.verify(sample, b"readback")

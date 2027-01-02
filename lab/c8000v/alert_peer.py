@@ -22,7 +22,8 @@ else:
 
 PROOF = Path("/captures/link-alerts.json")
 EDGE = Path("/captures/c8000v-readback-verified.txt")
-SECONDS = 10
+SECONDS = 15
+QUIET = 4
 # GigabitEthernet1 is the subject. GigabitEthernet2 stays up for all deliveries.
 ETHERNET = bytes.fromhex("0200000000805254001234570800")
 ADDRESSES = socket.inet_aton("198.51.100.1") + socket.inet_aton("198.51.100.10")
@@ -109,7 +110,7 @@ def carrier(direction):
                     raise RuntimeError("carrier control failed")
 
 
-def observe(sock, key, index, direction, seconds):
+def observe(sock, key, index, direction, seconds, unexpected, window):
     counts = dict.fromkeys(CATEGORIES, 0)
     deadline = time.monotonic() + seconds
     while time.monotonic() < deadline:
@@ -120,7 +121,10 @@ def observe(sock, key, index, direction, seconds):
             continue
         kind, state = event
         if direction is None or (state is not None and state != direction):
-            raise ValueError("late or out-of-order link observation")
+            # Never credit a notification outside its window. Finish the other
+            # phases to distinguish slow delivery from an unrelated port problem.
+            unexpected.append({"window": window, "channel": kind, "state": state})
+            continue
         counts[kind] += 1
     return counts
 
@@ -145,6 +149,7 @@ def run():
     if not re.fullmatch(b"[0-9a-f]{20}", key) or index <= 0:
         raise ValueError("unexpected receiver parameters")
     samples = {}
+    unexpected = []
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.bind(("127.0.0.1", 21702))
         sock.connect(("127.0.0.1", 21712))
@@ -154,22 +159,30 @@ def run():
             require_input(f"{phase} {int(snmp)} {int(logging)}")
             sample = {"snmp_enabled": snmp, "logging_enabled": logging}
             for direction in ("down", "up"):
-                observe(sock, key, index, None, 1)
+                window = f"{phase}/{direction}"
+                observe(sock, key, index, None, QUIET, unexpected, "before " + window)
                 carrier(direction)
                 print("probe", flush=True)
-                counts = observe(sock, key, index, direction, SECONDS)
+                counts = observe(sock, key, index, direction, SECONDS, unexpected, window)
                 print("check", flush=True)
                 require_input(f"confirmed {direction}")
                 sample[direction] = {"confirmed": direction, **counts}
+                print(
+                    f"Receiver {window} {counts} outside={len(unexpected)}",
+                    file=sys.stderr,
+                    flush=True,
+                )
                 print("recorded", flush=True)
             samples[phase] = sample
-        observe(sock, key, index, None, 2)
+        observe(sock, key, index, None, QUIET, unexpected, "after restored/up")
         if errors != udp_errors():
             raise RuntimeError("UDP receive errors")
     report = {
         "edge_sha256": hashlib.sha256(EDGE.read_bytes()).hexdigest(),
         "seconds_per_transition": SECONDS,
         "ifindex": index,
+        "quiet_seconds": QUIET,
+        "unexpected": unexpected,
         "phases": samples,
     }
     with PROOF.open("x") as output:
@@ -179,10 +192,15 @@ def run():
 
 
 def verify(report, edge):
+    index = report.get("ifindex")
+    if type(index) is not int or not 1 <= index <= 2147483647:
+        raise ValueError("invalid IOS XE interface index")
     expected = {
         "edge_sha256": hashlib.sha256(edge).hexdigest(),
         "seconds_per_transition": SECONDS,
-        "ifindex": 1,
+        "ifindex": index,
+        "quiet_seconds": QUIET,
+        "unexpected": [],
         "phases": {},
     }
     for phase, (snmp, logging) in PHASES.items():
