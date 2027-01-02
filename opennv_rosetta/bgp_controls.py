@@ -9,6 +9,7 @@ SUBMODE = {"iosxr", "nxos"}
 DISCARD_ACTION = {"iosxe": "discard-extra", "nxos": "discard", "iosxr": "discard-extra-paths"}
 XR_SESSION_TIMER = "prefix-limit-restart-seconds"
 FAMILIES = {"ipv4-unicast", "ipv6-unicast"}
+PREFIX_LISTS = {"prefix-list-in", "prefix-list-out"}
 NUMBERS = {
     "max_prefix_limit": "maximum-prefix",
     "max_prefix_warning_threshold": "threshold-percent",
@@ -74,6 +75,10 @@ def eos_community_line(selected):
 
 
 def parse_cli(profile, command):
+    if profile in {"ios", "iosxe"} and (
+        item := re.fullmatch(r"prefix-list (\S+) (in|out)", command)
+    ):
+        return {"prefix-list-" + item[2]: item[1]}
     if command == "route-reflector-client" and profile != "iosxe_sdwan":
         return {"route-reflector-client": True}
     if profile == "eos":
@@ -178,6 +183,8 @@ def lines(profile, config, lead):
     if opts.get("route-reflector-client"):
         yield lead + "route-reflector-client"
     for direction in ("in", "out"):
+        if name := opts.get("prefix-list-" + direction):
+            yield lead + f"prefix-list {name} {direction}"
         if name := opts.get("route-map-" + direction):
             yield lead + f"route-map {name} {direction}"
 
@@ -234,7 +241,7 @@ def _validate_router_policy(config, options, address, local_as, remote_as):
             raise ConfigError("Cisco TTL security needs an external peer and a positive hop count")
 
 
-def _validate(config, allowed, local_as, remote_as, *, session_address=None):
+def _validate(config, allowed, local_as, remote_as, *, session_address=None, family=None):
     if not (options := config.get("peer-controls")):
         return
     profile = options["profile"]
@@ -245,6 +252,15 @@ def _validate(config, allowed, local_as, remote_as, *, session_address=None):
             raise ConfigError("Only the explicit IOS XR prefix restart timer is in neighbor scope")
     elif XR_SESSION_TIMER in options:
         raise ConfigError("Prefix restart seconds require an IOS XR neighbor")
+    if PREFIX_LISTS.intersection(options):
+        if profile not in {"ios", "iosxe"} or not remote_as:
+            raise ConfigError(
+                "Direct neighbor prefix lists require an IOS or IOS XE peer with its own AS"
+            )
+        if session_address:
+            ip(session_address, family=4)
+        elif family not in FAMILIES:
+            raise ConfigError("Direct prefix lists require a unicast family")
     _validate_router_policy(config, options, session_address, local_as, remote_as)
     if options.get("route-reflector-client") and (not local_as or remote_as != local_as):
         raise ConfigError("Route reflector clients require an internal peer")
@@ -333,10 +349,12 @@ def validate(bgp):
         raise ConfigError("Cannot mix native BGP profiles in one routing instance")
     local_as = bgp.get("config", {}).get("local-as")
     neighbors = {}
+    global_filters = {}
     for peer in bgp.get("neighbor", []):
         config = peer["config"]
         remote_as = config.get("remote-as")
         neighbors[peer["address"]] = remote_as
+        global_filters[peer["address"]] = PREFIX_LISTS.intersection(config.get("peer-controls", {}))
         _validate(
             config,
             {"ios", "iosxe", "eos", "iosxr"},
@@ -365,9 +383,20 @@ def validate(bgp):
             ):
                 raise ConfigError("Expected managed IPv4 unicast BGP peer group limits")
         for peer in family.get("peer", []):
-            _validate(peer.get("config", {}), IOS, local_as, neighbors.get(peer["address"]))
+            cfg = peer.get("config", {})
+            if family["name"] == "ipv4-unicast" and global_filters.get(
+                peer["address"], set()
+            ).intersection(cfg.get("peer-controls", {})):
+                raise ConfigError(
+                    "A BGP prefix list is assigned in both router and IPv4 family scope"
+                )
+            _validate(cfg, IOS, local_as, neighbors.get(peer["address"]), family=family["name"])
     for family in bgp.get("vrf-afi-safi", []):
         for peer in family.get("neighbor", []):
             _validate(
-                peer["config"], {family["profile"]}, local_as, peer["config"].get("remote-as")
+                peer["config"],
+                {family["profile"]},
+                local_as,
+                peer["config"].get("remote-as"),
+                family=family["name"],
             )

@@ -2,11 +2,19 @@
 
 from ipaddress import ip_network
 
+from .bgp_controls import FAMILIES, PREFIX_LISTS, native_profiles
 from .model import ROOT as DEVICE
 from .model import ConfigError, ip, validate
 from .openconfig import INSTANCES, to_openconfig
 from .openconfig_bgp import attach_vyos_maps
-from .openconfig_policy import ATTACHMENTS, BGP_ACTIONS, POLICY_PLATFORMS, ROOT, export_policy
+from .openconfig_policy import (
+    ATTACHMENTS,
+    BGP_ACTIONS,
+    POLICY_PLATFORMS,
+    ROOT,
+    apply_policy,
+    export_policy,
+)
 
 _KEYS = {"neighbor", "direction", "prefix", "expect"}
 _ACTION = {"ACCEPT_ROUTE": "permit", "REJECT_ROUTE": "deny"}
@@ -61,6 +69,22 @@ def _attachments(data):
     return bindings, limits
 
 
+def _ordered_rules(group, platform):
+    implicit = group.get("implicit-sequence-profile")
+    if implicit and implicit != platform:
+        raise ConfigError("Implicit prefix positions belong to another platform")
+    rules = []
+    for row in sorted(group["rule"], key=lambda r: r["sequence"]):
+        if row.keys() - {"sequence", "action", "prefix", "ge", "le"}:
+            raise ConfigError("Unsupported native prefix list condition")
+        prefix = ip_network(row["prefix"])
+        low = row.get("ge", prefix.prefixlen)
+        high = row.get("le", prefix.max_prefixlen if "ge" in row else prefix.prefixlen)
+        label = str(row["sequence"])
+        rules.append((prefix, low, high, row["action"], "position-" + label if implicit else label))
+    return rules
+
+
 def _direct_lists(device, bgp):
     """Keep ordered native deny rules out of OpenConfig's unordered prefix sets."""
     groups = device.get("vyos-bgp-policy", {}).get("neighbor", [])
@@ -75,15 +99,7 @@ def _direct_lists(device, bgp):
     for group in policy["prefix-list"]:
         if group.keys() != {"name", "family", "rule"} or not group["rule"]:
             raise ConfigError("Expected explicitly numbered prefix rules")
-        rules = []
-        for row in sorted(group["rule"], key=lambda r: r["sequence"]):
-            if row.keys() - {"sequence", "action", "prefix", "ge", "le"}:
-                raise ConfigError("Unsupported native prefix list condition")
-            prefix = ip_network(row["prefix"])
-            low = row.get("ge", prefix.prefixlen)
-            high = row.get("le", prefix.max_prefixlen if "ge" in row else prefix.prefixlen)
-            rules.append((prefix, low, high, row["action"], str(row["sequence"])))
-        definitions[group["family"], group["name"]] = rules
+        definitions[group["family"], group["name"]] = _ordered_rules(group, "vyos")
     known = {n["address"] for n in bgp.get("neighbor", [])}
     direct = {}
     for group in groups:
@@ -98,6 +114,79 @@ def _direct_lists(device, bgp):
             direct["default", address, int(family[-1]), item["direction"]] = rules
     del device["vyos-bgp-policy"], device["routing-policy"]
     return direct
+
+
+def _ios_filter_peers(bgp):
+    """Resolve explicit attachments without changing the candidate."""
+    for peer in bgp.get("neighbor", []):
+        yield "default", peer, 4
+    for family in bgp.get("afi-safi", []):
+        if family["name"] in FAMILIES:
+            for peer in family.get("peer", []):
+                yield "default", peer, int(family["name"][3])
+    for family in bgp.get("vrf-afi-safi", []):
+        if family["vrf"] == "default":
+            raise ConfigError("Ambiguous VRF name for default routing table")
+        for peer in family.get("neighbor", []):
+            yield family["vrf"], peer, int(family["name"][3])
+
+
+def _ios_filters(device, bgp, platform):
+    """Keep explicit neighbor lists ordered, including deny entries and overlapping prefixes."""
+    peers = list(_ios_filter_peers(bgp))
+    explicit = any(
+        PREFIX_LISTS.intersection(p["config"].get("peer-controls", {})) for _, p, _ in peers
+    )
+    if not explicit and not bgp.get("vrf-afi-safi"):
+        return None
+    if (
+        set(native_profiles(bgp)) != {platform}
+        or bgp.get("peer-templates")
+        or bgp.get("vpn-instance")
+    ):
+        raise ConfigError("Expected explicit IOS BGP unicast neighbors in a single native profile")
+
+    policy = device.get("routing-policy", {})
+    direct = {}
+    bindings = {}
+    limits = 0
+    if explicit:
+        if set(policy) != {"prefix-list"}:
+            raise ConfigError("Supply only direct IOS prefix lists for the native filter check")
+        data = {}
+        lists = {
+            (g["family"], g["name"]): _ordered_rules(g, platform) for g in policy["prefix-list"]
+        }
+    else:
+        exported, sets = export_policy(policy, platform)
+        data = {ROOT: exported}
+    for instance, peer, version in peers:
+        cfg = peer["config"]
+        controls = cfg.get("peer-controls", {})
+        if "inherit-session" in cfg or "inherit-policy" in cfg:
+            raise ConfigError("Inherited filters cannot be checked as direct neighbor policy")
+        limits += int("maximum-prefix" in controls)
+        scope = (instance, peer["address"], version)
+        maps = {
+            k: v
+            for attachment in (cfg, controls)
+            for k, v in attachment.items()
+            if k in ATTACHMENTS
+        }
+        if maps:
+            if explicit or scope in bindings:
+                raise ConfigError("Overlapping BGP policies need a separate review")
+            bindings[scope] = apply_policy(maps, f"ipv{version}", sets)["config"]
+        for field in PREFIX_LISTS.intersection(controls):
+            rules = lists.get((f"ipv{version}", controls[field]))
+            if not rules:
+                raise ConfigError("Include a direct prefix list for the matching family")
+            direction = "import" if field == "prefix-list-in" else "export"
+            bindings.setdefault(scope, {})
+            direct[(*scope, direction)] = rules
+    networks = sum(len(f.get("network", [])) for f in bgp.get("vrf-afi-safi", []))
+    networks += len(bgp.get("network", []))
+    return data, bindings, limits, direct, networks
 
 
 def _explicit_vyos_filters(device, bgp):
@@ -125,7 +214,7 @@ def _explicit_vyos_filters(device, bgp):
             for key, direction in ATTACHMENTS.items():
                 route_map = family["config"].pop(key, None)
                 if route_map is not None:
-                    if definitions.get((False, route_map)) != f"ipv{version}":
+                    if definitions.get((False, route_map)) != (f"ipv{version}", False):
                         raise ConfigError("Include the VyOS route map for this address family")
                     directions[direction] = [route_map]
             bindings["default", peer["address"], version] = directions
@@ -161,8 +250,17 @@ def check_filters(platform, model, cases):
     # Preserve the native decisions separately. The public OpenConfig converter
     # still refuses to translate away the process-wide requirement.
     explicit, direct = _explicit_vyos_filters(candidate[DEVICE], bgp) if required else ({}, {})
-    data = to_openconfig(candidate, platform=platform)
-    bindings, limits = _attachments(data)
+    native = (
+        _ios_filters(candidate[DEVICE], bgp, platform)
+        if platform in {"ios", "iosxe", "iosxe_sdwan"}
+        else None
+    )
+    if native is not None:
+        data, bindings, limits, direct, extra_networks = native
+        networks += extra_networks
+    else:
+        data = to_openconfig(candidate, platform=platform)
+        bindings, limits = _attachments(data)
     if required:
         if bindings:
             raise ConfigError("Conflicting VyOS policy scopes")
@@ -218,6 +316,8 @@ def check_filters(platform, model, cases):
                 if low <= route.prefixlen <= high and route.subnet_of(parent):
                     actual, rule = action, sequence
                     break
+        elif not required and direction + "-policy" not in binding:
+            raise ConfigError("Missing filters for the specified neighbor and direction")
         elif missing:
             actual, rule = "deny", None
         else:

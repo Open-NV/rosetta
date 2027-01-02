@@ -63,10 +63,8 @@ def validate_rule(rule, family=None):
 def validate_policy(policy):
     for group in policy.get("prefix-list", []):
         if "implicit-sequence-profile" in group:
-            if group["family"] != "ipv4" or [r["sequence"] for r in group["rule"]] != list(
-                range(1, len(group["rule"]) + 1)
-            ):
-                raise ConfigError("Expected contiguous implicit IPv4 prefix-list positions")
+            if [r["sequence"] for r in group["rule"]] != list(range(1, len(group["rule"]) + 1)):
+                raise ConfigError("Expected contiguous implicit prefix-list positions")
             seen = set()
             for rule in group["rule"]:
                 identity = tuple(rule.get(k) for k in ("prefix", "ge", "le", "eq"))
@@ -97,7 +95,7 @@ class Policy:
 
     def flat(self, platform, version, name, body):
         key = (version, name)
-        if platform in {"ios", "iosxe"} and version == 4 and body.startswith(("permit ", "deny ")):
+        if platform in {"ios", "iosxe"} and body.startswith(("permit ", "deny ")):
             if key in self.lists and key not in self.implicit:
                 raise ConfigError("Cannot mix explicit and implicit prefix-list numbering")
             self.implicit[key] = platform

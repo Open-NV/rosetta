@@ -66,6 +66,8 @@ The command returns 0 for a match, 1 for a difference and 2 for an invalid or un
 
 These checks assume the supplied path and a new connection. Interface address selection assumes the configured primary IPv4 address when secondary addresses exist. DHCP-assigned public addresses need a runtime check. Verify routing, ACL enforcement, allocated ports, existing sessions, return traffic and live failover separately.
 
+For a tagged Ethernet handoff, [check NAT and BGP together](ios-bgp-prefix-lists.md#one-ethernet-handoff-with-nat-and-bgp). The examples include denial before and after translation and a client just outside the overload range.
+
 ## Check the input filter before translation
 
 A client connects to a public address on port 8443. An input access list on the WAN interface checks that public address and port. If the packet passes, the router translates the destination to a private server on port 443. An output access list on the inside interface can then check the private address and port. This example follows [Cisco's NAT processing order](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html).

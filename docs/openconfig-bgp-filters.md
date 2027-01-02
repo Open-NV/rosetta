@@ -2,6 +2,8 @@
 
 A partner advertises two networks. Both match a broad permit rule, but one also matches an earlier deny rule. Reversing those rules would let the blocked network through.
 
+For a Cisco neighbor with a prefix list attached directly, or a managed IOS XE service VPN, see [Check Cisco neighbor filters](ios-bgp-prefix-lists.md).
+
 ## Try it offline
 
 After [installing Rosetta](../README.md#try-it-with-python-311-or-newer), run these commands from the repository root. They only read and write local files.

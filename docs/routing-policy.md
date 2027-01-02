@@ -73,10 +73,10 @@ In [trial 5](../fixtures/captures/eos/campaign/trial-5.json), cEOSarm 4.35.8M re
 
 [Trial 6](../fixtures/captures/eos/campaign/trial-6.json) returned both corrected list commands and the matching clauses in their separate route maps on cEOSarm 4.35.8M. In a separate guest, [VyOS rolling](../fixtures/captures/vyos/policy/) returned all 34 policy commands after commit. These runs leave route selection and advertisement through those policies untested.
 
-## Implicit IOS IPv4 prefix-list order
+## Implicit IOS prefix-list order
 
 [IOS prefix-list syntax](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp2.html) permits omitted sequence
-numbers. For IOS and autonomous IOS XE, a wholly unnumbered IPv4 list stores
+numbers, as does [IPv6 prefix-list syntax](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html). For IOS and autonomous IOS XE, a wholly unnumbered IPv4 or IPv6 list stores
 the original order as consecutive positions with `implicit-sequence-profile`.
 The renderer omits sequence numbers. Those positions cannot identify entries
 in a running list. The merger rejects edits to an existing implicit list or a

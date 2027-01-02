@@ -1,0 +1,145 @@
+[
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0.10",
+    "inside-vlan": 110,
+    "outside": "GigabitEthernet0/1.20",
+    "outside-vlan": 210,
+    "protocol": "tcp",
+    "source": "203.0.113.63",
+    "source-port": 45678,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.10",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 10
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "permit",
+      "sequence": 10
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0.10",
+    "inside-vlan": 110,
+    "outside": "GigabitEthernet0/1.20",
+    "outside-vlan": 210,
+    "protocol": "tcp",
+    "source": "203.0.113.64",
+    "source-port": 45678,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.10",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 10
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "deny",
+      "sequence": 20
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0.10",
+    "inside-vlan": 110,
+    "outside": "GigabitEthernet0/1.20",
+    "outside-vlan": 210,
+    "protocol": "tcp",
+    "source": "203.0.113.127",
+    "source-port": 45678,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.10",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 10
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "deny",
+      "sequence": 20
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet0/0.10",
+    "inside-vlan": 110,
+    "outside": "GigabitEthernet0/1.20",
+    "outside-vlan": 210,
+    "protocol": "tcp",
+    "source": "203.0.113.128",
+    "source-port": 45678,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "blocked-at-ingress"
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "deny",
+      "sequence": 20
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet0/0.10",
+    "inside-vlan": 110,
+    "outside": "GigabitEthernet0/1.20",
+    "outside-vlan": 210,
+    "protocol": "udp",
+    "source": "192.0.2.127",
+    "source-port": 45678,
+    "destination": "203.0.113.10",
+    "destination-port": 9000,
+    "expected": {
+      "kind": "no-match"
+    },
+    "egress-acl": {
+      "name": "WAN-OUT",
+      "action": "deny",
+      "sequence": 10
+    }
+  },
+  {
+    "direction": "outbound",
+    "inside": "GigabitEthernet0/0.10",
+    "inside-vlan": 110,
+    "outside": "GigabitEthernet0/1.20",
+    "outside-vlan": 210,
+    "protocol": "udp",
+    "source": "192.0.2.128",
+    "source-port": 45678,
+    "destination": "203.0.113.10",
+    "destination-port": 9000,
+    "expected": {
+      "kind": "interface-overload",
+      "interface": "GigabitEthernet0/1.20",
+      "address": "198.51.100.1"
+    },
+    "egress-acl": {
+      "name": "WAN-OUT",
+      "action": "permit",
+      "sequence": 20
+    }
+  }
+]

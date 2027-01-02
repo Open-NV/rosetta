@@ -1,0 +1,10 @@
+[
+  {"neighbor":"192.0.2.1","direction":"import","prefix":"198.51.100.0/24","expect":"deny"},
+  {"neighbor":"192.0.2.1","direction":"import","prefix":"198.51.100.0/25","expect":"permit"},
+  {"neighbor":"192.0.2.1","direction":"import","prefix":"198.51.100.16/28","expect":"permit"},
+  {"neighbor":"192.0.2.1","direction":"import","prefix":"198.51.100.16/29","expect":"deny"},
+  {"neighbor":"192.0.2.1","direction":"import","prefix":"198.51.100.128/25","expect":"deny"},
+  {"neighbor":"192.0.2.1","direction":"import","prefix":"198.51.100.144/28","expect":"deny"},
+  {"neighbor":"192.0.2.1","direction":"export","prefix":"203.0.113.0/24","expect":"permit"},
+  {"neighbor":"192.0.2.1","direction":"export","prefix":"203.0.113.0/25","expect":"deny"}
+]

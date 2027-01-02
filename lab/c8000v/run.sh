@@ -44,6 +44,7 @@ Commands:
   security check the reported boot packages and isolated firewall, IKE and IPsec settings
   links    check Ethernet carrier timers, tracking groups and fallback routes
   transport check MPLS prerequisites, VPN targets, BMP and link-state export
+  bgp-direct-filters  compare direct IPv4 and VRF IPv6 prefix filters in two readings
   routing  compare nested BGP, templates, both address families and filtered OSPF export
   evc-explicit  test a named EVC with explicit CIR, burst and nested actions
   evc      probe isolated EVC declaration, policy policing and EFP attachment syntax
@@ -251,9 +252,9 @@ start_container() {
       exit 1
     fi
     test ! -e "$CAPTURE_DIR/c8000v-$readback_mode.psv" || { echo 'Use a fresh cache for this experiment.' >&2; exit 1; }
-  elif [[ "$readback_mode" == 'routing' ]]; then
-    readback_env=(-e ROSETTA_C8000V_READBACK=routing)
-    test ! -e "$CAPTURE_DIR/c8000v-routing.psv" || { echo 'Use a fresh cache for routing.' >&2; exit 1; }
+  elif [[ "$readback_mode" == 'routing' || "$readback_mode" == 'bgp-direct-filters' ]]; then
+    readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
+    test ! -e "$CAPTURE_DIR/c8000v-$readback_mode.psv" || { echo 'Use a fresh cache for routing.' >&2; exit 1; }
   elif [[ "$readback_mode" == 'evc' || "$readback_mode" == 'evc-explicit' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
     test ! -e "$CAPTURE_DIR/c8000v-$readback_mode.psv" || { echo 'Use a fresh cache for EVC.' >&2; exit 1; }
@@ -455,6 +456,14 @@ PY
     chmod 600 "$selected"
     test -s "$selected" || return 1
     return 0
+  fi
+  if [[ "$readback_mode" == 'bgp-direct-filters' ]]; then
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    local selected="$CAPTURE_DIR/c8000v-bgp-direct-filters.psv"
+    docker cp "$OWNED_CID:/captures/c8000v-bgp-direct-filters.psv" "$selected" >/dev/null || return 1
+    chmod 600 "$selected"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_direct_filters "$selected"
+    return $?
   fi
   if [[ "$readback_mode" == 'routing' ]]; then
     [[ "$start_status" == 0 ]] || return "$start_status"
@@ -803,7 +812,7 @@ case "$command_name" in
   urpf) start_container urpf ;;
   fabric) start_container fabric ;;
   links|transport|security|management|survey|levels|epc) start_container "$command_name" ;;
-  routing) start_container routing ;;
+  routing|bgp-direct-filters) start_container "$command_name" ;;
   evc|evc-explicit) start_container "$command_name" ;;
   bfd-static) start_container bfd-static ;;
   bfd) start_container bfd ;;

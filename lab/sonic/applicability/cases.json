@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hsrp-v1-interface",
+    "feature": "HSRP v1",
+    "native": "interface Ethernet0\n standby 42 ip 192.0.2.42\n",
+    "expect_syntax": false
+  },
+  {
+    "id": "hsrp-v2-interface",
+    "feature": "HSRP v2",
+    "native": "interface Ethernet0\n standby version 2\n standby 43 ip 192.0.2.43\n",
+    "expect_syntax": false
+  },
+  {
+    "id": "iosxr-rpl-entry",
+    "feature": "IOS XR RPL",
+    "native": "route-policy ROSETTA-APPLICABILITY\n pass\nend-policy\n",
+    "expect_syntax": false
+  },
+  {
+    "id": "iosxr-rpl-condition",
+    "feature": "IOS XR RPL",
+    "native": "route-policy ROSETTA-APPLICABILITY\n if destination in (192.0.2.0/24) then\n  pass\n endif\nend-policy\n",
+    "expect_syntax": false
+  },
+  {
+    "id": "ospf-control",
+    "feature": "OSPF positive control",
+    "native": "router ospf\n ospf router-id 192.0.2.42\n",
+    "expect_syntax": true
+  },
+  {
+    "id": "route-map-control",
+    "feature": "route-map positive control",
+    "native": "route-map ROSETTA-APPLICABILITY permit 10\n set local-preference 125\n",
+    "expect_syntax": true
+  }
+]

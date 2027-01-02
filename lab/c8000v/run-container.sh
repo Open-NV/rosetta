@@ -147,6 +147,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = transport ]; th
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = bgp-direct-filters ]; then
+    target=/captures/c8000v-bgp-direct-filters.psv
+    test ! -e "$target"
+    echo 'ffa18766793515ca6fa46d330ed4c8c4d5a90316a85823b2dcb2c61bc450d0ec  /lab/bgp-direct-filters.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = routing ]; then
     target=/captures/c8000v-routing.psv
     test ! -e "$target"

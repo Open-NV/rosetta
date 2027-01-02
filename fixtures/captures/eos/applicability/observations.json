@@ -1,0 +1,125 @@
+{
+  "image": "cEOSarm-lab-4.35.8M",
+  "complete": true,
+  "checks": [
+    {
+      "case": "vrrp-control",
+      "command": "interface Vlan42",
+      "prompt": "global",
+      "status": "accepted",
+      "actual_prompt": "interface"
+    },
+    {
+      "case": "vrrp-control",
+      "command": "vrrp 42 ipv4 192.0.2.42",
+      "prompt": "interface",
+      "status": "accepted",
+      "actual_prompt": "interface"
+    },
+    {
+      "case": "hsrp-v1",
+      "command": "interface Vlan44",
+      "prompt": "global",
+      "status": "accepted",
+      "actual_prompt": "interface"
+    },
+    {
+      "case": "hsrp-v1",
+      "command": "standby 42 ip 192.0.2.42",
+      "prompt": "interface",
+      "status": "cli_rejected",
+      "actual_prompt": "interface"
+    },
+    {
+      "case": "hsrp-v2",
+      "command": "interface Vlan43",
+      "prompt": "global",
+      "status": "accepted",
+      "actual_prompt": "interface"
+    },
+    {
+      "case": "hsrp-v2",
+      "command": "standby version 2",
+      "prompt": "interface",
+      "status": "cli_rejected",
+      "actual_prompt": "interface"
+    },
+    {
+      "case": "hsrp-v2",
+      "command": "standby 42 ip 192.0.2.42",
+      "prompt": "interface",
+      "status": "not_run",
+      "actual_prompt": "interface"
+    },
+    {
+      "case": "ospf-control",
+      "command": "router ospf 42",
+      "prompt": "global",
+      "status": "accepted",
+      "actual_prompt": "ospf"
+    },
+    {
+      "case": "ospf-control",
+      "command": "router-id 192.0.2.42",
+      "prompt": "ospf",
+      "status": "accepted",
+      "actual_prompt": "ospf"
+    },
+    {
+      "case": "eigrp",
+      "command": "router eigrp 64512",
+      "prompt": "global",
+      "status": "cli_rejected",
+      "actual_prompt": "global"
+    },
+    {
+      "case": "rpl",
+      "command": "route-policy ROSETTA-APPLICABILITY",
+      "prompt": "global",
+      "status": "cli_rejected",
+      "actual_prompt": "global"
+    },
+    {
+      "case": "rpl",
+      "command": "if destination in (192.0.2.0/24) then",
+      "prompt": "other-config",
+      "status": "not_run",
+      "actual_prompt": "global"
+    },
+    {
+      "case": "rpl",
+      "command": "pass",
+      "prompt": "other-config",
+      "status": "not_run",
+      "actual_prompt": "global"
+    },
+    {
+      "case": "rpl",
+      "command": "endif",
+      "prompt": "other-config",
+      "status": "not_run",
+      "actual_prompt": "global"
+    },
+    {
+      "case": "rpl",
+      "command": "end-policy",
+      "prompt": "other-config",
+      "status": "not_run",
+      "actual_prompt": "global"
+    },
+    {
+      "case": "route-map-control",
+      "command": "route-map ROSETTA-APPLICABILITY permit 10",
+      "prompt": "global",
+      "status": "accepted",
+      "actual_prompt": "route-map"
+    },
+    {
+      "case": "route-map-control",
+      "command": "set local-preference 125",
+      "prompt": "route-map",
+      "status": "accepted",
+      "actual_prompt": "route-map"
+    }
+  ]
+}

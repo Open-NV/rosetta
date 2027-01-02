@@ -1,5 +1,19 @@
 # Catalyst 8000V isolated serial lab
 
+## Direct BGP neighbor prefix-list readback
+
+Use a fresh `ROSETTA_CACHE_DIR` and the licensed image described below. From the repository root, with Rosetta installed, run
+
+```sh
+lab/c8000v/run.sh build
+lab/c8000v/run.sh bgp-direct-filters
+python -m lab.c8000v.replay_direct_filters "$ROSETTA_CACHE_DIR/captures/c8000v-bgp-direct-filters.psv"
+```
+
+The [candidate](bgp-direct-filters.cfg) has separate inbound and outbound lists on a global IPv4 peer and a BLUE VRF IPv6 peer. The runner compares [20 selected settings](bgp-direct-filters.psv) in their parent sections across two readings of the running configuration. Replay reconstructs those lines, adds section endings, checks the regenerated configuration and tests ten route decisions offline. No peer connects in this test.
+
+## Combined edge configuration
+
 The **edge** test checks [one Ethernet configuration](edge.cfg) in a single isolated boot. It combines inside and outside NAT roles, a named access list, interface overload, two port forwards, a default route and an inbound route map on one of two BGP peers. It also disables link traps on one port and link logging on the other.
 
 Run `lab/c8000v/run.sh build` followed by `lab/c8000v/run.sh edge` using the licensed image below and a fresh `ROSETTA_CACHE_DIR`. Check the filtered result with `python -m lab.c8000v.replay_edge "$ROSETTA_CACHE_DIR/captures/c8000v-readback-verified.txt"` from the repository root. The replay checks 24 selected lines and their placement. The two `no shutdown` inputs are outside the comparison. A match cannot establish BGP, prove packet translation or confirm which events a receiver sees.

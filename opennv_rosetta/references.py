@@ -778,6 +778,13 @@ def check_references(
     route_maps = {row["name"] for row in policy.get("route-map", [])}
     route_policies = {row["name"] for row in policy.get("route-policy", [])}
     prefix_lists = {(row["family"], row["name"]) for row in policy.get("prefix-list", [])}
+
+    def bgp_prefix_lists(peer, family, index):
+        controls = peer.get("config", {}).get("peer-controls", {})
+        for direction in ("in", "out"):
+            if name := controls.get("prefix-list-" + direction):
+                ref("bgp-prefix-list-" + direction, index, (family, name) in prefix_lists)
+
     if "sonic-bgp" in device:
         from . import sonic_bgp
 
@@ -1232,6 +1239,7 @@ def check_references(
                 if field in family:
                     ref("bgp-route-map", index, family[field] in route_maps)
         for peer in family.get("peer", []):
+            bgp_prefix_lists(peer, family["name"].split("-")[0], index)
             for field in ("route-map-in", "route-map-out"):
                 if field in peer.get("config", {}):
                     ref("bgp-route-map", index, peer["config"][field] in route_maps)
@@ -1262,10 +1270,12 @@ def check_references(
             if field in family:
                 ref("bgp-route-map", index, family[field] in route_maps)
         for peer in family.get("neighbor", []):
+            bgp_prefix_lists(peer, family["name"].split("-")[0], index)
             for field in ("route-map-in", "route-map-out"):
                 if field in peer.get("config", {}):
                     ref("bgp-route-map", index, peer["config"][field] in route_maps)
     for index, peer in enumerate(bgp.get("neighbor", []), start=1):
+        bgp_prefix_lists(peer, "ipv4", index)
         controls = peer["config"].get("peer-controls", {})
         for field in ("route-map-in", "route-map-out", "default-originate-route-map"):
             if field in controls:
