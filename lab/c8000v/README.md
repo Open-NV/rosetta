@@ -51,6 +51,35 @@ cap="$ROSETTA_CACHE_DIR/captures"
 python -m lab.c8000v.replay_vrf_mixed "$cap/c8000v-readback-verified.txt" "$cap/vrf-mixed.json"
 ```
 
+## Check a port forward between two filters
+
+The [edge-filter configuration](edge-filter.cfg) publishes UDP port 8443 on the WAN as port 443 on the inside server. The WAN input list targets the public destination. The server output list targets the translated destination. For this experiment only, each list denies one distinct source port and permits the rest. Use the isolated lab with a licensed image. The runner temporarily removes each filter.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh edge-filter
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_edge_filter "$cap/c8000v-readback-verified.txt" "$cap/edge-filter.json"
+```
+
+The runner checks both interface directions with `show ip interface` before each round. The [packet observer](edge_filter_peer.py) sends a different marker in every datagram. The two control sources should reach the translated destination every round.
+
+| Filter state | Expected UDP source ports at the server |
+|---|---|
+| Both attached | 46011 and 46014 |
+| WAN input removed | 46011, 46012 and 46014 |
+| WAN input restored and server output removed | 46011, 46013 and 46014 |
+| Both restored | 46011 and 46014 |
+
+Check the two initial filters offline with [four saved inputs](../../examples/iosxe-nat-edge-filter-flows.json).
+
+```sh
+rosetta check-nat iosxe lab/c8000v/edge-filter.cfg --flows examples/iosxe-nat-edge-filter-flows.json
+```
+
+See [the four observed rounds](../../fixtures/captures/iosxe/c8000v-edge-filter/README.md) and [how input filtering affects translation](../../docs/nat44.md#check-the-input-filter-before-translation). The [separate WAN output experiment](#remove-and-restore-the-wan-filter) checks packets leaving two customer networks.
+
 ## Remove and restore the WAN filter
 
 Use a fresh cache and a licensed image as described below. This test deliberately removes an output filter inside the isolated guest. Never run the sequence against a production router.

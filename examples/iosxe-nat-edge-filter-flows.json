@@ -1,0 +1,95 @@
+[
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 46011,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.11",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 20
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "permit",
+      "sequence": 20
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 46012,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "blocked-at-ingress"
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "deny",
+      "sequence": 10
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 46013,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.11",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 20
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "deny",
+      "sequence": 10
+    }
+  },
+  {
+    "direction": "inbound",
+    "inside": "GigabitEthernet1",
+    "outside": "GigabitEthernet2",
+    "protocol": "udp",
+    "source": "198.51.100.10",
+    "source-port": 46014,
+    "destination": "198.51.100.1",
+    "destination-port": 8443,
+    "expected": {
+      "kind": "static-port",
+      "address": "192.0.2.11",
+      "port": 443
+    },
+    "ingress-acl": {
+      "name": "WAN-IN",
+      "action": "permit",
+      "sequence": 20
+    },
+    "egress-acl": {
+      "name": "SERVER-OUT",
+      "action": "permit",
+      "sequence": 20
+    }
+  }
+]

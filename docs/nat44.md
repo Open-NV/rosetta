@@ -87,7 +87,7 @@ Rosetta automatically checks an IPv4 input list bound to the specified incoming 
 
 For an expected input denial, set `"expected": {"kind": "blocked-at-ingress"}` and `"ingress-acl": {"name": "WAN-IN", "action": "deny", "sequence": 30}` on the same flow. Omit `egress-acl` because processing stops at the input filter. A missing expected binding or a list without usable rules yields `unverified-ingress` and fails the check. A denial in an ACL used only for NAT selection leaves the packet eligible for forwarding without translation.
 
-These are offline configuration checks. The two-filter example still needs a packet test on a router.
+The four cases above are offline checks. In a [separate virtual IOS XE test](../fixtures/captures/iosxe/c8000v-edge-filter/README.md), we sent 16 UDP packets through a single port forward. Each blocked client reached the private server only when its own filter was removed. Both control clients reached it every round. [Repeat the experiment](../lab/c8000v/README.md#check-a-port-forward-between-two-filters) or replay the saved packet results.
 
 ## Verify the output filter after translation
 

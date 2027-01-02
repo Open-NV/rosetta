@@ -5303,3 +5303,6 @@ eos-evpn-tenant-targets|EVPN
 eos-evpn-multiple-targets|EVPN
 eos-evpn-multiple-shared-targets|EVPN
 eos-evpn-tenant-peer|EVPN
+ios-nat44-server-dual-filter|NAT44
+iosxe-nat44-server-dual-filter|NAT44
+iosxe-nat44-edge-filter-stages|NAT44

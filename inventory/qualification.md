@@ -24,8 +24,8 @@ Missing, native only and typed example partition the working set. The CSV indexe
 
 A `local-operation` observation records a diagnostic command with a measured result. Check the linked evidence for the exact operation. A one-time command can work even when there is no corresponding saved setting. These observations leave the primary example, configuration readback and forwarding counts unchanged.
 
-- [iosxe · Syslog](platforms/iosxe.md) · [source rows 1140 1181 1911 1912 1918 1919 1920 1921 1934](virtual-evidence.psv)
-- [iosxe · SNMP](platforms/iosxe.md) · [source rows 1335 1911 1912 1918 1919 1920 1921 1934](virtual-evidence.psv)
+- [iosxe · Syslog](platforms/iosxe.md) · [source rows 1140 1181 1911 1912 1918 1919 1920 1921 1934 1959](virtual-evidence.psv)
+- [iosxe · SNMP](platforms/iosxe.md) · [source rows 1335 1911 1912 1918 1919 1920 1921 1934 1959](virtual-evidence.psv)
 - [iosxe · Packet capture](platforms/iosxe.md) · [source rows 1087 1400 1424 1425 1427 1902 1903](virtual-evidence.psv)
 - [eos · Zero-touch provisioning](platforms/eos.md) · [source rows 390 1576 1577 1578](virtual-evidence.psv)
 - [eos · Licensing](platforms/eos.md) · [source rows 1760 1761 1762 1763 1765 1766](virtual-evidence.psv)

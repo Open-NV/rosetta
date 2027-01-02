@@ -1,0 +1,99 @@
+{
+  "complete": true,
+  "phases": [
+    {
+      "observations": [
+        [
+          46011,
+          "6f0446afee68490217067e30c82c51f5ba76f8cd379b4cd7ba7d801d28cb41bb"
+        ],
+        [
+          46012,
+          null
+        ],
+        [
+          46013,
+          null
+        ],
+        [
+          46014,
+          "ef7b9790fb0f640d7ac287de3c205a83510dc669e8c44c28b563951549055a08"
+        ]
+      ],
+      "phase": "before",
+      "server_out": true,
+      "wan_in": true
+    },
+    {
+      "observations": [
+        [
+          46011,
+          "74fdae603f16c23a412e5e23c7863dc4f38eb6e1cb7a2871c79719009fa5e690"
+        ],
+        [
+          46012,
+          "bf298be2496f87de8ec827f385c9fa6b615edcd3a0796b7cd19f98d6905050bc"
+        ],
+        [
+          46013,
+          null
+        ],
+        [
+          46014,
+          "7e09004d41fab847bccac5eb28f58657e32d9c2a5ce193d5d587553b025e0fdd"
+        ]
+      ],
+      "phase": "input_open",
+      "server_out": true,
+      "wan_in": false
+    },
+    {
+      "observations": [
+        [
+          46011,
+          "53cbaf77eec7b050ed40982e7c1dc099db02fe84f1d08d3eff88d5810bc289ed"
+        ],
+        [
+          46012,
+          null
+        ],
+        [
+          46013,
+          "2c986bf6ca940d17dc031a74c9e0286104a2a7572118776c8bd9619c4cad6190"
+        ],
+        [
+          46014,
+          "db511aa161c45b2708d381943bf3eeb7b0c32662aa1dc73367dba855f93db848"
+        ]
+      ],
+      "phase": "output_open",
+      "server_out": false,
+      "wan_in": true
+    },
+    {
+      "observations": [
+        [
+          46011,
+          "6b7f2ab6d3c4478dabc5a8e5689fab4bdb5647b8a07cd021308c4810d7d3d42a"
+        ],
+        [
+          46012,
+          null
+        ],
+        [
+          46013,
+          null
+        ],
+        [
+          46014,
+          "d4c24cd52819363141ab4f5aff9f223d9f27b4fc50ffeca15e98d25a1a7d154f"
+        ]
+      ],
+      "phase": "restored",
+      "server_out": true,
+      "wan_in": true
+    }
+  ],
+  "readback_sha256": "1cd0027ffbf09626e5475042a4bbe8e239e941749703d5147cf8dc3e05451133",
+  "schema": "opennv-c8000v-edge-filter-v1"
+}

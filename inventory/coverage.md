@@ -6,8 +6,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [664](../fixtures/research/ios.json) | 652 | 0 | 169 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [920](../fixtures/research/iosxe.json) | 883 | 0 | 189 |
+| ios | [256](../fixtures/typed/ios.json) | [665](../fixtures/research/ios.json) | 653 | 0 | 169 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [922](../fixtures/research/iosxe.json) | 885 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [536](../fixtures/research/nxos.json) | 514 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
@@ -683,6 +683,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-static-vrf-tagged-ethernet | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-bgp-provider-failover | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) |
 | ios-nat44-server-output-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
+| ios-nat44-server-dual-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 
 ## iosxe
 
@@ -1608,6 +1609,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-vrf-static-plus-overload | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=7) |
 | iosxe-nat44-server-output-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 | iosxe-vrf-nat-wan-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
+| iosxe-nat44-server-dual-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
+| iosxe-nat44-edge-filter-stages | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 
 ## iosxe_sdwan
 

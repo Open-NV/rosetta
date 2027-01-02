@@ -1,0 +1,48 @@
+Synthetic CLI input confirmed by IOS XE prompts:
+configure terminal
+hostname ROSETTA-C8000V
+no logging console
+ip access-list extended WAN-IN
+10 deny udp host 198.51.100.10 eq 46012 host 198.51.100.1 eq 8443
+20 permit ip any any
+exit
+ip access-list extended SERVER-OUT
+10 deny udp host 198.51.100.10 eq 46013 host 192.0.2.11 eq 443
+20 permit ip any any
+exit
+interface GigabitEthernet1
+ip address 192.0.2.1 255.255.255.0
+ip nat inside
+ip access-group SERVER-OUT out
+no snmp trap link-status
+no shutdown
+exit
+interface GigabitEthernet2
+ip address 198.51.100.1 255.255.255.0
+ip nat outside
+ip access-group WAN-IN in
+no logging event link-status
+no shutdown
+exit
+ip nat inside source static udp 192.0.2.11 443 interface GigabitEthernet2 8443
+end
+terminal length 0
+Allowlisted lines matched while streaming full show running-config output:
+hostname ROSETTA-C8000V
+interface GigabitEthernet1
+ ip address 192.0.2.1 255.255.255.0
+ ip nat inside
+ ip access-group SERVER-OUT out
+ no snmp trap link-status
+interface GigabitEthernet2
+ ip address 198.51.100.1 255.255.255.0
+ ip nat outside
+ ip access-group WAN-IN in
+ no logging event link-status
+ip nat inside source static udp 192.0.2.11 443 interface GigabitEthernet2 8443
+ip access-list extended SERVER-OUT
+ 10 deny udp host 198.51.100.10 eq 46013 host 192.0.2.11 eq 443
+ 20 permit ip any any
+ip access-list extended WAN-IN
+ 10 deny udp host 198.51.100.10 eq 46012 host 198.51.100.1 eq 8443
+ 20 permit ip any any
