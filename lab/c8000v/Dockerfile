@@ -20,6 +20,7 @@ COPY edge.cfg edge_peer.py run-c8000v-edge.exp /lab/
 COPY alert_peer.py link_carrier.py run-c8000v-alerts.exp /lab/
 COPY dual-wan.cfg dual_wan_peer.py run-c8000v-dual-wan.exp /lab/
 COPY vrf-pat.cfg vrf_pat_peer.py /lab/
+COPY vrf-static.cfg vrf_static_peer.py /lab/
 COPY vrf-tcp.cfg vrf_tcp_peer.py /lab/
 COPY vrf-idle.cfg vrf_idle_peer.py /lab/
 COPY rip.cfg run-c8000v-rip.exp mpls.cfg run-c8000v-mpls.exp /lab/

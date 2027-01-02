@@ -1029,6 +1029,8 @@ def check_references(
     translation = device.get("nat44", {})
     pools = {r["name"] for r in translation.get("address-pool", [])}
     for index, mapping in enumerate(translation.get("static-mapping", []), 1):
+        if "vrf" in mapping:
+            ref("nat-vrf", index, mapping["vrf"] in vrfs)
         if "global-interface" in mapping:
             ref(
                 "nat-static-interface",

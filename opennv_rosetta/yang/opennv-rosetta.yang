@@ -11086,6 +11086,11 @@ module opennv-rosetta {
         ordered-by user;
         leaf position { type uint32; }
         leaf local-address { type ip-literal; mandatory true; }
+        leaf vrf {
+          type identifier;
+          must "../../profile='iosxe' and not(../protocol)";
+          description "Inside routing instance for an address-only static mapping on standalone IOS XE.";
+        }
         choice global-endpoint {
           mandatory true;
           leaf global-address { type ip-literal; }

@@ -174,8 +174,14 @@ class Parser:
             if m[6]:
                 row["overload"] = True
             return _append(self.data, DYNAMIC, row)
-        if os in POOLS and (m := re.fullmatch(r"ip nat inside source static (\S+) (\S+)", line)):
-            return _append(self.data, STATIC, {"local-address": m[1], "global-address": m[2]})
+        if os in POOLS and (
+            m := re.fullmatch(r"ip nat inside source static (\S+) (\S+)(?: vrf (\S+))?", line)
+        ):
+            _check(not m[3] or os == "iosxe")
+            row = {"local-address": m[1], "global-address": m[2]}
+            if m[3]:
+                row["vrf"] = m[3]
+            return _append(self.data, STATIC, row)
         if os in {"ios", "iosxe"} and (
             m := re.fullmatch(
                 r"ip nat inside source static (tcp|udp) (\S+) (\d+) "
@@ -440,6 +446,12 @@ def validate(device):
     seen = set()
     for pos, row in enumerate(data.get(STATIC, []), 1):
         _check(row["position"] == pos)
+        if "vrf" in row:
+            _check(
+                os == "iosxe"
+                and "protocol" not in row
+                and row["vrf"].casefold() not in {"overload", "match-in-vrf", "vrf"}
+            )
         _check(os == "sonic" or not set(row) & {"direction", "twice-nat-id"})
         mapping = set(row) & {"protocol", "local-port", "global-port"}
         _check(not mapping or (len(mapping) == 3 and os in {"ios", "iosxe", "sonic"}))
@@ -453,7 +465,13 @@ def validate(device):
             else:
                 address = row[end + "-address"]
                 _check(ip(address, family=4) == address)
-            identity = (end, address, row.get("protocol"), row.get(end + "-port"))
+            identity = (
+                end,
+                address,
+                row.get("protocol"),
+                row.get(end + "-port"),
+                row.get("vrf") if end == "local" else None,
+            )
             _check(identity not in seen)
             seen.add(identity)
     if os == "sonic":
@@ -597,7 +615,10 @@ def lines(data):
                 + (" extendable" if row.get("extendable") else "")
             )
         else:
-            yield start + row["local-address"] + " " + row["global-address"]
+            line = start + row["local-address"] + " " + row["global-address"]
+            if "vrf" in row:
+                line += " vrf " + row["vrf"]
+            yield line
     for row in data.get(DYNAMIC, []):
         if "eos-profile" in row:
             yield "ip nat profile " + row["eos-profile"]
