@@ -6,13 +6,14 @@ import sys
 
 import pytest
 
+from lab.c8000v.replay_vrf_idle import SOURCE as IDLE
 from lab.c8000v.replay_vrf_pat import SOURCE as UDP
 from lab.c8000v.replay_vrf_tcp import SOURCE as TCP
 
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
 @pytest.mark.parametrize("scenario", ["clean", "retry", "repeated", "partial", "missing-header"])
-@pytest.mark.parametrize("source", [UDP, TCP], ids=["udp", "tcp"])
+@pytest.mark.parametrize("source", [UDP, TCP, IDLE], ids=["udp", "tcp", "idle"])
 def test_discard_entire_trailing_response_before_fresh_query(tmp_path, scenario, source):
     shutil.copyfile(source, tmp_path / source.name)
     stub = tmp_path / "router.py"

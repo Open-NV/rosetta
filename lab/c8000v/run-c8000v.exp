@@ -65,7 +65,7 @@ set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C
 set cdp_wire [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-wire"}]
 set epc [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "epc"}]
 set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "edge-traffic"}]
-set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-pat" "vrf-tcp"}}]
+set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-pat" "vrf-tcp" "vrf-idle"}}]
 set link_alerts [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "link-alerts"}]
 set link_control {}
 if {$link_alerts} {
@@ -440,18 +440,23 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-pat" "vrf-tcp"}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-pat" "vrf-tcp" "vrf-idle"}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-edge.exp]
     if {$vrf_pat} {
-        if {$env(ROSETTA_C8000V_READBACK) eq "vrf-tcp"} {
+        set peer_timeout 300
+        if {$env(ROSETTA_C8000V_READBACK) eq "vrf-idle"} {
+            edge_readback vrf-idle.cfg
+            set peer /lab/vrf_idle_peer.py
+            set peer_timeout 400
+        } elseif {$env(ROSETTA_C8000V_READBACK) eq "vrf-tcp"} {
             edge_readback vrf-tcp.cfg
             set peer /lab/vrf_tcp_peer.py
         } else {
             edge_readback vrf-pat.cfg
             set peer /lab/vrf_pat_peer.py
         }
-        if {[catch {exec timeout 300 python3 -I $peer >&@ stderr}]} {
+        if {[catch {exec timeout $peer_timeout python3 -I $peer >&@ stderr}]} {
             puts stderr "C8000V stage: VRF NAT traffic failed"
             exit 1
         }

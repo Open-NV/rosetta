@@ -41,14 +41,15 @@ def tag(vlan):
     return struct.pack("!HH", 0x8100, vlan) if vlan else b""
 
 
-def frame(vlan, reply, public_port, *, routed):
+def frame(vlan, reply, public_port, *, routed, phase=""):
     """Identical addresses and ports on the two inside LANs. MAC, tag and test marker differ."""
     if vlan not in VLAN:
         raise ValueError("unexpected customer VLAN")
+    suffix = f"-{phase}" if phase else ""
     if reply:
-        flow = edge.Flow(f"vrf-{vlan}-reply", edge.REMOTE, CLIENT, 9500, public_port)
+        flow = edge.Flow(f"vrf-{vlan}-reply{suffix}", edge.REMOTE, CLIENT, 9500, public_port)
     else:
-        flow = edge.Flow(f"vrf-{vlan}-request", CLIENT, edge.REMOTE, public_port, 9500)
+        flow = edge.Flow(f"vrf-{vlan}-request{suffix}", CLIENT, edge.REMOTE, public_port, 9500)
     data = flow.frame(routed)
     if reply != routed:
         return data
@@ -136,7 +137,7 @@ def send(sock, data):
         raise OSError("partial Ethernet write")
 
 
-def receive(links, seconds, confirmed, *, vlans=VLAN, tcp=False):
+def receive(links, seconds, confirmed, *, vlans=VLAN, tcp=False, all_udp=False):
     """Handle router ARP on the private links, including during the silent control."""
     end = time.monotonic() + seconds
     while (left := end - time.monotonic()) > 0:
@@ -171,6 +172,13 @@ def receive(links, seconds, confirmed, *, vlans=VLAN, tcp=False):
                     and data[offset + 9 : offset + 10] == b"\x06"
                 ):
                     yield side, data
+            elif (
+                all_udp
+                and data[offset - 2 : offset] == b"\x08\x00"
+                and data[offset + 9 : offset + 10] == b"\x11"
+            ):
+                # Even an altered payload must fail an idle-session silence check.
+                yield side, data
             elif MARKER in data and data[offset + 9 : offset + 10] != b"\x01":
                 yield side, data
 
