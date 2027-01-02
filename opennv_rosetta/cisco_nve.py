@@ -56,6 +56,36 @@ def _find(rows, key, value):
     return row
 
 
+_MEMBER = re.compile(r"member vni ([1-9][0-9]{0,7})(?:-([1-9][0-9]{0,7}))?")
+
+
+def _span(match):
+    first = _uint(match[1], 1, 16777215)
+    last = _uint(match[2] or match[1], first, 16777215)
+    # These are Layer 2 VNIs. Never expand beyond the available VLAN space.
+    if last - first >= 4094:
+        _fail("Too many Layer 2 VNIs in one range")
+    return range(first, last + 1)
+
+
+def _member_option(item, cmd):
+    if cmd == "ingress-replication protocol bgp" and "replication" not in item:
+        item["replication"] = "ingress-bgp"
+    elif cmd == "ingress-replication protocol static" and "replication" not in item:
+        item["replication"] = "ingress-static"
+        item["peer-ip"] = []
+    elif cmd == "multisite ingress-replication" and "multisite-ingress-replication" not in item:
+        item["multisite-ingress-replication"] = True
+    elif peer := re.fullmatch(r"peer-ip (\S+)", cmd):
+        if item.get("replication") != "ingress-static" or not _is_vtep(peer[1]):
+            _fail("Invalid static ingress replication peer")
+        if peer[1] in item["peer-ip"]:
+            _fail("Duplicate static ingress replication peer")
+        item["peer-ip"].append(peer[1])
+    else:
+        _fail("Unsupported or repeated VNI command")
+
+
 def _is_vtep(value):
     try:
         ip = ipaddress.IPv4Address(value)
@@ -399,46 +429,28 @@ class Projection:
                 row["multisite-border-gateway-interface"] = _canonical(bgw[1].replace(" ", ""))
                 return True
             if self.profile == "nxos":
-                if len(parents) == 1 and (
-                    member := re.fullmatch(r"member vni ([1-9][0-9]{0,7})", cmd)
-                ):
-                    row["member-vni"].append({"vni": _uint(member[1], 1, 16777215)})
+                members = row["member-vni"]
+                if len(parents) == 1 and (member := _MEMBER.fullmatch(cmd)):
+                    span = _span(member)
+                    if len(members) + len(span) > 4094:
+                        _fail("Too many Layer 2 VNIs")
+                    members.extend({"vni": vni} for vni in span)
                     return True
-                if len(parents) == 2 and (
-                    member := re.fullmatch(r"member vni ([1-9][0-9]{0,7})", parents[1])
-                ):
-                    if not row["member-vni"] or row["member-vni"][-1]["vni"] != int(member[1]):
-                        _fail("Unexpected VNI context")
-                    item = row["member-vni"][-1]
-                    if cmd == "ingress-replication protocol bgp" and "replication" not in item:
-                        item["replication"] = "ingress-bgp"
-                    elif cmd == "ingress-replication protocol static" and "replication" not in item:
-                        item["replication"] = "ingress-static"
-                        item["peer-ip"] = []
-                    elif (
-                        cmd == "multisite ingress-replication"
-                        and "multisite-ingress-replication" not in item
+                if len(parents) >= 2 and (member := _MEMBER.fullmatch(parents[1])):
+                    # NX-OS examples show peer-ip at the VNI prompt. Some
+                    # running configs indent it under the replication command.
+                    if len(parents) != 2 and not (
+                        len(parents) == 3
+                        and parents[2] == "ingress-replication protocol static"
+                        and cmd.startswith("peer-ip ")
                     ):
-                        item["multisite-ingress-replication"] = True
-                    else:
-                        _fail("Unsupported or repeated VNI command")
-                    return True
-                if (
-                    len(parents) == 3
-                    and re.fullmatch(r"member vni ([1-9][0-9]{0,7})", parents[1])
-                    and parents[2] == "ingress-replication protocol static"
-                    and (peer := re.fullmatch(r"peer-ip (\S+)", cmd))
-                ):
-                    if not row["member-vni"] or row["member-vni"][-1]["vni"] != int(
-                        re.fullmatch(r"member vni ([1-9][0-9]{0,7})", parents[1])[1]
-                    ):
+                        _fail("Unexpected VNI subcommand")
+                    span = _span(member)
+                    current = members[-len(span) :]
+                    if [item["vni"] for item in current] != list(span):
                         _fail("Unexpected VNI context")
-                    item = row["member-vni"][-1]
-                    if item.get("replication") != "ingress-static" or not _is_vtep(peer[1]):
-                        _fail("Invalid static ingress replication peer")
-                    if peer[1] in item["peer-ip"]:
-                        _fail("Duplicate static ingress replication peer")
-                    item["peer-ip"].append(peer[1])
+                    for item in current:
+                        _member_option(item, cmd)
                     return True
             if len(parents) == 1 and (
                 member := re.fullmatch(

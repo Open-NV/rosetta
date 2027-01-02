@@ -1067,6 +1067,12 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    if (platform == "eos" and "cisco-nve" in device) or (
+        platform == "nxos" and "eos-vxlan" in device
+    ):
+        from .static_vxlan import convert
+
+        return translate(platform, {ROOT: convert(device, platform)})
     if urpf.VYOS_GLOBAL in device and platform != "vyos":
         raise ConfigError("VyOS global source validation requires VyOS")
     if "vyos-empty-protocols" in device and platform != "vyos":

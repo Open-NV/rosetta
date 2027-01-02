@@ -23,19 +23,32 @@ REVIEWS = (
 PHASES = {"flood": 6, "inbound": 6, "unmapped": 0, "return": 6}
 
 
-def candidate():
+def candidate(translated=False):
     raw = SOURCE.read_text()
     if (
         hashlib.sha256(raw.encode()).hexdigest() != DIGEST
         or translate("eos", parse("eos", raw)) != raw
     ):
         raise CampaignError("Unexpected lab profile")
-    return raw
+    if not translated:
+        return raw
+    nx = SOURCE.with_name("nxos-vxlan-static.cfg").read_text()
+    eos = translate("eos", parse("nxos", nx))
+    if (
+        hashlib.sha256(eos.encode()).hexdigest()
+        != "8db7bf688dc4be075905ea19d8b7de36d66c911e041d330eb2ac306ad29585e6"
+        or eos != SOURCE.with_name("eos-vxlan-static.cfg").read_text()
+        or translate("nxos", parse("eos", eos)) != nx
+    ):
+        raise CampaignError("Unexpected static VXLAN translation")
+    # Only the Ethernet ports and IP routing are supplied by the local lab.
+    ports = raw[raw.index("interface Ethernet1") : raw.index("interface Vxlan1")]
+    return "ip routing\n" + eos.replace("interface Vxlan1", ports + "interface Vxlan1")
 
 
-def extract(running):
+def extract(running, translated=False):
     """Keep only this lab's exact settings under the expected headers."""
-    cfg = candidate()
+    cfg = candidate(translated)
     blocks = {}
     parent = ""
     for line in cfg.splitlines():
@@ -62,6 +75,11 @@ def extract(running):
             if value not in blocks[current]:
                 raise CampaignError("Unexpected lab setting under " + current)
             found[current].append(value)
+    # EOS can suppress an explicit no shutdown when it is the default.
+    # Require working traffic before counting the interface as operational.
+    if translated and "no shutdown" not in found.get("interface Vxlan1", []):
+        blocks["interface Vxlan1"].remove("no shutdown")
+        cfg = cfg.replace(" no shutdown\n", "")
     for header, children in blocks.items():
         if header not in found or sorted(found[header]) != sorted(children):
             missing = set(children) - set(found.get(header, []))
@@ -114,8 +132,8 @@ def prepare(cid):
     )
 
 
-def configure(cli):
-    cfg = candidate()
+def configure(cli, translated):
+    cfg = candidate(translated)
     cli.command("terminal length 0", "exec")
     cli.command("configure", "global")
     mode = "global"
@@ -130,19 +148,21 @@ def configure(cli):
             mode = "vlan"
         cli.command(line.strip(), mode, retries=6, retry_delay=5)
     cli.command("end", "exec")
-    return extract(cli.command("show running-config", "exec"))
+    return extract(cli.command("show running-config", "exec"), translated)
 
 
 def script():
     return "\n".join(Path(__file__).with_name(name).read_text() for name in ("wire.py", "peer.py"))
 
 
-def run(cid, folder):
+def run(cid, folder, mode):
+    translated = mode == "vxlan-translated"
+    expected = {**PHASES, "flood": 12} if translated else PHASES
     verify_owned_container(cid)
     cli = CampaignCli(cid, time.monotonic() + 300)
     try:
         prepare(cid)
-        observed = configure(cli)
+        observed = configure(cli, translated)
         (folder / "observed.cfg").write_text(observed)
         print("Tenant configuration matched", flush=True)
         time.sleep(12)
@@ -159,22 +179,27 @@ def run(cid, folder):
                 "-I",
                 "-c",
                 script(),
+                mode,
             ],
             capture_output=True,
             text=True,
             timeout=65,
         )
         phases = {}
-        for phase, record in zip(PHASES, result.stdout.splitlines()):
-            if record != json.dumps({phase: PHASES[phase]}):
+        for phase, record in zip(expected, result.stdout.splitlines()):
+            if record != json.dumps({phase: expected[phase]}):
                 raise CampaignError("Unexpected probe result")
-            phases[phase] = PHASES[phase]
-        if result.returncode or phases != PHASES or len(result.stdout.splitlines()) != len(PHASES):
+            phases[phase] = expected[phase]
+        if (
+            result.returncode
+            or phases != expected
+            or len(result.stdout.splitlines()) != len(PHASES)
+        ):
             print("completed", list(phases), flush=True)
             if result.stderr:
                 print(result.stderr.splitlines()[-1][:140], flush=True)
             raise CampaignError("Failed VXLAN delivery check")
-        if extract(cli.command("show running-config", "exec")) != observed:
+        if extract(cli.command("show running-config", "exec"), translated) != observed:
             raise CampaignError("Tenant mapping changed")
         report = {
             "received": phases,
@@ -187,4 +212,4 @@ def run(cid, folder):
 
 
 if __name__ == "__main__":
-    run(sys.argv[1], Path(sys.argv[2]))
+    run(sys.argv[1], Path(sys.argv[2]), sys.argv[3])

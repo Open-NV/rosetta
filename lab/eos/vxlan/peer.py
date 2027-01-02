@@ -3,6 +3,7 @@
 import json
 import select
 import socket
+import sys
 import time
 from contextlib import ExitStack
 
@@ -21,6 +22,7 @@ VNI = {120: 10120, 130: 10130}
 ACCESS = {120: 1, 130: 2}
 UNDERLAY = "192.0.2.101"
 ARP = bytes.fromhex("0806000108000604")
+SECOND = "192.0.2.99"
 COUNT = 3
 
 
@@ -81,14 +83,17 @@ def plan(kind, mac, gateway):
                 yield 0, packet, target
 
 
-def exchange(links, kind, mac, gateway):
+def exchange(links, kind, mac, gateway, translated):
     waiting = {}
     for side, data, target in plan(kind, mac, gateway):
         if target is not None:
             waiting[target] = data
+            if translated and kind == "flood":
+                waiting[(0, SECOND, target[2], data)] = data
         if links[side].send(data) != len(data):
             raise RuntimeError("short Ethernet write")
         time.sleep(0.03)
+    requested = len(waiting)
     arrival = []
     until = time.monotonic() + 2
     while (left := until - time.monotonic()) > 0:
@@ -105,26 +110,27 @@ def exchange(links, kind, mac, gateway):
             del waiting[key]
             arrival.append(key)
     if waiting:
-        raise ValueError(f"{kind} missing {len(waiting)} of {2 * COUNT} packets")
+        raise ValueError(f"{kind} missing {len(waiting)} of {requested} packets")
     return len(arrival)
 
 
-def run():
+def run(translated):
     with ExitStack() as stack:
         links = []
         for name in PORTS:
             s = stack.enter_context(socket.socket(socket.AF_PACKET, socket.SOCK_RAW, 0))
             s.bind((name, 3))
             links.append(s)
-        gateways = {resolve(links[0], addr) for addr in REMOTE.values()}
+        addresses = list(REMOTE.values()) + ([SECOND] if translated else [])
+        gateways = {resolve(links[0], addr) for addr in addresses}
         if len(gateways) != 1:
             raise ValueError("underlay gateway changed")
         mac = links[0].getsockname()[4]
         results = {}
         for phase in ("flood", "inbound", "unmapped", "return"):
-            results[phase] = exchange(links, phase, mac, next(iter(gateways)))
+            results[phase] = exchange(links, phase, mac, next(iter(gateways)), translated)
             print(json.dumps({phase: results[phase]}), flush=True)
 
 
 if __name__ == "__main__":
-    run()
+    run(sys.argv[1] == "vxlan-translated")
