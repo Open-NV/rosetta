@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
-from . import bgp_filters, pbr, route_metric, sonic_policy_actions, xr_rpl
+from . import bgp_filters, nat44, pbr, route_metric, sonic_policy_actions, xr_rpl
 from . import large_community as large
 from . import xr_large_community as xr_large
 from .bgp_filters import community
@@ -185,6 +185,7 @@ class RouteMaps:
     xr: dict = field(default_factory=dict)
     active: str | None = None
     phase: str = ""
+    nat_selectors: set[str] = field(default_factory=set)
 
     def statement(self, name, number, platform=None):
         index = decimal(number, _limit(platform))
@@ -244,6 +245,8 @@ class RouteMaps:
             return True
         if len(s.parents) == 1 and (header := re.fullmatch(CLAUSE, s.parents[0])):
             row = self.statement(header[1], header[3], platform)
+            if header[1] in self.nat_selectors:
+                return nat44.consume_match(row, s.command)
             if large.cli(platform, row, s.command):
                 return True
             if s.command.startswith("set metric "):
@@ -400,6 +403,12 @@ def render(platform, policy, db=None):
                 lines.append(body + "match rpki " + row["nxos-match-rpki"])
             if "pbr" in row:
                 lines.extend(pbr.statement_lines(platform, row["pbr"]))
+            if clause := row.get("nat-match"):
+                if platform not in {"ios", "iosxe"}:
+                    raise ConfigError("NAT route maps require IOS or standalone IOS XE")
+                lines.append(body + "match ip address " + clause["access-list"])
+                if "interface" in clause:
+                    lines.append(body + "match interface " + clause["interface"])
             for family, key in MATCH.items():
                 if key in row:
                     lines.append(body + f"match {family} address prefix-list {row[key]}")

@@ -12,6 +12,7 @@ module opennv-rosetta {
        Keep a static IOS port mapping bound to its global address or interface.
        Preserve the inside VRF on IOS XE dynamic pool and interface mappings.
        Retain explicit IOS and IOS XE NAT44 timers, including never.
+       Model dynamic NAT selection by route map, ACL and outgoing Ethernet interface.
        Preserve global next-hop lookup for static IPv4 routes in IOS and IOS XE VRFs.
        Preserve interface SNMP link notifications independently from link event logging.";
   }
@@ -7494,6 +7495,14 @@ module opennv-rosetta {
               "Preserve an implicit successor separately from an explicit
                target. Both must resolve forward in this route map.";
           }
+          container nat-match {
+            presence "IPv4 selection in a route map attached to dynamic IOS or IOS XE NAT.";
+            leaf access-list { type identifier; mandatory true; }
+            leaf interface {
+              type identifier;
+              description "Match the routed output interface before translation.";
+            }
+          }
           container pbr {
             presence "Cisco ACL-based forwarding policy clause.";
             leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; } mandatory true; }
@@ -11072,7 +11081,14 @@ module opennv-rosetta {
         key "position";
         ordered-by user;
         leaf position { type uint32; }
-        leaf access-list { type identifier; mandatory true; }
+        choice selector {
+          mandatory true;
+          leaf access-list { type identifier; }
+          leaf route-map {
+            type identifier;
+            must "../../profile='ios' or ../../profile='iosxe'";
+          }
+        }
         choice translation {
           mandatory true;
           leaf pool { type identifier; }
@@ -11082,7 +11098,7 @@ module opennv-rosetta {
         leaf vrf {
           type identifier;
           must "../../profile='iosxe'";
-          description "Inside routing instance for this dynamic ACL mapping on autonomous IOS XE.";
+          description "Inside routing instance for this dynamic mapping on autonomous IOS XE.";
         }
         leaf overload { type boolean; must ". = 'true'"; }
       }

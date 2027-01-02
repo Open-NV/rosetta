@@ -50,6 +50,20 @@ cap="$ROSETTA_CACHE_DIR/captures"
 python -m lab.c8000v.replay_vrf_pat "$cap/c8000v-readback-verified.txt" "$cap/vrf-pat.json"
 ```
 
+## Compare active and idle UDP translations
+
+The [idle configuration](vrf-idle.cfg) applies seven global timers to the same two customer networks as the UDP test. The [peer](vrf_idle_peer.py) uses UDP port 9500 with a 60-second UDP timer. It checks that BLUE receives an early reply, then leaves BLUE idle while GREEN sends a request every 15 seconds. After at least 180 seconds it sends two replies to BLUE's old public endpoint. Each must be followed by three seconds without UDP delivery and a successful reply on GREEN. BLUE then opens a new session using the original inside address and port. The router can reuse the old public port or allocate a new one.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh vrf-idle
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_vrf_idle "$cap/c8000v-readback-verified.txt" "$cap/vrf-idle.json"
+```
+
+The report records the sent and received packet fingerprints, the public ports and elapsed milliseconds measured by the lab peer. This checks delivery before and after inactivity. The test does not poll the router's translation table or measure the exact deletion time.
+
 ## Check overlapping TCP sessions with interface and pool overload
 
 The [four-customer input](vrf-tcp.cfg) uses the same inside address, source port and remote service in four routing tables. BLUE and GREEN share the WAN address. RED and YELLOW use separate one-address pools. Each VLAN has its own Ethernet peer on the isolated LAN trunk.

@@ -1421,9 +1421,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("snmp-notification-delivery-review-required")
     nat44 = device.get("nat44", {})
     if profile in {"ios", "iosxe"} and nat44:
-        from .nat44 import review_interfaces
+        from .nat44 import review_interfaces, review_route_maps
 
         review_interfaces(nat44, device.get("interfaces", {}).get("interface", []), issues)
+        review_route_maps(nat44, device.get("routing-policy", {}), issues)
         if any(v in (0, "never") for v in nat44.get("translation-timeouts", {}).values()):
             issues.add("nat44-timeout-expiry-review-required")
     for service in nat44.get("cgn-service", []):

@@ -1704,7 +1704,10 @@ def merge(candidate, running):
                 if (
                     prior
                     and prior != group
-                    and any("pbr" in row for row in prior["statement"] + group["statement"])
+                    and any(
+                        row.keys() & {"pbr", "nat-match"}
+                        for row in prior["statement"] + group["statement"]
+                    )
                 ):
                     raise ConfigError("Review replacement of forwarding policies separately")
         if member in {"ethernet-oam", "pbr-policy", "flow-export"} and old != new:

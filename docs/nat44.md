@@ -7,6 +7,29 @@ profiles. Each operating system resolves packet matches, zones, routing and
 overlapping translations differently. Changes to an existing policy or
 interface role require explicit replacement review.
 
+## Choose the public address for each WAN
+
+A router with two internet links can translate the same LAN differently depending on which link carries the packet. In this IOS or standalone IOS XE excerpt, both rules use ACL 101. The output interface selects the rule.
+
+```text
+route-map PRIMARY permit 10
+ match ip address 101
+ match interface GigabitEthernet0/1
+!
+route-map BACKUP permit 10
+ match ip address 101
+ match interface GigabitEthernet0/2
+!
+ip nat inside source route-map PRIMARY interface GigabitEthernet0/1 overload
+ip nat inside source route-map BACKUP interface GigabitEthernet0/2 overload
+```
+
+The `nat44/dynamic-mapping` row identifies the route map and the address source. The `routing-policy/route-map` statements store each `nat-match` with an IPv4 ACL and optional outgoing interface. Rosetta preserves the two interface names separately and flags differences on permit statements. A loopback address source can be intentional. Review the forwarding and return paths before using either rule.
+
+The [tests](../tests/opennv/test_common_nat_route_maps.py) include [dual WAN selection](https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html) and [different pools for different destinations](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13739-nat-routemap.html). They check named and numbered ACLs, permit and deny sequences, rules before and after their definitions, missing references and overload. An additional [IOS XE model example](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-nat.yang#L1406-L1416) reuses one selector across two inside VRFs.
+
+These examples have offline coverage. Confirm route selection, pool use and existing connections during failover in a lab. The examples require one ACL per statement. They exclude reversible rules, match-all statements, multiple interfaces in one match and policy-based routing next-hop actions. The SD-WAN Manager profile has separate syntax and deployment checks.
+
 ## Keep explicit session timers
 
 On classic IOS and standalone IOS XE, this example sets three independent values.
@@ -57,7 +80,7 @@ For a literal address, the [Cisco command reference](https://www.cisco.com/c/en/
 
 | Profile and reference | Examples covered | Required target checks |
 |---|---|---|
-| [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) and [autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) | Static inside source, TCP and UDP ports, list to pool with optional overload, list to interface with overload | ACL selection, interface roles, return path, port exhaustion and timeouts |
+| [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) and [autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) | Static inside source, TCP and UDP ports, ACL or route-map selection for pool or interface NAT, explicit translation timers | ACL selection, interface roles, return path, port exhaustion and timeouts |
 | [Managed IOS XE](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html) | Explicit inside and outside roles and interface overload for an IPv4 ACL | Manager preview, service VPN, forwarding path, centralized policy and readback after attachment |
 | [Nexus NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) | Explicit feature activation, interface roles, static addresses and pool with prefix length | SKU, ASIC table allocation, direction, capacity and rule installation |
 | [IOS XR CGN](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) | Service, optional active location, inside and outside VRFs, application name, public pool prefix and [per-VRF TCP sequence checks and return filters](iosxr-cgn-firewall.md) | Service card, VRFs, return routes, session capacity and standby failover |

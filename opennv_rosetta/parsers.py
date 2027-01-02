@@ -2226,6 +2226,8 @@ def parse(platform, text, *, mirror_platform: str | None = None):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
+    if platform in {"ios", "iosxe"}:
+        project.maps.nat_selectors = nat44.route_map_names(statements)
     if platform == "iosxr":
         lldp.xr_headers(statements)
     if platform == "iosxe_sdwan":

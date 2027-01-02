@@ -18,6 +18,10 @@ _PORT_INTERFACE = re.compile(
     re.IGNORECASE | re.ASCII,
 )
 DYNAMIC = "dynamic-mapping"
+_MAPPING = re.compile(
+    r"ip nat inside source (list|route-map) (\S+) (interface|pool) ([A-Za-z-]+ [0-9./]+|\S+)"
+    r"(?: vrf (\S+))?( overload)?"
+)
 POOL = "address-pool"
 TIMERS = "translation-timeouts"
 # Render the general timer first and preserve explicit protocol overrides.
@@ -89,6 +93,29 @@ def _mapping_options(fields, allowed):
     }
 
 
+def route_map_names(statements):
+    """Identify NAT selectors even when the route map precedes the NAT rule."""
+    return {
+        m[2]
+        for s in statements
+        if not s.parents
+        and s.command.startswith("ip nat inside source route-map ")
+        and (m := _MAPPING.fullmatch(s.command))
+    }
+
+
+def consume_match(row, command):
+    clause = row.setdefault("nat-match", {})
+    if m := re.fullmatch(r"match ip address (\S+)", command):
+        _check(m[1] != "prefix-list")
+        _assign(clause, "access-list", m[1])
+    elif m := re.fullmatch(r"match interface ([A-Za-z-]+ [0-9./]+|\S+)", command):
+        _assign(clause, "interface", m[1].replace(" ", ""))
+    else:
+        raise ConfigError("Unsupported NAT44 route-map condition or action")
+    return True
+
+
 @dataclass
 class Parser:
     data: dict = field(default_factory=dict)
@@ -135,19 +162,16 @@ class Parser:
                     m[4]: _number(m[5]) if m[4] == "prefix-length" else m[5],
                 },
             )
-        if m := re.fullmatch(
-            r"ip nat inside source list (\S+) (interface|pool) ([A-Za-z-]+ [0-9./]+|\S+)"
-            r"(?: vrf (\S+))?( overload)?",
-            line,
-        ):
-            target = m[3]
+        if m := _MAPPING.fullmatch(line):
+            selector = "access-list" if m[1] == "list" else "route-map"
+            target = m[4]
             if " " in target:
                 target = target.replace(" ", "")
-                _check(os == "iosxe" and m[2] == "interface" and _PORT_INTERFACE.fullmatch(target))
-            row = {"access-list": m[1], m[2]: target}
-            if m[4]:
-                row["vrf"] = m[4]
+                _check(os == "iosxe" and m[3] == "interface" and _PORT_INTERFACE.fullmatch(target))
+            row = {selector: m[2], m[3]: target}
             if m[5]:
+                row["vrf"] = m[5]
+            if m[6]:
                 row["overload"] = True
             return _append(self.data, DYNAMIC, row)
         if os in POOLS and (m := re.fullmatch(r"ip nat inside source static (\S+) (\S+)", line)):
@@ -376,6 +400,17 @@ def validate(device):
         if "nat44-role" in row["config"]
     }
     _check(roles <= ROLES and len(roles) <= 1 and (not roles or not os or os in roles))
+    policies = {r["route-map"] for r in data.get(DYNAMIC, []) if "route-map" in r}
+    for group in device.get("routing-policy", {}).get("route-map", []):
+        for statement in group["statement"]:
+            if group["name"] not in policies:
+                _check("nat-match" not in statement)
+                continue
+            _check(set(statement) == {"action", "sequence", "nat-match"})
+            clause = statement["nat-match"]
+            _check(clause["access-list"] != "prefix-list")
+            if "interface" in clause:
+                _check(_PORT_INTERFACE.fullmatch(clause["interface"]))
     if "nat44" not in device:
         return
     allowed = {
@@ -426,6 +461,10 @@ def validate(device):
     seen = set()
     for pos, row in enumerate(data.get(DYNAMIC, []), 1):
         _check(row["position"] == pos)
+        if "route-map" in row:
+            _check(os in {"ios", "iosxe"})
+            if "interface" in row:
+                _check(_PORT_INTERFACE.fullmatch(row["interface"]))
         if "vrf" in row:
             _check(
                 os == "iosxe" and row["vrf"].casefold() not in {"overload", "match-in-vrf", "vrf"}
@@ -441,7 +480,7 @@ def validate(device):
                 _check(os != "nxos" and "interface" in row and row.get("overload"))
             if os == "nxos":
                 _check("pool" in row and "overload" not in row)
-            key = (row["access-list"], row.get("vrf"))
+            key = (row.get("access-list"), row.get("route-map"), row.get("vrf"))
         _check(key not in seen)
         seen.add(key)
     for row in data.get(RULES, []):
@@ -453,6 +492,25 @@ def validate(device):
             check = row.get("tcp-sequence-check", {})
             if "difference-window" in check:
                 _check(type(check["difference-window"]) is int)
+
+
+def review_route_maps(nat, policy, issues):
+    """A different source address may be deliberate, for example a loopback."""
+    maps = {group["name"]: group["statement"] for group in policy.get("route-map", [])}
+    for rule in nat.get(DYNAMIC, []):
+        if "route-map" not in rule:
+            continue
+        issues.add("nat44-route-map-selection-and-return-path-review-required")
+        if "interface" not in rule:
+            continue
+        for statement in maps.get(rule["route-map"], []):
+            output = statement["nat-match"].get("interface")
+            if (
+                statement["action"] == "permit"
+                and output
+                and output.casefold() != rule["interface"].casefold()
+            ):
+                issues.add("nat44-match-and-address-interface-differ-review-required")
 
 
 def review_interfaces(nat, ports, issues):
@@ -547,12 +605,13 @@ def lines(data):
             yield "!"
         else:
             kind = "pool" if "pool" in row else "interface"
+            selector = (
+                "route-map " + row["route-map"]
+                if "route-map" in row
+                else "list " + row["access-list"]
+            )
             yield (
-                "ip nat inside source list "
-                + row["access-list"]
-                + " "
-                + kind
-                + " "
+                f"ip nat inside source {selector} {kind} "
                 + row[kind]
                 + (" vrf " + row["vrf"] if "vrf" in row else "")
                 + (" overload" if row.get("overload") else "")

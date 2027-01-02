@@ -1036,11 +1036,14 @@ def check_references(
                 mapping["global-interface"].casefold() in cli_interfaces,
             )
     for index, mapping in enumerate(translation.get("dynamic-mapping", []), 1):
-        ref(
-            "nat-access-list",
-            index,
-            (translation["profile"], "ipv4", mapping["access-list"]) in acl_definitions,
-        )
+        if "route-map" in mapping:
+            ref("nat-route-map", index, mapping["route-map"] in route_maps)
+        else:
+            ref(
+                "nat-access-list",
+                index,
+                (translation["profile"], "ipv4", mapping["access-list"]) in acl_definitions,
+            )
         if "vrf" in mapping:
             ref("nat-vrf", index, mapping["vrf"] in vrfs)
         if "pool" in mapping:
@@ -1070,6 +1073,18 @@ def check_references(
     for route_map in policy.get("route-map", []):
         for statement in route_map.get("statement", []):
             position += 1
+            if match := statement.get("nat-match"):
+                ref(
+                    "nat-match-access-list",
+                    position,
+                    (translation["profile"], "ipv4", match["access-list"]) in acl_definitions,
+                )
+                if "interface" in match:
+                    ref(
+                        "nat-match-interface",
+                        position,
+                        match["interface"].casefold() in cli_interfaces,
+                    )
             if clause := statement.get("pbr"):
                 ref(
                     "pbr-acl",

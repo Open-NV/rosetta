@@ -6354,5 +6354,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i4.html",
     "assumption": "Preserve an explicitly non-expiring TCP timer and a finite UDP override without inserting a general timeout. Check target support, stale sessions and capacity before applying.",
     "native": "ip nat translation tcp-timeout never\nip nat translation udp-timeout 120\n"
+  },
+  {
+    "id": "iosxe-nat44-dual-wan-route-map",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html",
+    "assumption": "Two dynamic rules use the same numbered ACL and match different outgoing Ethernet links. The backup default has higher administrative distance. Verify the chosen outside address, withdrawal behavior and return path on each WAN.",
+    "native": "interface GigabitEthernet0/0\n description OFFICE LAN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/1\n description PRIMARY WAN\n ip address 198.51.100.2 255.255.255.252\n ip nat outside\n!\ninterface GigabitEthernet0/2\n description BACKUP WAN\n ip address 203.0.113.2 255.255.255.252\n ip nat outside\n!\naccess-list 101 permit ip 192.0.2.0 0.0.0.255 any\n!\nroute-map PRIMARY permit 10\n match ip address 101\n match interface GigabitEthernet0/1\n!\nroute-map BACKUP permit 10\n match interface GigabitEthernet0/2\n match ip address 101\n!\nip nat inside source route-map PRIMARY interface GigabitEthernet0/1 overload\nip nat inside source route-map BACKUP interface GigabitEthernet0/2 overload\nip route 0.0.0.0 0.0.0.0 198.51.100.1\nip route 0.0.0.0 0.0.0.0 203.0.113.1 200\n"
+  },
+  {
+    "id": "iosxe-nat44-destination-pools",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13739-nat-routemap.html",
+    "assumption": "Select a pool for partner destinations and a separate overloaded internet pool. Confirm the deny exception, policy selection order, address allocation and return routes on the target.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.2 255.255.255.0\n ip nat outside\n!\nip access-list extended PARTNER\n 10 permit ip 192.0.2.0 0.0.0.255 203.0.113.0 0.0.0.255\n!\nip access-list standard OFFICE\n 10 permit 192.0.2.0 0.0.0.255\n!\nip nat pool PARTNER-POOL 198.51.100.32 198.51.100.47 netmask 255.255.255.0\nip nat pool INTERNET-POOL 198.51.100.48 198.51.100.55 netmask 255.255.255.0\nip nat inside source route-map TO-PARTNER pool PARTNER-POOL\nip nat inside source route-map TO-INTERNET pool INTERNET-POOL overload\n!\nroute-map TO-PARTNER permit 10\n match ip address PARTNER\n!\nroute-map TO-INTERNET deny 10\n match ip address PARTNER\n!\nroute-map TO-INTERNET permit 20\n match ip address OFFICE\n match interface GigabitEthernet0/1\n"
+  },
+  {
+    "id": "iosxe-nat44-route-map-overlap",
+    "feature": "nat44",
+    "source": "https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-nat.yang#L1406-L1416",
+    "assumption": "Both VRFs select one Ethernet exit through the same named route map. This extends a lab-tested ACL configuration. The route-map form, repeated map name across VRFs and behavior on overlapping subnets still require device confirmation.",
+    "native": "hostname ROSETTA-C8000V\nvrf definition BLUE\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 64512:20\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n no shutdown\n!\ninterface GigabitEthernet1.10\n encapsulation dot1Q 10\n vrf forwarding BLUE\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.20\n encapsulation dot1Q 20\n vrf forwarding GREEN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf GREEN 0.0.0.0 0.0.0.0 198.51.100.10 global\nip nat inside source route-map NAT-WAN interface GigabitEthernet2 vrf BLUE overload\nip nat inside source route-map NAT-WAN interface GigabitEthernet2 vrf GREEN overload\n!\nroute-map NAT-WAN permit 10\n match ip address LAN\n match interface GigabitEthernet2\n"
+  },
+  {
+    "id": "iosxe-vrf-idle-overlap",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "Two clients reuse a UDP tuple in separate VRFs. Keep GREEN active while BLUE idles for at least three configured UDP intervals. Check late replies and recovery without inferring the exact expiration time.",
+    "native": "hostname ROSETTA-C8000V\nvrf definition BLUE\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 64512:20\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n no shutdown\n!\ninterface GigabitEthernet1.10\n encapsulation dot1Q 10\n vrf forwarding BLUE\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.20\n encapsulation dot1Q 20\n vrf forwarding GREEN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf GREEN 0.0.0.0 0.0.0.0 198.51.100.10 global\nip nat translation timeout 14400\nip nat translation tcp-timeout 3600\nip nat translation udp-timeout 60\nip nat translation dns-timeout 90\nip nat translation icmp-timeout 75\nip nat translation syn-timeout 90\nip nat translation finrst-timeout 120\nip nat inside source list LAN interface GigabitEthernet2 vrf BLUE overload\nip nat inside source list LAN interface GigabitEthernet2 vrf GREEN overload\n"
   }
 ]

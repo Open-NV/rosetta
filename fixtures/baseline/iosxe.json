@@ -22723,6 +22723,295 @@
       }
     }
   },
+  "iosxe-nat44-destination-pools": {
+    "native_sha256": "ca77c9fdaaf6b2699bc48bf387bad4363e82b3e90411a35460cb2506731f4709",
+    "statements": 21,
+    "syntax_sha256": "86d0b0a5d7e94e8b7ed7f626886f053d2c84fa2245f1afc8711ade679215d007",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.255"
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "PARTNER",
+              "platform": "iosxe",
+              "type": "extended"
+            },
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "OFFICE",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet0/0",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "name": "GigabitEthernet0/1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "nat44": {
+          "address-pool": [
+            {
+              "first": "198.51.100.32",
+              "last": "198.51.100.47",
+              "name": "PARTNER-POOL",
+              "netmask": "255.255.255.0"
+            },
+            {
+              "first": "198.51.100.48",
+              "last": "198.51.100.55",
+              "name": "INTERNET-POOL",
+              "netmask": "255.255.255.0"
+            }
+          ],
+          "dynamic-mapping": [
+            {
+              "pool": "PARTNER-POOL",
+              "position": 1,
+              "route-map": "TO-PARTNER"
+            },
+            {
+              "overload": true,
+              "pool": "INTERNET-POOL",
+              "position": 2,
+              "route-map": "TO-INTERNET"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "TO-PARTNER",
+              "statement": [
+                {
+                  "action": "permit",
+                  "nat-match": {
+                    "access-list": "PARTNER"
+                  },
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "TO-INTERNET",
+              "statement": [
+                {
+                  "action": "deny",
+                  "nat-match": {
+                    "access-list": "PARTNER"
+                  },
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "nat-match": {
+                    "access-list": "OFFICE",
+                    "interface": "GigabitEthernet0/1"
+                  },
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-nat44-dual-wan-route-map": {
+    "native_sha256": "4fd10cdd71afdf679889828064c325ad96ac446bedc0f541a06bf533e76655c8",
+    "statements": 23,
+    "syntax_sha256": "52ebdd1c64d125970d6853be705d3057c7397a2993517ac9f0552d3e0c3c9ef1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "101",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "OFFICE LAN",
+                "name": "GigabitEthernet0/0",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/30"
+                ],
+                "description": "PRIMARY WAN",
+                "name": "GigabitEthernet0/1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/30"
+                ],
+                "description": "BACKUP WAN",
+                "name": "GigabitEthernet0/2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "overload": true,
+              "position": 1,
+              "route-map": "PRIMARY"
+            },
+            {
+              "interface": "GigabitEthernet0/2",
+              "overload": true,
+              "position": 2,
+              "route-map": "BACKUP"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.1",
+              "prefix": "0.0.0.0/0"
+            },
+            {
+              "distance": 200,
+              "next-hop": "203.0.113.1",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "PRIMARY",
+              "statement": [
+                {
+                  "action": "permit",
+                  "nat-match": {
+                    "access-list": "101",
+                    "interface": "GigabitEthernet0/1"
+                  },
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "BACKUP",
+              "statement": [
+                {
+                  "action": "permit",
+                  "nat-match": {
+                    "access-list": "101",
+                    "interface": "GigabitEthernet0/2"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-nat44-ethernet-pat-timers": {
     "native_sha256": "cc7eb48d24f9bc9a22783ce4e1a52f34597e62415d8be7154ded5d4b6ebfbaf1",
     "statements": 20,
@@ -23087,6 +23376,178 @@
             }
           ],
           "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-nat44-route-map-overlap": {
+    "native_sha256": "0ef9953243d83b504386c685eeb2a926ffc679797aa17a389ff70ba5c5ae7d26",
+    "statements": 34,
+    "syntax_sha256": "4d82ac889181135c5253df398feef9188fed845cb11c68101b770038abd5b228",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAN",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 10
+                },
+                "name": "GigabitEthernet1.10",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "BLUE"
+              },
+              "name": "GigabitEthernet1.10"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 20
+                },
+                "name": "GigabitEthernet1.20",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "GREEN"
+              },
+              "name": "GigabitEthernet1.20"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "interface": "GigabitEthernet2",
+              "overload": true,
+              "position": 1,
+              "route-map": "NAT-WAN",
+              "vrf": "BLUE"
+            },
+            {
+              "interface": "GigabitEthernet2",
+              "overload": true,
+              "position": 2,
+              "route-map": "NAT-WAN",
+              "vrf": "GREEN"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "BLUE",
+                "route-distinguisher": "64512:10"
+              },
+              "name": "BLUE"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "GREEN",
+                "route-distinguisher": "64512:20"
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "global": true,
+              "next-hop": "198.51.100.10",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "vrf": "BLUE"
+            },
+            {
+              "global": true,
+              "next-hop": "198.51.100.10",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "vrf": "GREEN"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "NAT-WAN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "nat-match": {
+                    "access-list": "LAN",
+                    "interface": "GigabitEthernet2"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-C8000V"
+          }
         }
       }
     }
@@ -34422,6 +34883,170 @@
               "name": "LAB-RED"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-vrf-idle-overlap": {
+    "native_sha256": "22022c71b2909ee35013f7b0829a40ba0cc141a7ca556ed2c7410f239ea636eb",
+    "statements": 38,
+    "syntax_sha256": "eccdb8e97c2b9132896eb2bbdc4a093e675b798b656e7b3f5979bc2f56e7bed5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAN",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 10
+                },
+                "name": "GigabitEthernet1.10",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "BLUE"
+              },
+              "name": "GigabitEthernet1.10"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 20
+                },
+                "name": "GigabitEthernet1.20",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                },
+                "vrf": "GREEN"
+              },
+              "name": "GigabitEthernet1.20"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "LAN",
+              "interface": "GigabitEthernet2",
+              "overload": true,
+              "position": 1,
+              "vrf": "BLUE"
+            },
+            {
+              "access-list": "LAN",
+              "interface": "GigabitEthernet2",
+              "overload": true,
+              "position": 2,
+              "vrf": "GREEN"
+            }
+          ],
+          "profile": "iosxe",
+          "translation-timeouts": {
+            "dns-timeout": 90,
+            "finrst-timeout": 120,
+            "icmp-timeout": 75,
+            "syn-timeout": 90,
+            "tcp-timeout": 3600,
+            "timeout": 14400,
+            "udp-timeout": 60
+          }
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "BLUE",
+                "route-distinguisher": "64512:10"
+              },
+              "name": "BLUE"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "GREEN",
+                "route-distinguisher": "64512:20"
+              },
+              "name": "GREEN"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "global": true,
+              "next-hop": "198.51.100.10",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "vrf": "BLUE"
+            },
+            {
+              "global": true,
+              "next-hop": "198.51.100.10",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "vrf": "GREEN"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-C8000V"
+          }
         }
       }
     }
