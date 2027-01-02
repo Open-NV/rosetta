@@ -2504,5 +2504,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
     "assumption": "Both VPNs use the same client subnet and different DHCP servers. Check the two relay bindings in Manager preview and verify per-VPN reachability and isolation before deployment.",
     "native": "vrf definition 10\n address-family ipv4\n exit-address-family\n!\nvrf definition 20\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet3\n vrf forwarding 10\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 10.10.10.53\ninterface GigabitEthernet4\n vrf forwarding 20\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 10.10.10.54\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-gre-ethernet",
+    "feature": "sdwan-service-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "A service GRE tunnel in VPN 10 uses GigabitEthernet3 by name. Confirm Manager preview, route lookup and reachability of the far endpoint. GigabitEthernet4 is present to test a valid but wrong source.",
+    "native": "vrf definition 10\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet3\n vrf forwarding 10\n ip address 192.0.2.1 255.255.255.0\n!\ninterface GigabitEthernet4\n vrf forwarding 10\n ip address 203.0.113.1 255.255.255.0\n!\ninterface Tunnel100\n vrf forwarding 10\n ip address 198.51.100.1 255.255.255.252\n tunnel source GigabitEthernet3\n tunnel destination 192.0.2.2\n tunnel mode gre ip\n no shutdown\n!\n"
   }
 ]

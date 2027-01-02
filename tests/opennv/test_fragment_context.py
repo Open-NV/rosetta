@@ -19,13 +19,18 @@ def ledger():
         return list(csv.DictReader(stream))
 
 
-def fragment(platform, case_id):
+def recorded_native(platform, case_id, *, round_trip):
     (record,) = (r for r in ledger() if r["platform"] == platform and r["id"] == case_id)
-    assert record["round_trip"] == "no" and not record["special_handling"]
+    assert record["round_trip"] == round_trip and not record["special_handling"]
     cases = json.loads((BASE / record["fixture"]).read_text(encoding="utf-8"))
     (case,) = (item for item in cases if item["id"] == case_id)
     native = case["native"]
     assert hashlib.sha256(native.encode()).hexdigest() == record["native_sha256"]
+    return native
+
+
+def fragment(platform, case_id):
+    native = recorded_native(platform, case_id, round_trip="no")
     with pytest.raises(ConfigError):
         parse(platform, native)
     return native
@@ -275,7 +280,10 @@ def test_nexus_isis_level_and_interface_with_context(attached):
     if attached:
         native = NEXUS_ISIS + fragment("nxos", "nxos-isis-interface-attach")
     else:
-        native = fragment("nxos", "nxos-isis-level-instance") + "\n address-family ipv4 unicast\n"
+        staged = recorded_native("nxos", "nxos-isis-level-instance", round_trip="yes")
+        (process,) = complete("nxos", staged)["routing"]["isis-process"]
+        assert "address-family" not in process
+        native = staged + "\n address-family ipv4 unicast\n"
     (proc,) = complete("nxos", native)["routing"]["isis-process"]
     assert (proc["id"], proc["level"], proc["address-family"]) == (
         "LAB",
@@ -324,5 +332,14 @@ def test_managed_tunnel_source_interface_is_not_an_explicit_address():
         "vrf definition 10\n rd 64512:10\n address-family ipv4\n exit-address-family\n"
         "interface GigabitEthernet3\n vrf forwarding 10\n ip address 192.0.2.1 255.255.255.0\n"
     ) + insert_after(raw, "interface Tunnel100", " vrf forwarding 10\n")
-    with pytest.raises(ConfigError, match="requires an explicit source address"):
-        parse("iosxe_sdwan", native)
+    with pytest.raises(ConfigError, match="explicit service VRF"):
+        parse("iosxe_sdwan", raw)
+    ports = complete("iosxe_sdwan", native)["interfaces"]["interface"]
+    tunnel = next(row["config"] for row in ports if row["name"] == "Tunnel100")
+    assert tunnel["vrf"] == "10"
+    assert tunnel["ip-tunnel"] == {
+        "profile": "iosxe_sdwan",
+        "mode": "gre-ipv4",
+        "source-interface": "GigabitEthernet3",
+        "destination": "198.51.100.2",
+    }

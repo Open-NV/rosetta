@@ -69,3 +69,11 @@ The inventory groups the minimum configuration under **Zero-touch provisioning**
 4. Verify [upgrade confirmation and recovery](managed-upgrade.md) separately. A device that joins the fabric still needs a recovery test.
 
 [Saved configuration variations](../fixtures/research/iosxe_sdwan.json) · [Bootstrap tests](../tests/opennv/test_managed_bootstrap.py) · [Session tests](../tests/opennv/test_sdwan_session.py)
+
+## Service tunnels and controller commands
+
+A GRE service tunnel can name its source by port. Cisco's [qualified interface commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) include a GigabitEthernet subinterface. In `iosxe-sdwan-service-gre-ethernet` in the [saved examples](../fixtures/research/iosxe_sdwan.json), Tunnel100 belongs to VPN 10. Rosetta keeps `tunnel source GigabitEthernet3` even when it knows that port's address. Changing the source to GigabitEthernet4 changes the comparison.
+
+The managed GRE profile covers a GigabitEthernet port or subinterface and an explicit IPv4 address as alternative sources. It requires a service VPN and rejects the original [short example](fragment-context.md) without one. This is a Rosetta requirement. Check the Manager preview, the route to the far endpoint and actual GRE forwarding on an enrolled edge. The separate transport tunnel uses `tunnel mode sdwan`.
+
+Cisco's [OMP path guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/OMP-routing-protocol-ref/omp-paths.html) assigns `controller-send-path-limit` to exchanges between controllers. The [device tests](../tests/opennv/test_omp_controller_scope.py) reject this command on a managed edge, even at a value of 16. They check the edge's own `send-path-limit` at 1 and 32. Neither example proves path exchange.

@@ -721,8 +721,11 @@ def validate(candidate):
             settings = cfg["ip-tunnel"]
             if settings.get("profile") == "nxos" and "tunnel" not in system.get("nxos-feature", []):
                 raise ConfigError("NX-OS GRE requires feature tunnel in this profile")
-            if settings.get("profile") == "iosxe_sdwan" and "vrf" not in cfg:
-                raise ConfigError("Managed GRE requires an explicit service VRF")
+            if settings.get("profile") == "iosxe_sdwan":
+                from .sdwan import is_service_vpn
+
+                if not is_service_vpn(cfg.get("vrf")):
+                    raise ConfigError("Managed GRE requires an explicit service VRF")
             tunnels.validate(settings.get("profile"), row["name"], settings)
         if "sonic-portchannel" in cfg:
             if not re.fullmatch(r"PortChannel[0-9]{1,4}", row["name"]):

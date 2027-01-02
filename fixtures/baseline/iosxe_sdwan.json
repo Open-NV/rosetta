@@ -8506,6 +8506,71 @@
       }
     }
   },
+  "iosxe-sdwan-service-gre-ethernet": {
+    "native_sha256": "6138e2681350355a47deee56ff9347bcf46cd8b7f25df5c22000caf0cf130dc5",
+    "statements": 17,
+    "syntax_sha256": "c76860082656dc22dd713a2a84ba8700fef95a7bff9f44ab54218894afd79bbd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "10"
+              },
+              "name": "GigabitEthernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "GigabitEthernet4",
+                "vrf": "10"
+              },
+              "name": "GigabitEthernet4"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "enabled": true,
+                "ip-tunnel": {
+                  "destination": "192.0.2.2",
+                  "mode": "gre-ipv4",
+                  "profile": "iosxe_sdwan",
+                  "source-interface": "GigabitEthernet3"
+                },
+                "name": "Tunnel100",
+                "vrf": "10"
+              },
+              "name": "Tunnel100"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "iosxe-sdwan-vrf": true,
+                "name": "10",
+                "route-distinguisher": "64512:10"
+              },
+              "name": "10"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-service-interface": {
     "native_sha256": "d2370a902cac4eea1e27f6264f38e96f10d7139542dd54e35622c754dae8cfd2",
     "statements": 5,

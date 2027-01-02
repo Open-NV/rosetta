@@ -81,15 +81,16 @@ def report(gaps):
     lines.extend(
         [
             "",
-            "## Variations still under review",
+            "## Saved fragments",
             "",
-            f"Among the [saved fragments](untyped-review.csv) in this scope, **{held['requires review']}** "
-            "need more context or parser work. Review the [BGP routing table examples]"
-            "(../docs/nxos-bgp-vrf.md), [NAT overload](../docs/nat44.md) and "
-            "[SONiC VLAN mappings](../docs/sonic-vxlan.md) before using a device. "
-            f"Another **{held['retain rejection']}** should keep failing safely and "
-            f"**{held['synthetic value']}** contain placeholders. "
-            "These are examples within topics, so their counts overlap the feature table.",
+            f"Of the **{sum(held.values())}** [fragments](untyped-review.csv) that cannot be converted alone, "
+            f"**{held['retain rejection']}** should still be rejected, **{held['synthetic value']}** "
+            f"contain placeholders and **{held['requires review']}** await review. "
+            "These counts describe the saved inputs only. New combinations and live behavior still need testing.",
+            "",
+            "See the [BGP routing tables](../docs/nxos-bgp-vrf.md), [NAT rules](../docs/nat44.md), "
+            "[managed service tunnels](../docs/managed-bootstrap.md#service-tunnels-and-controller-commands) "
+            "and [SONiC VLAN mappings](../docs/sonic-vxlan.md) for examples and test limits.",
             "",
             "## Open questions",
             "",

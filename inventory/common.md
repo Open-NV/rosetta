@@ -28,9 +28,11 @@ Virtual labs returned at least one saved setting for **186** combinations and re
 | Device basics | 32/32 | 16 | Hostname, Domain and resolver, NTP, SSH |
 | Managed SD-WAN | 4/4 | 0 | Controller connections, Transport VPN, Service VPNs, OMP |
 
-## Variations still under review
+## Saved fragments
 
-Among the [saved fragments](untyped-review.csv) in this scope, **2** need more context or parser work. Review the [BGP routing table examples](../docs/nxos-bgp-vrf.md), [NAT overload](../docs/nat44.md) and [SONiC VLAN mappings](../docs/sonic-vxlan.md) before using a device. Another **19** should keep failing safely and **6** contain placeholders. These are examples within topics, so their counts overlap the feature table.
+Of the **27** [fragments](untyped-review.csv) that cannot be converted alone, **21** should still be rejected, **6** contain placeholders and **0** await review. These counts describe the saved inputs only. New combinations and live behavior still need testing.
+
+See the [BGP routing tables](../docs/nxos-bgp-vrf.md), [NAT rules](../docs/nat44.md), [managed service tunnels](../docs/managed-bootstrap.md#service-tunnels-and-controller-commands) and [SONiC VLAN mappings](../docs/sonic-vxlan.md) for examples and test limits.
 
 ## Open questions
 

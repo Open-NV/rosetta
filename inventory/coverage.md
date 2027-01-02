@@ -8,7 +8,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [256](../fixtures/typed/ios.json) | [655](../fixtures/research/ios.json) | 643 | 0 | 169 |
 | iosxe | [303](../fixtures/typed/iosxe.json) | [903](../fixtures/research/iosxe.json) | 866 | 0 | 189 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [358](../fixtures/research/iosxe_sdwan.json) | 337 | 0 | 110 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [534](../fixtures/research/nxos.json) | 512 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
 | eos | [274](../fixtures/typed/eos.json) | [726](../fixtures/research/eos.json) | 707 | 0 | 175 |
@@ -1945,6 +1945,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-port-events-separate | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
 | iosxe-sdwan-port-events-mixed | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
 | iosxe-sdwan-dhcp-overlapping-vpns | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
+| iosxe-sdwan-service-gre-ethernet | sdwan-service-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 
 ## nxos
 

@@ -458,8 +458,11 @@ def validate(profile: str, interface: str, settings: dict) -> None:
             or not 0 <= value <= 4294967295
         ):
             raise ConfigError("Invalid GRE identifier")
-    if profile in {"iosxr", "iosxe_sdwan"} and "source-interface" in settings:
+    if profile == "iosxr" and "source-interface" in settings:
         raise ConfigError("This GRE profile requires an explicit source address")
+    if profile == "iosxe_sdwan" and "source-interface" in settings:
+        if not re.fullmatch(r"GigabitEthernet[0-9]+(?:/[0-9]+){0,3}(?:\.[0-9]+)?", source):
+            raise ConfigError("Managed GRE interface sources require a GigabitEthernet port")
     allowed_modes = (
         {"gre-ipv4-encap", "gre-ipv4", "gre-ipv6"} if profile == "iosxr" else {"gre-ipv4"}
     )
