@@ -4,6 +4,34 @@ The **edge** test checks [one Ethernet configuration](edge.cfg) in a single isol
 
 Run `lab/c8000v/run.sh build` followed by `lab/c8000v/run.sh edge` using the licensed image below and a fresh `ROSETTA_CACHE_DIR`. Check the filtered result with `python -m lab.c8000v.replay_edge "$ROSETTA_CACHE_DIR/captures/c8000v-readback-verified.txt"` from the repository root. The replay checks 24 selected lines and their placement. The two `no shutdown` inputs are outside the comparison. A match cannot establish BGP, prove packet translation or confirm which events a receiver sees.
 
+## Check NAT with isolated traffic
+
+The optional `edge-traffic` mode runs the same edge configuration and checks its saved settings before sending traffic. Run from the repository root with the project environment active and the licensed image available locally.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+lab/c8000v/run.sh build
+lab/c8000v/run.sh edge-traffic
+```
+
+One disposable router connects to two private QEMU Ethernet links inside a container with external networking disabled. The lab adds fixed ARP entries for the five synthetic endpoints after reading the configuration. It sends no traffic to production devices. The [peer program](edge_peer.py) tests these cases.
+
+- Two LAN addresses use the same UDP source port, 45000, toward one WAN service. The peer observes the assigned public ports and replies in reverse order. Each reply must reach the original client.
+- TCP and UDP traffic sent to the WAN address on port 8443 must reach separate LAN hosts on port 443. TCP includes a handshake, data and a reply. UDP includes a request and a reply.
+- A marked UDP datagram to 8444 must stay off the LAN during a three-second window. Another UDP request to 8443 must then arrive. This checks the particular mapping and observation window only.
+
+The runner checks both the returned configuration and traffic observations before reporting success. Replay them offline using the same Python environment.
+
+```sh
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt"
+python -I lab/c8000v/edge_peer.py --verify "$cap/edge-traffic.json" "$cap/c8000v-readback-verified.txt"
+```
+
+The report links the observations to the filtered configuration by its SHA-256 hash. It contains the two learned ports, test order and digests of matched datagrams. Replay reconstructs the expected headers and payloads. The check verifies IPv4 and transport checksums before excluding variable IP identifiers, IPv4 header checksums and Ethernet padding from the digests. No raw frames or complete console logs enter the report. An interrupted run can leave a partial report that fails replay. Use a fresh directory on the next run.
+
+## Other router checks
+
 For IPv6 filters, [the two-port test](../../docs/iosxe-handoff.md#ipv6-filtering-on-two-ethernet-ports)
 checks both directions of attachment, traffic inside and outside a UDP
 range, removal, and a separate unbound ICMPv6 list.

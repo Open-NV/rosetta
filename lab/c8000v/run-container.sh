@@ -394,7 +394,8 @@ case "${ROSETTA_C8000V_READBACK:-scoped}" in
         echo '091daedcbc3db96462286b678a42a05c81ea929c258fe37afeaabdf21ae9306d  /lab/rip.cfg' | sha256sum -c - >/dev/null
         test ! -e /captures/rip-peer.json
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
-    edge)
+    edge|edge-traffic)
+        test ! -e /captures/edge-traffic.json
         echo 'c14db7e44cf2b4cf243908ba90eff1c36862e3c40be678445e283218ad45eb8f  /lab/edge.cfg' | sha256sum -c - >/dev/null
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     full|rip|mpls|ethernet|ipsec) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
@@ -420,7 +421,11 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
     echo 'C8000V independent IKEv2 proposal and policy readback completed.'
     exit 0
 fi
-if [ "${ROSETTA_C8000V_READBACK:-scoped}" = edge ]; then
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = edge-traffic ]; then
+    test -s /captures/edge-traffic.json
+    python3 -I /lab/edge_peer.py --verify /captures/edge-traffic.json "$capture"
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = edge ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = edge-traffic ]; then
     [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 24 ] || exit 1
     echo 'C8000V NAT, BGP and link notification readback matched.'
     exit 0

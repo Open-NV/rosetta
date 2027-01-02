@@ -23,6 +23,7 @@ Commands:
   rip-peer check live RIP advertisements, import controls, forwarding and withdrawal
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
   edge     verify interface PAT, inbound BGP policy and per-port link notifications
+  edge-traffic  also verify NAT traffic and replies on two isolated Ethernet links
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
   urpf     check fixed isolated dual-stack strict/loose uRPF command forms
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
@@ -184,6 +185,12 @@ start_container() {
   umask 077
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
+  if [[ "$readback_mode" == 'edge-traffic' ]]; then
+    test ! -e "$CAPTURE_DIR/edge-traffic.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
+      echo 'Use a fresh cache for edge-traffic.' >&2
+      exit 1
+    }
+  fi
   if [[ "$readback_mode" == 'rip-peer' ]]; then
     test ! -e "$CAPTURE_DIR/rip-peer.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
       echo 'Use a fresh cache for rip-peer.' >&2
@@ -200,8 +207,8 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
   elif [[ "$readback_mode" == 'rip-peer' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip-peer)
-  elif [[ "$readback_mode" == 'edge' ]]; then
-    readback_env=(-e ROSETTA_C8000V_READBACK=edge)
+  elif [[ "$readback_mode" == 'edge' || "$readback_mode" == 'edge-traffic' ]]; then
+    readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
   elif [[ "$readback_mode" == 'rip' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
   elif [[ "$readback_mode" == 'ethernet' ]]; then
@@ -358,6 +365,18 @@ PY
     start_status=0
   else
     start_status=$?
+  fi
+  if [[ "$readback_mode" == 'edge-traffic' ]]; then
+    local traffic="$CAPTURE_DIR/edge-traffic.json"
+    local edge_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$edge_file" >/dev/null || return 1
+    chmod 600 "$edge_file"
+    docker cp "$OWNED_CID:/captures/edge-traffic.json" "$traffic" >/dev/null || return 1
+    chmod 600 "$traffic"
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_edge "$edge_file" || return 1
+    python3 -I "$SCRIPT_DIR/edge_peer.py" --verify "$traffic" "$edge_file"
+    return $?
   fi
   if [[ "$readback_mode" == 'rip-peer' ]]; then
     local observations="$CAPTURE_DIR/rip-peer.json"
@@ -733,7 +752,7 @@ case "$command_name" in
   build) build_image ;;
   start) start_container scoped ;;
   full) start_container full ;;
-  edge|rip|rip-peer) start_container "$command_name" ;;
+  edge|edge-traffic|rip|rip-peer) start_container "$command_name" ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;

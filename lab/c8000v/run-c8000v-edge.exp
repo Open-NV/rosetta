@@ -120,3 +120,20 @@ proc edge_complete {} {
         }
     }
 }
+
+proc edge_traffic_run {} {
+    # Fixed lab neighbors after readback. The packet endpoints share two
+    # separate QEMU links, with no host adapter or external network.
+    set cfg {ROSETTA-C8000V\(config\)# *$}
+    checked_command "configure terminal" $cfg "prepare isolated Ethernet peers"
+    foreach host {10 11 21 22} {
+        checked_command "arp 192.0.2.$host 0200.0000.00$host arpa" $cfg "LAN test peer $host"
+    }
+    checked_command "arp 198.51.100.10 0200.0000.0080 arpa" $cfg "WAN test peer"
+    checked_command end {ROSETTA-C8000V# *$} "return to privileged EXEC"
+    if {[catch {exec timeout 270 python3 -I /lab/edge_peer.py >&@ stderr}]} {
+        puts stderr "C8000V stage: isolated NAT check failed"
+        exit 1
+    }
+    puts stderr "C8000V stage: isolated NAT checks completed"
+}
