@@ -24,6 +24,7 @@ Commands:
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
   edge     verify interface PAT, inbound BGP policy and per-port link notifications
   link-alerts   verify interface trap and logging suppression across carrier changes
+  vrf-tcp       check four simultaneous TCP sessions using interface and pool overload
   vrf-pat       verify overlapping clients on two tagged Ethernet VRFs sharing one WAN address
   edge-traffic  also verify NAT traffic and replies on two isolated Ethernet links
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
@@ -187,9 +188,9 @@ start_container() {
   umask 077
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
-  if [[ "$readback_mode" == 'vrf-pat' ]]; then
-    test ! -e "$CAPTURE_DIR/vrf-pat.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
-      echo 'Use a fresh cache for vrf-pat.' >&2
+  if [[ "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' ]]; then
+    test ! -e "$CAPTURE_DIR/$readback_mode.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
+      echo "Use a fresh cache for $readback_mode." >&2
       exit 1
     }
   fi
@@ -221,7 +222,7 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
   elif [[ "$readback_mode" == 'rip-peer' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip-peer)
-  elif [[ "$readback_mode" == 'edge' || "$readback_mode" == 'edge-traffic' || "$readback_mode" == 'link-alerts' || "$readback_mode" == 'vrf-pat' ]]; then
+  elif [[ "$readback_mode" == 'edge' || "$readback_mode" == 'edge-traffic' || "$readback_mode" == 'link-alerts' || "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
   elif [[ "$readback_mode" == 'rip' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
@@ -383,14 +384,16 @@ PY
   else
     start_status=$?
   fi
-  if [[ "$readback_mode" == 'vrf-pat' ]]; then
-    local proof="$CAPTURE_DIR/vrf-pat.json" filtered="$CAPTURE_DIR/c8000v-readback-verified.txt"
+  if [[ "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' ]]; then
+    local proof="$CAPTURE_DIR/$readback_mode.json" filtered="$CAPTURE_DIR/c8000v-readback-verified.txt"
     docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$filtered" >/dev/null || return 1
     chmod 600 "$filtered"
-    docker cp "$OWNED_CID:/captures/vrf-pat.json" "$proof" >/dev/null || return 1
+    docker cp "$OWNED_CID:/captures/$readback_mode.json" "$proof" >/dev/null || return 1
     chmod 600 "$proof"
     [[ "$start_status" == 0 ]] || return "$start_status"
-    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_vrf_pat "$filtered" "$proof"
+    local replay=lab.c8000v.replay_vrf_pat
+    if [[ "$readback_mode" == vrf-tcp ]]; then replay=lab.c8000v.replay_vrf_tcp; fi
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m "$replay" "$filtered" "$proof"
     return $?
   fi
   if [[ "$readback_mode" == 'link-alerts' ]]; then
@@ -789,7 +792,7 @@ case "$command_name" in
   build) build_image ;;
   start) start_container scoped ;;
   full) start_container full ;;
-  edge|edge-traffic|link-alerts|vrf-pat|rip|rip-peer) start_container "$command_name" ;;
+  edge|edge-traffic|link-alerts|vrf-pat|vrf-tcp|rip|rip-peer) start_container "$command_name" ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;

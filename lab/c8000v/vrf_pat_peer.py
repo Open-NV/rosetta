@@ -28,6 +28,8 @@ CLIENT = edge.CLIENTS[0]
 MAC = {
     10: bytes.fromhex("020000000021"),
     20: bytes.fromhex("020000000022"),
+    30: bytes.fromhex("020000000023"),
+    40: bytes.fromhex("020000000024"),
     0: edge.HOST_MAC[edge.REMOTE],
 }
 # Send both requests before either reply, then answer the second client first.
@@ -134,14 +136,14 @@ def send(sock, data):
         raise OSError("partial Ethernet write")
 
 
-def receive(links, seconds, confirmed):
+def receive(links, seconds, confirmed, *, vlans=VLAN, tcp=False):
     """Handle router ARP on the private links, including during the silent control."""
     end = time.monotonic() + seconds
     while (left := end - time.monotonic()) > 0:
         for sock in select.select(links, [], [], left)[0]:
             data = sock.recv(65536)
             side = links.index(sock)
-            for vlan in VLAN if side == LAN else (0,):
+            for vlan in vlans if side == LAN else (0,):
                 offset = 12 + len(tag(vlan))
                 if data[12 : offset + 8] != tag(vlan) + ARP:
                     continue
@@ -162,7 +164,14 @@ def receive(links, seconds, confirmed):
             # Do not filter a leaked or malformed tagged response by its expected VLAN.
             # An ICMP unreachable may quote the UDP request and is not UDP delivery.
             offset = 18 if data[12:14] == b"\x81\x00" else 14
-            if MARKER in data and data[offset + 9 : offset + 10] != b"\x01":
+            if tcp:
+                # Pure ACKs and connection setup carry no payload marker.
+                if (
+                    data[offset - 2 : offset] == b"\x08\x00"
+                    and data[offset + 9 : offset + 10] == b"\x06"
+                ):
+                    yield side, data
+            elif MARKER in data and data[offset + 9 : offset + 10] != b"\x01":
                 yield side, data
 
 

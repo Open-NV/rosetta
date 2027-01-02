@@ -65,7 +65,7 @@ set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C
 set cdp_wire [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-wire"}]
 set epc [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "epc"}]
 set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "edge-traffic"}]
-set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "vrf-pat"}]
+set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-pat" "vrf-tcp"}}]
 set link_alerts [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "link-alerts"}]
 set link_control {}
 if {$link_alerts} {
@@ -440,12 +440,18 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-pat"}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-pat" "vrf-tcp"}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-edge.exp]
     if {$vrf_pat} {
-        edge_readback vrf-pat.cfg
-        if {[catch {exec timeout 300 python3 -I /lab/vrf_pat_peer.py >&@ stderr}]} {
+        if {$env(ROSETTA_C8000V_READBACK) eq "vrf-tcp"} {
+            edge_readback vrf-tcp.cfg
+            set peer /lab/vrf_tcp_peer.py
+        } else {
+            edge_readback vrf-pat.cfg
+            set peer /lab/vrf_pat_peer.py
+        }
+        if {[catch {exec timeout 300 python3 -I $peer >&@ stderr}]} {
             puts stderr "C8000V stage: VRF NAT traffic failed"
             exit 1
         }

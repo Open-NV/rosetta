@@ -61,20 +61,20 @@ class Flow(NamedTuple):
             return b""
         return MARKER + self.name.encode("ascii")
 
-    def frame(self, routed=False):
+    def frame(self, routed=False, *, public=PUBLIC):
         src, dst, sport, dport = self.source, self.destination, self.sport, self.dport
         incoming = self.ingress
-        # Flow stores both hosts and the public-side ports. The remote peer
-        # always sees the WAN address, independent of which client initiated.
+        # The remote peer sees the selected public address, from an
+        # interface or a pool, independent of which end initiated.
         if incoming == INSIDE:
             if routed:
-                src = PUBLIC
+                src = public
             else:
                 sport = 45000 if self.source in CLIENTS else 443
         elif routed:
             dport = 45000 if dst in CLIENTS else 443
         else:
-            dst = PUBLIC
+            dst = public
 
         src_ip, dst_ip = socket.inet_aton(src), socket.inet_aton(dst)
         if self.flags:

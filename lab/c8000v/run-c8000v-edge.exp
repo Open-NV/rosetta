@@ -1,10 +1,10 @@
 # One fixed, isolated edge-router configuration. Save only exact matches
 # from the expected parent scope. Never write the whole running config.
 proc edge_readback {{file_name edge.cfg}} {
-    if {$file_name ni {edge.cfg vrf-pat.cfg}} { full_mismatch "unknown-edge-input" }
+    if {$file_name ni {edge.cfg vrf-pat.cfg vrf-tcp.cfg}} { full_mismatch "unknown-edge-input" }
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
     global edge_header edge_echo
-    set ::edge_retry_trailer [expr {$file_name eq "vrf-pat.cfg"}]
+    set ::edge_retry_trailer [expr {$file_name in {"vrf-pat.cfg" "vrf-tcp.cfg"}}]
     set ::edge_trailer 0
     set edge_header 0
     set edge_echo 0
@@ -109,6 +109,10 @@ proc edge_line {raw} {
     # comparison must still distinguish the literal command from its variant.
     if {[regexp {^(ip nat inside source static (tcp|udp) .+) extendable$} $line -> base]} {
         set key [list $edge_parent $base]
+    }
+    # Keep the actual mask spelling if the device prints the equivalent /24.
+    if {[regexp {^(ip nat pool P(30|40) [0-9.]+ [0-9.]+) prefix-length 24$} $line -> pool]} {
+        set key [list $edge_parent "$pool netmask 255.255.255.0"]
     }
     if {$key in $edge_need} {
         if {$key in $edge_seen} { full_mismatch "duplicate-edge-target" }

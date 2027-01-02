@@ -394,6 +394,10 @@ case "${ROSETTA_C8000V_READBACK:-scoped}" in
         echo '091daedcbc3db96462286b678a42a05c81ea929c258fe37afeaabdf21ae9306d  /lab/rip.cfg' | sha256sum -c - >/dev/null
         test ! -e /captures/rip-peer.json
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    vrf-tcp)
+        test ! -e /captures/vrf-tcp.json
+        echo '1490fc99ee47f30c187179c55beab79a0795e55955a20011a18f16b0a8795133  /lab/vrf-tcp.cfg' | sha256sum -c - >/dev/null
+        readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     vrf-pat)
         test ! -e /captures/vrf-pat.json
         echo '4bb97f4191b6ec7a4c5612fc6a4c9be72dfcb69fa9f11e8be68a05070e0e84d7  /lab/vrf-pat.cfg' | sha256sum -c - >/dev/null
@@ -424,6 +428,11 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
     [ "$(cat /captures/c8000v-ipsec-status.txt)" = complete ] || exit 1
     [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 6 ] || exit 1
     echo 'C8000V independent IKEv2 proposal and policy readback completed.'
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-tcp ]; then
+    test -s /captures/vrf-tcp.json
+    python3 -I /lab/vrf_tcp_peer.py --verify /captures/vrf-tcp.json "$capture"
     exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-pat ]; then
