@@ -291,6 +291,11 @@ def main():
                 action="store_true",
                 help="Use OpenConfig JSON for supported system, interface, switching and routing settings",
             )
+            cmd.add_argument(
+                "--vrrp-version",
+                choices=("2", "2+3"),
+                help="Confirm VRRPv2 or managed XE compatibility with v2 and v3",
+            )
         if name == "translate":
             cmd.add_argument(
                 "--vyos-tree", action="store_true", help="Write nested VyOS configuration blocks"
@@ -302,6 +307,7 @@ def main():
             cmd.add_argument(
                 "--ospf-instance", help="Explicit target name for one OpenConfig OSPFv2 process"
             )
+            cmd.add_argument("--vrrp-group", help="Local VyOS name for one OpenConfig VRRP group")
         if name in {"translate", "validate"} or name in _OSPFV3_CONVERSIONS:
             cmd.add_argument(
                 "--rename-interface",
@@ -487,9 +493,16 @@ def main():
         "--context", type=Path, help="Check rugged router, release and monitoring prerequisites"
     )
     args = cli.parse_args()
+    if getattr(args, "vrrp_version", None) == "2":
+        args.vrrp_version = 2
     try:
         if getattr(args, "isis_instance", None) is not None and not args.openconfig:
             raise ConfigError("--isis-instance requires --openconfig")
+        if (
+            getattr(args, "vrrp_version", None) is not None
+            or getattr(args, "vrrp_group", None) is not None
+        ) and not args.openconfig:
+            raise ConfigError("VRRP options require --openconfig")
         if getattr(args, "ospf_instance", None) is not None and not args.openconfig:
             raise ConfigError("--ospf-instance requires --openconfig")
         if args.action == "validate" and args.platform and not args.openconfig:
@@ -1145,9 +1158,19 @@ def main():
                 observed = decode_json(args.eos_switchports.read_text(encoding="utf-8"))
                 if not isinstance(observed, dict):
                     raise ConfigError("Expected EOS switchport observations")
-                result = to_openconfig(result, platform=args.platform, eos_switchports=observed)
+                result = to_openconfig(
+                    result,
+                    platform=args.platform,
+                    eos_switchports=observed,
+                    vrrp_version=args.vrrp_version,
+                )
             elif args.openconfig:
-                result = to_openconfig(result, platform=args.platform, vrf_tables=tables or None)
+                result = to_openconfig(
+                    result,
+                    platform=args.platform,
+                    vrf_tables=tables or None,
+                    vrrp_version=args.vrrp_version,
+                )
         elif args.action == "translate":
             data = decode_json(text)
             if args.openconfig:
@@ -1157,6 +1180,8 @@ def main():
                     interface_map=ports or None,
                     isis_instance=args.isis_instance,
                     ospf_instance=args.ospf_instance,
+                    vrrp_version=args.vrrp_version,
+                    vrrp_group=args.vrrp_group,
                     vrf_tables=tables or None,
                 )
             if args.vyos_tree:
@@ -1178,6 +1203,8 @@ def main():
                 interface_map=ports or None,
                 isis_instance=args.isis_instance,
                 ospf_instance=args.ospf_instance,
+                vrrp_version=args.vrrp_version,
+                vrrp_group=args.vrrp_group,
                 vrf_tables=tables or None,
             )
             if args.platform:

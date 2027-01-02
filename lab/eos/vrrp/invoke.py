@@ -75,14 +75,20 @@ def endpoints(cid):
             raise Failure("unexpected default route")
 
 
-def gateway(cid, via):
-    if via not in (VIP, PHYSICAL):
+def gateway(cid, via, namespace=NAMESPACE):
+    if (namespace, via) not in {
+        (NAMESPACE, VIP),
+        (NAMESPACE, PHYSICAL),
+        ("rosetta-client", VIP),
+        ("rosetta-client", PHYSICAL),
+        ("rosetta-client", "192.0.2.97"),
+    }:
         raise Failure("unknown gateway")
     checked(
         cid,
         "ip",
         "-n",
-        NAMESPACE,
+        namespace,
         "route",
         "replace",
         DESTINATION + "/32",
@@ -91,10 +97,10 @@ def gateway(cid, via):
         "dev",
         "labdata0",
     )
-    route = checked(cid, "ip", "-n", NAMESPACE, "route", "get", DESTINATION).split()
+    route = checked(cid, "ip", "-n", namespace, "route", "get", DESTINATION).split()
     if route[:5] != [DESTINATION, "via", via, "dev", "labdata0"]:
         raise Failure("unexpected route")
-    checked(cid, "ip", "-n", NAMESPACE, "neigh", "flush", "to", via, "dev", "labdata0")
+    checked(cid, "ip", "-n", namespace, "neigh", "flush", "to", via, "dev", "labdata0")
 
 
 def replies(code, text):
@@ -107,15 +113,15 @@ def replies(code, text):
     return int(result[0])
 
 
-def ping(cid, via):
-    gateway(cid, via)
+def ping(cid, via, namespace=NAMESPACE):
+    gateway(cid, via, namespace)
     proc = peer.docker(
         "exec",
         cid,
         "ip",
         "netns",
         "exec",
-        NAMESPACE,
+        namespace,
         "ping",
         "-n",
         "-c",

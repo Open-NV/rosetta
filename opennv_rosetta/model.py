@@ -606,7 +606,7 @@ def validate(candidate):
                         )
             if row["profile"] == "sonic" and row["interface"] not in vlan_names:
                 raise ConfigError("SONiC DHCPv6 relay interface must reference a configured VLAN")
-    fhrp.validate_system(system)
+    fhrp.validate_system(system, device.get("interfaces", {}).get("interface", []))
     lldp.validate(system)
     object_tracking.validate(device)
     if "packet-filters" in device:

@@ -36,12 +36,24 @@ def command(rows, statement, has_child):
         number, explicit = m.groups()
         depth = 4
     else:
-        if not (
-            m := re.fullmatch(r"address-family ipv([46]) vrrp ([0-9]+)(?: version (3))?", path[2])
-        ):
+        af = re.fullmatch(r"address-family ipv([46])", path[2])
+        combined = re.fullmatch(
+            r"address-family ipv([46]) vrrp ([0-9]+)(?: version ([23]))?", path[2]
+        )
+        if af:
+            version = af[1]
+            if len(path) == 3:
+                return has_child
+            m = re.fullmatch(r"vrrp ([0-9]+)(?: version ([23]))?", path[3])
+            if not m:
+                return False
+            number, explicit = m.groups()
+            depth = 4
+        elif combined:
+            version, number, explicit = combined.groups()
+            depth = 3
+        else:
             return False
-        version, number, explicit = m.groups()
-        depth = 3
     device = normalize_name(port[1])
     n = decimal(number, 4095)
     key = (proto, device, "ipv" + version, n)
@@ -92,7 +104,7 @@ def validate(rows):
             or normalize_name(row["interface"]) != row["interface"]
         ):
             raise ConfigError("Unsupported XR gateway interface")
-        if "version" in row and (ipv6 or row["version"] != (2 if is_hsrp else 3)):
+        if "version" in row and (ipv6 or (is_hsrp and row["version"] != 2)):
             raise ConfigError("Unexpected explicit XR version")
         if is_hsrp:
             if not ipv6 and "version" not in row and n > 255 or "advertisement-seconds" in row:
@@ -131,11 +143,8 @@ def lines(platform, rows):
         version = f" version {row['version']}" if "version" in row else ""
         group = f"{proto} {row['group-id']}{version}"
         result.extend([f"router {proto}", " interface " + row["interface"]])
-        if hsrp:
-            result.extend([f"  address-family {af}", "   " + group])
-        else:
-            result.append(f"  address-family {af} {group}")
-        lead = "    " if hsrp else "   "
+        result.extend([f"  address-family {af}", "   " + group])
+        lead = "    "
         if row.get("linklocal-autoconfig"):
             result.append(lead + "address linklocal autoconfig")
         if "address" in row:

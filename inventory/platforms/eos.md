@@ -138,7 +138,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCPv6 | P | [local-readback 391](#source-391) · [local-mismatch 642](#source-642) · [local-readback 643](#source-643) | [Path](../schema/search.md#match-eos-dhcpv6) | [Strict 7](../../fixtures/research/eos.json#L836) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | P | [documented 579](#source-579) | — | [Strict 1](../../fixtures/research/eos.json#L1088) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | ? | [caveat 918](#source-918) | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-mismatch 719](#source-719) · [local-mismatch 720](#source-720) · [local-readback 721](#source-721) · [local-control-plane 722](#source-722) · [local-software-forwarding 723](#source-723) · [local-readback 871](#source-871) · [local-rejection 872](#source-872) · [local-readback 873](#source-873) · [local-rejection 874](#source-874) · [local-readback 875](#source-875) · [local-rejection 876](#source-876) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 4](../../fixtures/typed/eos.json#L1506) · [Strict 8](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-mismatch 719](#source-719) · [local-mismatch 720](#source-720) · [local-readback 721](#source-721) · [local-control-plane 722](#source-722) · [local-software-forwarding 723](#source-723) · [local-readback 871](#source-871) · [local-rejection 872](#source-872) · [local-readback 873](#source-873) · [local-rejection 874](#source-874) · [local-readback 875](#source-875) · [local-rejection 876](#source-876) · [local-mismatch 1904](#source-1904) · [local-control-plane 1905](#source-1905) · [local-software-forwarding 1906](#source-1906) · [local-readback 1907](#source-1907) · [local-control-plane 1908](#source-1908) · [local-software-forwarding 1909](#source-1909) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 4](../../fixtures/typed/eos.json#L1506) · [Strict 8](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | [caveat 918](#source-918) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | [local-mismatch 549](#source-549) · [local-readback 551](#source-551) | [Path](../schema/search.md#match-eos-anycast-gateway) | [Vector 2](../../fixtures/typed/eos.json#L3548) · [Strict 1](../../fixtures/research/eos.json#L1137) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | [local-incomplete 382](#source-382) · [local-rejection 388](#source-388) | — | [Strict 1](../../fixtures/research/eos.json#L843) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
@@ -3221,3 +3221,39 @@ Both reads matched at all six stages, including two attachments from the standal
 **local-mismatch** · [cEOSarm-lab 4.35.8M keyless delivery](../../fixtures/captures/eos/macsec-attachment/observations.json)
 
 With a profile attached and zero secured interfaces, all eight unchanged Ethernet frames reached the test port across two trials. The independent VLAN controls matched. No encrypted traffic was established.
+
+### Source 1904
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M VRRP pair trial 1](../../fixtures/captures/eos/vrrp-pair/trial-1.json)
+
+Both group 42 instances reported Master. The lab link rejected the 54-byte VRRPv2 frames. No election or traffic credit.
+
+### Source 1905
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M VRRP pair trial 2](../../fixtures/captures/eos/vrrp-pair/trial-2.json)
+
+Two isolated switches exchanged VRRPv2 advertisements. The priority 110 peer took over on administrative withdrawal and yielded when the priority 120 peer returned.
+
+### Source 1906
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M VRRP pair trial 2](../../fixtures/captures/eos/vrrp-pair/trial-2.json)
+
+Two independent clients used their own router or the virtual address. Only the elected router forwarded via the virtual address. Both physical paths passed throughout.
+
+### Source 1907
+
+**local-readback** · [cEOSarm-lab 4.35.8M VRRP pair trial 3](../../fixtures/captures/eos/vrrp-pair/trial-3.json)
+
+Both Ethernet port blocks and ip routing were present through all five phases on both switches. Group shutdown and restoration matched each change.
+
+### Source 1908
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M VRRP pair trial 3](../../fixtures/captures/eos/vrrp-pair/trial-3.json)
+
+Five stable role combinations before and after the probes. Master advertisements crossed the isolated Ethernet link. Neither disabled group advertised.
+
+### Source 1909
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M VRRP pair trial 3](../../fixtures/captures/eos/vrrp-pair/trial-3.json)
+
+A shared client learned the virtual MAC once. With that entry pinned, two replies came via the elected gateway in each active phase and zero while both groups were disabled. No convergence timing or hardware test.

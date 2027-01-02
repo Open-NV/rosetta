@@ -21,6 +21,7 @@ from . import openconfig_policy as policy
 from . import openconfig_sonic_policy as sonic_policy
 from . import openconfig_stp as stp
 from . import openconfig_switching as switched
+from . import openconfig_vrrp as vrrp
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import (
     check_system_profile,
@@ -242,9 +243,16 @@ def _export(
     imported_macsec=None,
     imported_fdb=None,
     imported_ospf=None,
+    imported_vrrp=None,
+    vrrp_version=None,
     imported_acl_platform=None,
 ):
     device = deepcopy(candidate[ROOT])
+    gateways = (
+        vrrp.take_native(device, platform, _ETHERNET, vrrp_version)
+        if imported_vrrp is None
+        else imported_vrrp
+    )
     access_lists = access.take_native(device, imported_acl_platform or platform, _ETHERNET)
     ospf_protocol = (
         imported_ospf.protocol() if imported_ospf else ospf.take_native(device, platform, _ETHERNET)
@@ -345,6 +353,7 @@ def _export(
         result[INTERFACES] = {"interface": ports}
         lag.emit(groups, ports, result)
         media.emit(controls, ports)
+        vrrp.emit(gateways, ports)
     if any(not _ETHERNET.fullmatch(name) for name in lldp_controls["ports"]):
         raise ConfigError("Expected a physical LLDP interface")
     result.update(lldp.export(lldp_controls, result.get(INTERFACES, {})))
@@ -389,7 +398,9 @@ def _vrf_settings(device, platform, tables, *, exporting):
             cfg["table"] = table
 
 
-def to_openconfig(candidate, *, platform=None, eos_switchports=None, vrf_tables=None):
+def to_openconfig(
+    candidate, *, platform=None, eos_switchports=None, vrf_tables=None, vrrp_version=None
+):
     """Export a native candidate. Supply the source OS for implicit or OS-specific tags."""
     if platform is not None and platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
@@ -403,7 +414,7 @@ def to_openconfig(candidate, *, platform=None, eos_switchports=None, vrf_tables=
         model = deepcopy(model)
         switched.confirm_eos_ports(model[ROOT], eos_switchports)
         model = validate(model)
-    result = _export(model, platform)
+    result = _export(model, platform, vrrp_version=vrrp_version)
     _check_schema(result)
     return result
 
@@ -676,6 +687,8 @@ def from_openconfig(
     vrf_tables=None,
     isis_instance=None,
     ospf_instance=None,
+    vrrp_version=None,
+    vrrp_group=None,
 ):
     """Check losslessness before adapting port names and tag syntax for a target."""
     if platform is not None and platform not in PLATFORMS:
@@ -699,6 +712,9 @@ def from_openconfig(
     entries = []
     ospf_process = None
     try:
+        gateways = vrrp.read(
+            data.get(INTERFACES, {}).get("interface", []), platform, vrrp_version, vrrp_group
+        )
         if macsec.ROOT in data:
             device["macsec"], macsec_ports = macsec.read(data[macsec.ROOT], platform)
         if policy.ROOT in data:
@@ -765,6 +781,7 @@ def from_openconfig(
                     imported_macsec=macsec_ports,
                     imported_fdb=entries,
                     imported_ospf=ospf_process,
+                    imported_vrrp=gateways,
                     imported_acl_platform=platform if access.ROOT in data else None,
                 )
             )
@@ -793,6 +810,7 @@ def from_openconfig(
     openconfig_static.bind_egresses(device, egresses, platform, interface_map or {})
     fdb.bind(device, entries, platform, interface_map or {})
     switched.prepare_target(device, platform)
+    vrrp.bind(device, gateways, platform, interface_map or {}, _ETHERNET, vrrp_group)
     if spanning_tree is not None:
         stp.bind(spanning_tree, device, platform, interface_map or {}, _ETHERNET)
     return validate({ROOT: device})

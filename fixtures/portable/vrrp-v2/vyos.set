@@ -1,0 +1,5 @@
+set interfaces ethernet eth0 address 192.0.2.97/29
+set high-availability vrrp group EDGE interface eth0
+set high-availability vrrp group EDGE vrid 42
+set high-availability vrrp group EDGE address 192.0.2.100/29
+set high-availability vrrp group EDGE priority 120

@@ -7958,7 +7958,7 @@ module opennv-rosetta {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum imp; enum isis; enum lacp;
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat; enum otv; enum lisp;
-            enum hsrp; enum vrrpv3; enum glbp; enum vtp;
+            enum hsrp; enum vrrp; enum vrrpv3; enum glbp; enum vtp;
             enum telemetry; enum analytics; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe; enum scp-server; enum "tacacs+";
           }
           ordered-by user;
@@ -8900,7 +8900,17 @@ module opennv-rosetta {
               description "Preference increase on a managed primary VRRP router.";
             }
             leaf disabled { type boolean; description "Explicit administrative stop of an EOS VRRP group."; }
+            leaf enabled {
+              type boolean;
+              must "../profile = 'nxos' and ../protocol = 'vrrp' and not(../address-family-mode = 'true')";
+              description "Explicit administrative state of a classic NX-OS IPv4 VRRP group.";
+            }
             leaf ipv4-version { type uint8 { range "2..3"; } }
+            leaf vrrp-v2-compatibility {
+              type boolean;
+              must ". = 'true' and ../profile = 'iosxe_sdwan' and ../protocol = 'vrrp' and ../family = 'ipv4' and ../address-family-mode = 'true'";
+              description "Managed IOS XE supports v2 simultaneously with v3 on this group.";
+            }
             leaf ipv4-address { type ip-literal; }
             leaf ipv6-address { type ip-literal; }
             leaf-list additional-address { type prefix; ordered-by user; }
@@ -11875,6 +11885,7 @@ module opennv-rosetta {
         leaf family { type enumeration { enum ipv4; enum ipv6; } }
         leaf group-id { type uint16 { range "0..4095"; } }
         leaf version { type uint8 { range "2..3"; } }
+        must "not(version = 2) or protocol = 'hsrp' or (protocol = 'vrrp' and family = 'ipv4')";
         leaf priority { type uint8; }
         leaf address { type ip-literal; }
         leaf linklocal-autoconfig { type boolean; }

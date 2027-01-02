@@ -4,6 +4,10 @@
 
 Omit the flag to use Rosetta’s broader model, whose top-level key is `opennv-rosetta:device`. Rosetta stops if it cannot represent the whole input. For example, translating a complete router configuration that includes RIP through this OpenConfig subset will fail. Use the broader model for RIP.
 
+## Move a redundant gateway
+
+[Translate an IPv4 VRRP group](openconfig-vrrp.md) between the eight profiles. The example includes the version choice for managed IOS XE and a [two-router failover check](virtual-gateways.md#two-arista-routers-and-one-client).
+
 ## Move a host port with spanning-tree protection
 
 [Translate VLAN 53 and BPDU Guard together](openconfig-stp.md). The example shows how to confirm an omitted access mode with the switch's own port status and compare the result with the requested settings.

@@ -54,6 +54,8 @@ def nested(platform, cfg, header):
         return group(cfg, platform, "glbp", m[1], "ipv4")
     if platform == "nxos" and (m := re.fullmatch(r"hsrp ([0-9]+)( ipv6)?", header)):
         return group(cfg, platform, "hsrp", m[1], "ipv6" if m[2] else "ipv4")
+    if platform == "nxos" and (m := re.fullmatch(r"vrrp ([0-9]+)", header)):
+        return group(cfg, platform, "vrrp", m[1], "ipv4")
     command = "vrrpv3" if platform == "nxos" else "vrrp"
     if platform in AF and (
         m := re.fullmatch(command + r" ([0-9]+) address-family (ipv4|ipv6)", header)
@@ -104,6 +106,7 @@ def command(platform, interfaces, s):
     family = row["family"]
     af = row.get("address-family-mode", False)
     eos = platform == "eos"
+    classic_nx = platform == "nxos" and proto == "vrrp" and not af
     if m := re.fullmatch(("priority(?:-level)?" if eos else "priority") + r" ([0-9]+)", line):
         put(row, "priority", decimal(m[1], 255))
     elif m := re.fullmatch(r"preempt(?: delay minimum ([0-9]+))?", line):
@@ -140,12 +143,18 @@ def command(platform, interfaces, s):
         put(row, "disabled", True)
     elif eos and (m := re.fullmatch(r"ipv4 version ([23])", line)):
         put(row, "ipv4-version", int(m[1]))
+    elif platform == "iosxe_sdwan" and af and family == "ipv4" and line == "vrrpv2":
+        put(row, "vrrp-v2-compatibility", True)
     elif eos and (m := re.fullmatch(r"ipv([46]) (\S+)", line)):
         put(row, "ipv" + m[1] + "-address", ip(m[2], family=int(m[1])))
     elif eos and (m := re.fullmatch(r"ipv4 (\S+) secondary", line)):
         add(row, "ipv4-secondary-address", ip(m[1], family=4))
     elif eos and (m := re.fullmatch(r"advertisement interval ([0-9]+)", line)):
         put(row, "advertisement-seconds", decimal(m[1], 255))
+    elif classic_nx and line in {"shutdown", "no shutdown"}:
+        put(row, "enabled", line == "no shutdown")
+    elif classic_nx and (m := re.fullmatch(r"address (\S+)", line)):
+        put(row, "ipv4-address", ip(m[1], family=4))
     elif af and (m := re.fullmatch(r"address (\S+) primary", line)):
         put(row, family + "-address", ip(m[1], family=int(family[-1])))
     elif (
@@ -155,7 +164,7 @@ def command(platform, interfaces, s):
         and (m := re.fullmatch(r"address (\S+/[0-9]+)", line))
     ):
         add(row, "additional-address", ip(m[1], "interface", 6))
-    elif not (af or eos) and (m := re.fullmatch(r"ip (\S+)", line)):
+    elif not (af or eos or classic_nx) and (m := re.fullmatch(r"ip (\S+)", line)):
         put(row, family + "-address", ip(m[1], family=int(family[-1])))
     elif (
         af
@@ -234,7 +243,16 @@ def unicast(value, version, prefix=False):
         raise ConfigError("Expected a unicast virtual address")
 
 
-def validate_system(system):
+def validate_system(system, interfaces):
+    # The NX-OS feature is device-wide. A v3 group on a different interface
+    # still conflicts with a classic v2 group or a v2 feature declaration.
+    modes = {"vrrp", "vrrpv3"}.intersection(system.get("nxos-feature", []))
+    for interface in interfaces:
+        for group in interface.get("config", {}).get("gateway-group", ()):
+            if group["profile"] == "nxos" and group["protocol"] == "vrrp":
+                modes.add("vrrpv3" if group.get("address-family-mode") else "vrrp")
+    if len(modes) > 1:
+        raise ConfigError("Conflicting NX-OS VRRP features")
     seen = set()
     if system.get("vrrp-version-3") is False:
         raise ConfigError("VRRP global disable is outside the profile")
@@ -290,7 +308,7 @@ def validate_interface(cfg):
         else:
             if not 1 <= n <= 255 or not 1 <= row.get("priority", 100) <= 254:
                 raise ConfigError("Invalid VRID or VRRP priority")
-            if af and p not in AF or not af and (p in {"nxos", "iosxe_sdwan"} or family == "ipv6"):
+            if (af and p not in AF) or (not af and (p == "iosxe_sdwan" or family == "ipv6")):
                 raise ConfigError("VRRP family syntax does not match profile")
         if "preempt-delay" in row and not row.get("preempt"):
             raise ConfigError("Preempt delay without preemption")
@@ -324,6 +342,16 @@ def validate_interface(cfg):
                 raise ConfigError("Inconsistent GLBP weighting thresholds")
         if "ipv4-version" in row and p != "eos":
             raise ConfigError("Unexpected IPv4 VRRP version selector")
+        if "vrrp-v2-compatibility" in row and not (
+            p == "iosxe_sdwan"
+            and proto == "vrrp"
+            and af
+            and family == "ipv4"
+            and row["vrrp-v2-compatibility"] is True
+        ):
+            raise ConfigError("Expected managed XE IPv4 VRRP compatibility mode")
+        if "enabled" in row and (p != "nxos" or proto != "vrrp" or af):
+            raise ConfigError("Enabled state requires classic NX-OS IPv4 VRRP")
         if "ipv4-secondary-address" in row and (p != "eos" or "ipv4-address" not in row):
             raise ConfigError("IPv4 secondary VRRP addresses require EOS")
         for addr in row.get("ipv4-secondary-address", []):
@@ -338,6 +366,18 @@ def validate_interface(cfg):
                 unicast(row[key], version)
         if not row.keys() & {"ipv4-address", "ipv6-address"}:
             raise ConfigError("Gateway group has no explicit virtual address")
+        if p == "nxos" and proto == "vrrp" and not af:
+            matching = [
+                ip_interface(value)
+                for value in cfg.get("address", [])
+                if ip_interface(value).version == 4
+            ]
+            if not any(
+                ip_address(row["ipv4-address"]) in interface.network for interface in matching
+            ):
+                raise ConfigError(
+                    "Classic NX-OS VRRP virtual address must share the interface subnet"
+                )
         for addr in row.get("additional-address", []):
             if not af or family != "ipv6" or p == "nxos":
                 raise ConfigError("Unexpected additional virtual address")
@@ -407,6 +447,8 @@ def interface_lines(platform, cfg):
             out.append(lead + "disabled")
         if "ipv4-version" in row:
             out.append(lead + f"ipv4 version {row['ipv4-version']}")
+        if row.get("vrrp-v2-compatibility"):
+            out.append(lead + "vrrpv2")
         if "priority" in row:
             out.append(
                 lead
@@ -446,10 +488,14 @@ def interface_lines(platform, cfg):
             if value := row.get(fam + "-address"):
                 if af:
                     out.append(lead + f"address {value} primary")
+                elif platform == "nxos" and proto == "vrrp":
+                    out.append(lead + "address " + value)
                 elif platform == "eos":
                     out.append(lead + f"{fam} {value}")
                 else:
                     out.append(lead + "ip " + value)
+        if "enabled" in row:
+            out.append(lead + ("no shutdown" if row["enabled"] else "shutdown"))
         for addr in row.get("additional-address", []):
             out.append(lead + "address " + addr)
         for addr in row.get("ipv4-secondary-address", []):

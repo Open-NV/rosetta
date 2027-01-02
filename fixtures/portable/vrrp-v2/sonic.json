@@ -1,0 +1,14 @@
+{
+  "INTERFACE": {
+    "Ethernet0": {},
+    "Ethernet0|192.0.2.97/29": {}
+  },
+  "VRRP": {
+    "Ethernet0|42": {
+      "vrid": "42",
+      "vip": "192.0.2.100/29",
+      "priority": "120",
+      "version": "2"
+    }
+  }
+}

@@ -130,7 +130,7 @@ The [single-switch MLAG trial](../fixtures/captures/eos/mlag/trial-1.json) repro
 
 The [Catalyst NAT64 trial](c8000v/README.md#stateful-nat64-readback) retained an ACL mismatch and a rejected pool form. Both [cEOS routed IP counter commands](../fixtures/captures/eos/counters/trial-1.json) were unavailable on the tested image. [VyOS monitoring](vyos/README.md#local-monitoring) returned all three settings after commit. A separate [VyOS connection tracking trial](vyos/README.md#connection-tracking-sizes) retained three sizing settings. These are configuration checks only.
 
-See the [isolated VRRP runs](../docs/virtual-gateways.md) for comparable single-router checks and failure records.
+See the [isolated VRRP runs](../docs/virtual-gateways.md) for a two-router election and the single-router checks. The paired run starts two private cEOS guests concurrently and tests one client through takeover and recovery.
 
 Recent Ethernet evidence includes [cEOS pseudowire and VPLS readback and QinQ frames](eos/qinq/README.md),
 [VyOS stacked VLAN routing](vyos/qinq/README.md), [VyOS queue disciplines](vyos/qos/README.md)

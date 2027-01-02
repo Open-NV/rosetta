@@ -1,0 +1,45 @@
+{
+  "ios": {
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/command/fhp-cr-book.pdf#page=142",
+    "note": "Classic interface VRRPv2 with default preemption enabled.",
+    "port": "GigabitEthernet0/1"
+  },
+  "iosxe": {
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-vrrp-0.html",
+    "note": "Standalone IOS XE classic IPv4 VRRP with default preemption enabled.",
+    "port": "GigabitEthernet1"
+  },
+  "eos": {
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "note": "IPv4 defaults to VRRPv2 and preemption on this routed port.",
+    "port": "Ethernet1"
+  },
+  "vyos": {
+    "source": "https://docs.vyos.io/en/1.6/configuration/highavailability/",
+    "note": "Global default is VRRPv2 with preemption. The virtual address retains the interface prefix.",
+    "port": "eth0"
+  },
+  "sonic": {
+    "source": [
+      "https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md",
+      "https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/sonic-vrrp.yang"
+    ],
+    "note": "CONFIG_DB sets v2 explicitly. The model defaults to v3 and image support may vary.",
+    "port": "Ethernet0"
+  },
+  "iosxr": {
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/vrrp-commands.pdf#page=35",
+    "note": "IPv4 supports explicit version 2. The virtual address is configured under the group.",
+    "port": "GigabitEthernet0/0/0/1"
+  },
+  "nxos": {
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/unicast/configuration/guide/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-92x/b-cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-92x_chapter_010011.html",
+    "note": "The classic IPv4 group uses no shutdown on a routed port with feature vrrp enabled.",
+    "port": "Ethernet1/1"
+  },
+  "iosxe_sdwan": {
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "note": "The vrrpv2 keyword enables v2 alongside v3. This example contains the transaction body.",
+    "port": "GigabitEthernet1"
+  }
+}

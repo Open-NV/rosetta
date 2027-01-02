@@ -109,7 +109,7 @@ Review [tracked static routes on IOS and IOS XE](tracked-static-routes.md), [man
 - [VyOS Ethernet offload](vyos-offload.md) compares committed settings with the driver's effective flags. [Ethernet supplicant references](vyos-ethernet-eapol.md) covers certificate and trust-chain dependencies.
 - [Ethernet tunnels](ethernet-overlays.md) include Geneve and GRETAP packet checks with a negative control. [DMVPN and NHRP](nhrp.md) covers Ethernet hub and spoke examples.
 - [FlowSpec and BGP monitoring](flowspec.md) and [IS-IS on NX-OS and EOS](nexus-isis.md) distinguish native configuration from observed behavior.
-- [Virtual gateway testing](virtual-gateways.md) records readback, local state and routed packets before, during and after a VRRP shutdown.
+- [Translate IPv4 VRRP](openconfig-vrrp.md) across eight profiles. [Virtual gateway testing](virtual-gateways.md) includes two Arista routers, a shared client and separate single-router checks on EOS and VyOS.
 - [Campus switching](campus-switching.md), [IOS XR gateway and relay profiles](xr-gateways.md) and [managed XE LAN IP services](managed-gateways.md) document the supported command forms and remaining checks.
 - [Managed IOS XE LAN switching](managed-lan-switching.md) covers Ethernet bundles, VLANs, trunks, SVIs and spanning-tree controls on supported cEdge modules.
 - [cEOS Ethernet and routing trials](../lab/eos/campaign/README.md#ethernet-and-routing) cover port settings, LACP, OSPFv3 area notation, BGP and system logging.

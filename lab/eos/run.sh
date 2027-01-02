@@ -1258,6 +1258,15 @@ exec /sbin/init "$@"'
     fi
     exit 124
   fi
+  if [[ "$command_name" == vrrp-left || "$command_name" == vrrp-right ]]; then
+    # The pair supervisor keeps stdin open until the shared experiment ends.
+    # EOF, timeout or interruption still runs this child's ownership-checked trap.
+    printf '%s\n' "$OWNED_CID" > "$CACHE_ROOT/ready.part"
+    mv "$CACHE_ROOT/ready.part" "$CACHE_ROOT/ready"
+    local release
+    IFS= read -r -t 600 release && [[ "$release" == stop ]]
+    return
+  fi
   run_configuration "$OWNED_CID" "$scenario"
 }
 
@@ -1272,6 +1281,11 @@ case "$command_name" in
     shift
     readback_groups=("$@")
     start_container campaign-standard-acl
+    ;;
+  vrrp-left|vrrp-right)
+    [[ "${ROSETTA_CACHE_DIR:-}" && ! -e "$CACHE_ROOT/ready" && ! -e "$CONTAINER_PATH" ]] || exit 2
+    LAB_NAME="opennv-rosetta-lab-$command_name"
+    start_container vrrp
     ;;
   load) load_image ;;
   start) start_container baseline ;;

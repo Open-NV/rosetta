@@ -87,7 +87,7 @@ ios,IP,DHCP relay,V,typed fragment,,,,readback / deployment qualification,Run is
 ios,IP,DHCPv6,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 ios,IP,DNS proxy and forwarding,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 ios,IP,FHRP HSRP,T,typed fragment,,,7,readback / deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
-ios,IP,FHRP VRRP,P,typed fragment,,,6,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
+ios,IP,FHRP VRRP,P,typed fragment,,,6,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,fixtures/portable/vrrp-v2/ios.cfg
 ios,IP,FHRP GLBP,P,typed fragment,,,6,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 ios,IP,Anycast gateway,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Check the exact classic IOS train and chassis independently of XE. Isolated peer or service test if supported. Compare the virtual IP and MAC on both gateways. Check ARP, IPv6 ND and traffic after a host move and a single gateway loss.",,,,,,,,,
 ios,IP,NAT44,T,typed fragment,,,7,readback / deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
@@ -299,7 +299,7 @@ iosxe,IP,DHCP relay,V,typed fragment,,local-incomplete local-readback,1160 1200 
 iosxe,IP,DHCPv6,V,typed fragment,,local-readback local-mismatch local-rejection,1164 1204 1774 1775 1776 1777 1778 1779,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,IP,DNS proxy and forwarding,V,typed fragment,,local-readback,1396,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxe,IP,FHRP HSRP,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
-iosxe,IP,FHRP VRRP,V,typed fragment,,local-readback local-mismatch,1161 1201 1355,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+iosxe,IP,FHRP VRRP,V,typed fragment,,local-readback local-mismatch,1161 1201 1355,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,fixtures/portable/vrrp-v2/iosxe.cfg
 iosxe,IP,FHRP GLBP,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,IP,Anycast gateway,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxe,IP,NAT44,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
@@ -511,7 +511,7 @@ iosxe_sdwan,IP,DHCP relay,C,typed fragment,,,150,readback / deployment qualifica
 iosxe_sdwan,IP,DHCPv6,C,typed fragment,,,151,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback",,,,,,,,,
 iosxe_sdwan,IP,DNS proxy and forwarding,C,typed fragment,iosxe-sdwan-dns-forward,,153,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback",,,,,,,,,
 iosxe_sdwan,IP,FHRP HSRP,C,typed fragment,,,98 102,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback",,,,,,,,,
-iosxe_sdwan,IP,FHRP VRRP,C,typed fragment,,,99 148 1702,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback",,,,,,,,,
+iosxe_sdwan,IP,FHRP VRRP,C,typed fragment,,,99 148 1702,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback",,,,,,,,,fixtures/portable/vrrp-v2/iosxe_sdwan.cfg
 iosxe_sdwan,IP,FHRP GLBP,?,missing,,,98 897,applicability / example / typed coverage / readback / deployment qualification,"Require a qualified Manager path and an onboarded edge on matching releases. Isolated peer or service test if supported. Require a documented GLBP implementation. Verify active gateway and forwarder assignments, virtual MAC distribution and takeover.",,,,,,,,,
 iosxe_sdwan,IP,Anycast gateway,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Require a qualified Manager path and an onboarded edge on matching releases. Isolated peer or service test if supported. Compare the virtual IP and MAC on both gateways. Check ARP, IPv6 ND and traffic after a host move and a single gateway loss.",,,,,,,,,
 iosxe_sdwan,IP,NAT44,C,typed fragment,,,,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback",,,,,,,,,
@@ -723,7 +723,7 @@ nxos,IP,DHCP relay,V,typed fragment,,,,readback / deployment qualification,Run i
 nxos,IP,DHCPv6,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,fixtures/supplements/dhcp-address-selection.json
 nxos,IP,DNS proxy and forwarding,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Check the Nexus SKU, forwarding ASIC, release and virtual-image limits. Isolated peer or service test if supported. Distinguish router lookup from a forwarding service. Query from a client and confirm the upstream VRF, response and cache behavior.",,,,,,,,,
 nxos,IP,FHRP HSRP,T,typed fragment,,,14 16,readback / deployment qualification,Repeat the specific vendor test on the target release,,,,,,,,,
-nxos,IP,FHRP VRRP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+nxos,IP,FHRP VRRP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,fixtures/portable/vrrp-v2/nxos.cfg
 nxos,IP,FHRP GLBP,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 nxos,IP,Anycast gateway,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 nxos,IP,NAT44,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
@@ -935,7 +935,7 @@ iosxr,IP,DHCP relay,V,typed fragment,,,,readback / deployment qualification,Run 
 iosxr,IP,DHCPv6,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 iosxr,IP,DNS proxy and forwarding,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Verify the XR package, chassis and line card independently of XRd. Isolated peer or service test if supported. Distinguish router lookup from a forwarding service. Query from a client and confirm the upstream VRF, response and cache behavior.",,,,,,,,,
 iosxr,IP,FHRP HSRP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
-iosxr,IP,FHRP VRRP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+iosxr,IP,FHRP VRRP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,fixtures/portable/vrrp-v2/iosxr.cfg
 iosxr,IP,FHRP GLBP,?,missing,,,100 649,applicability / example / typed coverage / readback / deployment qualification,"Verify the XR package, chassis and line card independently of XRd. Isolated peer or service test if supported. Require a documented GLBP implementation. Verify active gateway and forwarder assignments, virtual MAC distribution and takeover.",,,,,,,,,
 iosxr,IP,Anycast gateway,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 iosxr,IP,NAT44,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
@@ -1147,7 +1147,7 @@ eos,IP,DHCP relay,V,typed fragment,,local-incomplete local-readback local-softwa
 eos,IP,DHCPv6,P,typed fragment,,local-readback local-mismatch,391 642 643,review negative evidence / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 eos,IP,DNS proxy and forwarding,P,typed fragment,,,579,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 eos,IP,FHRP HSRP,?,missing,,,918,applicability / example / typed coverage / readback / deployment qualification,"Check the EOS build and switch family independently of cEOS. Isolated peer or service test if supported. Check supported version, active and standby roles, group MAC and preemption after a tracked Ethernet failure.",,,,,,,,,
-eos,IP,FHRP VRRP,V,typed fragment,,local-readback local-control-plane local-software-forwarding local-mismatch local-rejection,101 213 214 302 719 720 721 722 723 871 872 873 874 875 876,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+eos,IP,FHRP VRRP,V,typed fragment,,local-readback local-control-plane local-software-forwarding local-mismatch local-rejection,101 213 214 302 719 720 721 722 723 871 872 873 874 875 876 1904 1905 1906 1907 1908 1909,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,fixtures/portable/vrrp-v2/eos.cfg
 eos,IP,FHRP GLBP,?,missing,,,918,applicability / example / typed coverage / readback / deployment qualification,"Check the EOS build and switch family independently of cEOS. Isolated peer or service test if supported. Require a documented GLBP implementation. Verify active gateway and forwarder assignments, virtual MAC distribution and takeover.",,,,,,,,,
 eos,IP,Anycast gateway,V,typed fragment,,local-readback local-mismatch,549 551,review negative evidence / deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 eos,IP,NAT44,P,typed fragment,,local-incomplete local-rejection,382 388,readback / review negative evidence / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
@@ -1359,7 +1359,7 @@ sonic,IP,DHCP relay,V,typed fragment,,local-readback,43 268 949,deployment quali
 sonic,IP,DHCPv6,V,typed fragment,,local-readback,238 397,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 sonic,IP,DNS proxy and forwarding,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Verify upstream package, configuration ownership and persistence on the pinned image. Isolated peer or service test if supported. Distinguish router lookup from a forwarding service. Query from a client and confirm the upstream VRF, response and cache behavior.",,,,,,,,,
 sonic,IP,FHRP HSRP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,"Verify upstream package, configuration ownership and persistence on the pinned image. Isolated peer or service test if supported. Check supported version, active and standby roles, group MAC and preemption after a tracked Ethernet failure.",,,,,,,,,
-sonic,IP,FHRP VRRP,P,typed fragment,,local-readback,345 355 356 357 358,deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
+sonic,IP,FHRP VRRP,P,typed fragment,,local-readback,345 355 356 357 358,deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,fixtures/portable/vrrp-v2/sonic.json
 sonic,IP,FHRP GLBP,-,missing,,,,,Revisit only if the deployment uses this role,,,,,,,,,
 sonic,IP,Anycast gateway,P,typed fragment,,local-readback,239 553,deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 sonic,IP,NAT44,P,typed fragment,,local-readback,240 241 371 372 373 374,deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
@@ -1571,7 +1571,7 @@ vyos,IP,DHCP relay,V,typed fragment,,local-incomplete local-readback local-contr
 vyos,IP,DHCPv6,V,typed fragment,,local-readback,931,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 vyos,IP,DNS proxy and forwarding,V,typed fragment,,local-readback local-control-plane,615 620 621,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
 vyos,IP,FHRP HSRP,-,missing,,,,,Revisit only if the deployment uses this role,,,,,,,,,
-vyos,IP,FHRP VRRP,V,typed fragment,,local-incomplete local-readback local-control-plane local-commit local-software-forwarding,210 724 725 726 727 728,deployment qualification,Run isolated image checks on the target release,,,,,,,,,
+vyos,IP,FHRP VRRP,V,typed fragment,,local-incomplete local-readback local-control-plane local-commit local-software-forwarding,210 724 725 726 727 728,deployment qualification,Run isolated image checks on the target release,,,,,,,,,fixtures/portable/vrrp-v2/vyos.set
 vyos,IP,FHRP GLBP,-,missing,,,,,Revisit only if the deployment uses this role,,,,,,,,,
 vyos,IP,Anycast gateway,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies,,,,,,,,,
 vyos,IP,NAT44,V,typed fragment,,local-readback local-software-forwarding,375 376,deployment qualification,Run isolated image checks on the target release,,,,,,,,,

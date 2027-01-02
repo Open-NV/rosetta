@@ -1,0 +1,50 @@
+{
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet0/1",
+        "config": {
+          "name": "GigabitEthernet0/1",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "subinterfaces": {
+          "subinterface": [
+            {
+              "index": 0,
+              "config": {
+                "index": 0
+              },
+              "openconfig-if-ip:ipv4": {
+                "addresses": {
+                  "address": [
+                    {
+                      "ip": "192.0.2.97",
+                      "config": {
+                        "ip": "192.0.2.97",
+                        "prefix-length": 29
+                      },
+                      "vrrp": {
+                        "vrrp-group": [
+                          {
+                            "virtual-router-id": 42,
+                            "config": {
+                              "virtual-router-id": 42,
+                              "virtual-address": [
+                                "192.0.2.100"
+                              ],
+                              "priority": 120
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
