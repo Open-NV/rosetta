@@ -89,3 +89,38 @@ puts "ok"
 """)
     result = subprocess.run([tclsh, str(script)], text=True, capture_output=True, check=True)
     assert result.stdout.strip() == "ok"
+
+
+def test_consecutive_readings_never_combine_partial_commands(tmp_path):
+    tclsh = shutil.which("tclsh")
+    if not tclsh:
+        pytest.skip("Tcl interpreter unavailable")
+    helper = DIR / "run-c8000v-routing.exp"
+    script = tmp_path / "scans.tcl"
+    script.write_text(
+        "proc te_line {raw} {}\nsource {"
+        + str(helper)
+        + "}\n"
+        + """
+proc eogre_settle {args} {}
+proc fixed_read {args} {
+    global scans n
+    return [lindex $scans [incr n]]
+}
+set n -1
+set scans {{input:x} {alias:y} {input:x alias:y} {input:x alias:y} {input:x}}
+set result [direct_readings {x y}]
+if {$n != 3 || $result ne [lrange $scans 2 3]} {error "wrong consecutive pair"}
+set n -1
+set scans {{input:x} {alias:y} {alias:x input:y} {input:x input:y} {alias:y}}
+set result [direct_readings {x y}]
+if {$n != 4 || $result ne [lrange $scans 3 4]} {error "unstable pair was lost"}
+puts "ok"
+"""
+    )
+    assert (
+        subprocess.run(
+            [tclsh, str(script)], text=True, capture_output=True, check=True
+        ).stdout.strip()
+        == "ok"
+    )

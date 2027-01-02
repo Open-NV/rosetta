@@ -138,6 +138,28 @@ proc security_packages {} {
     return [concat [dict get $found perpetual] [dict get $found subscription]]
 }
 
+# Keep consecutive scans. Never combine matches from different frames.
+# Only fixed plan identifiers leave Tcl.
+proc direct_readings {ids} {
+    set previous {}
+    for {set i 1} {$i <= 5} {incr i} {
+        if {$i > 1} { eogre_settle 10 routing }
+        set current [fixed_read "direct-$i" routing {}]
+        set absent {}
+        set stable [expr {$i > 1}]
+        foreach id $ids {
+            set result [routing_match $current $id]
+            if {$result eq "absent"} { lappend absent $id }
+            if {$result ne [routing_match $previous $id]} { set stable 0 }
+        }
+        puts stderr "C8000V stage: direct read $i missing [join $absent ,]"
+        if {($stable && ![llength $absent]) || $i == 5} {
+            return [list $previous $current]
+        }
+        set previous $current
+    }
+}
+
 proc routing_run {{plan routing}} {
     global capture te_allow kind ancestors cmds requires
     if {$plan ni {routing transport security management links bgp-direct-filters}} { error "unknown routing plan" }
@@ -148,6 +170,9 @@ proc routing_run {{plan routing}} {
     foreach port {GigabitEthernet1 GigabitEthernet2} { set te_allow(|interface\ $port) 1 }
     set exec {ROSETTA-C8000V# *$}
     set global_prompt {ROSETTA-C8000V\(config\)# *$}
+    if {$plan eq "bgp-direct-filters"} {
+        checked_command "no logging console" $global_prompt "silence unsolicited serial messages"
+    }
     checked_command end $exec "leave routing setup"
     checked_command "terminal length 0" $exec "disable pagination"
     checked_command "terminal width 200" $exec "avoid line wrapping"
@@ -213,9 +238,13 @@ proc routing_run {{plan routing}} {
     }
     checked_command end $exec "close routing declarations"
     eogre_settle 60 routing
-    set first [fixed_read first routing {}]
-    eogre_settle 10 routing
-    set second [fixed_read repeat routing {}]
+    if {$plan eq "bgp-direct-filters"} {
+        lassign [direct_readings $ids] first second
+    } else {
+        set first [fixed_read first routing {}]
+        eogre_settle 10 routing
+        set second [fixed_read repeat routing {}]
+    }
     if {$management} { set params [management_epc $exec] }
     set output [open "$capture.part" {WRONLY CREAT EXCL} 0600]
     if {$security} { puts $output [join [linsert $packages 0 packages] "|"] }
