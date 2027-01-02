@@ -24,7 +24,7 @@ def test_mac_route_is_mac_only_and_carries_rt_vni_and_vxlan():
     assert bytes.fromhex("030c000000000008") in message
     assert observed == {
         "rd": "192.0.2.102:120",
-        "target": "64512:10120",
+        "targets": ["64512:10120"],
         "mac": bytes.fromhex("001122334455"),
         "vni": 10120,
         "next_hop": "192.0.2.102",

@@ -220,13 +220,16 @@ def parse_mac_update(body: bytes) -> dict[str, object]:
     ):
         _fail("EVPN announcement has unexpected ORIGIN, AS_PATH, or LOCAL_PREF")
     comms = attrs[16][1]
-    if comms[:2] == b"\x03\x0c":
-        comms = comms[8:] + comms[:8]
-    if len(comms) != 16 or comms[8:] != b"\x03\x0c\x00\x00\x00\x00\x00\x08":
+    values = [comms[i : i + 8] for i in range(0, len(comms), 8)]
+    encap = bytes.fromhex("030c000000000008")
+    if len(comms) not in (16, 24) or values.count(encap) != 1:
         _fail("EVPN announcement is missing exact VXLAN encapsulation community")
-    rt = comms[:8]
-    if rt[:2] != b"\x00\x02":
-        _fail("EVPN route target is not a two-octet-AS target")
+    values.remove(encap)
+    if len(set(values)) != len(values) or any(rt[:2] != bytes.fromhex("0002") for rt in values):
+        _fail("Unexpected EVPN route target")
+    targets = sorted(
+        f"{int.from_bytes(rt[2:4], 'big')}:{int.from_bytes(rt[4:8], 'big')}" for rt in values
+    )
     mp = attrs[14][1]
     if len(mp) < 4:
         _fail("truncated EVPN MP_REACH header")
@@ -256,7 +259,7 @@ def parse_mac_update(body: bytes) -> dict[str, object]:
         _fail("unsupported route distinguisher type")
     return {
         "rd": rd_text,
-        "target": f"{int.from_bytes(rt[2:4], 'big')}:{int.from_bytes(rt[4:8], 'big')}",
+        "targets": targets,
         "mac": route[23:29],
         "vni": vni,
         "next_hop": hop,

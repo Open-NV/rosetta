@@ -15,8 +15,11 @@ SPEAKER = peer.REMOTE[120]
 PHASES = ("empty", "export-only", "learned", "withdraw-120", "move-120", "withdraw-all")
 
 
-def announce(vlan, *, wrong=False, moved=False, withdraw=False):
-    target = peer.VNI[vlan] + (10000 if wrong else 0)
+EXTENDED = PHASES + ("extra-targets", "remove-extra")
+
+
+def announce(vlan, *, wrong=False, moved=False, withdraw=False, extra=False):
+    target = peer.VNI[vlan] + (20000 if extra else 10000 if wrong else 0)
     return bgp.mac_update(
         f"{SPEAKER}:{vlan}",
         f"{ASN}:{target}",
@@ -28,6 +31,8 @@ def announce(vlan, *, wrong=False, moved=False, withdraw=False):
 
 
 def updates(phase):
+    if phase in ("extra-targets", "remove-extra"):
+        return [announce(vlan, extra=True, withdraw=phase == "remove-extra") for vlan in peer.VNI]
     if phase == "empty":
         return []
     if phase == "export-only":
@@ -86,12 +91,15 @@ def establish(sock):
         raise ValueError("Missing BGP KEEPALIVE")
 
 
-def check_export(body, vlan):
+def check_export(body, vlan, multiple=False):
     route = bgp.parse_mac_update(body)
     vni = peer.VNI[vlan]
+    targets = [f"{ASN}:{vni + 10000}"]
+    if multiple and vlan == 130:
+        targets.append(f"{ASN}:{vni + 20000}")
     if not (
         route["mac"] == peer.CLIENT
-        and route["target"] == f"{ASN}:{vni + 10000}"
+        and route["targets"] == targets
         and route["vni"] == vni
         and route["rd"] == f"{peer.VTEP}:{vlan}"
         and route["next_hop"] == peer.VTEP
@@ -99,7 +107,7 @@ def check_export(body, vlan):
         raise ValueError("Unexpected exported client MAC or route target")
 
 
-def receive_routes(sock, seconds, exports):
+def receive_routes(sock, seconds, exports, multiple):
     deadline = time.monotonic() + seconds
     while (left := deadline - time.monotonic()) > 0 and select.select([sock], [], [], left)[0]:
         kind, body = bgp.recv_message(sock)
@@ -113,7 +121,7 @@ def receive_routes(sock, seconds, exports):
         vlan = route["vni"] - 10000
         if vlan not in peer.VNI:
             raise ValueError("Unexpected VNI in exported route")
-        check_export(body, vlan)
+        check_export(body, vlan, multiple)
         exports[vlan] = body.hex()
 
 
@@ -150,7 +158,7 @@ def measure(links, phase):
     return sorted(observations)
 
 
-def main():
+def main(multiple=False):
     with ExitStack() as stack:
         links = []
         for name in peer.PORTS:
@@ -162,10 +170,10 @@ def main():
         sock = stack.enter_context(connect())
         establish(sock)
         exports = {}
-        for phase in PHASES:
+        for phase in EXTENDED if multiple else PHASES:
             messages = updates(phase)
             sock.sendall(bgp.keepalive() + b"".join(messages))
-            receive_routes(sock, 3, exports)
+            receive_routes(sock, 3, exports, multiple)
             observed = measure(links, phase)
             print(
                 json.dumps(
@@ -177,7 +185,7 @@ def main():
                 ),
                 flush=True,
             )
-        receive_routes(sock, 2, exports)
+        receive_routes(sock, 2, exports, multiple)
         for link in links:
             stats = link.getsockopt(263, 6, 8)
             if stats[4:] != bytes(4):

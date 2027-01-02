@@ -177,6 +177,7 @@ Commands:
   peer     run routing mode with one isolated local BGP speaker and withdrawal
   bgp-reflector  check two iBGP clients and withdrawals after OpenConfig conversion
   bgp-openconfig  exchange routes with an IOS XE peer translated through OpenConfig
+  evpn-multiple exercise an extra EVPN import and a separate extra export target
   evpn-traffic check learned MAC routes, withdrawals and VLAN isolation
   vxlan-translated check a converted Nexus static overlay and learned unicast on EOS
   vxlan-traffic verify two VLANs, remote VTEPs and VXLAN packet isolation
@@ -356,7 +357,7 @@ run_configuration() {
       test -s "$acl_dir/observations.json"
       return $?
       ;;
-    evpn-traffic)
+    evpn-traffic|evpn-multiple)
       local evpn_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$evpn_dir" || return 1
       run_bounded 420 "$evpn_dir/session.log" python3 "$SCRIPT_DIR/vxlan/evpn_probe.py" "$cid" "$evpn_dir" || return $?
@@ -1070,7 +1071,7 @@ start_container() {
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == vmtracer || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding || "$scenario" == link-alerts ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig || "$scenario" == bgp-reflector ]]; then mode=peer; fi
-  if [[ "$scenario" == policy-openconfig || "$scenario" == policy-preference || "$scenario" == policy-competing || "$scenario" == vxlan-traffic || "$scenario" == vxlan-translated || "$scenario" == evpn-traffic ]]; then mode=policy; fi
+  if [[ "$scenario" == policy-openconfig || "$scenario" == policy-preference || "$scenario" == policy-competing || "$scenario" == vxlan-traffic || "$scenario" == vxlan-translated || "$scenario" == evpn-traffic || "$scenario" == evpn-multiple ]]; then mode=policy; fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then mode=ipv6-policy; fi
   if [[ "$scenario" == ztp-boot ]]; then mode=views; fi
   if [[ "$scenario" == campaign-esi || "$scenario" == campaign-esi-replay ]]; then mode=campaign-fabric; fi
@@ -1202,7 +1203,7 @@ exec /sbin/init "$@"'
       campaign_env+=(--env ROSETTA_EOS_VRF_STACKS=1)
       ;;
   esac
-  if [[ "$scenario" == policy-competing || "$scenario" == vxlan-traffic || "$scenario" == vxlan-translated || "$scenario" == evpn-traffic ]]; then
+  if [[ "$scenario" == policy-competing || "$scenario" == vxlan-traffic || "$scenario" == vxlan-translated || "$scenario" == evpn-traffic || "$scenario" == evpn-multiple ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1)
   elif [[ "$mode" == 'vrrp' || "$mode" == 'campaign' || "$mode" == 'campaign-mirror-security' || "$mode" == 'campaign-mirror-routing' || "$mode" == 'campaign-span-compact' || "$mode" == 'campaign-https-disabled' ]]; then
     campaign_env+=(--env ROSETTA_EOS_CAMPAIGN=1)
@@ -1370,7 +1371,7 @@ case "$command_name" in
   policy) start_container policy ;;
   policy-openconfig) start_container policy-openconfig ;;
   vxlan-translated) start_container vxlan-translated ;;
-  evpn-traffic) start_container evpn-traffic ;;
+  evpn-traffic|evpn-multiple) start_container "$command_name" ;;
   vxlan-traffic) start_container vxlan-traffic ;;
   policy-competing) start_container policy-competing ;;
   policy-preference) start_container policy-preference ;;

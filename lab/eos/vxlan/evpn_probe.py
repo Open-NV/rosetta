@@ -21,10 +21,13 @@ GUEST = "/tmp/rosetta-evpn"
 SCRIPTS = ("wire.py", "peer.py", "evpn_wire.py", "evpn_guest.py")
 
 
-def candidate():
-    raw = SOURCE.read_text()
+def candidate(multiple=False):
+    raw = (SOURCE.with_name("eos-evpn-multiple.cfg") if multiple else SOURCE).read_text()
+    digest = (
+        "222736ce7d28887c7999a0ece889799aeb8961e685daf6e32b645b63de0cc6ef" if multiple else DIGEST
+    )
     if (
-        hashlib.sha256(raw.encode()).hexdigest() != DIGEST
+        hashlib.sha256(raw.encode()).hexdigest() != digest
         or translate("eos", parse("eos", raw)) != raw
     ):
         raise CampaignError("Unexpected EVPN configuration")
@@ -57,8 +60,8 @@ def commands(raw):
         yield line.strip(), mode
 
 
-def extract(running):
-    raw = candidate()
+def extract(running, multiple=False):
+    raw = candidate(multiple)
     wanted = [s for s in raw.splitlines() if s != "!"]
     actual, missing = filter_readback(running, wanted)
     if missing:
@@ -84,6 +87,7 @@ def expected_frames(phase):
     # No multicast routes or static replication peers are configured. The only
     # remote delivery path in this test is the imported unicast MAC route.
     hops = {
+        "extra-targets": {120: "192.0.2.102"},
         "learned": {120: "192.0.2.102", 130: "192.0.2.100"},
         "withdraw-120": {130: "192.0.2.100"},
         "move-120": {120: "192.0.2.100", 130: "192.0.2.100"},
@@ -95,15 +99,17 @@ def expected_frames(phase):
     ]
 
 
-def verify(observed, report):
+def verify(observed, report, multiple=False):
     if (
         set(report) != {"readback_sha256", "rounds", "exported"}
         or report["readback_sha256"] != hashlib.sha256(observed.encode()).hexdigest()
     ):
         raise ValueError("Wrong EVPN readback")
-    if extract(observed) != observed:
+    if extract(observed, multiple) != observed:
         raise ValueError("Unrecognized readback content")
-    for phase, row in zip(guest.PHASES, report["rounds"], strict=True):
+    for phase, row in zip(
+        guest.EXTENDED if multiple else guest.PHASES, report["rounds"], strict=True
+    ):
         expected = {
             "phase": phase,
             "updates": [hashlib.sha256(m).hexdigest() for m in guest.updates(phase)],
@@ -114,7 +120,7 @@ def verify(observed, report):
     if set(report["exported"]) != {"120", "130"}:
         raise ValueError("Missing local MAC advertisements")
     for vlan, encoded in report["exported"].items():
-        guest.check_export(bytes.fromhex(encoded), int(vlan))
+        guest.check_export(bytes.fromhex(encoded), int(vlan), multiple)
 
 
 def install(cid):
@@ -140,7 +146,7 @@ def install(cid):
         )
 
 
-def run(cid, folder):
+def run(cid, folder, multiple=False):
     verify_owned_container(cid)
     cli = CampaignCli(cid, time.monotonic() + 320)
     try:
@@ -148,14 +154,14 @@ def run(cid, folder):
         install(cid)
         cli.command("terminal length 0", "exec")
         cli.command("configure", "global")
-        for command, mode in commands(candidate()):
+        for command, mode in commands(candidate(multiple)):
             try:
                 cli.command(command, mode, retries=6, retry_delay=5)
             except CampaignError:
                 print("Failed fixed command", command, flush=True)
                 raise
         cli.command("end", "exec")
-        observed = extract(cli.command("show running-config", "exec"))
+        observed = extract(cli.command("show running-config", "exec"), multiple)
         (folder / "observed.cfg").write_text(observed)
         print("EVPN tenant readback matched", flush=True)
         time.sleep(10)
@@ -171,19 +177,19 @@ def run(cid, folder):
                 "python3",
                 "-I",
                 "-c",
-                f"import sys; sys.path.insert(0,{GUEST!r}); from lab.eos.vxlan.evpn_guest import main; main()",
+                f"import sys; sys.path.insert(0,{GUEST!r}); from lab.eos.vxlan.evpn_guest import main; main({multiple!r})",
             ],
             capture_output=True,
             text=True,
             timeout=140,
         )
         rows = [json.loads(line) for line in result.stdout.splitlines()]
-        if result.returncode or len(rows) != len(guest.PHASES) + 1:
+        if result.returncode or len(rows) != len(guest.EXTENDED if multiple else guest.PHASES) + 1:
             print("Completed rounds", len(rows), flush=True)
             if result.stderr:
                 print(result.stderr.splitlines()[-1][:130], flush=True)
             raise CampaignError("Incomplete EVPN experiment")
-        if extract(cli.command("show running-config", "exec")) != observed:
+        if extract(cli.command("show running-config", "exec"), multiple) != observed:
             raise CampaignError("Tenant readback changed")
         report = {
             "readback_sha256": hashlib.sha256(observed.encode()).hexdigest(),
@@ -191,7 +197,7 @@ def run(cid, folder):
             "exported": rows[-1]["exported"],
         }
         (folder / "exchange.json").write_text(json.dumps(report, indent=2) + "\n")
-        verify(observed, report)
+        verify(observed, report, multiple)
         print("EVPN import, export and forwarding matched")
     finally:
         cli.close()
@@ -201,11 +207,12 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(2)
     folder = Path(sys.argv[2])
-    if sys.argv[1] == "--replay":
+    if sys.argv[1] in ("--replay", "--replay-multiple"):
         verify(
             (folder / "observed.cfg").read_text(),
             json.loads((folder / "exchange.json").read_text()),
+            sys.argv[1] == "--replay-multiple",
         )
-        print("Six EVPN rounds and both exported client MAC routes matched")
+        print("All EVPN rounds and both exported client MAC routes matched")
     else:
-        run(sys.argv[1], folder)
+        run(sys.argv[1], folder, folder.name == "evpn-multiple")
