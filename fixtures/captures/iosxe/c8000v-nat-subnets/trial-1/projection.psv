@@ -1,0 +1,4 @@
+network|accepted|absent|input|input
+compact|rejected|absent|absent|absent
+extendable|accepted|absent|input|input
+stateless|accepted|absent|input|input

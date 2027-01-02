@@ -16215,6 +16215,63 @@
       }
     }
   },
+  "ios-nat44-partner-subnet": {
+    "native_sha256": "8dd54ccd59a3947b9683554ea2415df0be65c7f439f1ebaf1571aef19e72cf6b",
+    "statements": 10,
+    "syntax_sha256": "99174762b770cd4045fee1f9bdd170d2d23076cab94d13eafbf1586c12c35c40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "INSIDE",
+                "name": "GigabitEthernet0/0",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "description": "OUTSIDE",
+                "name": "GigabitEthernet0/1",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "nat44": {
+          "profile": "ios",
+          "static-mapping": [
+            {
+              "global-address": "203.0.113.128",
+              "local-address": "192.0.2.64",
+              "network-prefix-length": 26,
+              "position": 1
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-SUBNET-NAT"
+          }
+        }
+      }
+    }
+  },
   "ios-nat44-pool-pat": {
     "native_sha256": "cbc7402cce05bb6f4e1a160597fdba000f98e9c7fd8839cd35bd8ec99938364e",
     "statements": 3,

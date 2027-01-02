@@ -20,7 +20,9 @@ module opennv-rosetta {
        Model static EOS source and destination NAT on the configured interface.
        Keep per-VLAN EOS EVPN import and export targets independent.
        Retain direct IOS and IOS XE BGP neighbor prefix lists by direction and routing table.
-       Keep VyOS NAT44 exclusions, disabled rules and source port matches.";
+       Keep VyOS NAT44 exclusions, disabled rules and source port matches.
+       Separate IOS XR global traps, local link notification overrides and interface logging.
+       Preserve one-to-one IOS and IOS XE IPv4 subnet translations.";
   }
   revision 2027-01-01 {
     description
@@ -5273,17 +5275,27 @@ module opennv-rosetta {
         key "family";
         min-elements 1;
         ordered-by user;
-        must "(scope = 'all' and count(event) = 0) or (scope = 'selected' and count(event) > 0)";
+        must "(scope = 'selected') = boolean(event or disabled-event)";
+        must "family != 'snmp' or ../profile = 'iosxr'";
+        must "family = 'snmp' or (scope != 'none' and not(disabled-event))";
+        must "not(event = disabled-event)";
         leaf family {
-          type enumeration { enum envmon; enum entity; enum sensor; }
+          type enumeration { enum envmon; enum entity; enum sensor; enum snmp; }
         }
         leaf scope {
-          type enumeration { enum all; enum selected; }
+          type enumeration { enum all; enum selected; enum none; }
           mandatory true;
+        }
+        leaf-list disabled-event {
+          ordered-by user;
+          type enumeration { enum linkup; enum linkdown; enum authentication; enum coldstart; enum warmstart; }
+          description "Explicit IOS XR no commands for individual SNMP traps.";
         }
         leaf-list event {
           ordered-by user;
+          must "(../family = 'snmp') = (. = 'linkup' or . = 'linkdown' or . = 'authentication' or . = 'coldstart' or . = 'warmstart')";
           type enumeration {
+            enum linkup; enum linkdown; enum authentication; enum coldstart; enum warmstart;
             enum fan; enum shutdown; enum status; enum supply; enum temperature;
             enum entity_fan_status_change; enum entity_mib_change;
             enum entity_module_inserted; enum entity_module_removed;
@@ -5660,8 +5672,9 @@ module opennv-rosetta {
       must "profile = 'nxos' or profile = 'eos' or not(interface[link-status = 'default'])";
       must "profile = 'ios' or profile = 'iosxe' or not(global-event[mode = 'boot'])";
       must "(profile != 'iosxr' and profile != 'iosxe_sdwan') or not(global-event)";
-      must "profile != 'iosxr' or not(interface/snmp-link-status)";
-      must "profile = 'eos' or not(interface[snmp-link-status = 'default'] or interface/eos-trap-keyword)";
+      must "profile != 'iosxr' or not(interface[snmp-link-status = 'enabled'])";
+      must "profile = 'eos' or profile = 'iosxr' or not(interface[snmp-link-status = 'default'])";
+      must "profile = 'eos' or not(interface/eos-trap-keyword)";
       list global-event {
         key "mode";
         leaf mode { type enumeration { enum default; enum boot; enum global; enum enable; } }
@@ -11141,9 +11154,19 @@ module opennv-rosetta {
             description "Use this interface's address at runtime. Do not resolve it to an IP literal.";
           }
         }
+        leaf network-prefix-length {
+          type uint8 { range "1..32"; }
+          must "(../../profile='ios' or ../../profile='iosxe') and ../global-address and not(../vrf or ../protocol or ../local-port or ../global-port or ../direction or ../twice-nat-id)";
+          description "Local and global addresses are aligned IPv4 networks of the same size.";
+        }
+        leaf stateless {
+          type boolean;
+          must ". = 'true' and ../../profile='iosxe' and ../network-prefix-length and not(../extendable)";
+          description "Explicit IOS XE stateless static network mapping.";
+        }
         leaf extendable {
           type boolean;
-          must ". = 'true' and ../protocol and ../global-address and (../../profile='ios' or ../../profile='iosxe')";
+          must ". = 'true' and (../protocol or ../network-prefix-length) and ../global-address and (../../profile='ios' or ../../profile='iosxe')";
         }
         leaf protocol { type enumeration { enum tcp; enum udp; } }
         leaf local-port { type uint16 { range "1..65535"; } }

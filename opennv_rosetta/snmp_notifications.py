@@ -6,6 +6,7 @@ from .model import ConfigError
 
 PROFILES = {"ios", "iosxe", "nxos", "iosxr", "eos"}
 _EVENT_ORDER = {
+    "snmp": ("linkup", "linkdown", "authentication", "coldstart", "warmstart"),
     "envmon": ("fan", "shutdown", "status", "supply", "temperature"),
     "entity": (
         "entity_fan_status_change",
@@ -36,10 +37,12 @@ def _allowed_families(profile):
         return {"envmon", "entity"}
     if profile in {"nxos", "eos"}:
         return {"entity"}
-    return {"entity", "sensor"}
+    return {"entity", "sensor", "snmp"}
 
 
 def _allowed_events(profile, family):
+    if family == "snmp" and profile == "iosxr":
+        return set(_EVENT_ORDER["snmp"])
     if family == "envmon" and profile in {"ios", "iosxe"}:
         return set(_EVENT_ORDER["envmon"])
     if family == "entity" and profile == "nxos":
@@ -62,7 +65,7 @@ def validate(data):
     for row in data["notification-group"]:
         if (
             not isinstance(row, dict)
-            or set(row) - {"family", "scope", "event"}
+            or set(row) - {"family", "scope", "event", "disabled-event"}
             or not {"family", "scope"} <= row.keys()
         ):
             _fail()
@@ -74,19 +77,24 @@ def validate(data):
         ):
             _fail()
         seen.add(family)
-        events = row.get("event", [])
-        allowed = _allowed_events(profile, family)
-        if scope == "all":
-            if "event" in row:
+        keys = {"event", "disabled-event"}.intersection(row)
+        if family != "snmp" and ("disabled-event" in row or scope == "none"):
+            _fail()
+        if scope in ("all", "none"):
+            if keys:
                 _fail()
-        elif scope == "selected":
-            if (
-                not allowed
-                or not isinstance(events, list)
-                or not events
-                or any(not isinstance(event, str) or event not in allowed for event in events)
-                or len(events) != len(set(events))
-            ):
+        elif scope == "selected" and keys:
+            allowed = _allowed_events(profile, family)
+            for key in keys:
+                events = row[key]
+                if (
+                    not isinstance(events, list)
+                    or not events
+                    or any(not isinstance(event, str) or event not in allowed for event in events)
+                    or len(events) != len(set(events))
+                ):
+                    _fail()
+            if set(row.get("event", [])) & set(row.get("disabled-event", [])):
                 _fail()
         else:
             _fail()
@@ -106,6 +114,9 @@ class Projection:
         prefix = _PREFIXES[self.profile]
         if not isinstance(line, str):
             _fail()
+        negated = self.profile == "iosxr" and line.startswith("no snmp-server traps snmp")
+        if negated:
+            line = line.removeprefix("no ")
         if line.startswith(
             (
                 "no snmp-server enable traps",
@@ -122,6 +133,8 @@ class Projection:
         if not words:
             _fail()
         family, *events = words
+        if family == "snmp" and len(events) > 1:
+            _fail()
         if family not in _allowed_families(self.profile):
             _fail()
         allowed = _allowed_events(self.profile, family)
@@ -129,19 +142,15 @@ class Projection:
             _fail()
         existing = self.groups.get(family)
         if existing is None:
-            self.groups[family] = (
-                {"family": family, "scope": "selected", "event": []}
-                if events
-                else {
-                    "family": family,
-                    "scope": "all",
-                }
-            )
+            self.groups[family] = {
+                "family": family,
+                "scope": "selected" if events else ("none" if negated else "all"),
+            }
             existing = self.groups[family]
         elif not events or existing["scope"] != "selected":
             _fail()
         if events:
-            values = existing["event"]
+            values = existing.setdefault("disabled-event" if negated else "event", [])
             if any(event in values for event in events):
                 _fail()
             values.extend(events)
@@ -169,8 +178,11 @@ def render(profile, data):
     for row in data["notification-group"]:
         family = row["family"]
         prefix = _PREFIXES[profile]
-        if row["scope"] == "all":
-            lines.append(prefix + family)
+        if row["scope"] in ("all", "none"):
+            lines.append(("no " if row["scope"] == "none" else "") + prefix + family)
+        elif family == "snmp":
+            for key, action in (("event", ""), ("disabled-event", "no ")):
+                lines.extend(action + prefix + family + " " + event for event in row.get(key, []))
         else:
             events = row["event"]
             lines.append(prefix + family + " " + " ".join(events))

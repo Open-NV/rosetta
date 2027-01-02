@@ -19968,6 +19968,78 @@
       }
     }
   },
+  "iosxr-snmp-link-directions": {
+    "native_sha256": "95e995ef834c2487c3de853d39716f8c6baf94a78f317599d6c6da94bd2db5c5",
+    "statements": 2,
+    "syntax_sha256": "9093e4d09a113770619e6dc91d72cdbb3f7f6a550caf7c4b5836c6ef6f4e1fe0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "disabled-event": [
+                "linkdown"
+              ],
+              "event": [
+                "linkup"
+              ],
+              "family": "snmp",
+              "scope": "selected"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-snmp-link-override": {
+    "native_sha256": "9c523fcb3971c74be4df291d5baa0f45c870cb2551b17d1bc91f25f14bf7b38c",
+    "statements": 9,
+    "syntax_sha256": "e895aa2eb2f4a5c2cdd768c4a5a623d849161127039ce8fb2af6d3007f12dd47",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "link-status": "disabled",
+              "name": "Bundle-Ether10",
+              "snmp-link-status": "default"
+            },
+            {
+              "name": "TenGigE0/0/1/0",
+              "snmp-link-status": "disabled"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "PARTNER",
+                "name": "Bundle-Ether10"
+              },
+              "name": "Bundle-Ether10"
+            }
+          ]
+        },
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "event": [
+                "linkup",
+                "linkdown"
+              ],
+              "family": "snmp",
+              "scope": "selected"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-snmp-server-community": {
     "native_sha256": "ff16347c1363df744647a513d484af81adc2ea2b6f930a87474462d6b8df90f5",
     "statements": 2,

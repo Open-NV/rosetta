@@ -44,7 +44,7 @@ COPY te.psv run-c8000v-te.exp /lab/
 COPY management.psv run-c8000v-management.exp /lab/
 COPY run-c8000v-survey.exp /lab/
 COPY epc_peer.py run-c8000v-epc.exp /lab/
-COPY bgp-direct-filters.psv links.psv security.psv transport.psv routing.psv run-c8000v-routing.exp /lab/
+COPY nat-subnets.psv bgp-direct-filters.psv links.psv security.psv transport.psv routing.psv run-c8000v-routing.exp /lab/
 COPY evc.psv evc-explicit.psv run-c8000v-evc.exp /lab/
 COPY bfd.cfg run-c8000v-bfd.exp /lab/
 COPY bfd-static.cfg run-c8000v-bfd-static.exp /lab/

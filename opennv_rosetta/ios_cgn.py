@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from ipaddress import IPv4Address
+from ipaddress import IPv4Address, IPv4Network
 
 from .model import ConfigError
 
@@ -140,12 +140,18 @@ def validate_mappings(data, nat):
             not any("global-interface" in row for row in nat.get("static-mapping", [])),
             "Cannot check an interface address against a bulk port allocation pool",
         )
-        static = {IPv4Address(row["global-address"]) for row in nat.get("static-mapping", [])}
+        static = {
+            IPv4Network((row["global-address"], row.get("network-prefix-length", 32)))
+            for row in nat.get("static-mapping", [])
+        }
         for pool in nat.get("address-pool", []):
             if pool["name"] in used:
                 first, last = IPv4Address(pool["first"]), IPv4Address(pool["last"])
                 _require(
-                    not any(first <= address <= last for address in static),
+                    not any(
+                        first <= block.broadcast_address and block.network_address <= last
+                        for block in static
+                    ),
                     "Static translation overlaps a bulk port allocation pool",
                 )
 

@@ -1,0 +1,55 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "configured_resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "trial": 1,
+  "started_utc": "2027-01-02T16:58:21.325022251Z",
+  "capture_written_utc": "2027-01-02T17:18:23Z",
+  "source_sha256": {
+    "lab/c8000v/run.sh": "5e3293991c1cc027ab0182b473f8fec8c320455a7a37b868c930d3dc0b8654a1",
+    "lab/c8000v/Dockerfile": "8c4eb413d441d2d2b7aa4700f89cada9247ade62e8662a844a279fab6f691c69",
+    "lab/c8000v/run-container.sh": "f5d56e93af50160bd38eb3ff2f354e011f79a30f8ee0be14a22e10c75d9b003c",
+    "lab/c8000v/run-c8000v.exp": "9637c28bf0b80b09bba636501bb94647217fccf3523a9e2166113f9e9f8e01ae",
+    "lab/c8000v/run-c8000v-routing.exp": "4c1928b9dd254ddf38873984f47a2b6e382fd0cff5a9589033e5e485843a1f6c",
+    "lab/c8000v/run-c8000v-handoff.exp": "a182ad16974a5085713a9adf684e89e1579cd9820d96c46fa1d696cddef9c15a",
+    "lab/c8000v/run-c8000v-te.exp": "27b8fe8ba94e2405d3fdbac509cd9752f6da143a61fbb9687e4bc0c49f57c777",
+    "lab/c8000v/run-c8000v-eogre.exp": "db0b150bb067b627289a9920b441265f240ebf02f6e376ef1a2beee6ed15b36b",
+    "lab/c8000v/nat-subnets.psv": "3c65c7c1ae095c67f602bebb0f24ac77b8fb373bb239572247bf647baf561ac6"
+  },
+  "projection_sha256": "93191fb54cb9c3a7d2bed89804388a196506523b018b1578a7b8b91ca42ac3df",
+  "observations": {
+    "network": "input",
+    "compact": "rejected",
+    "extendable": "input",
+    "stateless": "input"
+  },
+  "missing_by_scan": [
+    [
+      "compact"
+    ],
+    [
+      "compact"
+    ],
+    [
+      "compact"
+    ],
+    [
+      "compact"
+    ],
+    [
+      "compact"
+    ]
+  ],
+  "traffic_tested": false,
+  "startup_persistence_tested": false,
+  "raw_console_retained": false
+}

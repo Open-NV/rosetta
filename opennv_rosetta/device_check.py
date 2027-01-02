@@ -335,6 +335,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         intent = normalized(candidate)
         if normalized(parse(profile, rendered, mirror_platform=mirror_platform)) != intent:
             return InputCheck(count, False, ("projection-mismatch",), ()), None
+        if profile == "iosxr":
+            # Each XR trap selector is independent. Preserve the input order when
+            # rendering, but compare enabled and suppressed events as separate sets.
+            groups = intent[ROOT].get("snmp-notifications", {}).get("notification-group", [])
+            for group in groups:
+                if group["family"] == "snmp":
+                    for key in ("event", "disabled-event"):
+                        if key in group:
+                            group[key] = sorted(group[key])
         if profile == "iosxe":
             # C8000V can return UDP forwards before TCP on the same WAN
             # interface. These protocols cannot match one another. Keep order

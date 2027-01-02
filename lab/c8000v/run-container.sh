@@ -147,6 +147,16 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = transport ]; th
     exit 0
 fi
 
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = nat-subnets ]; then
+    target=/captures/c8000v-nat-subnets.psv
+    test ! -e "$target"
+    echo '3c65c7c1ae095c67f602bebb0f24ac77b8fb373bb239572247bf647baf561ac6  /lab/nat-subnets.psv' | sha256sum -c - >/dev/null
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$target"
+    test -s "$target"
+    exit 0
+fi
+
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = bgp-direct-filters ]; then
     target=/captures/c8000v-bgp-direct-filters.psv
     test ! -e "$target"

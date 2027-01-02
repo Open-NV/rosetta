@@ -29,9 +29,34 @@ Omitting one command leaves its field absent. That preserves the distinction bet
 | [Managed XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) | `no snmp trap link-status` | Same syntax as standalone XE is an offline assumption. Check the Manager preview. |
 | [Nexus 9000](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311) | `no snmp trap link-status` | `no logging event port link-status` is the port command. Check global precedence below. |
 | [Arista EOS](https://www.arista.com/en/um-eos/eos-snmp) | `no snmp trap link-change` | `no logging event link-status` |
-| [Cisco IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19) | Outside this projection | `no logging events link-status` on a bundle or supported Ethernet subinterface |
+| [Cisco IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/logging_services_commands.pdf#page=19) | [`notification linkupdown disable`](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m_yr_snmp.html) under `snmp-server interface` | `no logging events link-status` on a bundle or supported Ethernet subinterface |
+| SONiC | No per-port override modeled | No per-port override modeled |
+| VyOS | No per-port override modeled | No per-port override modeled |
 
 The [earlier EOS command reference](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189) uses `snmp trap link-status`. Rosetta retains that spelling if present. Global SNMP receiver settings, trap generation and interface overrides are separate. The interface parser rejects ambiguous duplicates and out-of-scope suffixes.
+
+## IOS XR link alerts
+
+In the [IOS XR example](../examples/iosxr-link-alerts.cfg), the router enables both trap types globally. The physical port suppresses its own notifications. On the bundle the configuration removes local trap suppression and turns off link event logging.
+
+```text
+snmp-server traps snmp linkup
+snmp-server traps snmp linkdown
+snmp-server interface tengige 0/0/1/0
+ notification linkupdown disable
+!
+interface Bundle-Ether10
+ description PARTNER
+ no logging events link-status
+!
+snmp-server interface Bundle-Ether10
+ no notification linkupdown disable
+!
+```
+
+Rosetta writes the first port as `TenGigE0/0/1/0`. It stores `snmp-link-status` as `disabled` on that port and `default` on the bundle. The bundle also has `link-status` set to `disabled`. Leaving out an override omits its field. A trap-only section does not create a separate ordinary interface. [Global generation](snmp-notifications.md#ios-xr-link-traps) stays separate.
+
+These are [documentation-based checks](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m_yr_snmp.html). The [tests](../tests/opennv/test_xr_link_alerts.py) cover changes to each setting independently. Verify the interface defaults, command availability, returned settings and delivery to a receiver on your XR release. The local reset can disappear from a saved configuration. Rosetta preserves that difference for review. Interface subsets, removing an entire SNMP section and physical-port link logging are outside this example.
 
 ## What the devices returned
 
@@ -145,7 +170,7 @@ modes, and duplicate settings. `render(profile, data)` emits the native command
 form for that feature alone. The public device translator uses embedded helper
 functions to merge interface lines with other modeled interface attributes.
 
-The interface rows use `enabled` and `disabled` across the supported profiles.
+The logging rows use `enabled` and `disabled` across the supported profiles.
 EOS and NX-OS add `default` to inherit the global value. Global rows retain IOS and
 IOS XE `default` and `boot`, NX-OS `enable` and `default`, and EOS `global`.
 Global states retain `enabled` and `disabled`, with EOS also preserving the

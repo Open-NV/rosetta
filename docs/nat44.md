@@ -167,6 +167,25 @@ Changing just that last interface changes the address used for translation. On I
 
 The complete examples are `ios-nat44-interface-pat-edge` and `iosxe-nat44-interface-pat-edge` in the [IOS](../fixtures/research/ios.json) and [IOS XE](../fixtures/research/iosxe.json) collections. Cisco's [NAT configuration guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/nat/nat-configuration-guide/nat.html) describes interface overload.
 
+## Translate a whole partner subnet
+
+Two companies can use the same private address space. A static network mapping gives one side a separate block of addresses to use across the handoff. In the [IOS and standalone IOS XE example](../examples/ios-partner-subnet-nat.cfg), both blocks have 64 addresses.
+
+```text
+ip nat inside source static network 192.0.2.64 203.0.113.128 /26
+```
+
+Rosetta keeps the same offset in each block. The first server at `192.0.2.65` is reachable through the mapping at `203.0.113.129` if the network routes and permits the traffic. An outbound connection from `192.0.2.126` selects `203.0.113.190`. The [six saved checks](../examples/ios-partner-subnet-nat-flows.json) include four addresses immediately outside the local and public blocks.
+
+```sh
+rosetta check-nat ios examples/ios-partner-subnet-nat.cfg --flows examples/ios-partner-subnet-nat-flows.json
+rosetta check-nat iosxe examples/ios-partner-subnet-nat.cfg --flows examples/ios-partner-subnet-nat-flows.json
+```
+
+The `static-mapping` row keeps `local-address`, `global-address` and `network-prefix-length`. Both blocks must start at network boundaries. Use a space before the slash on IOS XE. The [Catalyst 8000V trial](../fixtures/captures/iosxe/c8000v-nat-subnets/README.md) returned the base, `extendable` and `stateless` rules twice and rejected the compact example. Only the classic IOS parser also reads a prefix attached to the public address. That spelling is a documentation-based assumption. Both profiles write the space. It preserves an explicit `extendable` option and the [standalone XE `stateless` option](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_stateless_static_nat.html) separately. It rejects a subnet combined with a VRF, port translation, both options or an overlapping fixed rule in the same address space. The flow check declines to choose between competing static and dynamic matches.
+
+The examples draw on the [Cisco IOS configuration guide](https://www.cisco.com/c/en/us/td/docs/ios/12_4t/ip_addr/configuration/guide/htaddrs.html) and [an overlapping-network example on Cisco Community](https://community.cisco.com/t5/routing-and-sd-wan/overlapping-network-nat-question/m-p/3057362/highlight/true). The [automated tests](../tests/opennv/test_common_nat_subnets.py) check address arithmetic for every offset in both directions. Verify permitted hosts, routing of the translated block back to the router, filters, session behavior and forwarding separately. A `no-match` result means this configuration selects no translation for that flow. It does not imply a packet drop.
+
 ## Forward a port on the WAN interface
 
 The [port forwarding tests](../tests/opennv/test_common_nat_port_forward.py) add two services to the same LAN and WAN configuration.
@@ -186,7 +205,7 @@ For a literal address, the [Cisco command reference](https://www.cisco.com/c/en/
 
 | Profile and reference | Examples covered | Required target checks |
 |---|---|---|
-| [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) and [autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) | Static inside source, TCP and UDP ports, ACL or route-map selection for pool or interface NAT, explicit translation timers | ACL selection, interface roles, return path, port exhaustion and timeouts |
+| [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) and [autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) | Static inside source for hosts and subnets, TCP and UDP ports, ACL or route-map selection for pool or interface NAT, explicit translation timers | ACL selection, interface roles, return path, port exhaustion and timeouts |
 | [Managed IOS XE](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html) | Explicit inside and outside roles and interface overload for an IPv4 ACL | Manager preview, service VPN, forwarding path, centralized policy and readback after attachment |
 | [Nexus NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) | Explicit feature activation, interface roles, static addresses and pool with prefix length | SKU, ASIC table allocation, direction, capacity and rule installation |
 | [IOS XR CGN](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) | Service, optional active location, inside and outside VRFs, application name, public pool prefix and [per-VRF TCP sequence checks and return filters](iosxr-cgn-firewall.md) | Service card, VRFs, return routes, session capacity and standby failover |

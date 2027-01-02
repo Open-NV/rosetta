@@ -1,0 +1,4 @@
+network|-|leaf|ip nat inside source static network 192.0.2.64 203.0.113.128 /26|ip nat inside source static network 192.0.2.64 203.0.113.128/26
+compact|-|leaf|ip nat inside source static network 192.0.2.0 203.0.113.0/27|ip nat inside source static network 192.0.2.0 203.0.113.0 /27
+extendable|-|leaf|ip nat inside source static network 192.0.2.32 203.0.113.32 /28 extendable|ip nat inside source static network 192.0.2.32 203.0.113.32/28 extendable
+stateless|-|leaf|ip nat inside source static network 192.0.2.48 203.0.113.48 /29 stateless|ip nat inside source static network 192.0.2.48 203.0.113.48/29 stateless

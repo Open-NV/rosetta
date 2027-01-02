@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from . import xr_interfaces
 from .model import ConfigError
 from .native import inspect
 
@@ -15,6 +16,10 @@ _ETHERNET = re.compile(
 _XR_LOGICAL = re.compile(
     r"(?i)(?:Bundle-Ether[1-9][0-9]*(?:\.[0-9]+)?|(?:GigabitEthernet|TenGigE|HundredGigE)[0-9]+(?:/[0-9]+){3}\.[0-9]+)"
 )
+_XR_SNMP = re.compile(
+    rf"(?:{xr_interfaces.ETHERNET}|{xr_interfaces.BUNDLE})(?:{xr_interfaces.SUBINTERFACE})?"
+)
+_XR_HEADER = "snmp-server interface "
 _GLOBAL_MODES = {
     "iosxe_sdwan": set(),
     "iosxr": set(),
@@ -36,6 +41,15 @@ def _interface(value: object, profile: str = "") -> str:
     return value
 
 
+def _xr_port(value: object) -> str:
+    if not isinstance(value, str):
+        _fail("Expected an IOS XR Ethernet port or bundle")
+    name = xr_interfaces.normalize_name(value)
+    if not _XR_SNMP.fullmatch(name):
+        _fail("Expected an IOS XR Ethernet port or bundle")
+    return name
+
+
 def _setting(rows: dict, key: str, value: str) -> dict:
     return rows.setdefault(value, {key: value})
 
@@ -48,6 +62,7 @@ class Projection:
             _fail("Unsupported interface logging profile")
         self.profile = profile
         self.settings = {"global-event": {}, "interface": {}}
+        self.xr_headers = {}
 
     def consume(self, statement) -> bool:
         if not hasattr(statement, "command") or not hasattr(statement, "parents"):
@@ -77,9 +92,27 @@ class Projection:
             _fail("Invalid SNMP link notification command")
 
         if self.profile == "iosxr":
+            if not parents and command.startswith(_XR_HEADER):
+                name = _xr_port(command.removeprefix(_XR_HEADER))
+                if name in self.xr_headers:
+                    _fail("Duplicate IOS XR SNMP interface section")
+                self.xr_headers[name] = command
+                return True
+            notification = re.fullmatch(r"(no )?notification linkupdown disable", command)
+            if notification:
+                if len(parents) != 1 or not parents[0].startswith(_XR_HEADER):
+                    _fail("Expected an IOS XR SNMP interface section")
+                name = _xr_port(parents[0].removeprefix(_XR_HEADER))
+                row = _setting(self.settings["interface"], "name", name)
+                if self.xr_headers.get(name) != parents[0] or "snmp-link-status" in row:
+                    _fail("Duplicate or misplaced IOS XR link notification")
+                row["snmp-link-status"] = "default" if notification[1] else "disabled"
+                return True
+            if parents and parents[0].startswith(_XR_HEADER):
+                _fail("Invalid IOS XR SNMP interface setting")
             event = re.fullmatch(r"(no )?logging events link-status", command)
             if event and len(parents) == 1 and parents[0].startswith("interface "):
-                name = _interface(parents[0].removeprefix("interface "), self.profile)
+                name = _interface(_xr_port(parents[0].removeprefix("interface ")), self.profile)
                 row = _setting(self.settings["interface"], "name", name)
                 if "link-status" in row:
                     _fail("Duplicate interface logging setting")
@@ -179,6 +212,11 @@ class Projection:
         return False
 
     def data(self) -> dict | None:
+        if any(
+            "snmp-link-status" not in self.settings["interface"].get(name, {})
+            for name in self.xr_headers
+        ):
+            _fail("Empty IOS XR SNMP interface section")
         if not self.settings["global-event"] and not self.settings["interface"]:
             return None
         return validate(
@@ -238,16 +276,25 @@ def validate(data: object) -> dict:
             or set(row) - settings - {"name", "eos-trap-keyword"}
         ):
             _fail("Invalid interface link-status setting")
-        name = _interface(row.get("name"), profile)
+        if profile == "iosxr" and "snmp-link-status" in row:
+            name = _xr_port(row.get("name"))
+            if name != row["name"]:
+                _fail("Expected a canonical IOS XR SNMP interface name")
+            if "link-status" in row:
+                _interface(name, profile)
+        else:
+            name = _interface(row.get("name"), profile)
         if name.casefold() in seen_interfaces:
             _fail("Duplicate interface link-status setting")
         for key in settings.intersection(row):
-            if not isinstance(row[key], str) or row[key] not in allowed_states:
+            states = allowed_states
+            if key == "snmp-link-status":
+                if profile == "iosxr":
+                    states = {"default", "disabled"}
+                elif profile != "eos":
+                    states = {"enabled", "disabled"}
+            if not isinstance(row[key], str) or row[key] not in states:
                 _fail("Unsupported interface link-status setting")
-        if "snmp-link-status" in row and (
-            profile == "iosxr" or (row["snmp-link-status"] == "default" and profile != "eos")
-        ):
-            _fail("Unsupported SNMP interface state")
         if "eos-trap-keyword" in row and (
             profile != "eos"
             or row["eos-trap-keyword"] != "link-status"
@@ -257,6 +304,9 @@ def validate(data: object) -> dict:
         seen_interfaces.add(name.casefold())
         checked_interfaces.append(dict(row))
 
+    if profile == "iosxr" and any("snmp-link-status" in row for row in checked_interfaces):
+        # The CLI emits every SNMP section before the ordinary interface stanzas.
+        checked_interfaces.sort(key=lambda row: row["name"])
     if profile == "eos" and any(row["mode"] != "global" for row in checked_global):
         _fail("Unsupported EOS global event mode")
     if profile != "eos" and any(row["state"] == "default" for row in checked_global):
@@ -269,6 +319,13 @@ def render_definitions(profile: str, data: dict) -> str:
     if profile != checked["profile"]:
         _fail("Profile mismatch for interface logging")
     lines = []
+    if profile == "iosxr":
+        for row in checked["interface"]:
+            if "snmp-link-status" in row:
+                prefix = "no " if row["snmp-link-status"] == "default" else ""
+                lines.extend(
+                    [_XR_HEADER + row["name"], f" {prefix}notification linkupdown disable", "!"]
+                )
     for row in checked["global-event"]:
         mode, state = row["mode"], row["state"]
         if profile == "eos":
@@ -283,11 +340,16 @@ def render_definitions(profile: str, data: dict) -> str:
 
 def interface_names(data: dict) -> list[str]:
     checked = validate(data)
-    return [row["name"] for row in checked["interface"]]
+    return [
+        row["name"]
+        for row in checked["interface"]
+        if checked["profile"] != "iosxr" or "link-status" in row
+    ]
 
 
 def interface_lines(profile: str, name: str, data: dict) -> list[str]:
-    return interface_commands(profile, data).get(_interface(name, profile), [])
+    key = _xr_port(name) if profile == "iosxr" else _interface(name, profile)
+    return interface_commands(profile, data).get(key, [])
 
 
 def interface_commands(profile: str, data: dict) -> dict[str, list[str]]:
@@ -300,7 +362,7 @@ def interface_commands(profile: str, data: dict) -> dict[str, list[str]]:
         commands = []
         if "link-status" in row:
             commands.append(_command(profile, row["link-status"]))
-        if "snmp-link-status" in row:
+        if profile != "iosxr" and "snmp-link-status" in row:
             prefix = {"enabled": "", "disabled": "no ", "default": "default "}[
                 row["snmp-link-status"]
             ]
@@ -308,7 +370,8 @@ def interface_commands(profile: str, data: dict) -> dict[str, list[str]]:
                 "eos-trap-keyword", "link-change" if profile == "eos" else "link-status"
             )
             commands.append(f"{prefix}snmp trap {keyword}")
-        result[row["name"]] = commands
+        if commands:
+            result[row["name"]] = commands
     return result
 
 

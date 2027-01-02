@@ -162,7 +162,7 @@ proc direct_readings {ids} {
 
 proc routing_run {{plan routing}} {
     global capture te_allow kind ancestors cmds requires
-    if {$plan ni {routing transport security management links bgp-direct-filters}} { error "unknown routing plan" }
+    if {$plan ni {routing transport security management links bgp-direct-filters nat-subnets}} { error "unknown routing plan" }
     set security [expr {$plan eq "security"}]
     set management [expr {$plan eq "management"}]
     set ids [routing_plan [file join [file dirname [info script]] "$plan.psv"] 2 $security]
@@ -170,7 +170,7 @@ proc routing_run {{plan routing}} {
     foreach port {GigabitEthernet1 GigabitEthernet2} { set te_allow(|interface\ $port) 1 }
     set exec {ROSETTA-C8000V# *$}
     set global_prompt {ROSETTA-C8000V\(config\)# *$}
-    if {$plan eq "bgp-direct-filters"} {
+    if {$plan in {bgp-direct-filters nat-subnets}} {
         checked_command "no logging console" $global_prompt "silence unsolicited serial messages"
     }
     checked_command end $exec "leave routing setup"
@@ -238,7 +238,7 @@ proc routing_run {{plan routing}} {
     }
     checked_command end $exec "close routing declarations"
     eogre_settle 60 routing
-    if {$plan eq "bgp-direct-filters"} {
+    if {$plan in {bgp-direct-filters nat-subnets}} {
         lassign [direct_readings $ids] first second
     } else {
         set first [fixed_read first routing {}]

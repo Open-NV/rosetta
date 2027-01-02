@@ -187,6 +187,25 @@ class Parser:
             if m[6]:
                 row["overload"] = True
             return _append(self.data, DYNAMIC, row)
+        if os in {"ios", "iosxe"} and (
+            m := re.fullmatch(
+                r"ip nat inside source static network ([0-9.]+) ([0-9.]+)( ?)/([1-9][0-9]?)"
+                r"(?: (extendable|stateless))?",
+                line,
+            )
+        ):
+            if os == "iosxe" and not m[3]:
+                raise ConfigError(
+                    "Separate the IOS XE NAT network prefix from the address with a space"
+                )
+            row = {
+                "local-address": m[1],
+                "global-address": m[2],
+                "network-prefix-length": int(m[4]),
+            }
+            if m[5]:
+                row[m[5]] = True
+            return _append(self.data, STATIC, row)
         if os in POOLS and (
             m := re.fullmatch(r"ip nat inside source static (\S+) (\S+)(?: vrf (\S+))?", line)
         ):
@@ -517,6 +536,38 @@ def eos_interface_lines(cfg):
         yield line
 
 
+def _check_static_networks(rows):
+    """Check both address spaces without expanding any network into hosts."""
+    if not any("network-prefix-length" in row for row in rows):
+        return
+    for end in ("local", "global"):
+        ranges = []
+        for row in rows:
+            if end == "global" and "global-interface" in row:
+                continue
+            if end == "local" and "vrf" in row:
+                # Network rules have no inside VRF, so only their public side is shared.
+                continue
+            try:
+                block = IPv4Network((row[end + "-address"], row.get("network-prefix-length", 32)))
+            except ValueError as exc:
+                raise ConfigError("Expected aligned IPv4 NAT44 networks") from exc
+            ranges.append(
+                (
+                    int(block.network_address),
+                    int(block.broadcast_address),
+                    "network-prefix-length" in row,
+                )
+            )
+        previous_end = -1
+        previous_network = False
+        for start, last, network in sorted(ranges):
+            # Two single addresses may represent different TCP/UDP ports.
+            _check(start > previous_end or not (network or previous_network))
+            previous_end = last
+            previous_network = network
+
+
 def validate(device):
     data = device.get("nat44", {})
     os = data.get("profile")
@@ -579,8 +630,21 @@ def validate(device):
         _check(os == "sonic" or not set(row) & {"direction", "twice-nat-id"})
         mapping = set(row) & {"protocol", "local-port", "global-port"}
         _check(not mapping or (len(mapping) == 3 and os in {"ios", "iosxe", "sonic"}))
+        network = "network-prefix-length" in row
+        if network:
+            _check(
+                os in {"ios", "iosxe"}
+                and not mapping
+                and "vrf" not in row
+                and "global-address" in row
+                and 1 <= row["network-prefix-length"] <= 32
+            )
+        if "stateless" in row:
+            _check(
+                os == "iosxe" and network and row["stateless"] is True and "extendable" not in row
+            )
         if "global-interface" in row or "extendable" in row:
-            _check(os in {"ios", "iosxe"} and len(mapping) == 3)
+            _check(os in {"ios", "iosxe"} and (len(mapping) == 3 or network))
             _check("global-interface" not in row or "extendable" not in row)
         for end in ("local", "global"):
             if end == "global" and "global-interface" in row:
@@ -598,6 +662,7 @@ def validate(device):
             )
             _check(identity not in seen)
             seen.add(identity)
+    _check_static_networks(data.get(STATIC, []))
     if os == "sonic":
         _sonic_conflicts(data)
     seen = set()
@@ -696,10 +761,43 @@ def _review_static_vrfs(nat, ports, issues):
                     break
 
 
+def _review_static_networks(nat, ports, issues):
+    blocks = [
+        IPv4Network((row["global-address"], row["network-prefix-length"]))
+        for row in nat.get(STATIC, [])
+        if "network-prefix-length" in row
+    ]
+    if not blocks:
+        return
+    issues.add("nat44-static-network-return-route-review-required")
+    occupied = sorted(
+        IPv4Address(address.split("/")[0])
+        for port in ports
+        if "vrf" not in port
+        for address in port.get("address", [])
+        if ":" not in address
+    )
+    used = {row.get("pool") for row in nat.get(DYNAMIC, [])}
+    pools = [
+        (IPv4Address(pool["first"]), IPv4Address(pool["last"]))
+        for pool in nat.get(POOL, [])
+        if pool["name"] in used
+    ]
+    for block in blocks:
+        index = bisect_left(occupied, block.network_address)
+        if (index < len(occupied) and occupied[index] in block) or any(
+            first <= block.broadcast_address and block.network_address <= last
+            for first, last in pools
+        ):
+            issues.add("nat44-static-public-address-overlap-review-required")
+            return
+
+
 def review_interfaces(nat, ports, issues):
     """Flag suspect address selection without resolving a dynamic address to a literal."""
     by_name = {port["name"].casefold(): port["config"] for port in ports}
     _review_static_vrfs(nat, by_name.values(), issues)
+    _review_static_networks(nat, by_name.values(), issues)
     # An address source can be a loopback, so only an explicit inside role
     # triggers a side warning. Missing names are handled by reference checks.
     for key, leaf, kind in (
@@ -768,7 +866,14 @@ def lines(data):
         yield f"ip nat pool {row['name']} {row['first']} {row['last']} {mask} {row[mask]}"
     for row in data.get(STATIC, []):
         start = "ip nat inside source static "
-        if "protocol" in row:
+        if "network-prefix-length" in row:
+            yield (
+                start
+                + f"network {row['local-address']} {row['global-address']} /{row['network-prefix-length']}"
+                + (" extendable" if row.get("extendable") else "")
+                + (" stateless" if row.get("stateless") else "")
+            )
+        elif "protocol" in row:
             target = (
                 "interface " + row["global-interface"]
                 if "global-interface" in row

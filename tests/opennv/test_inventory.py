@@ -186,6 +186,10 @@ def test_sensitive_material_and_images_are_not_in_new_fixtures():
             rows = replay_rows(path.read_bytes(), plan())
             assert len(rows) == 20
             assert all(r["observed"] for r in rows.values()) == (path.parent.name == "trial-2")
+        elif path == FIXTURES / "captures/iosxe/c8000v-nat-subnets/trial-1/projection.psv":
+            from lab.c8000v.replay_nat_subnets import EXPECTED, replay
+
+            assert replay(path.read_bytes()) == EXPECTED
         elif path == FIXTURES / "captures/iosxe/c8000v-appnav/projection.psv":
             from lab.c8000v.replay_appnav import replay
 

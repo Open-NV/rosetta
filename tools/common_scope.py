@@ -56,11 +56,13 @@ def report(gaps):
         "",
         "## Current priorities",
         "",
-        "1. Keep SNMP link traps and link logging independent on each port. Preserve explicit off, on and omitted settings.",
+        "1. Keep [SNMP link traps and link logging](../docs/interface-logging.md) independent on each port. "
+        "Distinguish an explicit override, a reset and an omitted setting.",
         "2. Check Ethernet ports, VLANs, trunks and gateways together with IP addressing and routes.",
         "3. Check BGP peers, address families, route filters and redistribution. Include RIP for partner links.",
         "4. Match VXLAN tunnel endpoints to the intended VLAN and VNI. Check EVPN separately.",
-        "5. Verify NAT direction, translated ports, overload and access lists on the same device.",
+        "5. Verify [NAT direction, ports and overload](../docs/nat44.md) together with access lists. "
+        "Check [partner subnet mappings](../docs/nat44.md#translate-a-whole-partner-subnet) in both directions.",
         "",
         "## What is covered",
         "",

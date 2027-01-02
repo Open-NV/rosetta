@@ -4254,5 +4254,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/enable-dhcp-relay-agent-on-an-interface.html",
     "assumption": "Bind each client port to its own profile in DHCP configuration. Verify the two relay destinations on a supported XR image before use.",
     "native": "interface TenGigE0/0/0/6\n ipv4 address 198.51.100.1/24\ninterface TenGigE0/0/0/7\n ipv4 address 203.0.113.1/24\ndhcp ipv4\n profile LAB-EAST relay\n  helper-address vrf default 192.0.2.20\n profile LAB-WEST relay\n  helper-address vrf default 192.0.2.21\n interface TenGigE0/0/0/6 relay profile LAB-EAST\n interface TenGigE0/0/0/7 relay profile LAB-WEST\n"
+  },
+  {
+    "id": "iosxr-snmp-link-override",
+    "feature": "snmp",
+    "native": "snmp-server traps snmp linkup\nsnmp-server traps snmp linkdown\nsnmp-server interface tengige 0/0/1/0\n notification linkupdown disable\n!\ninterface Bundle-Ether10\n description PARTNER\n no logging events link-status\n!\nsnmp-server interface Bundle-Ether10\n no notification linkupdown disable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m_yr_snmp.html",
+    "assumption": "An Ethernet port suppresses both link notifications while a bundle clears its override and disables event logging. Check bundle defaults and delivery with a receiver on the target release."
+  },
+  {
+    "id": "iosxr-snmp-link-directions",
+    "feature": "snmp",
+    "native": "snmp-server traps snmp linkup\nno snmp-server traps snmp linkdown\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m_yr_snmp.html",
+    "assumption": "Select the two global link directions independently. Check whether the negative form is retained in the running configuration. No receiver is configured."
   }
 ]

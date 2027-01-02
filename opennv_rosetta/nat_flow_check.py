@@ -263,6 +263,16 @@ class _Rules:
             ):
                 continue
             public = rule.get("global-address") or self._public(rule["global-interface"])
+            if "network-prefix-length" in rule:
+                length = rule["network-prefix-length"]
+                local = IPv4Network((rule["local-address"], length))
+                remote = IPv4Network((public, length))
+                original, translated = (remote, local) if inbound else (local, remote)
+                address = IPv4Address(flow["destination" if inbound else "source"])
+                if address in original:
+                    offset = int(address) - int(original.network_address)
+                    yield rule["position"], {"kind": "static", "address": str(translated[offset])}
+                continue
             if inbound:
                 if public != flow["destination"]:
                     continue

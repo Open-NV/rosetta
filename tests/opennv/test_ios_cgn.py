@@ -258,3 +258,12 @@ def test_static_translation_cannot_overlap_active_bulk_pool(last):
         parse("iosxe", text + static)
     parse("iosxe", text + static.replace(f".{last}\n", ".104\n"))
     parse("iosxe", text.replace("ip nat inside source list 10 pool LAB-PUBLIC", "") + static)
+
+
+def test_static_block_must_not_contain_a_bulk_pool_in_its_interior():
+    from opennv_rosetta import parse
+
+    rule = "ip nat inside source static network 192.0.2.0 198.51.100.96 /28\n"
+    with pytest.raises(ConfigError, match="overlaps"):
+        parse("iosxe", pool_example() + rule)
+    parse("iosxe", pool_example() + rule.replace(".96 /28", ".112 /28"))

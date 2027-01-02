@@ -1,5 +1,18 @@
 # Catalyst 8000V isolated serial lab
 
+## Static network NAT
+
+With the licensed image below and Rosetta installed, use a fresh external cache and run these commands from the repository root.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+lab/c8000v/run.sh build
+lab/c8000v/run.sh nat-subnets
+python -m lab.c8000v.replay_nat_subnets "$ROSETTA_CACHE_DIR/captures/c8000v-nat-subnets.psv"
+```
+
+The [plan](nat-subnets.psv) checks four forms of `ip nat inside source static network`. The runner checks an empty baseline and saves two consecutive readings. The separate replay command checks [the expected results](../../fixtures/captures/iosxe/c8000v-nat-subnets/README.md), including one rejected input. It fails if a previously rejected command starts returning or a saved rule changes. Confirm traffic separately. This trial uses no attached network or live peers.
+
 ## Direct BGP neighbor prefix-list readback
 
 Use a fresh `ROSETTA_CACHE_DIR` and the licensed image described below. From the repository root, with Rosetta installed, run

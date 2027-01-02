@@ -6,11 +6,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [665](../fixtures/research/ios.json) | 653 | 0 | 169 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [922](../fixtures/research/iosxe.json) | 885 | 0 | 189 |
+| ios | [256](../fixtures/typed/ios.json) | [666](../fixtures/research/ios.json) | 654 | 0 | 169 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [924](../fixtures/research/iosxe.json) | 887 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [536](../fixtures/research/nxos.json) | 514 | 0 | 155 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [610](../fixtures/research/iosxr.json) | 535 | 52 | 149 |
 | eos | [274](../fixtures/typed/eos.json) | [737](../fixtures/research/eos.json) | 718 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [693](../fixtures/research/vyos.json) | 682 | 0 | 191 |
@@ -684,6 +684,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bgp-provider-failover | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) |
 | ios-nat44-server-output-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 | ios-nat44-server-dual-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
+| ios-nat44-partner-subnet | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/12_4t/ip_addr/configuration/guide/htaddrs.html) |
 
 ## iosxe
 
@@ -1611,6 +1612,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-vrf-nat-wan-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 | iosxe-nat44-server-dual-filter | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 | iosxe-nat44-edge-filter-stages | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
+| iosxe-nat44-partner-subnet | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/12_4t/ip_addr/configuration/guide/htaddrs.html) |
+| iosxe-nat44-network-stateless | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_stateless_static_nat.html) |
 
 ## iosxe_sdwan
 
@@ -3129,6 +3132,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-vxlan-individual-groups | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
 | iosxr-vxlan-single-zero-suffix | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
 | iosxr-dhcp-two-profile-bindings | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/enable-dhcp-relay-agent-on-an-interface.html) |
+| iosxr-snmp-link-override | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m_yr_snmp.html) |
+| iosxr-snmp-link-directions | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m_yr_snmp.html) |
 
 ## eos
 
