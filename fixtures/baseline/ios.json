@@ -24251,6 +24251,80 @@
       }
     }
   },
+  "ios-vrf-shared-wan-backup": {
+    "native_sha256": "144d45f3fefcf792777f822416aa7c3dfc961b830200eb215714bb597273108b",
+    "statements": 9,
+    "syntax_sha256": "25a51e55c9e9747ed25f8b7fdc80b201d497307ea9990846c6651f307cf8a690",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE",
+                "route-distinguisher": "64512:10"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "distance": 1,
+              "global": true,
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "ios",
+              "track": 101,
+              "vrf": "BLUE"
+            },
+            {
+              "distance": 250,
+              "global": true,
+              "next-hop": "203.0.113.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "ios",
+              "vrf": "BLUE"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 101,
+                "interface": "GigabitEthernet0/1",
+                "mode": "line-protocol"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-vrrp": {
     "native_sha256": "46c2758adbce058537495cb65e5c2335aa4025b0b01c52c5011e32373d1ad251",
     "statements": 4,

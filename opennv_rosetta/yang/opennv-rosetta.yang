@@ -11,7 +11,7 @@ module opennv-rosetta {
       "Keep Nexus BGP sessions, unicast families and routing policy in their VRFs.
        Keep a static IOS port mapping bound to its global address or interface.
        Preserve the inside VRF on IOS XE dynamic pool and interface mappings.
-       Preserve global next-hop lookup for static IPv4 routes in IOS XE VRFs.
+       Preserve global next-hop lookup for static IPv4 routes in IOS and IOS XE VRFs.
        Preserve interface SNMP link notifications independently from link event logging.";
   }
   revision 2027-01-01 {
@@ -11986,7 +11986,11 @@ module opennv-rosetta {
           description "Numeric tracking object. This is distinct from an SD-WAN named endpoint tracker.";
         }
         leaf tracker { type identifier; }
-        leaf global { type boolean; must ". = 'true'"; description "Resolve this IOS XE VRF route next hop through the global routing table."; }
+        leaf global {
+          type boolean;
+          must ". = 'true'";
+          description "Resolve the VRF route next hop through the global IPv4 routing table.";
+        }
         leaf profile {
           type cli-profile;
           description "Native profile required when route syntax has profile-specific semantics.";
@@ -11995,7 +11999,7 @@ module opennv-rosetta {
         must "not(distance) or tracker or profile = 'ios' or profile = 'iosxe' or profile = 'vyos'";
         must "not(track) or ((profile = 'ios' or profile = 'iosxe' or (profile = 'iosxe_sdwan' and not(distance))) and not(tracker) and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and next-hop != 'Null0')";
         must "not(profile = 'ios' or profile = 'iosxe') or ((distance or track or global) and not(tracker))";
-        must "not(global) or (profile = 'iosxe' and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and not(track or tracker or distance))";
+        must "not(global) or ((profile = 'ios' or profile = 'iosxe') and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and next-hop != 'Null0')";
       }
       list static-route {
         key "prefix next-hop";

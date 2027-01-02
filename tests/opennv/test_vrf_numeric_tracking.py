@@ -163,3 +163,75 @@ def test_extranet_probes_distinguish_source_and_route_vrf(profile):
     global_route = check_device(profile, native.replace("ip route vrf 101 ", "ip route ")).candidate
     assert source not in global_route.issues
     assert route in global_route.issues
+
+
+@pytest.mark.parametrize("profile", CLASSIC)
+@pytest.mark.parametrize("tail", ["", " 250", " track 101", " 1 track 101"])
+def test_global_next_hop_does_not_move_the_route_to_another_table(profile, tail):
+    from opennv_rosetta.openconfig import to_openconfig
+
+    base = settings(profile, 101)
+    uplink = base.replace(" ip vrf forwarding 101\n", "").replace(" vrf forwarding 101\n", "")
+    native = uplink + BASE + " global" + tail + "\n"
+    model = parse(profile, native)
+    (route,) = model[ROOT]["routing"]["vrf-static-route"]
+    assert route["vrf"] == "101" and route["global"] is True
+    assert route["profile"] == profile and route["next-hop"] == "192.0.2.2"
+    assert route.get("track") == (101 if "track" in tail else None)
+    assert route.get("distance") == {" 250": 250, " 1 track 101": 1}.get(tail)
+    assert not check_references(model)
+    rendered = translate(profile, model)
+    assert BASE + " global" + tail + "\n" in rendered
+    assert parse(profile, rendered) == model
+    changed = native.replace(" global", "")
+    result = check_device(profile, native, readback=changed)
+    assert result.comparison == "different"
+    if "track" in tail:
+        warning = "tracked-route-and-interface-vrf-review-required"
+        assert warning not in result.candidate.issues and warning in result.readback.issues
+        assert warning in check_device(profile, base + BASE + " global" + tail).candidate.issues
+    with pytest.raises(ConfigError):
+        to_openconfig(parse(profile, BASE + " global" + tail), platform=profile)
+
+
+@pytest.mark.parametrize("profile", CLASSIC)
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "global global",
+        "1 global",
+        "global 0",
+        "global 256",
+        "global track 0",
+        "global track 501",
+        "global track 101 1",
+        "global 1 track name X",
+    ],
+)
+def test_ambiguous_or_invalid_global_qualifiers(profile, tail):
+    with pytest.raises(ConfigError):
+        parse(profile, BASE + " " + tail)
+
+
+@pytest.mark.parametrize("suffix", ["global", "global 1", "global track 101"])
+def test_no_managed_edge_global_lookup_by_inference(suffix):
+    with pytest.raises(ConfigError):
+        parse(MANAGED, BASE + " " + suffix)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"global": False},
+        {"global": 1},
+        {"next-hop": "Null0"},
+        {"profile": "iosxe_sdwan"},
+        {"profile": "vyos"},
+        {"prefix": "2001:db8:1::/64", "next-hop": "2001:db8::2"},
+    ],
+)
+def test_invalid_structured_global_routes_are_rejected(bad):
+    model = parse("iosxe", BASE + " global")
+    model[ROOT]["routing"]["vrf-static-route"][0].update(bad)
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)

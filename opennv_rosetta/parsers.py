@@ -1056,34 +1056,40 @@ class Projection:
                 if not is_service_vpn(m[1]):
                     raise ConfigError("Tracked static route requires a managed service VPN")
                 self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, "iosxe_sdwan", m[5], m[6])
-            elif os == "iosxe" and (
-                m := re.fullmatch(
-                    r"ip route vrf (\S+) (\d+\.\d+\.\d+\.\d+) "
-                    r"(\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) global",
-                    line,
-                )
-            ):
-                self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, "iosxe", global_lookup=True)
             elif (
                 os in {"ios", "iosxe", "iosxe_sdwan"}
                 and (
                     m := re.fullmatch(
                         r"ip route vrf (\S+) (\d+\.\d+\.\d+\.\d+) "
                         r"(\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+)"
-                        r"(?: ([0-9]+))?(?: track ([0-9]+))?",
+                        r"(?P<global_lookup> global)?(?: (?P<distance>[0-9]+))?"
+                        r"(?: track (?P<track>[0-9]+))?",
                         line,
                     )
                 )
-                and (m[5] or m[6])
+                and any(m.groupdict().values())
             ):
                 if os == "iosxe_sdwan":
                     from .sdwan import is_service_vpn
 
-                    if not is_service_vpn(m[1]) or m[5] is not None:
+                    if m["global_lookup"]:
+                        raise ConfigError(
+                            "Global next-hop lookup requires an autonomous IOS profile"
+                        )
+                    if not is_service_vpn(m[1]) or m["distance"] is not None:
                         raise ConfigError(
                             "Numeric managed route tracking requires a service VPN and no explicit distance"
                         )
-                self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, os, m[5], track=m[6])
+                self.vrf_route(
+                    m[1],
+                    f"{m[2]}/{m[3]}",
+                    m[4],
+                    4,
+                    os,
+                    m["distance"],
+                    track=m["track"],
+                    global_lookup=bool(m["global_lookup"]),
+                )
             elif legacy and (
                 m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)
             ):

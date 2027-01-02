@@ -79,6 +79,21 @@ the controller's configuration preview. Confirm both running configurations
 on the device and inspect the route and tracking state before, during and
 after an isolated failure. No controller deployment was performed.
 
+## Share a WAN gateway across VRFs
+
+In this [IOS XE example](../fixtures/research/iosxe.json), traffic enters the BLUE routing table. The router finds the gateway for each route in the global table. The second route has a higher administrative distance and serves as a backup.
+
+```text
+track 101 interface GigabitEthernet0/1 line-protocol
+!
+ip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.2 global 1 track 101
+ip route vrf BLUE 0.0.0.0 0.0.0.0 203.0.113.2 global 250
+```
+
+The [Cisco command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) places `global` before distance and tracking. On IOS and standalone IOS XE, Rosetta records it as `global: true` on the VRF route. Removing the keyword changes the lookup table and fails comparison. The tracked interface should be in the table used to reach the gateway. Check the actual primary and backup paths during a controlled outage.
+
+The [tests](../tests/opennv/test_vrf_numeric_tracking.py) cover global lookup alone, with distance, with tracking and with both. The current OpenConfig exporter rejects these routes to avoid discarding the lookup table. Managed XE requires separate qualification.
+
 ## Check the probe's routing context
 
 For IOS and autonomous IOS XE, [VRF-aware ICMP echo](ios-sla-vrf.md)
@@ -89,8 +104,8 @@ sources and a primary and backup route in the same extranet VRF. These
 examples are unscheduled.
 
 Rosetta flags a probe using an interface in a different routing context.
-It also flags a route whose named VRF or global context differs from
-the one used by the corresponding IP SLA operation. Check intentional
+It also flags a route whose next-hop lookup table differs from the one
+used by the corresponding IP SLA operation. Check intentional
 cross-VRF tracking and missing declarations before using those inputs.
 An unrelated interface or a matching text readback cannot establish
 that the intended path failed over.
@@ -99,7 +114,7 @@ For an explicit IPv4 probe source, the device check looks for that address
 in the selected VRF or global table. An address configured only on the
 other partner's link cannot satisfy that check. Missing ownership prompts
 review because a fragment might omit the local interface. A numeric
-interface tracker pointing outside its route's VRF also prompts review.
+interface tracker outside the next hop's routing table also prompts review.
 Cross-VRF dependencies can be intentional, so these checks preserve the
 configuration while identifying what needs confirmation.
 

@@ -177,12 +177,12 @@ def render_vrf_routes(platform, rows):
             if platform != row.get("profile") or network.version != 4 or "tracker" in row:
                 raise ConfigError("Numeric VRF route options require the original profile")
             command = f"ip route vrf {vrf} {network.network_address} {network.netmask} {hop}"
+            if row.get("global") is True:
+                command += " global"
             if "distance" in row:
                 command += f" {row['distance']}"
             if "track" in row:
                 command += f" track {row['track']}"
-            if row.get("global") is True:
-                command += " global"
             lines.append(command)
         elif "tracker" in row:
             if platform != "iosxe_sdwan" or row.get("profile") != "iosxe_sdwan":

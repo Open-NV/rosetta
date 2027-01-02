@@ -873,18 +873,15 @@ def validate(candidate):
             and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
+        if "global" in row and (
+            row["global"] is not True or row.get("profile") not in {"ios", "iosxe"}
+        ):
+            raise ConfigError(
+                "Global next-hop lookup requires an autonomous IOS or IOS XE VRF route"
+            )
         if row.get("profile") == "vyos" or "vyos-options" in row or hop in vyos_static.DISCARD:
             vyos_static.validate(row)
             continue
-        if row.get("global") is True and (
-            row.get("profile") != "iosxe"
-            or ip_network(prefix).version != 4
-            or hop in {"Null0", "blackhole", "reject"}
-            or {"track", "tracker", "distance"}.intersection(row)
-        ):
-            raise ConfigError("Global next-hop lookup requires an autonomous IOS XE IPv4 VRF route")
-        if "global" in row and row["global"] is not True:
-            raise ConfigError("Global next-hop lookup must be enabled explicitly")
         if "track" in row or row.get("profile") in {"ios", "iosxe"}:
             if (
                 row.get("profile") not in {"ios", "iosxe", "iosxe_sdwan"}
@@ -892,7 +889,7 @@ def validate(candidate):
                 or ip_network(prefix).version != 4
                 or hop == "Null0"
                 or {"outgoing-interface", "sonic-options"}.intersection(row)
-                or not ({"distance", "track"}.intersection(row) or row.get("global") is True)
+                or not {"distance", "track", "global"}.intersection(row)
             ):
                 raise ConfigError("Invalid profile or next hop for IPv4 VRF static-route options")
             if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 500):

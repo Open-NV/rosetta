@@ -265,7 +265,9 @@ def _tracking_review(profile, device, issues):
     # Reuse each dependency check when many routes share a tracking object.
     seen = set()
     for route in routes:
-        vrf = route.get("vrf")
+        # A route can be installed in a customer VRF while its tracked WAN
+        # next hop is resolved through the global IPv4 table.
+        vrf = None if route.get("global") else route.get("vrf")
         pending = [route["track"]]
         while pending:
             obj = pending.pop()

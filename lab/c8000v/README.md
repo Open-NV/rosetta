@@ -29,6 +29,27 @@ python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt" --traffic "
 
 The report links the observations to the filtered configuration by its SHA-256 hash. It contains the two learned ports, test order and digests of matched datagrams. Replay reconstructs the expected headers and payloads. The check verifies IPv4 and transport checksums before excluding variable IP identifiers, IPv4 header checksums and Ethernet padding from the digests. No raw frames or complete console logs enter the report. An interrupted run can leave a partial report that fails replay. Use a fresh directory on the next run.
 
+## Check overlapping NAT clients in two VRFs
+
+The [fixed candidate](vrf-pat.cfg) gives BLUE and GREEN the same LAN subnet, with GigabitEthernet1.10 and GigabitEthernet1.20 on distinct VLANs. Both use the same access list and the address on GigabitEthernet2 for overload. Each default route uses [global next-hop lookup](../../docs/tracked-static-routes.md#share-a-wan-gateway-across-vrfs). The receiver at 198.51.100.10 also serves as the gateway on the private WAN. This follows Cisco's [VRF-to-global example](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html).
+
+With the licensed image available locally, run from the repository root.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh vrf-pat
+```
+
+The [peer](vrf_pat_peer.py) resolves all three gateways with ARP. It sends a request from 192.0.2.21 port 45000 on each VLAN to the same UDP service at 198.51.100.10 port 9500. Both translations must coexist and use distinct public ports. A datagram addressed to a third port must stay off both LANs for three seconds. The peer then answers VLAN 20 first. Each reply must have the right VLAN, MAC, original IP address and port, and test payload.
+
+Replay the selected configuration and matching traffic report together. The report contains the public port assignments and packet digests. It omits raw Ethernet frames and serial output. A partial report from a failed run cannot establish a pass.
+
+```sh
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_vrf_pat "$cap/c8000v-readback-verified.txt" "$cap/vrf-pat.json"
+```
+
 ## Check delivery of interface alerts
 
 Use a fresh cache and the licensed image described below. The `link-alerts` mode boots one isolated router. Run these commands from the repository root.

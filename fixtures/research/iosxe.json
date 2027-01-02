@@ -6319,5 +6319,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
     "assumption": "Two inside VRFs select the same Internet interface and source list. Verify overlapping clients and return routing separately. Routes are outside this example.",
     "native": "hostname EDGE-VRF-NAT\n!\nvrf definition BLUE\n rd 65000:101\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 65000:102\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet0/0/0\n description INTERNET-HANDOFF\n ip address 198.51.100.2 255.255.255.252\n ip nat outside\n!\ninterface GigabitEthernet0/0/1\n description CUSTOMER-BLUE\n vrf forwarding BLUE\n ip address 10.10.0.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/0/2\n description CUSTOMER-GREEN\n vrf forwarding GREEN\n ip address 10.10.0.1 255.255.255.0\n ip nat inside\n!\nip access-list standard SHARED-SOURCES\n permit 10.10.0.0 0.0.0.255\n!\nip nat inside source list SHARED-SOURCES interface GigabitEthernet0/0/0 vrf BLUE overload\nip nat inside source list SHARED-SOURCES interface GigabitEthernet0/0/0 vrf GREEN overload\n"
+  },
+  {
+    "id": "iosxe-vrf-shared-wan-backup",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "The default routes belong to BLUE. Both Ethernet gateways resolve in the global table. Check route selection and recovery during a link change on the target release.",
+    "native": "vrf definition BLUE\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.1 255.255.255.252\n!\ninterface GigabitEthernet0/2\n ip address 203.0.113.1 255.255.255.252\n!\ntrack 101 interface GigabitEthernet0/1 line-protocol\n!\nip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.2 global 1 track 101\nip route vrf BLUE 0.0.0.0 0.0.0.0 203.0.113.2 global 250\n"
+  },
+  {
+    "id": "iosxe-vrf-tagged-overlap",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "Two VLANs use the same client subnet in separate VRFs with one shared WAN gateway. Compare the VLAN and destination MAC on every reply and check distinct translated source ports.",
+    "native": "hostname ROSETTA-C8000V\nvrf definition BLUE\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 64512:20\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n no shutdown\n!\ninterface GigabitEthernet1.10\n encapsulation dot1Q 10\n vrf forwarding BLUE\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.20\n encapsulation dot1Q 20\n vrf forwarding GREEN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf GREEN 0.0.0.0 0.0.0.0 198.51.100.10 global\nip nat inside source list LAN interface GigabitEthernet2 vrf BLUE overload\nip nat inside source list LAN interface GigabitEthernet2 vrf GREEN overload\n"
   }
 ]

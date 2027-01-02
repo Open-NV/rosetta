@@ -5264,3 +5264,6 @@ iosxe-sdwan-dhcp-overlapping-vpns|DHCP relay
 iosxe-nat44-vrf-pool-pat|NAT44
 iosxe-nat44-vrf-interface-pat|NAT44
 iosxe-sdwan-service-gre-ethernet|Service VPNs
+ios-vrf-shared-wan-backup|Static routes
+iosxe-vrf-shared-wan-backup|Static routes
+iosxe-vrf-tagged-overlap|NAT44
