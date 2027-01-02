@@ -768,8 +768,8 @@ LAB_OBJECTIVES = {
         "Check type 32 separately from standard or extended communities."
     ),
     ("sonic", "IS-IS"): (
-        "Verify native SONiC configuration delivery and persistence before testing NET, "
-        "levels, adjacency, learned routes, withdrawal and restoration between peers"
+        "The split IS-IS file persisted, but isisd did not respond. Verify native startup "
+        "and CONFIG_DB support, then test NET, levels, adjacency, learned routes and withdrawal"
     ),
     ("sonic", "MACsec forwarding"): (
         "On supported physical Ethernet peers, verify protection counters, replay drops, "
@@ -788,12 +788,12 @@ LAB_OBJECTIVES = {
         "and check both versions with an Ethernet peer before and after removal"
     ),
     ("sonic", "EIGRP"): (
-        "Verify SONiC startup and persistence. Check each intended and forbidden "
-        "EIGRP neighbor and installed path before and after removing a network"
+        "The split file persisted, but eigrpd did not respond. Verify native startup and "
+        "CONFIG_DB support. Check neighbors and installed paths before and after removal"
     ),
     ("sonic", "OSPFv3"): (
-        "Verify native SONiC configuration delivery and persistence before testing IPv6 "
-        "adjacency, learned routes, withdrawal and restoration between peers"
+        "The split OSPFv3 file persisted, but ospf6d did not respond. Verify native startup "
+        "and CONFIG_DB support, then test IPv6 adjacency, route withdrawal and restoration"
     ),
     ("sonic", "PTP and SyncE"): (
         "On supported timestamping hardware, verify clock profile, port state, "
@@ -816,8 +816,8 @@ LAB_OBJECTIVES = {
         "route origins, policy changes and cache failure."
     ),
     ("sonic", "RIP and RIPng"): (
-        "The standalone FRR filters worked but RIP stayed stopped after restart. Verify native "
-        "SONiC CONFIG_DB or CLI integration and persistence, then retest exchange and withdrawal."
+        "The standalone FRR filters worked. File persistence left both RIP services silent. "
+        "Verify native SONiC CONFIG_DB or CLI integration and route exchange after restart."
     ),
     ("sonic", "SR-MPLS"): (
         "On the exact SONiC release, validate supported native control-plane configuration "

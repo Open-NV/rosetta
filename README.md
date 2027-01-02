@@ -177,7 +177,7 @@ For <!-- BEGIN LAB COUNTS -->[166 of 212 feature families](inventory/qualificati
 
 ## Supported operating systems
 
-Use the Rosetta name as the OS argument in each command. For SONiC, use `sonic` for CONFIG_DB JSON and the [FRR commands](docs/frr-split.md) for separate routing files.
+Use the Rosetta name as the OS argument in each command. For SONiC, use `sonic` for CONFIG_DB JSON or [read the database and routing files together](docs/sonic-split.md).
 
 <!-- BEGIN OS TABLES -->
 | Operating system | Rosetta name | Features with examples |

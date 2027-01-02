@@ -38,10 +38,10 @@ See the [BGP routing tables](../docs/nxos-bgp-vrf.md), [NAT rules](../docs/nat44
 
 | OS | Topic | Next check |
 |---|---|---|
-| [sonic](platforms/sonic.md) | RIP and RIPng | Verify native configuration and persistence separately from the routing daemon |
-| [sonic](platforms/sonic.md) | EIGRP | Verify native configuration and persistence separately from the routing daemon |
-| [sonic](platforms/sonic.md) | OSPFv3 | Verify native configuration and persistence separately from the routing daemon |
-| [sonic](platforms/sonic.md) | IS-IS | Verify native configuration and persistence separately from the routing daemon |
+| [sonic](platforms/sonic.md) | RIP and RIPng | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
+| [sonic](platforms/sonic.md) | EIGRP | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
+| [sonic](platforms/sonic.md) | OSPFv3 | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
+| [sonic](platforms/sonic.md) | IS-IS | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
 | [ios](platforms/ios.md) | EVPN | Confirm platform and release support before spending lab time |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | IS-IS | Confirm platform and release support before spending lab time |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | VXLAN | Confirm platform and release support before spending lab time |

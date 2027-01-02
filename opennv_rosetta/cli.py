@@ -25,6 +25,7 @@ from . import (
     sonic_frr_bgp,
     sonic_frr_eigrp,
     sonic_frr_routing,
+    sonic_split,
     translate,
     validate,
 )
@@ -505,10 +506,53 @@ def main():
     cv.add_argument(
         "--context", type=Path, help="Check rugged router, release and monitoring prerequisites"
     )
+    split = commands.add_parser(
+        "parse-sonic-split", help="Read CONFIG_DB and one file per FRR daemon from a directory"
+    )
+    split.add_argument("input", type=Path, metavar="directory")
+    split_render = commands.add_parser(
+        "translate-sonic-split", help="Render coordinated SONiC and FRR files"
+    )
+    split_render.add_argument("input", type=Path, metavar="model")
+    split_render.add_argument("--file", choices=sonic_split.NAMES, help="Print one native file")
+    split_check = commands.add_parser(
+        "check-sonic-split", help="Compare saved and active SONiC routing files after a restart"
+    )
+    split_check.add_argument("input", type=Path, metavar="directory")
+    for option in ("--startup", "--running", "--daemons"):
+        split_check.add_argument(option, type=Path, required=True)
     args = cli.parse_args()
     if getattr(args, "vrrp_version", None) == "2":
         args.vrrp_version = 2
     try:
+        if args.action == "parse-sonic-split":
+            files = sonic_split.read_directory(args.input)
+            print(json.dumps(sonic_split.parse(files), indent=2))
+            return
+        if args.action == "translate-sonic-split":
+            with args.input.open("rb") as stream:
+                raw = stream.read(2**20 + 1)
+            if len(raw) > 2**20:
+                raise ConfigError("Oversized SONiC split input")
+            files = sonic_split.render(decode_json(raw.decode("utf-8")))
+            if args.file is None:
+                print(json.dumps(files, indent=2))
+            elif args.file in files:
+                sys.stdout.write(files[args.file])
+            else:
+                raise ConfigError("Requested routing file is absent")
+            return
+        if args.action == "check-sonic-split":
+            result = sonic_split.check(
+                sonic_split.read_directory(args.input),
+                startup=sonic_split.read_directory(args.startup),
+                running=sonic_split.read_directory(args.running),
+                daemons=_read_routing_file(args.daemons),
+            )
+            print(json.dumps(result, indent=2))
+            if not result["passed_known_checks"]:
+                raise SystemExit(1)
+            return
         if getattr(args, "isis_instance", None) is not None and not args.openconfig:
             raise ConfigError("--isis-instance requires --openconfig")
         if (
@@ -1235,6 +1279,10 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action.endswith("-sonic-split"):
+            cli.error(
+                "Check the SONiC split mode, selected files, interface references and daemon settings"
+            )
         if args.action in _EIGRP_CONVERSIONS or args.action.endswith("sonic-frr-eigrp"):
             cli.error(
                 "Cannot verify or convert this EIGRP input. Check networks, passive settings and profile."

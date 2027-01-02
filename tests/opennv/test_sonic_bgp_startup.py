@@ -35,7 +35,7 @@ def read(name):
         assert data["guest_sha256"] == pinned["lab/sonic/bgp_startup/replay_guest.py"]
         assert data["traffic_sha256"] == pinned["lab/sonic/bgp_startup/traffic.py"]
         assert data["base_sha256"] == pinned["lab/sonic/bgp_filters/guest.py"]
-        assert data["peer_sha256"] == run.digest(run.inputs()[5])
+        assert data["peer_sha256"] == run.digest(report.archived_peer(manifest))
     return data
 
 

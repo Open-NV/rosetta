@@ -27,6 +27,20 @@ STATES = {
 }
 
 
+def archived_peer(manifest):
+    """Rebuild the exact recorded JSON payload without executing the archived code."""
+    sources = json.loads((ARCHIVE / "peer-input.json").read_text("ascii"))
+    for name in run.FILES:
+        if run.digest(sources[name]) != manifest["runner_sha256"][name]:
+            raise ValueError("Recorded BGP peer source differs from the trial manifest")
+    return json.dumps(sources, sort_keys=True)
+
+
+def archived_inputs():
+    manifest = json.loads((ARCHIVE / "trial-4/provenance.json").read_bytes())
+    return [*run.inputs()[:5], archived_peer(manifest)]
+
+
 def verify(trial, args):
     def check(condition, section):
         if not condition:
@@ -69,5 +83,7 @@ def verify(trial, args):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("capture", type=Path, nargs="?", default=ARCHIVE / "trial-4/trial.json")
-    verify(json.loads(cli.parse_args().capture.read_bytes()), run.inputs())
+    path = cli.parse_args().capture
+    args = archived_inputs() if path.resolve().is_relative_to(ARCHIVE.resolve()) else run.inputs()
+    verify(json.loads(path.read_bytes()), args)
     print("Verified 24 offline decisions, stored and running filters, and both BGP sessions.")

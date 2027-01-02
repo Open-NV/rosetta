@@ -103,7 +103,7 @@ def report(gaps):
         action = (
             "Confirm platform and release support before spending lab time"
             if r["lab_plan"] == "?"
-            else "Verify native configuration and persistence separately from the routing daemon"
+            else "[Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build"
             if device == "sonic" and r.get("frr_file_examples")
             else "Confirm native configuration on the target release"
         )

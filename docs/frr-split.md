@@ -1,5 +1,7 @@
 # FRR configuration files on SONiC
 
+If the switch uses `split` mode, [read CONFIG_DB and the routing files together](sonic-split.md). Check which services actually responded after startup before relying on a saved configuration.
+
 Use `rosetta parse sonic` for CONFIG_DB JSON. If your switch also stores
 routing settings in separate FRR files, convert those files separately.
 Confirm which process loads them at boot and whether a subsequent

@@ -2,15 +2,19 @@
 
 The [SONiC cases](../fixtures/research/sonic.json) identify their sources and assumptions. Check the distribution, build, configuration plane and ASIC before applying any example.
 
+## Switch startup
+
+The [split-mode workflow](sonic-split.md) checks the switch database and a separate file per routing service. In the [restart trial](../lab/sonic/split/startup/README.md), all seven files stayed on disk. Only BGP responded among those services. Check the running settings, services, neighbors and routes separately.
+
 ## EIGRP
 
-The [standalone FRR file checker](sonic-frr-eigrp.md) compares intended settings, returned settings, neighbors and optional installed paths. On the tested build, the shell could return success after rejecting a file. The experiment used directly started processes and leaves SONiC startup and CONFIG_DB integration open.
+The [standalone FRR file checker](sonic-frr-eigrp.md) compares intended settings, returned settings, neighbors and optional installed paths. On the tested build, the shell could return success after rejecting a file. The direct process test bypassed switch startup. The separate split-mode trial preserved the EIGRP file, but the EIGRP service did not respond.
 
 In two [rollback tests](../lab/sonic/split/eigrp/README.md#which-link-carried-the-packets), the removed path still carried packets after two minutes. Check the route and traffic as well as the settings and neighbor list. The [parallel path tests](../lab/sonic/split/eigrp/README.md#does-the-order-of-changes-matter) show why the order of changes matters, even when all pings succeed.
 
 ## IS-IS backup paths
 
-Two [three-router trials](../lab/sonic/split/lfa/) exercised level 2 local repair. Both routers calculated a backup, stopped offering it when the port was excluded, and used the longer path after the direct link failed with the backup restored. One IPv6 reply was lost in the first trial. We still need to check native SONiC startup, hardware forwarding and repair timing.
+Two [three-router trials](../lab/sonic/split/lfa/) exercised level 2 local repair. Both routers calculated a backup, stopped offering it when the port was excluded, and used the longer path after the direct link failed with the backup restored. One IPv6 reply was lost in the first trial. The separate split-mode trial preserved the IS-IS file, but its service did not respond. Check service startup on the target release, hardware forwarding and repair timing.
 
 ## IPv6 routing
 

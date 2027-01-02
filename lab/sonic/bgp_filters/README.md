@@ -21,6 +21,8 @@ From the repository root with [Rosetta installed](../../../README.md#try-it-with
 
 The [input check](run.py) rebuilds the combined [VyOS example](../../vyos/filter_review/candidate.set) from the two IOS XE examples, then converts it through OpenConfig to SONiC. The result must match the approved input exactly. Rosetta checks references, converts back to OpenConfig and checks 24 route decisions offline. Eight of these decisions were exercised with live BGP sessions.
 
+The [archived peer input](../../../fixtures/captures/sonic/bgp-filters/peer-input.json) preserves the original three source files, package markers and entry point as data. We recovered the sources from the [recorded revision](https://github.com/Open-NV/rosetta/commit/efe1699951684365fbc7f70bd62c4fa826e76f4a) and checked the individual hashes and the serialized input against the recorded trials. The offline check reads this snapshot without executing it. New runs use the current peer code.
+
 The [replay](report.py) checks the seven stored tables, all 28 configuration calls, the running rules and the order of peer events. Each four-digit value in `routes` describes the presence of the allowed import, blocked import, allowed local route and blocked local route in that order. A value of `1011` means only the blocked import is missing. The [peer](../../vyos/bgp_transit/peer.py) rejects unexpected exports, including a blocked route that is later withdrawn.
 
 ## Repeat in one isolated guest

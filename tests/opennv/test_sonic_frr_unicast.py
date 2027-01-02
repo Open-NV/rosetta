@@ -100,3 +100,19 @@ def test_unicast_rejects_flow_or_fabric_controls(command):
     )
     with pytest.raises(ConfigError):
         bgp.parse(source)
+
+
+def test_transport_address_does_not_determine_the_announced_address_family():
+    config = (
+        "router bgp 64512\n"
+        " no bgp default ipv4-unicast\n"
+        " neighbor 192.0.2.2 remote-as 64513\n"
+        " address-family ipv6 unicast\n"
+        "  neighbor 192.0.2.2 activate\n"
+        "  network 2001:db8:100::/48\n"
+        " exit-address-family\n"
+        "exit\n"
+    )
+    assert bgp.render(bgp.parse(config)) == config
+    with pytest.raises(ConfigError):
+        bgp.parse(config.replace("2001:db8:100::/48", "fe80::%eth0/64"))

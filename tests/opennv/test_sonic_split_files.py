@@ -140,3 +140,44 @@ def test_bgp_owned_by_config_db_cannot_also_be_in_split_file():
 
     with pytest.raises(ConfigError):
         parse(files)
+
+
+def test_tagged_partner_is_tied_to_the_correct_parent_and_vlan():
+    import json
+
+    samples = EXAMPLE.parents[1] / "docs/examples/extranet-sonic"
+    db = json.loads((samples / "config_db-tagged.json").read_text())
+    db["DEVICE_METADATA"] = json.loads(example_files("config_db.json")["config_db.json"])[
+        "DEVICE_METADATA"
+    ]
+    files = {
+        "config_db.json": json.dumps(db),
+        "ripd.conf": (samples / "frr-tagged.conf").read_text(),
+    }
+    assert parse(render(parse(files))) == parse(files)
+    bad = files["ripd.conf"].replace("Ethernet0.217", "Ethernet0.218")
+    with pytest.raises(ConfigError):
+        parse({**files, "ripd.conf": bad})
+    db["PORT"]["Ethernet0"]["admin_status"] = "down"
+    with pytest.raises(ConfigError):
+        parse({**files, "config_db.json": json.dumps(db)})
+
+
+def test_split_files_do_not_share_router_settings():
+    raw = example_files("config_db.json", "ripd.conf", "ripngd.conf")
+    models = parse(raw)
+    models["ripd.conf"], models["ripngd.conf"] = models["ripngd.conf"], models["ripd.conf"]
+    with pytest.raises(ConfigError):
+        render(models)
+
+
+def test_cannot_replace_a_protocol_without_validating_its_siblings():
+    raw = example_files()
+    models = parse(raw)
+    del models["config_db.json"]
+    with pytest.raises(ConfigError):
+        render(models)
+    with pytest.raises(ConfigError):
+        parse({"config_db.json": raw["config_db.json"]})
+    with pytest.raises(ConfigError):
+        parse({**raw, "ripd.conf": raw["ripd.conf"] + "\nfpm address 127.0.0.1\n"})

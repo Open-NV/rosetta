@@ -11,7 +11,7 @@ from lab.vyos.bgp_transit import peer
 
 @pytest.fixture(scope="module")
 def inputs():
-    return run.inputs()
+    return report.archived_inputs()
 
 
 def archived(number):
@@ -73,3 +73,11 @@ def test_missing_proof_or_route_leak_fails_replay(inputs, section, modify):
     modify(trial)
     with pytest.raises(ValueError, match=section):
         report.verify(trial, inputs)
+
+
+def test_original_peer_is_bound_to_the_recorded_source_versions():
+    manifest = json.loads((report.ARCHIVE / "trial-4/provenance.json").read_bytes())
+    assert run.digest(report.archived_peer(manifest)) == archived(4)["peer_sha256"]
+    manifest["runner_sha256"][run.FILES[0]] = "0" * 64
+    with pytest.raises(ValueError, match="source differs"):
+        report.archived_peer(manifest)

@@ -1,0 +1,619 @@
+{
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "started_utc": "2027-01-02T15:20:16+00:00",
+  "input_sha256": {
+    "installed": "5e46071aebe87e6bac2b3adc9c1a9bb112f1f4716ceb510614f7d2af006ef942",
+    "changed": "e07ba3d14f225341a04761b94fc855449078eb5f959b30c7f78ae97d7dca2827"
+  },
+  "runner_sha256": {
+    "lab/sonic/split/startup/run.py": "4f9b93d4fcc502b70bed77ad7169d9b65831715be491dbe0b86e4a074fcbd99a",
+    "lab/sonic/split/startup/guest.py": "7b70c7b8c8465e72a05e44e2d676e40acc8fa3f8b7e6c3f86b7c46b343dc416d",
+    "lab/sonic/acl_redirect/boot.sh": "36dab10873e865b1a04bb8bb3306697d55ab16ddf08ce5578d4319fd865ac664"
+  },
+  "network": "none",
+  "stages": {
+    "baseline": {
+      "step": "observed",
+      "registered": [
+        "bgpd",
+        "mgmtd",
+        "staticd",
+        "zebra"
+      ],
+      "samples": [
+        {
+          "saved_database_matches": false,
+          "active_tables": {
+            "PORT": false,
+            "INTERFACE": false,
+            "DEVICE_METADATA": false
+          },
+          "saved_files": {
+            "bgpd": "absent",
+            "eigrpd": "absent",
+            "isisd": "absent",
+            "ospfd": "absent",
+            "ospf6d": "absent",
+            "ripd": "absent",
+            "ripngd": "absent"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [],
+          "selected_bgp": [],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [],
+              "other": 0
+            }
+          },
+          "bgp": {},
+          "other_bgp_lines": 0
+        },
+        {
+          "saved_database_matches": false,
+          "active_tables": {
+            "PORT": false,
+            "INTERFACE": false,
+            "DEVICE_METADATA": false
+          },
+          "saved_files": {
+            "bgpd": "absent",
+            "eigrpd": "absent",
+            "isisd": "absent",
+            "ospfd": "absent",
+            "ospf6d": "absent",
+            "ripd": "absent",
+            "ripngd": "absent"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [],
+          "selected_bgp": [],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [],
+              "other": 0
+            }
+          },
+          "bgp": {},
+          "other_bgp_lines": 0
+        }
+      ]
+    },
+    "installed": {
+      "step": "observed",
+      "registered": [
+        "bgpd",
+        "mgmtd",
+        "staticd",
+        "zebra"
+      ],
+      "samples": [
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.2",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64513",
+            " neighbor 2001:db8:12::1 remote-as 64513",
+            " address-family ipv4 unicast",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " version 2"
+              ],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0"
+              ],
+              "other": 0
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        },
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.2",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64513",
+            " neighbor 2001:db8:12::1 remote-as 64513",
+            " address-family ipv4 unicast",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " version 2"
+              ],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0"
+              ],
+              "other": 0
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64513,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        }
+      ],
+      "syntax": {
+        "bgpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "eigrpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "isisd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospfd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospf6d": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripngd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        }
+      }
+    },
+    "changed": {
+      "step": "observed",
+      "registered": [
+        "bgpd",
+        "mgmtd",
+        "staticd",
+        "zebra"
+      ],
+      "samples": [
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.254",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64514",
+            " neighbor 2001:db8:12::1 remote-as 64514",
+            " address-family ipv4 unicast",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " timers basic 15 90 60",
+                " version 2"
+              ],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0",
+                " timers basic 15 90 60"
+              ],
+              "other": 0
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64514,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64514,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        },
+        {
+          "saved_database_matches": true,
+          "active_tables": {
+            "PORT": true,
+            "INTERFACE": true,
+            "DEVICE_METADATA": true
+          },
+          "saved_files": {
+            "bgpd": "matched",
+            "eigrpd": "matched",
+            "isisd": "matched",
+            "ospfd": "matched",
+            "ospf6d": "matched",
+            "ripd": "matched",
+            "ripngd": "matched"
+          },
+          "responding": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "router_sections": [
+            "bgpd",
+            "ripd",
+            "ripngd"
+          ],
+          "selected_bgp": [
+            "router bgp 64512",
+            " bgp router-id 192.0.2.254",
+            " no bgp default ipv4-unicast",
+            " neighbor 192.0.2.1 remote-as 64514",
+            " neighbor 2001:db8:12::1 remote-as 64514",
+            " address-family ipv4 unicast",
+            "  network 203.0.113.0/24",
+            "  neighbor 192.0.2.1 activate",
+            " exit-address-family",
+            " address-family ipv6 unicast",
+            "  network 2001:db8:34::/64",
+            "  neighbor 2001:db8:12::1 activate",
+            " exit-address-family",
+            "exit"
+          ],
+          "processes": [
+            "bgpd",
+            "mgmtd",
+            "staticd",
+            "zebra"
+          ],
+          "udp_bound": {
+            "ripd": false,
+            "ripngd": false
+          },
+          "rip": {
+            "ripd": {
+              "selected": [
+                "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+                "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+                "router rip",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " distribute-list prefix PARTNER-IN in Ethernet0",
+                " distribute-list prefix PARTNER-OUT out Ethernet0",
+                " timers basic 15 90 60",
+                " version 2"
+              ],
+              "other": 0
+            },
+            "ripngd": {
+              "selected": [
+                "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:56::/64",
+                "ipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:34::/64",
+                "router ripng",
+                " network Ethernet0",
+                " network Ethernet4",
+                " passive-interface Ethernet4",
+                " ipv6 distribute-list prefix PARTNER-IN in Ethernet0",
+                " ipv6 distribute-list prefix PARTNER-OUT out Ethernet0",
+                " timers basic 15 90 60"
+              ],
+              "other": 0
+            }
+          },
+          "bgp": {
+            "ipv4": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64514,
+              "in_bgp_table": true
+            },
+            "ipv6": {
+              "configured": true,
+              "established": false,
+              "remote_as": 64514,
+              "in_bgp_table": true
+            }
+          },
+          "other_bgp_lines": 0
+        }
+      ],
+      "syntax": {
+        "bgpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "eigrpd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "isisd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospfd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ospf6d": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        },
+        "ripngd": {
+          "exit": 0,
+          "diagnostics": false,
+          "executable": true
+        }
+      }
+    }
+  },
+  "removed": true,
+  "finished_utc": "2027-01-02T15:23:22+00:00",
+  "runner_revision": "ce70b311b5cdfdb27c5ece367fe81d240667fdf1"
+}

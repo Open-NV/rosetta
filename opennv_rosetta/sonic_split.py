@@ -134,7 +134,24 @@ def render(models: dict[str, dict]) -> dict[str, str]:
     return files
 
 
-def _compare(name, intended, observed):
+def _bindings(text):
+    # The model can be identical when a base row disappears but its address
+    # rows survive. Compare the database keys as well as the typed settings.
+    db = decode_json(text)
+    return {
+        table: set(db.get(table, {}))
+        for table in (
+            "PORT",
+            "INTERFACE",
+            "VLAN_SUB_INTERFACE",
+            "PORTCHANNEL_INTERFACE",
+            "LOOPBACK_INTERFACE",
+            "VLAN_INTERFACE",
+        )
+    }
+
+
+def _compare(name, intended, observed, source):
     if name not in observed:
         return "missing"
     text = observed[name]
@@ -142,6 +159,8 @@ def _compare(name, intended, observed):
         return "empty"
     try:
         actual = parse_device("sonic", text) if name == DB else ROUTING[name].parse(text)
+        if name == DB and _bindings(text) != _bindings(source):
+            return "different"
     except ConfigError:
         return "unsupported"
     return "matched" if actual == intended else "different"
@@ -162,7 +181,7 @@ def check(expected, *, startup, running, daemons):
     for name, model in models.items():
         values = {}
         for stage, observed in (("startup", startup), ("running", running)):
-            state = _compare(name, model, observed)
+            state = _compare(name, model, observed, expected[name])
             values[stage] = state
             if state != "matched":
                 issues.add(f"{stage}-{name}-{state}")
