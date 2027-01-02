@@ -22,6 +22,7 @@ Commands:
   full     start once with the isolated streaming full-config readback mode
   rip-peer check live RIP advertisements, import controls, forwarding and withdrawal
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
+  edge     verify interface PAT, inbound BGP policy and per-port link notifications
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
   urpf     check fixed isolated dual-stack strict/loose uRPF command forms
   mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
@@ -199,6 +200,8 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
   elif [[ "$readback_mode" == 'rip-peer' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip-peer)
+  elif [[ "$readback_mode" == 'edge' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=edge)
   elif [[ "$readback_mode" == 'rip' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
   elif [[ "$readback_mode" == 'ethernet' ]]; then
@@ -727,7 +730,7 @@ case "$command_name" in
   build) build_image ;;
   start) start_container scoped ;;
   full) start_container full ;;
-  rip|rip-peer) start_container "$command_name" ;;
+  edge|rip|rip-peer) start_container "$command_name" ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;

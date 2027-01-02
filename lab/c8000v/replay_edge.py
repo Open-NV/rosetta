@@ -1,0 +1,58 @@
+"""Verify a filtered Catalyst 8000V edge capture without reading a serial log."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from opennv_rosetta import ConfigError, check_device
+
+from .replay import INPUT, OUTPUT
+
+SOURCE = Path(__file__).with_name("edge.cfg")
+
+
+def verify(capture: bytes) -> str:
+    if len(capture) > 4096 or not capture.isascii() or b"\r" in capture:
+        raise ConfigError("Unexpected filtered capture encoding or length")
+    lines = SOURCE.read_text(encoding="ascii").splitlines()
+    commands = ["exit" if line == "!" else line.strip() for line in lines]
+    header = "\n".join(
+        [INPUT, "configure terminal", *commands, "end", "terminal length 0", OUTPUT, ""]
+    ).encode("ascii")
+    if not capture.startswith(header):
+        raise ConfigError("Unexpected command order or missing readback heading")
+    observed = capture[len(header) :].decode("ascii")
+    # The two enable commands can be absent from show running-config.
+    # Compare only the 22 settings that the collector explicitly selects.
+    expected = [line for line in lines if line not in {"!", " no shutdown"}]
+    if len(expected) != 22 or sorted(observed.split("\n")) != sorted([*expected, ""]):
+        raise ConfigError("Missing, unexpected or repeated edge setting")
+    result = check_device("iosxe", "\n".join(expected) + "\n", readback=observed)
+    if result.comparison not in {"identical", "equivalent-model"}:
+        raise ConfigError("A setting moved to another interface, peer or policy")
+    for side in (result.candidate, result.readback):
+        if (
+            not side
+            or not side.round_trip
+            or side.unresolved
+            or side.issues != ("link-status-defaults-and-event-delivery-review-required",)
+        ):
+            raise ConfigError("Unexpected review findings in the edge projection")
+    return observed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("capture", type=Path)
+    args = parser.parse_args()
+    try:
+        with args.capture.open("rb") as source:
+            verify(source.read(4097))
+    except (OSError, ConfigError, ValueError):
+        parser.exit(1, "Missing or invalid edge readback.\n")
+    print("22 selected settings matched. Port state, events and traffic need separate tests.")
+
+
+if __name__ == "__main__":
+    main()

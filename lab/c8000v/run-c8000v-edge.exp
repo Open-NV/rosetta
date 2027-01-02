@@ -1,0 +1,92 @@
+# One fixed, isolated edge-router configuration. Save only exact matches
+# from the expected parent scope. Never write the whole running config.
+proc edge_readback {} {
+    global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
+    set full_command "show running-config"
+    set full_lines {}
+    set edge_end 0
+    set edge_banner ""
+    set edge_need {}
+    set edge_seen {}
+    set edge_parent ""
+    set global_prompt {ROSETTA-C8000V\(config\)# *$}
+    set prompt $global_prompt
+    set source [open [file join [file dirname [info script]] edge.cfg] r]
+    set rows [split [string trimright [read $source]] "\n"]
+    close $source
+    foreach line $rows {
+        if {$line eq "!"} {
+            checked_command exit $global_prompt "leave edge configuration block"
+            set prompt $global_prompt
+            set edge_parent ""
+            continue
+        }
+        if {$line ne " no shutdown"} {
+            lappend edge_need [list $edge_parent $line]
+        }
+        if {$line eq "hostname ROSETTA-C8000V"} { continue }
+        if {[edge_block $line]} {
+            set edge_parent $line
+            switch -glob -- $line {
+                "interface *" { set prompt {ROSETTA-C8000V\(config-if\)# *$} }
+                "ip access-list *" { set prompt {ROSETTA-C8000V\(config-std-nacl\)# *$} }
+                "route-map *" { set prompt {ROSETTA-C8000V\(config-route-map\)# *$} }
+                "router bgp *" { set prompt {ROSETTA-C8000V\(config-router\)# *$} }
+            }
+        }
+        checked_command [string trim $line] $prompt "edge command [llength $::sent_commands]"
+    }
+    checked_command end {ROSETTA-C8000V# *$} "return to privileged EXEC"
+    stream_projection edge_line edge_complete
+}
+
+proc edge_block {line} {
+    return [regexp {^(interface |ip access-list |route-map |router bgp )} $line]
+}
+
+proc edge_line {raw} {
+    global full_lines edge_parent edge_need edge_seen edge_banner edge_end
+    if {[catch {full_clean_line $raw} line]} { full_mismatch "control-sequence" }
+    if {$line eq ""} { return }
+    if {$edge_end} { full_mismatch "data-after-end" }
+    if {$edge_banner ne ""} {
+        if {$line eq $edge_banner} { set edge_banner "" }
+        return
+    }
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        full_mismatch "cli-error-or-pagination"
+    }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        set edge_parent ""
+        set edge_banner $delimiter
+        return
+    }
+    if {$line eq "end"} { set edge_end 1; return }
+    if {![regexp {^[ \t]} $line]} { set edge_parent "" }
+    set key [list $edge_parent $line]
+    if {$key in $edge_need} {
+        if {$key in $edge_seen} { full_mismatch "duplicate-edge-target" }
+        lappend edge_seen $key
+        lappend full_lines $line
+        if {[edge_block $line]} { set edge_parent $line }
+        return
+    }
+    if {$edge_parent eq "router bgp 64512" && $line eq " bgp log-neighbor-changes"} { return }
+    if {[string match "interface *" $edge_parent]} {
+        if {[regexp {^ +(shutdown|(no +)?(ip +(address|nat)|logging +event +link-status|snmp +trap +link-status))( |$)} $line]} {
+            full_mismatch "unexpected-edge-interface-setting"
+        }
+    } elseif {$edge_parent ne "" || [regexp {^(hostname |ip nat |ip route |ip prefix-list LAB-IN |router bgp |route-map LAB-IN |ip access-list standard LAN$)} $line]} {
+        full_mismatch "unexpected-edge-setting-after-[llength $edge_seen]-matches"
+    }
+}
+
+proc edge_complete {} {
+    global edge_banner edge_end edge_seen edge_need
+    if {!$edge_end || $edge_banner ne ""} { full_mismatch "missing-end-marker" }
+    foreach key $edge_need {
+        if {$key ni $edge_seen} {
+            full_mismatch "missing-edge-row-[lsearch -exact $edge_need $key]-of-[llength $edge_need]"
+        }
+    }
+}

@@ -41,14 +41,13 @@ def _attachments(data):
     bindings = {}
     limits = 0
     for table in data.get(INSTANCES, {}).get("network-instance", []):
-        if table["name"] != "default":
-            continue
+        instance = table["name"]
         for protocol in table.get("protocols", {}).get("protocol", []):
             bgp = protocol.get("bgp", {})
             for peer in bgp.get("neighbors", {}).get("neighbor", []):
                 address = peer["neighbor-address"]
                 if "apply-policy" in peer:
-                    bindings[address, 4] = peer["apply-policy"]["config"]
+                    bindings[instance, address, 4] = peer["apply-policy"]["config"]
                 for family in peer.get("afi-safis", {}).get("afi-safi", []):
                     if any(
                         "prefix-limit" in family.get(key, {})
@@ -57,7 +56,7 @@ def _attachments(data):
                         limits += 1
                     if "apply-policy" in family:
                         version = 4 if family["afi-safi-name"].endswith(":IPV4_UNICAST") else 6
-                        bindings[address, version] = family["apply-policy"]["config"]
+                        bindings[instance, address, version] = family["apply-policy"]["config"]
     return bindings, limits
 
 
@@ -95,7 +94,7 @@ def _direct_lists(device, bgp):
             rules = definitions.get((family, item["name"]))
             if item["kind"] != "prefix-list" or not rules:
                 raise ConfigError("Include the matching VyOS prefix list and family")
-            direct[address, int(family[-1]), item["direction"]] = rules
+            direct["default", address, int(family[-1]), item["direction"]] = rules
     del device["vyos-bgp-policy"], device["routing-policy"]
     return direct
 
@@ -128,9 +127,9 @@ def _explicit_vyos_filters(device, bgp):
                     if definitions.get((False, route_map)) != f"ipv{version}":
                         raise ConfigError("Include the VyOS route map for this address family")
                     directions[direction] = [route_map]
-            bindings[peer["address"], version] = directions
-    for address, version, _ in direct:
-        bindings.setdefault((address, version), {})
+            bindings["default", peer["address"], version] = directions
+    for instance, address, version, _ in direct:
+        bindings.setdefault((instance, address, version), {})
     return bindings, direct
 
 
@@ -148,9 +147,13 @@ def check_filters(platform, model, cases):
     candidate = validate(model)
     bgp = candidate[DEVICE].get("routing", {}).get("bgp", {})
     networks = 0
-    for family in bgp.get("afi-safi", []):
-        if "network" in family and (family.get("peer") or platform in {"iosxr", "nxos"}):
-            networks += len(family.pop("network"))
+    scopes = [bgp]
+    if platform == "nxos":
+        scopes.extend(bgp.get("vpn-instance", []))
+    for scope in scopes:
+        for family in scope.get("afi-safi", []):
+            if "network" in family and (family.get("peer") or platform in {"iosxr", "nxos"}):
+                networks += len(family.pop("network"))
     required = platform == "vyos" and "ebgp-requires-policy" in bgp.get("config", {}).get(
         "process-tuning", {}
     )
@@ -177,8 +180,11 @@ def check_filters(platform, model, cases):
     seen = set()
     results = []
     for number, case in enumerate(cases, 1):
-        if not isinstance(case, dict) or case.keys() != _KEYS:
+        if not isinstance(case, dict) or case.keys() not in (_KEYS, _KEYS | {"vrf"}):
             raise ConfigError("Unexpected BGP test case fields")
+        instance = case.get("vrf", "default")
+        if not isinstance(instance, str) or not instance or instance.strip() != instance:
+            raise ConfigError("Expected a nonempty VRF name")
         address, direction, expected = case["neighbor"], case["direction"], case["expect"]
         network = ip(case["prefix"], "network")
         if (
@@ -186,16 +192,16 @@ def check_filters(platform, model, cases):
             or ip(address) != address
             or direction not in ("import", "export")
             or expected not in ("permit", "deny")
-            or (address, direction, network) in seen
+            or (instance, address, direction, network) in seen
         ):
             raise ConfigError("Expected unique canonical route cases")
-        seen.add((address, direction, network))
+        seen.add((instance, address, direction, network))
         route = ip_network(network)
-        binding = bindings.get((address, route.version))
+        binding = bindings.get((instance, address, route.version))
         if binding is None:
             raise ConfigError("Missing filters for the specified neighbor and address family")
         missing = required and direction + "-policy" not in binding
-        if ordered := direct.get((address, route.version, direction)):
+        if ordered := direct.get((instance, address, route.version, direction)):
             missing = False
             actual, rule = "deny", None
             for parent, low, high, action, sequence in ordered:
@@ -208,6 +214,8 @@ def check_filters(platform, model, cases):
             name = binding[direction + "-policy"][0]
             actual, rule = _decision(definitions[name], sets, route)
         row = {"case": number, "expected": expected, "actual": actual, "statement": rule}
+        if "vrf" in case:
+            row["vrf"] = instance
         if missing:
             row["reason"] = "ebgp-requires-policy"
         results.append(row)

@@ -93,6 +93,8 @@ In the fourth trial we [verified the hostname and filters directly](../fixtures/
 
 ## Check specific routes before a migration
 
+For [NX-OS peers in different routing tables](nxos-bgp-vrf.md), include the exact `vrf` name in each route case. Without it, Rosetta checks only the default table. A missing filter in the selected table is an error.
+
 List the networks you expect a peer to send or receive. [IPv4 cases](../examples/bgp-routes-ipv4.json) and [IPv6 cases](../examples/bgp-routes-ipv6.json) include both sides of the permitted length range, overlapping rules, an exact export and the default route.
 
 ```json

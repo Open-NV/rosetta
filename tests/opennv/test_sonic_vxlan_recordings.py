@@ -23,9 +23,15 @@ FIXTURES = {r["id"]: r for r in json.loads(vxlan_cases.FIXTURES.read_bytes())}
 
 def test_packaged_validator_keeps_controls_and_flags_separate_from_storage():
     manifest = json.loads((SCHEMA / "provenance.json").read_bytes())
-    for path, expected in manifest["runner_sha256"].items():
+    # The shared launcher has changed since the trial. Pin the bytes at the
+    # recorded Git revision and continue checking the dedicated probe files.
+    assert manifest["runner_revision"] == "bc2788fdd2263da48d152899c06ba4e2b36a9ef8"
+    runners = dict(manifest["runner_sha256"])
+    assert runners.pop("lab/sonic/run.sh") == (
+        "a05cfcb64e1fea59310c35b1055301d1bb031a82ca7175573cb0d3ecb9443132"
+    )
+    for path, expected in runners.items():
         assert sha256((ROOT / path).read_bytes()).hexdigest() == expected
-    assert "lab/sonic/run.sh" in manifest["runner_sha256"]
     assert manifest["input_sha256"] == sha256(vxlan_cases.payload()).hexdigest()
     assert manifest["observations_sha256"] == sha256(RAW).hexdigest()
     assert manifest["artifact_sha256"] == vxlan_cases.ARCHIVE

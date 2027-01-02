@@ -90,19 +90,6 @@ def consume(row, parents, line):
     return False
 
 
-def materialize(row):
-    """Convert keyed parser state to the ordered rows in the YANG candidate."""
-    result = dict(row)
-    if "afi-safi" in row:
-        result["afi-safi"] = list(row["afi-safi"].values())
-    if "neighbor" in row:
-        result["neighbor"] = [
-            {**peer, "neighbor-afi-safi": list(peer.get("neighbor-afi-safi", {}).values())}
-            for peer in row["neighbor"].values()
-        ]
-    return result
-
-
 def validate(row, asn):
     if not any(row.get(key) for key in ("route-distinguisher", "afi-safi", "neighbor")):
         raise ConfigError("Empty IOS XR BGP VRF")

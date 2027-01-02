@@ -394,6 +394,9 @@ case "${ROSETTA_C8000V_READBACK:-scoped}" in
         echo '091daedcbc3db96462286b678a42a05c81ea929c258fe37afeaabdf21ae9306d  /lab/rip.cfg' | sha256sum -c - >/dev/null
         test ! -e /captures/rip-peer.json
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    edge)
+        echo 'a26700e52e57cc37fd9845b2a4bd0f47e70ed870e35bba375761a4f438de5905  /lab/edge.cfg' | sha256sum -c - >/dev/null
+        readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     full|rip|mpls|ethernet|ipsec) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     fabric) readback_heading='Allowlisted final running-config lines matched:' ;;
     *) echo 'Unsupported C8000V readback mode.' >&2; exit 2 ;;
@@ -415,6 +418,11 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
     [ "$(cat /captures/c8000v-ipsec-status.txt)" = complete ] || exit 1
     [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 6 ] || exit 1
     echo 'C8000V independent IKEv2 proposal and policy readback completed.'
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = edge ]; then
+    [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 22 ] || exit 1
+    echo 'C8000V NAT, BGP and link notification readback matched.'
     exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip ] || [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip-peer ]; then

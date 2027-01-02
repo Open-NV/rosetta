@@ -7,6 +7,7 @@ This guide collects configuration details, test evidence and developer instructi
 ## Start here
 
 - [Start with everyday network changes](../inventory/common.md). The [eight combined configurations](../fixtures/common/README.md) and [per-port notification examples](interface-logging.md) are the first checks for a change.
+- [Check BGP policies in separate routing tables](nxos-bgp-vrf.md) and [check which address NAT overload uses](nat44.md#check-the-address-used-for-overload).
 - [Compare features and lab requirements](../inventory/README.md). Choose [IOS](../inventory/platforms/ios.md), [autonomous IOS XE](../inventory/platforms/iosxe.md), [managed IOS XE](../inventory/platforms/iosxe_sdwan.md), [NX-OS](../inventory/platforms/nxos.md), [IOS XR](../inventory/platforms/iosxr.md), [EOS](../inventory/platforms/eos.md), [SONiC](../inventory/platforms/sonic.md) or [VyOS](../inventory/platforms/vyos.md).
 - [Check the evidence](../inventory/qualification.md) for the specific feature and release. Run `make explorer` and open `inventory/explorer.html` locally to filter the matrix. The [research notes](../inventory/research-notes.psv) explain open questions. The [untyped review register](../inventory/untyped-review.csv) ties the next check to the original configuration and its hash. A virtual test plan alone makes no claim of device acceptance.
 - [Install and run the offline tests](#try-it-offline). Try the [partner WAN configurations](../fixtures/devices/wan-tracking/README.md) to see how the model separates identical prefixes in two VRFs.

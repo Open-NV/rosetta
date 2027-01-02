@@ -2122,11 +2122,697 @@
       }
     }
   },
+  "nxos-bgp-vrf-dual-unicast": {
+    "native_sha256": "2fb942e63503d937f39161b4b0fc2b9f369b1fe6e9f8cb2f9043bb1fd5b61e24",
+    "statements": 17,
+    "syntax_sha256": "cedd3aab2479326563e0a61808a1a584a66dd163a87f8dbd1d49ad04c82b3ada",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED"
+              },
+              "name": "RED"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast",
+                    "network": [
+                      "203.0.113.0/24"
+                    ]
+                  },
+                  {
+                    "name": "ipv6-unicast",
+                    "network": [
+                      "2001:db8:120::/48"
+                    ]
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "remote-as": 64513
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "peer-controls": {
+                            "maximum-prefix": 500,
+                            "profile": "nxos",
+                            "threshold-percent": 75,
+                            "warning-only": true
+                          },
+                          "send-community": "bare"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      },
+                      {
+                        "config": {
+                          "activate": true,
+                          "peer-controls": {
+                            "maximum-prefix": 100,
+                            "profile": "nxos",
+                            "restart-minutes": 10,
+                            "threshold-percent": 80
+                          },
+                          "send-community": "extended"
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.11",
+                "vrf": "RED"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-vrf-inline-as": {
+    "native_sha256": "e92e1597fdb75f8a4bcc66242ea44f46a937fc8dd677aecaa99b3e76734c5cab",
+    "statements": 8,
+    "syntax_sha256": "9269d67204c1e48b2cd3c7c491aa378888eb9596a97cd11b7a973eacc6a0f616",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED"
+              },
+              "name": "RED"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "remote-as": 64513
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.11",
+                "vrf": "RED"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-vrf-ipv6-peer": {
+    "native_sha256": "25d8df14d36c682a0de65a9b23a6a99b19033a00ede67a8f051c13093ca94732",
+    "statements": 9,
+    "syntax_sha256": "9dc6b0913632259ea7b1cfe4d92079069b7287616e8f7388e29db417558a8f49",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv6-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "2001:db8:11::2",
+                    "config": {
+                      "remote-as": 64514
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "peer-controls": {
+                            "maximum-prefix": 200,
+                            "profile": "nxos",
+                            "threshold-percent": 85,
+                            "warning-only": true
+                          }
+                        },
+                        "name": "ipv6-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.12",
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-bgp-vrf-neighbor": {
     "native_sha256": "1da07ee780e51a70b01e59da78f101c734eec9a135604619959bfff79b279576",
     "statements": 7,
     "syntax_sha256": "309e9985191d90b031c6f2efaf445608df52eac93986eb55907d3980e54ae91d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "remote-as": 64513
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "vrf": "LAB-RED"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-vrf-overlapping-peers": {
+    "native_sha256": "7be71e956f0d0822209a11d20aeabd6ffd6689617ca94e7f05a682d88e2cb89f",
+    "statements": 20,
+    "syntax_sha256": "a5f3d49fc283479b1868f8f070ecd839fcb84fb8fdf5ca9373c39dd28fb7fbf1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED"
+              },
+              "name": "RED"
+            },
+            {
+              "config": {
+                "name": "BLUE"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ],
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "remote-as": 64514
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.101",
+                "vrf": "RED"
+              },
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "remote-as": 64515
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.102",
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-vrf-paired-policies": {
+    "native_sha256": "f7fa3fa953ba78a5564895ecb59926469d766b5bfc305fc17b00c8781ae52a9d",
+    "statements": 28,
+    "syntax_sha256": "b2fef91faab5fe31ed0378db8d71e0b052c5e7514d8650ecd2ecc772f46a69c5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED"
+              },
+              "name": "RED"
+            },
+            {
+              "config": {
+                "name": "BLUE"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "remote-as": 64513
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-map-in": "FROM-PARTNER",
+                          "route-map-out": "TO-PARTNER"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.101",
+                "vrf": "RED"
+              },
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "remote-as": 64514
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "route-map-in": "TO-PARTNER",
+                          "route-map-out": "FROM-PARTNER"
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.103",
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "BLOCKED",
+              "rule": [
+                {
+                  "action": "permit",
+                  "le": 32,
+                  "prefix": "203.0.113.128/25",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "PARTNER",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 25,
+                  "le": 26,
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LOCAL",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "FROM-PARTNER",
+              "statement": [
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "BLOCKED",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "PARTNER",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "name": "TO-PARTNER",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LOCAL",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-bgp-vrf-reflection": {
+    "native_sha256": "58d41cec4a7a87017bcfceff5aa44823e54cba7bbe24887b202b348164a8b96f",
+    "statements": 9,
+    "syntax_sha256": "1c1b7d7c384e658d96e46d766e6782db8bd9d3127756875954b1053fe31b9644",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED"
+              },
+              "name": "RED"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "remote-as": 64512
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true,
+                          "peer-controls": {
+                            "profile": "nxos",
+                            "route-reflector-client": true
+                          }
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.11",
+                "vrf": "RED"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-vrf-source-loopback": {
+    "native_sha256": "9ff3b3d69682af66daf52d2f098123b56f14839693a1e61b1989fb015db1cd0c",
+    "statements": 15,
+    "syntax_sha256": "ec75283a7803dae9494583e2e4f27299dd39803bb9adeee76fffbd09791e5885",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.11/32"
+                ],
+                "name": "Loopback11",
+                "vrf": "RED"
+              },
+              "name": "Loopback11"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED"
+              },
+              "name": "RED"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "afi-safi": [
+                  {
+                    "name": "ipv4-unicast"
+                  }
+                ],
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "description": "Routed partner",
+                      "ebgp-multihop": 3,
+                      "hold-time": 60,
+                      "keepalive": 20,
+                      "remote-as": 64513,
+                      "update-source": "Loopback11"
+                    },
+                    "neighbor-afi-safi": [
+                      {
+                        "config": {
+                          "activate": true
+                        },
+                        "name": "ipv4-unicast",
+                        "profile": "nxos"
+                      }
+                    ]
+                  }
+                ],
+                "profile": "nxos",
+                "router-id": "192.0.2.11",
+                "vrf": "RED"
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-bmp-peer-monitoring": {
     "native_sha256": "bccd17f0f14558fb11b5ee4449c798d760c7b60b210415861bcde825a249e789",

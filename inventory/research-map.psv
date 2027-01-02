@@ -5240,3 +5240,16 @@ eos-port-events-mixed|SNMP
 eos-port-events-reset|SNMP
 eos-port-events-status|SNMP
 iosxr-port-events-bundles|Syslog
+nxos-bgp-vrf-inline-as|Neighbors
+nxos-bgp-vrf-overlapping-peers|Neighbors
+nxos-bgp-vrf-dual-unicast|Address families
+nxos-bgp-vrf-ipv6-peer|Neighbors
+nxos-bgp-vrf-source-loopback|Neighbors
+nxos-bgp-vrf-reflection|Neighbors
+nxos-bgp-vrf-paired-policies|Policy attachment
+ios-bgp-inbound-policy-complete|Policy attachment
+ios-nat44-interface-pat-edge|NAT44
+iosxe-bgp-inbound-policy-complete|Policy attachment
+iosxe-nat44-interface-pat-edge|NAT44
+ios-nat44-interface-forward|NAT44
+iosxe-nat44-interface-forward|NAT44

@@ -794,12 +794,7 @@ class Projection:
             if self.evpn_state:
                 bgp["evpn"] = evpn.data(self.platform, self.evpn_state)
             if self.vpn_instances:
-                from .xr_l3vpn import materialize
-
-                bgp["vpn-instance"] = [
-                    materialize(row) if self.platform == "iosxr" else row
-                    for row in self.vpn_instances.values()
-                ]
+                bgp["vpn-instance"] = [vpn.materialize(row) for row in self.vpn_instances.values()]
             if self.templates.rows:
                 bgp["peer-templates"] = self.templates.data(self.platform)
             if self.families:

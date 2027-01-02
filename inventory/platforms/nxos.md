@@ -178,12 +178,12 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Instance and AS | V | — | [Path](../schema/search.md#match-nxos-instance-and-as) | [Strict 1](../../fixtures/research/nxos.json#L402) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-neighbors) | [Vector 3](../../fixtures/typed/nxos.json#L2717) · [Strict 5](../../fixtures/research/nxos.json#L38) · [Inspect 1](../../fixtures/research/nxos.json#L206) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Neighbors | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-neighbors) | [Vector 3](../../fixtures/typed/nxos.json#L2717) · [Strict 11](../../fixtures/research/nxos.json#L38) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L409) | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | [documented 17](#source-17) | — | [Strict 1](../../fixtures/research/nxos.json#L416) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | V | [documented 17](#source-17) | — | [Strict 2](../../fixtures/research/nxos.json#L416) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L2815) · [Inspect 1](../../fixtures/research/nxos.json#L423) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | — | [Vector 5](../../fixtures/typed/nxos.json#L2789) · [Strict 2](../../fixtures/research/nxos.json#L430) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L437) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Policy attachment | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L437) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | — | [Strict 7](../../fixtures/research/nxos.json#L444) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L2896) · [Strict 1](../../fixtures/research/nxos.json#L451) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L458) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |

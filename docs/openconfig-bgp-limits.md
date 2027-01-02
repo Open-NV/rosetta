@@ -58,7 +58,8 @@ restart timer has a different scope and remains outside this conversion.
 | [EOS](bgp-prefix-limits.md) | Session-level settings stay in the native model | — | — | — |
 
 These are conversion capabilities for explicitly enabled unicast families in the
-default routing table. Review platform limits, memory and routing policy before
+default routing table and in [named NX-OS routing tables](nxos-bgp-vrf.md).
+Review platform limits, memory and routing policy before
 choosing a value. OpenNV aligned the identity prefix in the bundled
 BGP model to recognize the module-qualified identities in OpenConfig JSON.
 

@@ -14,6 +14,7 @@ from ipaddress import IPv6Network, ip_address
 
 from .dhcp_intervals import interval_index
 from .model import ConfigError
+from .nxos_interfaces import source_interface as _nxos_source
 from .sdwan import is_service_vpn
 
 CLI_PROFILES = {"ios", "iosxe", "nxos", "eos"}
@@ -52,29 +53,6 @@ def _managed_ethernet_interface(value):
     ):
         raise ConfigError("Managed DHCPv6 server requires a supported Ethernet interface")
     return value
-
-
-def _nxos_source(value):
-    """Keep the source distinct from the next hop or outgoing interface."""
-    if not isinstance(value, str):
-        raise ConfigError("Invalid NX-OS DHCPv6 source interface")
-    match = re.fullmatch(
-        r"(loopback|ethernet|port-channel|vlan) ?(0|[1-9][0-9]{0,3}(?:/[1-9][0-9]{0,2}){0,2})",
-        value,
-        re.IGNORECASE | re.ASCII,
-    )
-    if match:
-        kind, number = match[1].lower(), match[2]
-        if kind == "ethernet" and "/" in number:
-            return "Ethernet" + number
-        if "/" not in number:
-            if kind == "loopback" and int(number) <= 1023:
-                return "Loopback" + number
-            if kind == "vlan" and 1 <= int(number) <= 4094:
-                return "Vlan" + number
-            if kind == "port-channel" and 1 <= int(number) <= 4096:
-                return "port-channel" + number
-    raise ConfigError("Unsupported NX-OS DHCPv6 source interface")
 
 
 def _source_line(value):

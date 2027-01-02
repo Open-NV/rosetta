@@ -3680,5 +3680,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=311",
     "assumption": "Set the two controls to opposite states on two ports. Verify the global link-status override and effective logging on the specific Nexus release.",
     "native": "interface Ethernet1/1\n snmp trap link-status\n no logging event port link-status\n!\ninterface Ethernet1/2\n no snmp trap link-status\n logging event port link-status\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-inline-as",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Inline peer AS and explicit IPv4 unicast. The named routing table needs a path to the peer.",
+    "native": "feature bgp\nvrf context RED\nrouter bgp 64512\n vrf RED\n  router-id 192.0.2.11\n  address-family ipv4 unicast\n  neighbor 192.0.2.2 remote-as 64513\n   address-family ipv4 unicast\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-overlapping-peers",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "The same IPv4 peer exists in three separate tables with independent remote AS numbers and router IDs. Reachability is assumed in each table.",
+    "native": "feature bgp\nvrf context RED\nvrf context BLUE\nrouter bgp 64512\n router-id 192.0.2.1\n neighbor 192.0.2.2\n  remote-as 64513\n  address-family ipv4 unicast\n vrf RED\n  router-id 192.0.2.101\n  address-family ipv4 unicast\n  neighbor 192.0.2.2\n   remote-as 64514\n   address-family ipv4 unicast\n vrf BLUE\n  router-id 192.0.2.102\n  address-family ipv4 unicast\n  neighbor 192.0.2.2\n   remote-as 64515\n   address-family ipv4 unicast\n!\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-dual-unicast",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Two families share one peer with distinct prefix limits and community options. Verify next hops, routes for both networks and peer capabilities in a lab.",
+    "native": "feature bgp\nvrf context RED\nrouter bgp 64512\n vrf RED\n  router-id 192.0.2.11\n  address-family ipv4 unicast\n   network 203.0.113.0/24\n  address-family ipv6 unicast\n   network 2001:db8:120::/48\n  neighbor 192.0.2.2\n   remote-as 64513\n   address-family ipv4 unicast\n    maximum-prefix 500 75 warning-only\n    send-community\n   address-family ipv6 unicast\n    maximum-prefix 100 80 restart 10\n    send-community extended\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-ipv6-peer",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "The IPv6 transport peer has a VRF-specific IPv4 router ID and a warning threshold. Establishment and limit behavior require a real peer.",
+    "native": "feature bgp\nvrf context BLUE\nrouter bgp 64512\n vrf BLUE\n  router-id 192.0.2.12\n  address-family ipv6 unicast\n  neighbor 2001:db8:11::2 remote-as 64514\n   address-family ipv6 unicast\n    maximum-prefix 200 85 warning-only\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-source-loopback",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Multihop peering uses the loopback in RED. A route to the peer and a return route to the loopback are prerequisites.",
+    "native": "feature bgp\nvrf context RED\ninterface Loopback11\n vrf member RED\n ip address 192.0.2.11/32\n!\nrouter bgp 64512\n vrf RED\n  router-id 192.0.2.11\n  address-family ipv4 unicast\n  neighbor 192.0.2.2 remote-as 64513\n   description Routed partner\n   update-source loopback 11\n   timers 20 60\n   ebgp-multihop 3\n   address-family ipv4 unicast\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-reflection",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "The client is internal to the local AS. Reflection needs a second internal peer to verify actual advertised routes.",
+    "native": "feature bgp\nvrf context RED\nrouter bgp 64512\n vrf RED\n  router-id 192.0.2.11\n  address-family ipv4 unicast\n  neighbor 192.0.2.2 remote-as 64512\n   address-family ipv4 unicast\n    route-reflector-client\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-paired-policies",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Two tables reuse the same peer address with reversed import and export filters. BGP must already be enabled. Test predictions offline before checking actual route exchange.",
+    "native": "ip prefix-list BLOCKED seq 10 permit 203.0.113.128/25 le 32\nip prefix-list PARTNER seq 10 permit 203.0.113.0/24 ge 25 le 26\nip prefix-list LOCAL seq 10 permit 198.51.100.0/25\nroute-map FROM-PARTNER deny 10\n match ip address prefix-list BLOCKED\n!\nroute-map FROM-PARTNER permit 20\n match ip address prefix-list PARTNER\n!\nroute-map TO-PARTNER permit 10\n match ip address prefix-list LOCAL\n!\nvrf context RED\n!\nvrf context BLUE\n!\nrouter bgp 64512\n vrf RED\n  router-id 192.0.2.101\n  address-family ipv4 unicast\n  neighbor 192.0.2.102\n   remote-as 64513\n   address-family ipv4 unicast\n    route-map FROM-PARTNER in\n    route-map TO-PARTNER out\n !\n vrf BLUE\n  router-id 192.0.2.103\n  address-family ipv4 unicast\n  neighbor 192.0.2.102\n   remote-as 64514\n   address-family ipv4 unicast\n    route-map TO-PARTNER in\n    route-map FROM-PARTNER out\n !\n!\n"
   }
 ]

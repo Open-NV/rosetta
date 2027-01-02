@@ -7,6 +7,38 @@ profiles. Each operating system resolves packet matches, zones, routing and
 overlapping translations differently. Changes to an existing policy or
 interface role require explicit replacement review.
 
+## Check the address used for overload
+
+In the [LAN and WAN tests](../tests/opennv/test_common_nat_overload.py), hosts on `192.0.2.0/24` share the outside address of `GigabitEthernet0/1`.
+
+```text
+ip access-list standard LAN
+ permit 192.0.2.0 0.0.0.255
+!
+ip nat inside source list LAN interface GigabitEthernet0/1 overload
+```
+
+Changing just that last interface changes the address used for translation. On IOS and autonomous IOS XE, `check_device` flags a reference to a port explicitly marked `ip nat inside` with `nat44-overload-uses-inside-address-review-required`. The configuration remains readable and writable. A separate address source such as a loopback does not need an inferred outside role. Check the intended address, actual translations from two clients, return traffic and any static port mappings on an isolated router.
+
+The complete examples are `ios-nat44-interface-pat-edge` and `iosxe-nat44-interface-pat-edge` in the [IOS](../fixtures/research/ios.json) and [IOS XE](../fixtures/research/iosxe.json) collections. Cisco's [NAT configuration guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/nat/nat-configuration-guide/nat.html) describes interface overload.
+
+## Forward a port on the WAN interface
+
+The [port forwarding tests](../tests/opennv/test_common_nat_port_forward.py) add two services to the same LAN and WAN configuration.
+
+```text
+ip nat inside source static tcp 192.0.2.10 443 interface GigabitEthernet0/1 8443
+ip nat inside source static udp 192.0.2.11 443 interface GigabitEthernet0/1 8443
+```
+
+TCP port 8443 goes to the first host. UDP port 8443 goes to the second. Both follow the selected interface's address. The structured mapping uses `global-interface` or `global-address`, never both. A duplicate public port on the same interface and protocol is rejected. If a literal address on the same device might claim that port too, the device check requests review.
+
+The [IOS guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=49) and [IOS XE guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) describe port redirection. A [Cisco Community configuration](https://community.cisco.com/t5/routing-and-sd-wan/nat-port-forwarding/td-p/3914194) shows the named Ethernet interface with TCP and UDP. These are offline examples. Confirm inbound traffic, return paths and simultaneous overload on the intended image.
+
+For a literal address, the [Cisco command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/command_reference/b_1717_9600_cr/ip_addressing_services_commands.pdf#page=48) also shows `extendable`. Rosetta preserves that explicit option on fixed-address TCP and UDP port mappings. Repeated or ambiguous endpoints still require manual review.
+
+## Platform coverage
+
 | Profile and reference | Examples covered | Required target checks |
 |---|---|---|
 | [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) and [autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) | Static inside source, TCP and UDP ports, list to pool with optional overload, list to interface with overload | ACL selection, interface roles, return path, port exhaustion and timeouts |

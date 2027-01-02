@@ -522,6 +522,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         *(af for p in peer_rows for af in p.get("neighbor-afi-safi", [])),
         *(p for f in global_bgp.get("afi-safi", []) for p in f.get("peer", [])),
         *(p for f in global_bgp.get("vrf-afi-safi", []) for p in f.get("neighbor", [])),
+        *(
+            af
+            for v in global_bgp.get("vpn-instance", [])
+            for peer in v.get("neighbor", [])
+            for af in peer.get("neighbor-afi-safi", [])
+        ),
     ]
     if any("maximum-prefix-out" in p.get("config", {}).get("peer-controls", {}) for p in scopes):
         issues.add("vyos-bgp-outbound-prefix-limit-and-advertisement-review-required")
@@ -1020,6 +1026,10 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         ]:
             issues.add("ospfv2-dead-interval-not-greater-than-hello")
 
+    if profile == "nxos" and global_bgp.get("vpn-instance"):
+        from .nxos_bgp_vrf import review as review_nexus_vrf
+
+        review_nexus_vrf(device, issues)
     if profile == "iosxr":
         from .xr_l3vpn import review as review_xr_vpn
 
@@ -1038,7 +1048,7 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
                 issues.add("iosxe-vpn-provider-route-target-export-unconfirmed")
     if (
         "vyos-vpn" in device
-        or device.get("routing", {}).get("bgp", {}).get("vpn-instance")
+        or any(row["profile"] != "nxos" for row in global_bgp.get("vpn-instance", []))
         or any(
             "vpn-targets" in item["config"]
             for item in device.get("network-instances", {}).get("network-instance", [])
@@ -1398,7 +1408,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
             issues.add("snmp-view-wildcard-review-required")
     if "snmp-notifications" in device:
         issues.add("snmp-notification-delivery-review-required")
-    for service in device.get("nat44", {}).get("cgn-service", []):
+    nat44 = device.get("nat44", {})
+    if profile in {"ios", "iosxe"} and nat44:
+        from .nat44 import review_interfaces
+
+        review_interfaces(nat44, device.get("interfaces", {}).get("interface", []), issues)
+    for service in nat44.get("cgn-service", []):
         for row in service["vrf-map"]:
             if not row.keys() & {"tcp-sequence-check", "filter-policy"}:
                 continue

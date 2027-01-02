@@ -1,5 +1,9 @@
 # Catalyst 8000V isolated serial lab
 
+The **edge** test checks [one Ethernet configuration](edge.cfg) in a single isolated boot. It combines inside and outside NAT roles, a named access list, interface overload, a default route and an inbound route map on one of two BGP peers. It also disables link traps on one port and link logging on the other.
+
+Run `lab/c8000v/run.sh build` followed by `lab/c8000v/run.sh edge` using the licensed image below and a fresh `ROSETTA_CACHE_DIR`. Check the filtered result with `python -m lab.c8000v.replay_edge "$ROSETTA_CACHE_DIR/captures/c8000v-readback-verified.txt"` from the repository root. The replay checks 22 selected lines and their placement. The two `no shutdown` inputs are outside the comparison. A match cannot establish BGP, prove packet translation or confirm which events a receiver sees.
+
 For IPv6 filters, [the two-port test](../../docs/iosxe-handoff.md#ipv6-filtering-on-two-ethernet-ports)
 checks both directions of attachment, traffic inside and outside a UDP
 range, removal, and a separate unbound ICMPv6 list.

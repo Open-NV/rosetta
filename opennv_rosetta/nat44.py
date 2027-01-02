@@ -11,6 +11,12 @@ from .model import ConfigError, ip, text_value
 ROLES = {"ios", "iosxe", "iosxe_sdwan", "nxos"}
 POOLS = {"ios", "iosxe", "nxos"}
 STATIC = "static-mapping"
+_PORT_INTERFACE = re.compile(
+    r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|"
+    r"FortyGigabitEthernet|HundredGigE|Port-channel|Vlan|Loopback|BDI)"
+    r"[0-9]+(?:/[0-9]+){0,3}(?:\.[0-9]+)?",
+    re.IGNORECASE | re.ASCII,
+)
 DYNAMIC = "dynamic-mapping"
 POOL = "address-pool"
 RULES = "translation-rule"
@@ -121,20 +127,24 @@ class Parser:
             return _append(self.data, STATIC, {"local-address": m[1], "global-address": m[2]})
         if os in {"ios", "iosxe"} and (
             m := re.fullmatch(
-                r"ip nat inside source static (tcp|udp) (\S+) (\d+) (\S+) (\d+)", line
+                r"ip nat inside source static (tcp|udp) (\S+) (\d+) "
+                r"(?:interface ([A-Za-z-]+ ?[0-9./]+)|(\S+)) (\d+)( extendable)?",
+                line,
             )
         ):
-            return _append(
-                self.data,
-                STATIC,
-                {
-                    "protocol": m[1],
-                    "local-address": m[2],
-                    "local-port": _number(m[3]),
-                    "global-address": m[4],
-                    "global-port": _number(m[5]),
-                },
-            )
+            row = {
+                "protocol": m[1],
+                "local-address": m[2],
+                "local-port": _number(m[3]),
+                "global-port": _number(m[6]),
+            }
+            if m[4]:
+                row["global-interface"] = m[4].replace(" ", "")
+            else:
+                row["global-address"] = m[5]
+            if m[7]:
+                row["extendable"] = True
+            return _append(self.data, STATIC, row)
         return False
 
     def _xr(self, s):
@@ -371,9 +381,16 @@ def validate(device):
         _check(os == "sonic" or not set(row) & {"direction", "twice-nat-id"})
         mapping = set(row) & {"protocol", "local-port", "global-port"}
         _check(not mapping or (len(mapping) == 3 and os in {"ios", "iosxe", "sonic"}))
+        if "global-interface" in row or "extendable" in row:
+            _check(os in {"ios", "iosxe"} and len(mapping) == 3)
+            _check("global-interface" not in row or "extendable" not in row)
         for end in ("local", "global"):
-            address = row[end + "-address"]
-            _check(ip(address, family=4) == address)
+            if end == "global" and "global-interface" in row:
+                _check(_PORT_INTERFACE.fullmatch(row["global-interface"]))
+                address = row["global-interface"].casefold()
+            else:
+                address = row[end + "-address"]
+                _check(ip(address, family=4) == address)
             identity = (end, address, row.get("protocol"), row.get(end + "-port"))
             _check(identity not in seen)
             seen.add(identity)
@@ -403,6 +420,35 @@ def validate(device):
             check = row.get("tcp-sequence-check", {})
             if "difference-window" in check:
                 _check(type(check["difference-window"]) is int)
+
+
+def review_interfaces(nat, ports, issues):
+    """Flag suspect address selection without resolving a dynamic address to a literal."""
+    by_name = {port["name"].casefold(): port["config"] for port in ports}
+    # An address source can be a loopback, so only an explicit inside role
+    # triggers a side warning. Missing names are handled by reference checks.
+    for key, leaf, kind in (
+        (DYNAMIC, "interface", "overload"),
+        (STATIC, "global-interface", "static"),
+    ):
+        for mapping in nat.get(key, []):
+            port = by_name.get(mapping.get(leaf, "").casefold(), {})
+            if port.get("nat44-role", {}).get("side") == "inside":
+                issues.add(f"nat44-{kind}-uses-inside-address-review-required")
+    fixed = {
+        (row["global-address"], row["protocol"], row["global-port"])
+        for row in nat.get(STATIC, [])
+        if "global-address" in row and "protocol" in row
+    }
+    for row in nat.get(STATIC, []):
+        if "global-interface" not in row:
+            continue
+        port = by_name.get(row["global-interface"].casefold(), {})
+        if any(
+            (address.split("/", 1)[0], row["protocol"], row["global-port"]) in fixed
+            for address in port.get("address", [])
+        ):
+            issues.add("nat44-interface-and-address-port-overlap-review-required")
 
 
 def _sonic_options(row):
@@ -444,9 +490,16 @@ def lines(data):
     for row in data.get(STATIC, []):
         start = "ip nat inside source static "
         if "protocol" in row:
+            target = (
+                "interface " + row["global-interface"]
+                if "global-interface" in row
+                else row["global-address"]
+            )
             yield (
                 start
-                + f"{row['protocol']} {row['local-address']} {row['local-port']} {row['global-address']} {row['global-port']}"
+                + f"{row['protocol']} {row['local-address']} {row['local-port']} "
+                + f"{target} {row['global-port']}"
+                + (" extendable" if row.get("extendable") else "")
             )
         else:
             yield start + row["local-address"] + " " + row["global-address"]

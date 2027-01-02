@@ -143,7 +143,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L1429) · [Strict 3](../../fixtures/research/ios.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | P | [caveat 6](#source-6) | — | [Vector 3](../../fixtures/typed/ios.json#L1345) · [Strict 1](../../fixtures/research/ios.json#L409) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L717) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | T | [vendor-pass 7](#source-7) | — | [Strict 6](../../fixtures/research/ios.json#L717) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | [caveat 792](#source-792) | — | [Strict 11](../../fixtures/research/ios.json#L976) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | [caveat 1405](#source-1405) | — | — | Paired-address pooling, port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | [Vector 17](../../fixtures/typed/ios.json#L4746) · [Strict 18](../../fixtures/research/ios.json#L766) | Strict/loose, default exception, VRF and asymmetric path tests |
@@ -183,7 +183,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Address families | V | — | — | [Strict 2](../../fixtures/research/ios.json#L31) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L2844) · [Strict 1](../../fixtures/research/ios.json#L619) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | — | [Vector 10](../../fixtures/typed/ios.json#L2818) · [Strict 3](../../fixtures/research/ios.json#L626) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | — | [Vector 4](../../fixtures/typed/ios.json#L2971) · [Strict 2](../../fixtures/research/ios.json#L633) · [Inspect 1](../../fixtures/research/ios.json#L87) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Policy attachment | V | — | — | [Vector 4](../../fixtures/typed/ios.json#L2971) · [Strict 3](../../fixtures/research/ios.json#L633) · [Inspect 1](../../fixtures/research/ios.json#L87) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | — | [Strict 7](../../fixtures/research/ios.json#L640) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 6](../../fixtures/typed/ios.json#L2925) · [Strict 2](../../fixtures/research/ios.json#L80) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L850) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |

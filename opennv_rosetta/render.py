@@ -1133,6 +1133,8 @@ def translate(platform, candidate):
     ):
         raise ConfigError("VyOS QinQ interface hierarchy requires the VyOS profile")
     bgp = device.get("routing", {}).get("bgp", {})
+    if platform != "nxos" and any(row["profile"] == "nxos" for row in bgp.get("vpn-instance", [])):
+        raise ConfigError("Nexus BGP VRF settings require an NX-OS target")
     if platform != "iosxr" and (
         any(
             af["name"] in VPN_FAMILIES and af.get("profile") != "iosxe"

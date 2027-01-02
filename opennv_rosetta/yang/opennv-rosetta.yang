@@ -6,6 +6,12 @@ module opennv-rosetta {
   description
     "An offline, explicitly scoped candidate configuration. List keys
      identify resources. Omitted configuration is unspecified.";
+  revision 2027-01-02 {
+    description
+      "Keep Nexus BGP sessions, unicast families and routing policy in their VRFs.
+       Keep a static IOS port mapping bound to its global address or interface.
+       Preserve interface SNMP link notifications independently from link event logging.";
+  }
   revision 2027-01-01 {
     description
       "Preserve IOS and IOS XE outgoing CDP field lists and interface overrides.
@@ -11006,7 +11012,19 @@ module opennv-rosetta {
         ordered-by user;
         leaf position { type uint32; }
         leaf local-address { type ip-literal; mandatory true; }
-        leaf global-address { type ip-literal; mandatory true; }
+        choice global-endpoint {
+          mandatory true;
+          leaf global-address { type ip-literal; }
+          leaf global-interface {
+            type identifier;
+            must "../protocol and (../../profile='ios' or ../../profile='iosxe')";
+            description "Use this interface's address at runtime. Do not resolve it to an IP literal.";
+          }
+        }
+        leaf extendable {
+          type boolean;
+          must ". = 'true' and ../protocol and ../global-address and (../../profile='ios' or ../../profile='iosxe')";
+        }
         leaf protocol { type enumeration { enum tcp; enum udp; } }
         leaf local-port { type uint16 { range "1..65535"; } }
         leaf global-port { type uint16 { range "1..65535"; } }
@@ -12253,21 +12271,25 @@ module opennv-rosetta {
         list vpn-instance {
           key "vrf";
           leaf vrf { type identifier; }
-          leaf profile { type enumeration { enum eos; enum iosxr; } mandatory true; }
+          leaf router-id { type ip-literal; must "../profile='nxos'"; }
+          must "profile != 'nxos' or (vrf != 'default' and not(route-distinguisher or vpn-targets))";
+          leaf profile { type enumeration { enum eos; enum iosxr; enum nxos; } mandatory true; }
           leaf route-distinguisher { type string { length "3..32"; } }
-          must "route-distinguisher or (profile='iosxr' and (afi-safi or neighbor))";
+          must "route-distinguisher or ((profile='iosxr' or profile='nxos') and (afi-safi or neighbor))";
           uses explicit-vpn-targets;
           list afi-safi {
             key "name";
-            must "../profile='iosxr'";
+            must "../profile='iosxr' or ../profile='nxos'";
             description "The customer family in BGP VRF scope. Import and export targets live on the network instance.";
             leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+            must "../profile='iosxr' or not(label-mode or redistribute)";
+            leaf-list network { type prefix; ordered-by user; must "../../profile='nxos'"; }
             leaf label-mode { type enumeration { enum per-vrf; } }
             leaf-list redistribute { type enumeration { enum connected; enum static; } ordered-by user; }
           }
           list neighbor {
             key "address";
-            must "../profile='iosxr'";
+            must "../profile='iosxr' or ../profile='nxos'";
             leaf address { type ip-literal; }
             container config {
               leaf remote-as { type uint32 { range "1..4294967295"; } mandatory true; }
@@ -12275,7 +12297,7 @@ module opennv-rosetta {
               leaf update-source { type identifier; }
               choice hop-limit {
                 leaf ebgp-multihop { type uint8 { range "1..255"; } }
-                leaf ebgp-multihop-default { type boolean; must ".='true'"; }
+                leaf ebgp-multihop-default { type boolean; must ".='true' and ../../../profile='iosxr'"; }
               }
               leaf keepalive { type uint16; units "seconds"; must "../hold-time"; }
               leaf hold-time { type uint16 { range "0 | 3..65535"; } units "seconds"; must "../keepalive"; }
@@ -12283,10 +12305,17 @@ module opennv-rosetta {
             list neighbor-afi-safi {
               key "profile name";
               min-elements 1;
-              leaf profile { type enumeration { enum iosxr; } }
+              leaf profile { type enumeration { enum iosxr; enum nxos; } }
+              must "profile=../../profile";
               leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
               container config {
                 leaf activate { type boolean; mandatory true; must ".='true'"; }
+                must "../profile='iosxr' or not(route-policy-in or route-policy-out)";
+                must "../profile='nxos' or not(route-map-in or route-map-out or send-community or peer-controls)";
+                uses bgp-peer-controls;
+                leaf send-community { type enumeration { enum bare; enum standard; enum extended; enum both; } }
+                leaf route-map-in { type identifier; }
+                leaf route-map-out { type identifier; }
                 leaf route-policy-in { type identifier; }
                 leaf route-policy-out { type identifier; }
               }

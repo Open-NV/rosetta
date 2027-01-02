@@ -332,11 +332,16 @@ def _export(
         }
         routing = dict(device["routing"])
         if "bgp" in routing:
-            protocol = openconfig_bgp.export_bgp(routing.pop("bgp"), platform, policies)
-            default = instances.setdefault(
-                "default", {"name": "default", "config": dict(switched.DEFAULT)}
-            )
-            default["protocols"] = {"protocol": [protocol]}
+            for name, protocol in openconfig_bgp.export_instances(
+                routing.pop("bgp"), platform, policies
+            ):
+                if name == "default":
+                    instances.setdefault(name, {"name": name, "config": dict(switched.DEFAULT)})
+                elif name not in vrfs:
+                    raise ConfigError("A BGP VRF needs its network instance declaration")
+                instances[name].setdefault("protocols", {"protocol": []})["protocol"].append(
+                    protocol
+                )
         if routing or not device["routing"]:
             openconfig_static.export_routes(routing, instances, ports, platform, imported_egresses)
     for protocol in (isis_protocol, ospf_protocol):
@@ -445,8 +450,8 @@ def _import_vrfs(instances, bindings, device, egresses, platform, entries):
         for protocol in vrf.pop("protocols", {}).get("protocol", []):
             if protocol["config"] == openconfig_static.PROTOCOL:
                 openconfig_static.import_routes(protocol, vrf["name"], device, egresses)
-            elif protocol["config"] == openconfig_bgp.PROTOCOL and vrf["name"] == "default":
-                openconfig_bgp.import_bgp(protocol["bgp"], platform, device)
+            elif protocol["config"] == openconfig_bgp.PROTOCOL:
+                openconfig_bgp.import_bgp(protocol["bgp"], platform, device, vrf["name"])
             elif (
                 protocol["config"].get("identifier") == isis.IDENTIFIER and vrf["name"] == "default"
             ):
@@ -458,7 +463,7 @@ def _import_vrfs(instances, bindings, device, egresses, platform, entries):
                     raise ConfigError("Specify a target platform and a single OSPFv2 process")
                 process = ospf.read(protocol)
             else:
-                raise ConfigError("Expected STATIC or default-instance BGP, IS-IS or OSPFv2")
+                raise ConfigError("Expected STATIC, BGP, default-instance IS-IS or OSPFv2")
         if vrf["name"] == "default":
             if "fdb" in vrf:
                 entries.extend(fdb.read(vrf.pop("fdb"), platform, device))

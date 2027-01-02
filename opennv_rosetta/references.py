@@ -1028,6 +1028,13 @@ def check_references(
 
     translation = device.get("nat44", {})
     pools = {r["name"] for r in translation.get("address-pool", [])}
+    for index, mapping in enumerate(translation.get("static-mapping", []), 1):
+        if "global-interface" in mapping:
+            ref(
+                "nat-static-interface",
+                index,
+                mapping["global-interface"].casefold() in cli_interfaces,
+            )
     for index, mapping in enumerate(translation.get("dynamic-mapping", []), 1):
         ref(
             "nat-access-list",
@@ -1206,11 +1213,16 @@ def check_references(
         for peer in instance.get("neighbor", []):
             if source := peer["config"].get("update-source"):
                 ref(
-                    "iosxr-vpn-customer-source-interface",
+                    "bgp-source-interface"
+                    if instance["profile"] == "nxos"
+                    else "iosxr-vpn-customer-source-interface",
                     index,
                     source.casefold() in cli_interfaces,
                 )
             for family in peer["neighbor-afi-safi"]:
+                for field in ("route-map-in", "route-map-out"):
+                    if name := family["config"].get(field):
+                        ref("bgp-route-map", index, name in route_maps)
                 for field in ("route-policy-in", "route-policy-out"):
                     if name := family["config"].get(field):
                         ref("iosxr-vpn-customer-route-policy", index, name in route_policies)

@@ -673,6 +673,7 @@ nxos,typed,isis-overload-startup-suppress-all,isis-overload-bgp-process,1
 nxos,typed,isis-overload-startup-suppress-interlevel,isis-overload-bgp-process,1
 nxos,research,nxos-bgp-policy-attachment,bgp-route-map,1
 nxos,research,nxos-bgp-template,bgp-template-source-interface,1
+nxos,research,nxos-bgp-vrf-neighbor,vpn-bgp-vrf,1
 nxos,research,nxos-capture-cpu-physical-rx,mirror-source-interface,1
 nxos,research,nxos-continue-clause,route-map-prefix-list,1
 nxos,research,nxos-continue-clause,route-map-prefix-list,2

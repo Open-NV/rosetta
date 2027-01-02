@@ -1,0 +1,30 @@
+[
+  {
+    "neighbor": "192.0.2.102",
+    "direction": "import",
+    "prefix": "203.0.113.0/25",
+    "expect": "permit",
+    "vrf": "RED"
+  },
+  {
+    "neighbor": "192.0.2.102",
+    "direction": "import",
+    "prefix": "203.0.113.0/25",
+    "expect": "deny",
+    "vrf": "BLUE"
+  },
+  {
+    "neighbor": "192.0.2.102",
+    "direction": "export",
+    "prefix": "198.51.100.0/25",
+    "expect": "permit",
+    "vrf": "RED"
+  },
+  {
+    "neighbor": "192.0.2.102",
+    "direction": "export",
+    "prefix": "198.51.100.0/25",
+    "expect": "deny",
+    "vrf": "BLUE"
+  }
+]

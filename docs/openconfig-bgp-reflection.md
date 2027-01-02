@@ -48,7 +48,7 @@ The [OpenConfig model](../ntc_rosetta/yang/openconfig/release/models/bgp/opencon
 | SONiC | In [BGP_NEIGHBOR_AF](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) as `rrclient` |
 | VyOS | Under the neighbor's IPv4 or IPv6 unicast family |
 
-Use individually numbered internal peers in the default routing table. A client can carry both IPv4 and IPv6 routes. Both families must agree about the role. An IPv4 client and an ordinary IPv6 peer on the same session cannot share one OpenConfig flag. Rosetta stops the conversion in that case. It also rejects a client with an external AS, an unrepresentable cluster ID, and a target that needs address-family information the input omits.
+Use individually numbered internal peers in the default routing table or in [a named NX-OS routing table](nxos-bgp-vrf.md). A client can carry both IPv4 and IPv6 routes. Both families must agree about the role. An IPv4 client and an ordinary IPv6 peer on the same session cannot share one OpenConfig flag. Rosetta stops the conversion in that case. It also rejects a client with an external AS, an unrepresentable cluster ID, and a target that needs address-family information the input omits.
 
 An explicit SONiC `false` stays distinct from an omitted flag. Only SONiC can receive that explicit value. Per-family [prefix limits](openconfig-bgp-limits.md) stay with their own address family. The EOS target cannot preserve that limit scope. Check default family activation and peer reachability on the target release.
 

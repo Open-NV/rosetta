@@ -84,8 +84,9 @@ def report(gaps):
             "## Variations still under review",
             "",
             f"Among the [saved fragments](untyped-review.csv) in this scope, **{held['requires review']}** "
-            "need more context or parser work. Start with BGP policy and VRF neighbors, "
-            "then VXLAN mappings. "
+            "need more context or parser work. Review the [BGP routing table examples]"
+            "(../docs/nxos-bgp-vrf.md), [NAT overload](../docs/nat44.md) and "
+            "[SONiC VLAN mappings](../docs/sonic-vxlan.md) before using a device. "
             f"Another **{held['retain rejection']}** should keep failing safely and "
             f"**{held['synthetic value']}** contain placeholders. "
             "These are examples within topics, so their counts overlap the feature table.",

@@ -136,6 +136,10 @@ def validate_mappings(data, nat):
             "Bulk port allocation is incompatible with interface overload",
         )
         used = {row.get("pool") for row in nat.get("dynamic-mapping", [])}
+        _require(
+            not any("global-interface" in row for row in nat.get("static-mapping", [])),
+            "Cannot check an interface address against a bulk port allocation pool",
+        )
         static = {IPv4Address(row["global-address"]) for row in nat.get("static-mapping", [])}
         for pool in nat.get("address-pool", []):
             if pool["name"] in used:

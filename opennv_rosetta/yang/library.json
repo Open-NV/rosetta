@@ -1,3 +1,3 @@
-{"ietf-yang-library:modules-state":{"module-set-id":"opennv-rosetta-2027-01-01","module":[
-  {"name":"opennv-rosetta","revision":"2027-01-01","conformance-type":"implement"}
+{"ietf-yang-library:modules-state":{"module-set-id":"opennv-rosetta-2027-01-02","module":[
+  {"name":"opennv-rosetta","revision":"2027-01-02","conformance-type":"implement"}
 ]}}

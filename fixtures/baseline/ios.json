@@ -3135,6 +3135,69 @@
       }
     }
   },
+  "ios-bgp-inbound-policy-complete": {
+    "native_sha256": "1f19448f5e6dd80256e9a04f94b9b607929ecfbaaadd88adced48df4e9aab766",
+    "statements": 8,
+    "syntax_sha256": "9fde7a7ddcef53ef58bd34317408bdfd96a8b30f1d376116ec9efaff736e8f98",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "ios",
+                    "route-map-in": "LAB-IN"
+                  },
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "le": 28,
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "match-ipv4-prefix-list": "LAB-IN",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-bgp-inbound-soft-reconfiguration": {
     "native_sha256": "4ae8a3c0d21a29f74f34ac90290239550bb542dce88ad8e8b138dbd6a51fad9b",
     "statements": 3,
@@ -15456,6 +15519,194 @@
               "position": 1
             }
           ]
+        }
+      }
+    }
+  },
+  "ios-nat44-interface-forward": {
+    "native_sha256": "25d4f5b95be10a773b12e0255474b5c50ab11aed93ecb128d207dc733d371f94",
+    "statements": 15,
+    "syntax_sha256": "37094ad35d586a138f0164bbed3c1ce333282fe6119b78d4c1ec4ed398145fe8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAN",
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "LAB LAN",
+                "name": "GigabitEthernet0/0",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "description": "LAB WAN",
+                "name": "GigabitEthernet0/1",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "LAN",
+              "interface": "GigabitEthernet0/1",
+              "overload": true,
+              "position": 1
+            }
+          ],
+          "profile": "ios",
+          "static-mapping": [
+            {
+              "global-interface": "GigabitEthernet0/1",
+              "global-port": 8443,
+              "local-address": "192.0.2.10",
+              "local-port": 443,
+              "position": 1,
+              "protocol": "tcp"
+            },
+            {
+              "global-interface": "GigabitEthernet0/1",
+              "global-port": 8443,
+              "local-address": "192.0.2.11",
+              "local-port": 443,
+              "position": 2,
+              "protocol": "udp"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "EDGE-IOS"
+          }
+        }
+      }
+    }
+  },
+  "ios-nat44-interface-pat-edge": {
+    "native_sha256": "4985447e587e0bddea645b43f1b3ba86e122761947a601b64ad92684211655a6",
+    "statements": 13,
+    "syntax_sha256": "0e450fe1a2a7629f2e75d8c90b4abfa6fcdf9b6d3875e916eb83d9773506d161",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAN",
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "LAB LAN",
+                "name": "GigabitEthernet0/0",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "description": "LAB WAN",
+                "name": "GigabitEthernet0/1",
+                "nat44-role": {
+                  "profile": "ios",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "LAN",
+              "interface": "GigabitEthernet0/1",
+              "overload": true,
+              "position": 1
+            }
+          ],
+          "profile": "ios"
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "EDGE-IOS"
+          }
         }
       }
     }

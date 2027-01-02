@@ -138,7 +138,7 @@ def consume_vrf(platform, config, parents, line):
 
 
 def consume_bgp(platform, rows, parents, line):
-    if platform not in {"iosxr", "eos"}:
+    if platform not in {"iosxr", "eos", "nxos"}:
         return False
     if len(parents) == 1 and (vrf := re.fullmatch(r"vrf (\S+)", line)):
         require(vrf[1] not in rows)
@@ -148,6 +148,10 @@ def consume_bgp(platform, rows, parents, line):
         return False
     require(vrf[1] in rows)
     row = rows[vrf[1]]
+    if platform == "nxos":
+        from .nxos_bgp_vrf import consume
+
+        return consume(row, parents[2:], line)
     if platform == "iosxr":
         from .xr_l3vpn import consume
 
@@ -235,13 +239,30 @@ def validate_targets(config, *, bgp=False):
         require("route-distinguisher" not in config)
 
 
+def materialize(row):
+    """Convert keyed parser state to the ordered rows in the YANG candidate."""
+    result = dict(row)
+    if "afi-safi" in row:
+        result["afi-safi"] = list(row["afi-safi"].values())
+    if "neighbor" in row:
+        result["neighbor"] = [
+            {**peer, "neighbor-afi-safi": list(peer.get("neighbor-afi-safi", {}).values())}
+            for peer in row["neighbor"].values()
+        ]
+    return result
+
+
 def validate_bgp(bgp):
     from .instances import validate_rd
 
     for row in bgp.get("vpn-instance", []):
         if "route-distinguisher" in row:
             validate_rd(row["route-distinguisher"])
-        if row["profile"] == "iosxr":
+        if row["profile"] == "nxos":
+            from .nxos_bgp_vrf import validate as validate_nexus
+
+            validate_nexus(row, bgp["config"]["local-as"])
+        elif row["profile"] == "iosxr":
             from .xr_l3vpn import validate
 
             require("vpn-targets" not in row)
@@ -311,6 +332,10 @@ def bgp_lines(platform, bgp):
         result.append(" vrf " + row["vrf"])
         if "route-distinguisher" in row:
             result.append("  rd " + row["route-distinguisher"])
+        if platform == "nxos":
+            from .nxos_bgp_vrf import lines as nexus_lines
+
+            result.extend(nexus_lines(row))
         if platform == "iosxr":
             from .xr_l3vpn import lines as customer_lines
 

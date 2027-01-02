@@ -1,4 +1,4 @@
-"""Default-instance BGP sessions with explicit unicast neighbor activation."""
+"""Default and named-instance BGP sessions with explicit unicast activation."""
 
 import re
 
@@ -164,6 +164,32 @@ def _activate(neighbor, name, config, policies, platform, roles):
     rows.append(row)
 
 
+def export_instances(bgp, platform, policies):
+    """Keep each Nexus VRF's peers and router ID under its own network instance."""
+    process = dict(bgp)
+    instances = process.pop("vpn-instance", [])
+    if not instances:
+        yield "default", export_bgp(process, platform, policies)
+        return
+    local_as = process["config"]["local-as"]
+    if process != {"config": {"local-as": local_as}}:
+        yield "default", export_bgp(process, platform, policies)
+    for instance in instances:
+        if (
+            platform not in {None, "nxos"}
+            or instance["profile"] != "nxos"
+            or instance.keys() - {"vrf", "profile", "router-id", "neighbor", "afi-safi"}
+        ):
+            raise ConfigError("Only Nexus BGP unicast VRFs are supported in OpenConfig")
+        scoped = {"config": {"local-as": local_as}}
+        if "router-id" in instance:
+            scoped["config"]["router-id"] = instance["router-id"]
+        for key in ("neighbor", "afi-safi"):
+            if key in instance:
+                scoped[key] = instance[key]
+        yield instance["vrf"], export_bgp(scoped, "nxos", policies)
+
+
 def export_bgp(bgp, platform, policies):
     """Keep the session's transport address separate from the negotiated families."""
     cfg = bgp.get("config", {})
@@ -173,9 +199,7 @@ def export_bgp(bgp, platform, policies):
         or "local-as" not in cfg
         or not bgp.get("neighbor")
     ):
-        raise ConfigError(
-            "Expected default BGP with explicit neighbors and no other process settings"
-        )
+        raise ConfigError("Expected BGP with explicit neighbors and no other process settings")
     global_config = {"as": cfg["local-as"]}
     if "router-id" in cfg:
         global_config["router-id"] = cfg["router-id"]
@@ -276,7 +300,7 @@ def _import_role(row, platform):
     return role
 
 
-def import_bgp(bgp, platform, device):
+def import_bgp(bgp, platform, device, instance="default"):
     """Build the target's native activation layout only for explicitly enabled families."""
     config = bgp["global"]["config"]
     cfg = {"local-as": config["as"]}
@@ -341,7 +365,24 @@ def import_bgp(bgp, platform, device):
             extension["neighbor"].append({"address": peer["address"], "vyos-af-policy": vyos_maps})
     if families:
         result["afi-safi"] = list(families.values())
-    device.setdefault("routing", {})["bgp"] = result
+    routing = device.setdefault("routing", {})
+    process = routing.setdefault("bgp", {"config": {"local-as": cfg["local-as"]}})
+    if process["config"]["local-as"] != cfg["local-as"]:
+        raise ConfigError("Nexus BGP instances must share one local AS")
+    if instance == "default":
+        # The default table can appear after any number of named instances.
+        if "neighbor" in process:
+            raise ConfigError("Duplicate default BGP process")
+        process.update(result)
+        return
+    if platform != "nxos":
+        raise ConfigError("Named unicast BGP instances require an NX-OS target")
+    vrf = {"profile": "nxos", "vrf": instance, "neighbor": result["neighbor"]}
+    if "router-id" in cfg:
+        vrf["router-id"] = cfg["router-id"]
+    if families:
+        vrf["afi-safi"] = result["afi-safi"]
+    process.setdefault("vpn-instance", []).append(vrf)
 
 
 def normalize_neighbors(bgp):
