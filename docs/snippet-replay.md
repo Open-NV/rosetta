@@ -3,6 +3,7 @@
 Run these commands from the [development checkout](project-guide.md#try-it-offline). They use saved configurations and never start a guest or connect to a device.
 
 ```sh
+python -m tools.replay_snippets --feature 'Application optimization' --jobs 2
 python -m tools.replay_snippets --platform iosxe --feature 'GRE and IP tunnels'
 python -m tools.replay_snippets --feature 'Route maps' --feature 'IPv6 ACLs' --feature 'RIP and RIPng' --jobs 4
 python -m tools.replay_snippets --feature 'Route reflection'

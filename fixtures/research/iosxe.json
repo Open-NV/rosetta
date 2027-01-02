@@ -5640,5 +5640,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
     "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Verify adjacency on the intended release.",
     "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.252\n ip ospf 42 area 7\n ip ospf cost 90\n!\n"
+  },
+  {
+    "id": "iosxe-appnav-primary-backup",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "Autonomous CSR or ASR AppNav-XE using one local controller. Preserve the service node order and verify bidirectional interception on the isolated Ethernet WAN. The WAAS peers are external.",
+    "native": "interface Loopback0\n ip address 192.0.2.1 255.255.255.255\n!\ninterface GigabitEthernet1\n ip address 203.0.113.2 255.255.255.252\n service-insertion waas\n!\nservice-insertion appnav-controller-group LAB-ACG\n appnav-controller 192.0.2.1\n!\nservice-insertion service-node-group PRIMARY\n service-node 198.51.100.11\n!\nservice-insertion service-node-group BACKUP\n service-node 198.51.100.12\n!\nclass-map type appnav match-any LAB-MAPI\n match protocol mapi\n!\npolicy-map type appnav LAB-OPT\n class LAB-MAPI\n  distribute service-node-group PRIMARY\n  distribute service-node-group BACKUP\n  monitor-load mapi\n!\nservice-insertion service-context waas/1\n appnav-controller-group LAB-ACG\n service-node-group PRIMARY\n service-node-group BACKUP\n service-policy LAB-OPT\n enable\n!\n"
+  },
+  {
+    "id": "iosxe-appnav-peer-and-acl",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "Classify selected TCP traffic with a named IPv4 list and permit direct passage for the peer class. Verify the peer identifier on a real service node and the effect of the class order.",
+    "native": "ip access-list extended BRANCH\n 10 permit tcp 192.0.2.0 0.0.0.255 any\n!\nclass-map type appnav match-any EXEMPT\n match peer 02:00:00:00:05:01\n!\nclass-map type appnav match-all BRANCH-APPS\n match access-group name BRANCH\n!\nservice-insertion service-node-group WEST\n service-node 198.51.100.90\n service-node 198.51.100.91\n!\npolicy-map type appnav OPTIMIZE\n description Branch TCP optimization\n class EXEMPT\n  pass-through\n class BRANCH-APPS\n  distribute service-node-group WEST\n  monitor-load http\n!\n"
+  },
+  {
+    "id": "iosxe-appnav-numbered-and-protocol",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "The first group uses numbered ACL 110. The second uses protocol selection with an explicit match-any. Check the supported application list on the target image.",
+    "native": "access-list 110 permit tcp any any\nclass-map type appnav BY-ACL\n match access-group 110\n!\nclass-map type appnav match-any OFFICE\n match protocol ms-sql\n match protocol mapi\n!\n"
+  },
+  {
+    "id": "iosxe-appnav-csr-discovery",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "CSR 1000V only. A service node must be configured separately for discovery on the correct subnet. This fragment cannot demonstrate discovery or peer availability.",
+    "native": "service-insertion service-node-group DISCOVER\n description Local service nodes\n node-discovery enable\n!\n"
+  },
+  {
+    "id": "iosxe-appnav-inactive",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "Explicitly disable WAAS processing on the WAN and leave the context disabled. No teardown, removal of definitions or restoration of an earlier policy is implied.",
+    "native": "service-insertion service-context waas/1\n no enable\n!\ninterface GigabitEthernet2\n no service-insertion waas\n!\n"
+  },
+  {
+    "id": "iosxe-appnav-vrf-selection",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "Keep explicit global, named and default VRF selection distinct from omitted scope. No controller or policy is enabled here. Check the exact service context against the routing table.",
+    "native": "vrf definition RED\n rd 64512:42\n!\nservice-insertion service-context waas/1\n vrf name RED\n vrf global\n no enable\n!\nservice-insertion service-context waas/2\n vrf default\n no enable\n!\n"
+  },
+  {
+    "id": "iosxe-appnav-port-channel-swap",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "Cisco documents a global source IP swap for distributing traffic across port channels. Check the hashing and both directions on a multi-member Ethernet link before enabling.",
+    "native": "service-insertion swap src-ip\n"
+  },
+  {
+    "id": "iosxe-appnav-port-channel-restore",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "Explicitly disable the global source IP swap. Check the resulting distribution on the member links and the effect on ongoing flows.",
+    "native": "no service-insertion swap src-ip\n"
+  },
+  {
+    "id": "iosxe-appnav-c8000v-probe",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "The test requests interception on one Ethernet port and deliberately leaves the context disabled. Only the fixed command results and repeated reads can establish what this Catalyst image understands.",
+    "native": "interface Loopback0\n ip address 192.0.2.1 255.255.255.255\n!\nservice-insertion appnav-controller-group LAB-AC\n appnav-controller 192.0.2.1\n!\nservice-insertion service-node-group LAB-SN\n service-node 198.51.100.11\n!\nclass-map type appnav match-any LAB-MAPI\n match protocol mapi\n!\npolicy-map type appnav LAB-OPT\n class LAB-MAPI\n  distribute service-node-group LAB-SN\n!\nservice-insertion service-context waas/1\n appnav-controller-group LAB-AC\n service-node-group LAB-SN\n service-policy LAB-OPT\n!\ninterface GigabitEthernet1\n service-insertion waas\n!\n"
   }
 ]

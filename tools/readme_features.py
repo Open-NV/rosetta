@@ -15,6 +15,8 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    ("iosxe", "Application optimization"): "[AppNav-XE and WAAS](docs/appnav.md)",
+    ("iosxe_sdwan", "Application optimization"): "AppQoE · [WAAS interception](docs/appnav.md)",
     ("ios", "Lossless Ethernet"): "[10G link pause](docs/ethernet-pause.md)",
     ("iosxe", "Lossless Ethernet"): "[Link pause](docs/ethernet-pause.md)",
     **{
@@ -87,7 +89,10 @@ def readme_tables(markdown, gaps):
             continue
         groups = by_system[row["platform"]]
         label = FEATURE_NAMES.get((row["platform"], row["feature"]), row["feature"])
-        groups.setdefault(row["domain"], []).append(label)
+        domain = row["domain"]
+        if (row["platform"], row["feature"]) == ("iosxe", "Application optimization"):
+            domain = "Services"
+        groups.setdefault(domain, []).append(label)
 
     lines = [
         "| Operating system | Rosetta name | Features with examples |",

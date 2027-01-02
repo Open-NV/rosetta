@@ -16,6 +16,7 @@ from . import (
     sonic,
     vyos_ntp,
     vyos_offload,
+    xe_appnav,
     xr_sid,
 )
 from .model import ROOT, ConfigError
@@ -139,6 +140,29 @@ def check_references(
                         index,
                         hop["outgoing-interface"] in interface_names,
                     )
+    if waas := device.get("managed-waas"):
+        controllers = {row["name"] for row in waas.get("controller-group", [])}
+        groups = {row["name"] for row in waas.get("node-group", [])}
+        for i, group in enumerate(waas.get("controller-group", []), 1):
+            ref("managed-waas-vrf", i, all(row["vrf"] in vrfs for row in group["controller"]))
+        contexts = waas.get("waas-context", [])
+        for i, ctx in enumerate(contexts, 1):
+            if "controller-group" in ctx or ctx.get("enabled"):
+                ref("managed-waas-controller", i, ctx.get("controller-group") in controllers)
+            if "node-group" in ctx or ctx.get("enabled"):
+                ref(
+                    "managed-waas-nodes",
+                    i,
+                    bool(ctx.get("node-group")) and set(ctx["node-group"]) <= groups,
+                )
+            # The qualified guide references a policy by name. Neither an
+            # AppQoE object nor an autonomous policy proves it exists here.
+            if "service-policy" in ctx or ctx.get("enabled"):
+                ref("managed-waas-external-policy", i, False)
+        for i, port in enumerate(waas.get("intercept", []), 1):
+            ref("managed-waas-interface", i, port["interface"] in interface_names)
+            if port["enabled"]:
+                ref("managed-waas-context", i, any(row.get("enabled") for row in contexts))
     wan = device.get("sd-wan", {})
     local = wan.get("managed-policy", {})
     lists = {
@@ -750,6 +774,8 @@ def check_references(
         (row["platform"], row["family"], row["name"])
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
+    if "xe-appnav" in device:
+        xe_appnav.references(device, vrfs, acl_definitions, ref)
     acl_rows = {
         (row["platform"], row["family"], row["name"]): row
         for row in device.get("access-lists", {}).get("cli-acl", [])

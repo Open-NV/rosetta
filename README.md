@@ -161,7 +161,7 @@ Try [a BGP neighbor on EOS or VyOS](docs/openconfig-bgp.md), [a tagged IOS XE li
 
 ## Help test Rosetta on real networks
 
-For [166 of 212 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 41. A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For hardware features such as MACsec, tell us whether you checked the settings or also verified encryption on the wire.
+For [166 of 212 feature families](inventory/qualification.md), we confirmed that a virtual device kept at least one setting. We checked traffic forwarding for 43. A test on one OS covers only the settings we tried. We especially need examples from Cisco IOS, NX-OS, IOS XR and SD-WAN managed IOS XE. For hardware features such as MACsec, tell us whether you checked the settings or also verified encryption on the wire.
 
 **Test locally.** Use a copy you have permission to test. Keep the file and report outside the repository. For an Arista EOS file in the parent directory, run the command below. For another OS, replace `eos` with its [Rosetta name](#supported-operating-systems).
 
@@ -183,7 +183,7 @@ Use the Rosetta name as the OS argument in each command. For SONiC, use `sonic` 
 | Operating system | Rosetta name | Features with examples |
 |---|---|---:|
 | Cisco IOS | `ios` | 155 |
-| Cisco IOS XE (standalone) | `iosxe` | 172 |
+| Cisco IOS XE (standalone) | `iosxe` | 173 |
 | Cisco IOS XE (SD-WAN managed) | `iosxe_sdwan` | 146 |
 | Cisco NX-OS | `nxos` | 160 |
 | Cisco IOS XR | `iosxr` | 159 |
@@ -241,7 +241,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Access | BNG and service policies |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED · [Link pause](docs/ethernet-pause.md) · TCAM and hardware profiles |
 | Scale | Device resource behavior · Failure and upgrade behavior |
-| Services | Voice and SIP · Application hosting · [TLS proxy (Manager-enrolled SD-Routing only)](docs/xe-sd-routing-scope.md) · [UTD traffic redirection (offline only)](docs/iosxe-utd-service.md) |
+| Services | Voice and SIP · Application hosting · [TLS proxy (Manager-enrolled SD-Routing only)](docs/xe-sd-routing-scope.md) · [AppNav-XE and WAAS](docs/appnav.md) · [UTD traffic redirection (offline only)](docs/iosxe-utd-service.md) |
 
 [Examples and test results for Cisco IOS XE (standalone)](inventory/platforms/iosxe.md)
 
@@ -265,7 +265,7 @@ Open a table to see what Rosetta can read and write for that OS. Each entry has 
 | Overlay | GRE and IP tunnels · [LISP route advertisement](docs/sdwan-transport.md) |
 | Security | Standard IPv4 ACLs · Extended IPv4 ACLs · IPv6 ACLs · ACL bindings · Control-plane policing · Firewall · Threat and content policy · MACsec policy · MACsec forwarding · IPsec and IKE · Remote access · TrustSec |
 | QoS | Classification · Marking and trust · Policing · Shaping and scheduling · Buffers and WRED |
-| SD-WAN | Mode and onboarding · Controller connections · Transport VPN · Management VPN · Service VPNs · OMP · TLOC extension · Overlay BFD · Application-aware routing · Central control policy · Localized policy · Device and feature templates · Configuration groups · Secure internet gateway routes and backup tunnels · Redundancy and topology · Application optimization · Endpoint tracking · Underlay transport limits · Device identity and location |
+| SD-WAN | Mode and onboarding · Controller connections · Transport VPN · Management VPN · Service VPNs · OMP · TLOC extension · Overlay BFD · Application-aware routing · Central control policy · Localized policy · Device and feature templates · Configuration groups · Secure internet gateway routes and backup tunnels · Redundancy and topology · AppQoE · [WAAS interception](docs/appnav.md) · Endpoint tracking · Underlay transport limits · Device identity and location |
 | Scale | Device resource behavior · Failure and upgrade behavior |
 | Services | Voice and SIP · Application hosting · TLS inspection · Service insertion |
 

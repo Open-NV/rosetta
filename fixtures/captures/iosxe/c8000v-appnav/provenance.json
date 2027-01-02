@@ -1,0 +1,31 @@
+{
+  "platform": "iosxe",
+  "image": "Catalyst 8000V IOS XE 17.18.05",
+  "image_checksum": "sha512:4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "network": "none",
+  "cpus": 1,
+  "removed": true,
+  "source_fixture_id": "iosxe-appnav-c8000v-probe",
+  "capture_file": "projection.psv",
+  "capture_sha256": "9c3bd3993b9f17cff2a789c865fa8c522c94cc0764da74a6cf19290620fb31c5",
+  "runner_revision": "7e4927474a389ac7ebbf765f050be0f832a5c6af",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "c7698c28e92e90351a556aa44799e7600c29b942dbbd0a7807d15da1391ff263",
+    "lab/c8000v/appnav.psv": "bde7c9ae6edc7717e766a33023ca4002eefc8e1844513e6064bd90e64637bd15",
+    "lab/c8000v/replay_appnav.py": "653c5b9e3755f90fc4a832c47d45074a8ba46afe14d4ca6df44c1ebd7ed5c9e3",
+    "lab/c8000v/run-c8000v-appnav.exp": "456f148b789a85cc17e33477e42743359b202e5462db240fac9b64e89482e07d",
+    "lab/c8000v/run-c8000v.exp": "4659756935f3521f4dd50a063917d43c117c7ef6b33fd4ba1ccfda350f7c2123",
+    "lab/c8000v/run-container.sh": "40fb31691597461796184cd724616428d3b2f10d5d431a7a0ed5f6d2f6266355",
+    "lab/c8000v/run.sh": "f59b9d1d4bd202ca7887d7da460fa259f527f1015ba537d1b0b4f962e20c7b70"
+  },
+  "outcome": "local-rejection",
+  "summary": {
+    "matched_twice": 0,
+    "accepted_without_two_matches": 0,
+    "error": 0,
+    "rejected": 6,
+    "skipped": 8,
+    "unchanged": 0
+  },
+  "scope": "Isolated autonomous guest with a local Loopback0 address. Six AppNav probes were rejected. Eight dependents were skipped. Only the ordinary Ethernet interface appeared on both reads. No WAAS node, Manager or traffic test was involved."
+}

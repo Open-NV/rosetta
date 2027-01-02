@@ -1181,6 +1181,81 @@
       }
     }
   },
+  "iosxe-sdwan-appnav-detach": {
+    "native_sha256": "8bf10d6c660094a5a2d36a1ba4b363e20c8fb57c4646f8c0756bcbf47131a81b",
+    "statements": 1,
+    "syntax_sha256": "0700f13e43bb0a63d117e0f3bce6f6e402aef58cb39a5d4c0d5d9ffce8fb35c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-waas": {
+          "intercept": [
+            {
+              "enabled": false,
+              "interface": "Tunnel3"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-appnav-overlay": {
+    "native_sha256": "cc800143409d3e9bcbfb870aabbc80f5a943d75e3160bdc52b4259a9fe237a4f",
+    "statements": 13,
+    "syntax_sha256": "5ea920511dd8ea36275b91268af38b7c45765ac33abba1c98425c762e9bbddc3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-waas": {
+          "controller-group": [
+            {
+              "controller": [
+                {
+                  "address": "192.0.2.1",
+                  "vrf": "2"
+                },
+                {
+                  "address": "192.0.2.2",
+                  "vrf": "2"
+                }
+              ],
+              "name": "LAB"
+            }
+          ],
+          "intercept": [
+            {
+              "enabled": true,
+              "interface": "Tunnel2"
+            },
+            {
+              "enabled": true,
+              "interface": "Tunnel3"
+            }
+          ],
+          "node-group": [
+            {
+              "name": "NODE",
+              "node-address": [
+                "198.51.100.11",
+                "198.51.100.12"
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan",
+          "waas-context": [
+            {
+              "controller-group": "LAB",
+              "enabled": true,
+              "id": 1,
+              "node-group": [
+                "NODE"
+              ],
+              "service-policy": "P1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-appqoe-controller": {
     "native_sha256": "2972771b58c1be4cf459d8cefcb8c7387e6687969d6e85cccae1eb96318f5b37",
     "statements": 22,

@@ -72,7 +72,8 @@ def inputs(records):
                 if not re.fullmatch(
                     r"lab/.+|examples/[^/]+\.cfg|opennv_rosetta/[^/]+\.py|"
                     r"ntc_rosetta/yang/openconfig/release/models/.+\.yang|"
-                    r"fixtures/devices/acl/(?:ordering/)?[^/]+\.(?:cfg|json)",
+                    r"ntc_rosetta/yang/openconfig\.json|"
+                    r"fixtures/devices/acl/(?:(?:ordering|icmpv6)/)?[^/]+\.(?:cfg|json)",
                     _path(name),
                 ):
                     raise ValueError("Expected a lab script or translation input")

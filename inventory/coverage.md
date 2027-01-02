@@ -7,8 +7,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [256](../fixtures/typed/ios.json) | [582](../fixtures/research/ios.json) | 574 | 0 | 166 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [806](../fixtures/research/iosxe.json) | 783 | 0 | 186 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [336](../fixtures/research/iosxe_sdwan.json) | 326 | 0 | 106 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [815](../fixtures/research/iosxe.json) | 792 | 0 | 187 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [338](../fixtures/research/iosxe_sdwan.json) | 328 | 0 | 107 |
 | nxos | [249](../fixtures/typed/nxos.json) | [482](../fixtures/research/nxos.json) | 458 | 0 | 152 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [596](../fixtures/research/iosxr.json) | 521 | 52 | 147 |
 | eos | [274](../fixtures/typed/eos.json) | [680](../fixtures/research/eos.json) | 661 | 0 | 174 |
@@ -1412,6 +1412,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-eigrp-ethernet-explicit-minimum | eigrp-path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
 | iosxe-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
+| iosxe-appnav-primary-backup | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-peer-and-acl | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-numbered-and-protocol | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-csr-discovery | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-inactive | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-vrf-selection | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-port-channel-swap | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-port-channel-restore | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
+| iosxe-appnav-c8000v-probe | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html) |
 
 ## iosxe_sdwan
 
@@ -1753,6 +1762,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-lldp-duplex | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-system-profile-config-group.html) |
 | iosxe-sdwan-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html) |
 | iosxe-sdwan-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html) |
+| iosxe-sdwan-appnav-overlay | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html) |
+| iosxe-sdwan-appnav-detach | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html) |
 
 ## nxos
 

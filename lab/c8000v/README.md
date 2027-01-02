@@ -14,6 +14,10 @@ The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.
 
 The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
 
+## AppNav-XE and WAAS
+
+Run `python -m lab.batch --iosxe appnav` from the checkout to probe a disabled WAAS context. The test uses fixed documentation addresses and never sends an enable command for the service. It records command results and two selected reads. A rejected parent skips its children. The ordinary Ethernet interface alone contributes no AppNav match. See [what the commands test and how to replay the results](../../docs/appnav.md).
+
 ## IPv4 address roles and smart relay
 
 The [C8000V 17.18.05 trial](../../fixtures/captures/iosxe/c8000v-secondary/provenance.json) used one plain Ethernet port and one VLAN 410 subinterface. IOS XE accepted 52 setup and change commands. It displayed secondary addresses **before** the primary on both ports. On GigabitEthernet2.17, the [second relay read](../../fixtures/captures/iosxe/c8000v-secondary/observations.txt) contained the following lines.

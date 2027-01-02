@@ -961,5 +961,14 @@
     "native": "interface TenGigabitEthernet1/2\n flowcontrol send on\n",
     "scope": "Catalyst 4500, standalone IOS XE 3.11.xE, fixed-rate 10G fiber Ethernet port",
     "verification": "Capture the existing receive setting before and after enabling send. Confirm the other direction did not change."
+  },
+  {
+    "id": "iosxe-appnav-reload-delay",
+    "feature": "Application optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html",
+    "assumption": "Use two controllers including one local address. Cisco documents temporary TCP and routing drops during the reload delay. Review routing recovery and synchronization in a disconnected lab only.",
+    "native": "interface Loopback0\n ip address 192.0.2.1 255.255.255.255\n!\ninterface GigabitEthernet1\n ip address 203.0.113.2 255.255.255.252\n service-insertion waas\n!\nservice-insertion appnav-controller-group LAB-ACG\n appnav-controller 192.0.2.1\n appnav-controller 192.0.2.9\n service-insertion acg-reload-delay 180\n!\nservice-insertion service-node-group PRIMARY\n service-node 198.51.100.11\n!\nservice-insertion service-node-group BACKUP\n service-node 198.51.100.12\n!\nclass-map type appnav match-any LAB-MAPI\n match protocol mapi\n!\npolicy-map type appnav LAB-OPT\n class LAB-MAPI\n  distribute service-node-group PRIMARY\n  distribute service-node-group BACKUP\n  monitor-load mapi\n!\nservice-insertion service-context waas/1\n appnav-controller-group LAB-ACG\n service-node-group PRIMARY\n service-node-group BACKUP\n service-policy LAB-OPT\n enable\n!\n",
+    "scope": "Autonomous CSR 1000V or ASR 1000 on an AppNav-XE release with a second controller and reachable WAAS nodes.",
+    "verification": "Check one local controller, both peer states and the recovery interval after a planned lab reload. Measure routing loss before testing primary node failure, backup selection and recovery."
   }
 ]

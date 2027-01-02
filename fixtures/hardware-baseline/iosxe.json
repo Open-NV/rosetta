@@ -141,6 +141,107 @@
       }
     }
   },
+  "iosxe-appnav-reload-delay": {
+    "native_sha256": "edab2142d6ae1c0dfcbaad7988f94dde4ab5cbba674b42b5d72f0245a3d65e83",
+    "statements": 26,
+    "syntax_sha256": "b484055d2c7dcf7c4c800bd503b50687410d1a56e12162b90c0ee6677929ea24",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "xe-appnav": {
+          "controller-group": {
+            "controller-address": [
+              "192.0.2.1",
+              "192.0.2.9"
+            ],
+            "name": "LAB-ACG",
+            "reload-delay": 180
+          },
+          "node-group": [
+            {
+              "name": "PRIMARY",
+              "node-address": [
+                "198.51.100.11"
+              ]
+            },
+            {
+              "name": "BACKUP",
+              "node-address": [
+                "198.51.100.12"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "traffic-class": [
+            {
+              "appnav-match": [
+                {
+                  "kind": "protocol",
+                  "value": "mapi"
+                }
+              ],
+              "match-mode": "match-any",
+              "name": "LAB-MAPI"
+            }
+          ],
+          "traffic-policy": [
+            {
+              "name": "LAB-OPT",
+              "rule": [
+                {
+                  "class-name": "LAB-MAPI",
+                  "distribute": [
+                    "PRIMARY",
+                    "BACKUP"
+                  ],
+                  "monitor-load": "mapi"
+                }
+              ]
+            }
+          ],
+          "waas-context": [
+            {
+              "controller-group": "LAB-ACG",
+              "enabled": true,
+              "id": 1,
+              "node-group": [
+                "PRIMARY",
+                "BACKUP"
+              ],
+              "service-policy": "LAB-OPT"
+            }
+          ],
+          "wan-interface": [
+            {
+              "enabled": true,
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-asr-cgn-mode": {
     "native_sha256": "1f3644a54a6fa2ec9a860fca23ed09402057c83d64bfd589b78d7e6282de34af",
     "statements": 1,

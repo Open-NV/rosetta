@@ -4935,3 +4935,14 @@ nxos-pacl-ipv4-ethernet|ACL bindings
 nxos-pacl-ipv4-port-channel|ACL bindings
 nxos-pacl-ipv6-ethernet|ACL bindings
 nxos-pacl-ipv6-port-channel|ACL bindings
+iosxe-appnav-primary-backup|Application optimization
+iosxe-appnav-peer-and-acl|Application optimization
+iosxe-appnav-numbered-and-protocol|Application optimization
+iosxe-appnav-csr-discovery|Application optimization
+iosxe-appnav-inactive|Application optimization
+iosxe-appnav-vrf-selection|Application optimization
+iosxe-sdwan-appnav-overlay|Application optimization
+iosxe-sdwan-appnav-detach|Application optimization
+iosxe-appnav-port-channel-swap|Application optimization
+iosxe-appnav-port-channel-restore|Application optimization
+iosxe-appnav-c8000v-probe|Application optimization

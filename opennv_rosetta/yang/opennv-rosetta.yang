@@ -8,7 +8,9 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Preserve ingress NX-OS port ACLs separately from routed filters.
+      "Model IOS XE AppNav-XE controllers, service nodes and traffic policies.
+       Distinguish managed WAAS interception from autonomous WAN attachment.
+       Preserve ingress NX-OS port ACLs separately from routed filters.
        Model OSPFv2 Ethernet cost, point-to-point settings and VyOS interface areas.
        Preserve EOS OSPFv2 link-state database limits and overload timers.
        Model autonomous IOS XE SD-Routing enrollment and TLS proxy settings.
@@ -764,6 +766,85 @@ module opennv-rosetta {
         leaf node-protection { type boolean; mandatory true; }
         leaf link-fallback { type boolean; mandatory true; must ". = 'false' or ../node-protection"; }
       }
+    }
+    container xe-appnav {
+      presence "Autonomous IOS XE AppNav-XE optimization using WAAS service nodes.";
+      leaf profile { type enumeration { enum iosxe; } mandatory true; }
+      leaf swap-source-ip { type boolean; }
+      container controller-group {
+        presence "The single local controller group with its optional peer addresses.";
+        leaf name { type identifier; mandatory true; }
+        leaf description { type string { length "1..240"; } }
+        leaf-list controller-address {
+          type ip-literal;
+          min-elements 1;
+          max-elements 4;
+          ordered-by user;
+        }
+        leaf reload-delay { type uint16 { range "120..450"; } units seconds; }
+      }
+      list node-group {
+        key name;
+        leaf name { type identifier; }
+        leaf description { type string { length "1..240"; } }
+        leaf-list node-address { type ip-literal; ordered-by user; max-elements 64; }
+        leaf discovery-enabled { type boolean; }
+        must "node-address or discovery-enabled";
+      }
+      list traffic-class {
+        key name;
+        leaf name { type identifier; }
+        leaf description { type string { length "1..240"; } }
+        leaf match-mode { type enumeration { enum match-all; enum match-any; } }
+        list appnav-match {
+          key "kind value";
+          ordered-by user;
+          min-elements 1;
+          max-elements 8;
+          leaf kind {
+            type enumeration { enum acl-number; enum acl-name; enum peer; enum protocol; }
+          }
+          leaf value { type identifier; }
+        }
+      }
+      list traffic-policy {
+        key name;
+        leaf name { type identifier; }
+        leaf description { type string { length "1..240"; } }
+        list rule {
+          key class-name;
+          ordered-by user;
+          min-elements 1;
+          max-elements 32;
+          leaf class-name { type identifier; }
+          leaf-list distribute {
+            type identifier;
+            ordered-by user;
+            max-elements 2;
+            description "The primary group comes first and the optional backup comes second.";
+          }
+          leaf monitor-load { type identifier; }
+          leaf pass-through { type boolean; must ". = 'true'"; }
+          must "(pass-through and not(distribute or monitor-load)) or (distribute and not(pass-through))";
+        }
+      }
+      list waas-context {
+        key id;
+        leaf id { type uint32 { range "1..4294967295"; } }
+        leaf controller-group { type identifier; }
+        leaf-list node-group { type identifier; ordered-by user; }
+        leaf service-policy { type identifier; }
+        leaf-list vrf-name { type identifier; ordered-by user; max-elements 64; }
+        leaf-list vrf-scope { type enumeration { enum default; enum global; } ordered-by user; }
+        leaf enabled { type boolean; }
+        must "controller-group or node-group or service-policy or vrf-name or vrf-scope or enabled";
+      }
+      list wan-interface {
+        key name;
+        leaf name { type identifier; }
+        leaf enabled { type boolean; mandatory true; }
+      }
+      must "controller-group or node-group or traffic-class or traffic-policy or waas-context or wan-interface or swap-source-ip";
     }
     container ios-te {
       presence "Typed IOS or autonomous IOS XE RSVP-TE and IOS XE SR-TE settings.";
@@ -12619,6 +12700,43 @@ module opennv-rosetta {
           leaf backup-weight { type uint8 { range "1..255"; } }
         }
       }
+    }
+    container managed-waas {
+      presence "Catalyst SD-WAN Manager AppNav WAAS service insertion.";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      list controller-group {
+        key name;
+        max-elements 1;
+        leaf name { type identifier; }
+        list controller {
+          key "address vrf";
+          ordered-by user;
+          min-elements 1;
+          leaf address { type ip-literal; }
+          leaf vrf { type identifier; }
+        }
+      }
+      list node-group {
+        key name;
+        max-elements 32;
+        leaf name { type identifier; }
+        leaf-list node-address { type ip-literal; ordered-by user; min-elements 1; max-elements 32; }
+      }
+      list waas-context {
+        key id;
+        max-elements 1;
+        leaf id { type uint32 { range "1"; } }
+        leaf controller-group { type identifier; mandatory true; }
+        leaf-list node-group { type identifier; ordered-by user; min-elements 1; max-elements 32; }
+        leaf service-policy { type identifier; mandatory true; }
+        leaf enabled { type boolean; mandatory true; must ". = 'true'"; }
+      }
+      list intercept {
+        key interface;
+        leaf interface { type identifier; }
+        leaf enabled { type boolean; mandatory true; }
+      }
+      must "waas-context or intercept";
     }
     container managed-services {
       description

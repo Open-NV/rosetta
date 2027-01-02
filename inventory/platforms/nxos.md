@@ -290,7 +290,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration groups | - | — | — | — | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | - | — | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
-| Application optimization | - | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Application optimization | - | — | — | — | Standalone AppNav-XE WAAS policies, managed WAAS interception, AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Endpoint tracking | - | — | — | — | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |

@@ -236,6 +236,7 @@ iosxe,research,iosxe-aaa-two-levels,aaa-new-model,2
 iosxe,research,iosxe-aaa-two-levels,aaa-tacacs-servers,1
 iosxe,research,iosxe-aaa-two-levels,aaa-tacacs-servers,2
 iosxe,research,iosxe-active-probe-icmp,probe-source-interface,1
+iosxe,research,iosxe-appnav-c8000v-probe,appnav-wan-context,1
 iosxe,research,iosxe-auth-mab-dot1x-order,dot1x-default-authentication,1
 iosxe,research,iosxe-bgp-discard-extra-service-vrf,bgp-vrf,1
 iosxe,research,iosxe-bgp-flowspec,flowspec-neighbor,2
@@ -465,6 +466,11 @@ iosxe_sdwan,research,iosxe-sdwan-aaa-two-collectors,aaa-radius-servers,1
 iosxe_sdwan,research,iosxe-sdwan-aaa-two-collectors,aaa-tacacs-servers,1
 iosxe_sdwan,research,iosxe-sdwan-aaa-two-policy-directions,aaa-tacacs-servers,1
 iosxe_sdwan,research,iosxe-sdwan-aaa-two-policy-directions,aaa-tacacs-servers,2
+iosxe_sdwan,research,iosxe-sdwan-appnav-detach,managed-waas-interface,1
+iosxe_sdwan,research,iosxe-sdwan-appnav-overlay,managed-waas-external-policy,1
+iosxe_sdwan,research,iosxe-sdwan-appnav-overlay,managed-waas-interface,1
+iosxe_sdwan,research,iosxe-sdwan-appnav-overlay,managed-waas-interface,2
+iosxe_sdwan,research,iosxe-sdwan-appnav-overlay,managed-waas-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-group-threshold-and-restart,bgp-external-peer-group,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-ipv6-service-vpn-limit,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-limit-vrf-ipv6-restart,bgp-vrf,1
@@ -578,6 +584,9 @@ iosxe_sdwan,research,iosxe-sdwan-standalone-service-vpn-25,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-static-route-service-vrf,static-route-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-vrf-interface-svi,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-zbf-zone-vpn-association,managed-zone-service-vpn,1
+iosxe_sdwan,hardware,iosxe-sdwan-appnav-transport-review,managed-waas-external-policy,1
+iosxe_sdwan,hardware,iosxe-sdwan-appnav-transport-review,managed-waas-interface,1
+iosxe_sdwan,hardware,iosxe-sdwan-appnav-transport-review,managed-waas-vrf,1
 iosxe_sdwan,hardware,iosxe-sdwan-class-wred,qos-policy-class-map,1
 iosxe_sdwan,hardware,iosxe-sdwan-ha-asymmetric-routing,sdwan-ha-asymmetric-interface,1
 iosxe_sdwan,hardware,iosxe-sdwan-ha-group-control-data,sdwan-ha-control-interface,1

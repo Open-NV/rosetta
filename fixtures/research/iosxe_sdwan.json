@@ -2350,5 +2350,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html",
     "assumption": "Synthetic Ethernet link with area 7 and cost 90. Leave the network type unspecified. Requires a qualified CLI template and controller approval. This is only the device-side configuration. Verify adjacency on the intended release.",
     "native": "router ospf 42\n router-id 192.0.2.1\n!\ninterface GigabitEthernet1\n ip address 203.0.113.1 255.255.255.252\n ip ospf 42 area 7\n ip ospf cost 90\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-appnav-overlay",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html",
+    "assumption": "The qualified CLI example references a separately supplied service policy. Verify both transport tunnels in VPN 0 and the controller VRF in Manager. No policy definition or route is inferred.",
+    "native": "service-insertion appnav-controller-group LAB\n appnav-controller 192.0.2.1 vrf 2\n appnav-controller 192.0.2.2 vrf 2\n!\nservice-insertion service-node-group NODE\n service-node 198.51.100.11\n service-node 198.51.100.12\n!\nservice-insertion service-context waas/1\n appnav-controller-group LAB\n service-node-group NODE\n service-policy P1\n enable\n!\nservice-insertion waas interface Tunnel2\nservice-insertion waas interface Tunnel3\n"
+  },
+  {
+    "id": "iosxe-sdwan-appnav-detach",
+    "feature": "appnav-waas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html",
+    "assumption": "Explicitly remove WAAS interception from one transport tunnel. Verify the managed preview preserves the other transport and the existing service context.",
+    "native": "no service-insertion waas interface Tunnel3\n"
   }
 ]

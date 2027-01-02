@@ -17,6 +17,54 @@
       }
     }
   },
+  "iosxe-sdwan-appnav-transport-review": {
+    "native_sha256": "b06d8802627e7c89b64ed2443bc8c158b06b232dbb586b95ed819624de9127bc",
+    "statements": 10,
+    "syntax_sha256": "268423965ec1407f33f528b9c1e1c07ccaa136f9f544f5eda7de8e8e7e3f8a56",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-waas": {
+          "controller-group": [
+            {
+              "controller": [
+                {
+                  "address": "192.0.2.1",
+                  "vrf": "2"
+                }
+              ],
+              "name": "LAB"
+            }
+          ],
+          "intercept": [
+            {
+              "enabled": true,
+              "interface": "Tunnel2"
+            }
+          ],
+          "node-group": [
+            {
+              "name": "NODE",
+              "node-address": [
+                "198.51.100.11"
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan",
+          "waas-context": [
+            {
+              "controller-group": "LAB",
+              "enabled": true,
+              "id": 1,
+              "node-group": [
+                "NODE"
+              ],
+              "service-policy": "P1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-appqoe-disable": {
     "native_sha256": "2d9cdb8d7fc83f97bbed399ed9929bf01f2c63ad223e189183a3c382158df07e",
     "statements": 2,

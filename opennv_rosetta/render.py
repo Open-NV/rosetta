@@ -148,6 +148,7 @@ def _cli(
     flow_settings=None,
     firewall=None,
     eos_security=None,
+    deferred_interfaces=(),
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -316,6 +317,7 @@ def _cli(
     flow_process, flow_peers = flowspec.cli_groups(os, flow_settings)
     for row in interfaces:
         cfg = row["config"]
+        start = len(lines)
         lines.append(
             "interface "
             + row["name"]
@@ -541,7 +543,11 @@ def _cli(
         if "enabled" in cfg:
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
         lines.extend(ipoe.lines(os, row["name"], cfg))
-        lines.append("!")
+        # A port whose only setting comes after its policy needs no empty stanza.
+        if row["name"] in deferred_interfaces and len(lines) == start + 1:
+            lines.pop()
+        else:
+            lines.append("!")
     lines.extend(sdwan.lines(overlay, flow_commands=flow_commands))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
     lines.extend(eigrp.settings(os, routing.get("eigrp-process", [])))
@@ -1338,6 +1344,9 @@ def translate(platform, candidate):
             flow_settings=device.get("flowspec"),
             firewall=device.get("cisco-zones"),
             eos_security=eos_security,
+            deferred_interfaces={
+                row["name"] for row in device.get("xe-appnav", {}).get("wan-interface", [])
+            },
             xr_sr=xr_sid.scoped_commands(device.get("xr-segment")),
             xr_repairs={
                 (row["process"], row["area"], row["interface"])

@@ -303,7 +303,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Configuration groups | - | - | C | - | - | - | - | - | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | - | - | C | - | - | - | - | - | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | - | C | - | - | - | - | - | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
-| Application optimization | - | ? | C | - | - | - | - | - | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Application optimization | - | P | C | - | - | - | - | - | Standalone AppNav-XE WAAS policies, managed WAAS interception, AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Endpoint tracking | - | - | C | - | - | - | - | - | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | - | C | - | - | - | - | - | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | - | C | - | - | - | - | - | Organization, site, system IP, overlay identity, geography and controller group assignment |

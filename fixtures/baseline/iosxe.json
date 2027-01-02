@@ -1842,6 +1842,460 @@
       }
     }
   },
+  "iosxe-appnav-c8000v-probe": {
+    "native_sha256": "58dfc1208401dd6a1c7034d387d177c2024c413214ac1e4ca6091eb782d46631",
+    "statements": 17,
+    "syntax_sha256": "0613d255641613513cbb7006f3d391ac5af0bf9fcb2a73a6d5606c0e525012f9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "xe-appnav": {
+          "controller-group": {
+            "controller-address": [
+              "192.0.2.1"
+            ],
+            "name": "LAB-AC"
+          },
+          "node-group": [
+            {
+              "name": "LAB-SN",
+              "node-address": [
+                "198.51.100.11"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "traffic-class": [
+            {
+              "appnav-match": [
+                {
+                  "kind": "protocol",
+                  "value": "mapi"
+                }
+              ],
+              "match-mode": "match-any",
+              "name": "LAB-MAPI"
+            }
+          ],
+          "traffic-policy": [
+            {
+              "name": "LAB-OPT",
+              "rule": [
+                {
+                  "class-name": "LAB-MAPI",
+                  "distribute": [
+                    "LAB-SN"
+                  ]
+                }
+              ]
+            }
+          ],
+          "waas-context": [
+            {
+              "controller-group": "LAB-AC",
+              "id": 1,
+              "node-group": [
+                "LAB-SN"
+              ],
+              "service-policy": "LAB-OPT"
+            }
+          ],
+          "wan-interface": [
+            {
+              "enabled": true,
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-appnav-csr-discovery": {
+    "native_sha256": "0ebbf17d751345849c63d0e98727cf171b0dbc96c4857f9db13c909f0a4a7a79",
+    "statements": 3,
+    "syntax_sha256": "a910900fb9e4faec70bf26956ddb37b0907d3e0e9fd0f3f4cb9cc0a7b81c17fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-appnav": {
+          "node-group": [
+            {
+              "description": "Local service nodes",
+              "discovery-enabled": true,
+              "name": "DISCOVER"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-appnav-inactive": {
+    "native_sha256": "9b46637718c57884afdba2079cb350e031182adc6aa70292506c07898f91461a",
+    "statements": 4,
+    "syntax_sha256": "db3ab83a9f1c5689d7b1eb93645e0ffc84e8fa8a61f9d56ae375baa9abfc939e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "xe-appnav": {
+          "profile": "iosxe",
+          "waas-context": [
+            {
+              "enabled": false,
+              "id": 1
+            }
+          ],
+          "wan-interface": [
+            {
+              "enabled": false,
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-appnav-numbered-and-protocol": {
+    "native_sha256": "9fed5cfe22a9dc5f6509f2d9c4b8763ea939a33aad36a11b5a110af0786f4d7d",
+    "statements": 6,
+    "syntax_sha256": "22ae5cb292a898c284051bc85b22ae02b1ac84a11d5d490a8578fd28e5b6032b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "110",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "xe-appnav": {
+          "profile": "iosxe",
+          "traffic-class": [
+            {
+              "appnav-match": [
+                {
+                  "kind": "acl-number",
+                  "value": "110"
+                }
+              ],
+              "name": "BY-ACL"
+            },
+            {
+              "appnav-match": [
+                {
+                  "kind": "protocol",
+                  "value": "ms-sql"
+                },
+                {
+                  "kind": "protocol",
+                  "value": "mapi"
+                }
+              ],
+              "match-mode": "match-any",
+              "name": "OFFICE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-appnav-peer-and-acl": {
+    "native_sha256": "7c19593940607e8b958f6e867d4d2151247e445643297487c85a6e4b0dd04db8",
+    "statements": 16,
+    "syntax_sha256": "611bdee8bdebdff1f529f65cc7d8fcb22909d37244eee4576a99f2af9f70967c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "BRANCH",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "xe-appnav": {
+          "node-group": [
+            {
+              "name": "WEST",
+              "node-address": [
+                "198.51.100.90",
+                "198.51.100.91"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "traffic-class": [
+            {
+              "appnav-match": [
+                {
+                  "kind": "peer",
+                  "value": "02:00:00:00:05:01"
+                }
+              ],
+              "match-mode": "match-any",
+              "name": "EXEMPT"
+            },
+            {
+              "appnav-match": [
+                {
+                  "kind": "acl-name",
+                  "value": "BRANCH"
+                }
+              ],
+              "match-mode": "match-all",
+              "name": "BRANCH-APPS"
+            }
+          ],
+          "traffic-policy": [
+            {
+              "description": "Branch TCP optimization",
+              "name": "OPTIMIZE",
+              "rule": [
+                {
+                  "class-name": "EXEMPT",
+                  "pass-through": true
+                },
+                {
+                  "class-name": "BRANCH-APPS",
+                  "distribute": [
+                    "WEST"
+                  ],
+                  "monitor-load": "http"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-appnav-port-channel-restore": {
+    "native_sha256": "64ab9cbb3ea36b7b5d53f95768f2fef2eae7d8f679154672bb700b7b702b9024",
+    "statements": 1,
+    "syntax_sha256": "30ecff7cc04ed4844d09016a46e4af401fe8bed95ed4eb9cc3d70baf5b249807",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-appnav": {
+          "profile": "iosxe",
+          "swap-source-ip": false
+        }
+      }
+    }
+  },
+  "iosxe-appnav-port-channel-swap": {
+    "native_sha256": "17c3f748bd5c9662661c9aca41c1cda19bc83700ce2ada9f9bb3b80a018043d1",
+    "statements": 1,
+    "syntax_sha256": "0e0806fc7ec631049e651d9d81103a8fc945f530f8fcfe39fb01b04e1d1475e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-appnav": {
+          "profile": "iosxe",
+          "swap-source-ip": true
+        }
+      }
+    }
+  },
+  "iosxe-appnav-primary-backup": {
+    "native_sha256": "6ecd697222046e446daa02ea251b349cb360755dc5f2c8d4e7e1cfbc56834afa",
+    "statements": 24,
+    "syntax_sha256": "cf2d69204381597f4b492ef9d8745214865215b9c42c41c42b7c2986f8f5a19b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/30"
+                ],
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "xe-appnav": {
+          "controller-group": {
+            "controller-address": [
+              "192.0.2.1"
+            ],
+            "name": "LAB-ACG"
+          },
+          "node-group": [
+            {
+              "name": "PRIMARY",
+              "node-address": [
+                "198.51.100.11"
+              ]
+            },
+            {
+              "name": "BACKUP",
+              "node-address": [
+                "198.51.100.12"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "traffic-class": [
+            {
+              "appnav-match": [
+                {
+                  "kind": "protocol",
+                  "value": "mapi"
+                }
+              ],
+              "match-mode": "match-any",
+              "name": "LAB-MAPI"
+            }
+          ],
+          "traffic-policy": [
+            {
+              "name": "LAB-OPT",
+              "rule": [
+                {
+                  "class-name": "LAB-MAPI",
+                  "distribute": [
+                    "PRIMARY",
+                    "BACKUP"
+                  ],
+                  "monitor-load": "mapi"
+                }
+              ]
+            }
+          ],
+          "waas-context": [
+            {
+              "controller-group": "LAB-ACG",
+              "enabled": true,
+              "id": 1,
+              "node-group": [
+                "PRIMARY",
+                "BACKUP"
+              ],
+              "service-policy": "LAB-OPT"
+            }
+          ],
+          "wan-interface": [
+            {
+              "enabled": true,
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-appnav-vrf-selection": {
+    "native_sha256": "8f6adce567e2128a653934609e48790fe3169e103b570587af33a3897a7bb4cb",
+    "statements": 9,
+    "syntax_sha256": "c170ed663b58f266d7e1a1cc60f1fa5362cfa3e1e37004629ca87c5c378093ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "RED",
+                "route-distinguisher": "64512:42"
+              },
+              "name": "RED"
+            }
+          ]
+        },
+        "xe-appnav": {
+          "profile": "iosxe",
+          "waas-context": [
+            {
+              "enabled": false,
+              "id": 1,
+              "vrf-name": [
+                "RED"
+              ],
+              "vrf-scope": [
+                "global"
+              ]
+            },
+            {
+              "enabled": false,
+              "id": 2,
+              "vrf-scope": [
+                "default"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-archive-bootflash-periodic": {
     "native_sha256": "0ac4b0ffc6e8a21ccc37ed8534983f1ceafc93512fd40eeb3242d12f39a82b61",
     "statements": 4,

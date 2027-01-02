@@ -840,6 +840,12 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.update(nxos_fex.review(device["nxos-fex"]))
     if "ios-instant-access" in device:
         issues.update(ios_instant_access.review(device["ios-instant-access"]))
+    if "managed-waas" in device:
+        issues.add("managed-waas-policy-preview-transport-vpn-and-service-node-review-required")
+    if "xe-appnav" in device:
+        issues.add("appnav-xe-release-waas-node-availability-and-interception-review-required")
+        if "reload-delay" in device["xe-appnav"].get("controller-group", {}):
+            issues.add("appnav-xe-reload-delay-routing-impact-review-required")
     if "xe-otv" in device:
         overlays = device["xe-otv"].get("overlay-interface", [])
         if any("control-group" in row for row in overlays):

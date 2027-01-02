@@ -59,6 +59,7 @@ from . import (
     managed_ha,
     managed_services,
     managed_sig,
+    managed_waas,
     mirroring,
     mpls,
     multicast,
@@ -122,6 +123,7 @@ from . import (
     vyos_vpn,
     vyos_vxlan,
     vyos_wireguard,
+    xe_appnav,
     xe_otv,
     xe_sd_routing,
     xe_utd,
@@ -186,6 +188,7 @@ FEATURES = {
     "lisp-itr": lisp_itr,
     "control-plane-rates": control_plane_rates,
     "managed-ha": managed_ha,
+    "managed-waas": managed_waas,
     "managed-services": managed_services,
     "managed-sig": managed_sig,
     "xr-iccp": xr_iccp,
@@ -197,6 +200,7 @@ FEATURES = {
     "flexvpn": flexvpn,
     "ipsec": ipsec_policy,
     "nx-te": nx_te,
+    "xe-appnav": xe_appnav,
     "ios-te": ios_te,
     "mirroring": mirroring,
     "sdwan-l2vpn": sdwan_l2vpn,
@@ -404,6 +408,14 @@ def validate(device):
         "managed-ha",
     }:
         raise ConfigError("SD-Routing and controller-mode settings cannot share a device")
+    if "xe-appnav" in device:
+        xe_appnav.validate_device(device)
+    if "managed-waas" in device and (
+        "xe-appnav" in device
+        or xe_sd_routing.ROOT in device
+        or "appqoe" in device.get("managed-services", {})
+    ):
+        raise ConfigError("Review WAAS and other service-insertion modes separately")
     xe_utd.validate_device(device)
     if "ethernet-services" in device and "qos" in device:
         ethernet_services.validate_policies(device["ethernet-services"], device["qos"])

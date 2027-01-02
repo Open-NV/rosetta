@@ -51,6 +51,8 @@ def test_audit_reads_bytes_at_the_recorded_revision_and_detects_drift():
         {"runner_sha256": {"opennv_rosetta/subdir/extra.py": DIGEST}},
         {"runner_sha256": {"fixtures/captures/inputs.json": DIGEST}},
         {"runner_sha256": {"ntc_rosetta/yang/a.yang": DIGEST}},
+        {"runner_sha256": {"ntc_rosetta/yang/other.json": DIGEST}},
+        {"runner_sha256": {"fixtures/devices/acl/other/eos.cfg": DIGEST}},
         {"runner_sha256": {"/absolute": DIGEST}},
         {"runner_sha256": {"lab/": DIGEST}},
         {"runner_sha256": {"lab/a:b": DIGEST}},

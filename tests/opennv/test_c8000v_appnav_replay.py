@@ -129,3 +129,33 @@ appnav_run
     result = replay((tmp_path / "result").read_text())
     assert result["by_status"]["skipped"] == ["acg-ip", "match", "policy-distribute"]
     assert result["readback"]["repeat"] == ["interface", "intercept"]
+
+
+def test_171805_did_not_retain_any_appnav_settings():
+    import hashlib
+    import json
+
+    from lab import batch
+    from tools.runner_history import inputs
+
+    root = batch.ROOT / "fixtures/captures/iosxe/c8000v-appnav"
+    raw = (root / "projection.psv").read_bytes()
+    info = json.loads((root / "provenance.json").read_text())
+    assert info["capture_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert info["outcome"] == "local-rejection" and info["removed"]
+    assert info["network"] == "none"
+    assert len(list(inputs([("appnav/provenance.json", info)]))) == 7
+    result = replay(raw.decode("ascii"))
+    assert result["by_status"]["rejected"] == [
+        "acg",
+        "sng",
+        "class",
+        "policy",
+        "context",
+        "intercept",
+    ]
+    assert result["by_status"]["accepted"] == ["interface"]
+    assert len(result["by_status"]["skipped"]) == 8
+    assert result["readback"] == {"first": ["interface"], "repeat": ["interface"]}
+    assert info["summary"]["matched_twice"] == 0
+    assert info["summary"]["rejected"] == 6 and info["summary"]["skipped"] == 8

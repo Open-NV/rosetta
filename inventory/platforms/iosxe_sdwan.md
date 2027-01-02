@@ -288,7 +288,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration groups | C | [documented 295](#source-295) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L668) | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | C | [documented 177](#source-177) | — | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L4672) · [Strict 11](../../fixtures/research/iosxe_sdwan.json#L1851) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L563) | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | C | — | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L165) | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
-| Application optimization | C | [documented 107](#source-107) · [documented 1606](#source-1606) · [documented 1607](#source-1607) · [caveat 1608](#source-1608) | — | [Vector 11](../../fixtures/typed/iosxe_sdwan.json#L4815) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L2152) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L237) | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Application optimization | C | [documented 107](#source-107) · [documented 1606](#source-1606) · [documented 1607](#source-1607) · [caveat 1608](#source-1608) · [documented 1848](#source-1848) | — | [Vector 11](../../fixtures/typed/iosxe_sdwan.json#L4815) · [Strict 8](../../fixtures/research/iosxe_sdwan.json#L2152) · [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L237) | Standalone AppNav-XE WAAS policies, managed WAAS interception, AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Endpoint tracking | C | [documented 202](#source-202) | — | [Vector 8](../../fixtures/typed/iosxe_sdwan.json#L1244) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L201) | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | C | [documented 189](#source-189) | — | [Vector 17](../../fixtures/typed/iosxe_sdwan.json#L712) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L156) | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | C | [documented 200](#source-200) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L1080) · [Strict 5](../../fixtures/research/iosxe_sdwan.json#L1592) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L129) | Organization, site, system IP, overlay identity, geography and controller group assignment |
@@ -1397,3 +1397,9 @@ Cisco describes send-community both as standard and extended communities. Large 
 **caveat** · [Catalyst SD-WAN qualified IPv6 ACLs](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html)
 
 The guide qualifies IPv6 lists in 17.4.1a and shows a permit ipv6 rule. Confirm ICMPv6 type and code selectors on a matching Manager and edge release before enabling portable translation.
+
+### Source 1848
+
+**documented** · [Catalyst SD-WAN 17.2.1v AppNav commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html)
+
+Controller addresses with a VRF, service node group, WAAS context and explicit transport tunnel interception. Check the policy, Manager preview, VPN 0 and peer state on an onboarded edge.

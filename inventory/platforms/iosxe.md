@@ -4,15 +4,15 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 212 feature families, **173** have primary examples, **157** have strict offline cases and **82** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 212 feature families, **174** have primary examples, **158** have strict offline cases and **82** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 8 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 79 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 67 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 68 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 19 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 7 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 6 | Unresolved applicability or lab path. Do not assume support. |
 | - | 32 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -289,7 +289,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration groups | - | — | — | — | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | - | — | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
-| Application optimization | ? | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Application optimization | P | [documented 1846](#source-1846) · [caveat 1847](#source-1847) · [local-rejection 1849](#source-1849) | — | [Strict 9](../../fixtures/research/iosxe.json#L5645) · [Plan 1](../../fixtures/hardware/iosxe.json#L966) | Standalone AppNav-XE WAAS policies, managed WAAS interception, AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
 | Endpoint tracking | - | [caveat 951](#source-951) | — | — | Named endpoint-tracker IP, DNS or API target, SLA parameters, Boolean lists and state changes. Autonomous object tracking is under Active probes |
 | Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
 | Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
@@ -1938,3 +1938,21 @@ All 240 packet outcomes matched the expected decisions before and after ACL atta
 **local-incomplete** · [Catalyst 8000V IOS XE 17.18.05 routed ACL first read](../../fixtures/captures/iosxe/c8000v-acl-portable/projection.txt)
 
 The first post-attachment read omitted the IPv6 binding and two ACL entries. The later read contained all three, as did both reads after reapplication. The cause of the initial omission is unknown.
+
+### Source 1846
+
+**documented** · [CSR 1000V and ASR 1000 AppNav-XE](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html)
+
+Cisco documents autonomous WAAS policies, primary and backup service nodes and Ethernet interception. A compatible image and WAAS peers are required to check redirection. Discovery applies to CSR only.
+
+### Source 1847
+
+**caveat** · [Catalyst 8000V AppQoE scope](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8000v-edge-software/catalyst-8000v-edge-software-ds.html)
+
+The data sheet describes AppQoE in SD-WAN mode. Separate autonomous AppNav-XE commands on earlier CSR and ASR releases cannot establish feature availability on this platform.
+
+### Source 1849
+
+**local-rejection** · [Catalyst 8000V IOS XE 17.18.05 AppNav-XE](../../fixtures/captures/iosxe/c8000v-appnav/provenance.json)
+
+Both groups, class, policy, context and Ethernet interception were rejected. Eight dependent commands were skipped. Both reads returned only the ordinary Ethernet interface. Verify standalone WAAS on a compatible CSR or ASR with service nodes.

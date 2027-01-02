@@ -1808,6 +1808,14 @@ IEEE 802.3x pause applies to the entire link. Only explicit directions are reque
 
 **Verification required**  Capture the existing receive setting before and after enabling send. Confirm the other direction did not change.
 
+### iosxe-appnav-reload-delay
+
+**Application optimization** · Autonomous CSR 1000V or ASR 1000 on an AppNav-XE release with a second controller and reachable WAAS nodes. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/4400/appnav/csr-asr/appnav-book/csr_detail_config.html)
+
+Use two controllers including one local address. Cisco documents temporary TCP and routing drops during the reload delay. Review routing recovery and synchronization in a disconnected lab only.
+
+**Verification required**  Check one local controller, both peer states and the recovery interval after a planned lab reload. Measure routing loss before testing primary node failure, backup selection and recovery.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity
@@ -3249,6 +3257,14 @@ Check Manager 26.2.1 preview and the RJ45 port. Space-separated values follow th
 Assume an existing local access VLAN 125 on one service module. Port numbers are synthetic. The third port is the ordinary uplink. Port protection has no primary or secondary VLAN mapping.
 
 **Verification required**  Review the Manager preview and device readback. Send ordinary unicast, unknown unicast, pure Ethernet multicast and broadcast frames in both directions between ports 1 and 2. Verify no cross-delivery and positive traffic controls with port 3, then verify restoration after removing protection. Repeat after a configuration save and restart.
+
+### iosxe-sdwan-appnav-transport-review
+
+**Application optimization** · An onboarded Catalyst SD-WAN IOS XE edge with matching Manager release, transport tunnel, controller VRF and policy. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html)
+
+One controller and service node with an explicit service policy reference on a single transport tunnel. The controller VRF, transport and policy are external to the example.
+
+**Verification required**  Compare the CLI template preview with the selected running configuration, confirm the policy and peer health, and verify only the intended VPN 0 tunnel intercepts traffic.
 
 ## [nxos](../fixtures/hardware/nxos.json)
 

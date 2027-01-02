@@ -1618,5 +1618,14 @@
     "native": "interface GigabitEthernet1/0/1\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport port-security mac-address sticky\n switchport protected\ninterface GigabitEthernet1/0/2\n switchport mode access\n switchport access vlan 125\n switchport port-security\n switchport protected\ninterface GigabitEthernet1/0/3\n switchport mode access\n switchport access vlan 125\n",
     "scope": "Cisco Catalyst 8300 with SM-X-16G4M2X on managed IOS XE, 17.3.1a and Manager 20.3.1 feature introduction. Verify the specific release and module support before applying in a disposable lab.",
     "verification": "Review the Manager preview and device readback. Send ordinary unicast, unknown unicast, pure Ethernet multicast and broadcast frames in both directions between ports 1 and 2. Verify no cross-delivery and positive traffic controls with port 3, then verify restoration after removing protection. Repeat after a configuration save and restart."
+  },
+  {
+    "id": "iosxe-sdwan-appnav-transport-review",
+    "feature": "Application optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html",
+    "assumption": "One controller and service node with an explicit service policy reference on a single transport tunnel. The controller VRF, transport and policy are external to the example.",
+    "native": "service-insertion appnav-controller-group LAB\n appnav-controller 192.0.2.1 vrf 2\n!\nservice-insertion service-node-group NODE\n service-node 198.51.100.11\n!\nservice-insertion service-context waas/1\n appnav-controller-group LAB\n service-node-group NODE\n service-policy P1\n enable\n!\nservice-insertion waas interface Tunnel2\n",
+    "scope": "An onboarded Catalyst SD-WAN IOS XE edge with matching Manager release, transport tunnel, controller VRF and policy.",
+    "verification": "Compare the CLI template preview with the selected running configuration, confirm the policy and peer health, and verify only the intended VPN 0 tunnel intercepts traffic."
   }
 ]

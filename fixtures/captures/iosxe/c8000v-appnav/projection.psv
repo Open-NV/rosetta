@@ -1,0 +1,17 @@
+command|acg|rejected
+command|acg-ip|skipped
+command|sng|rejected
+command|sng-ip|skipped
+command|class|rejected
+command|match|skipped
+command|policy|rejected
+command|policy-class|skipped
+command|policy-distribute|skipped
+command|context|rejected
+command|context-acg|skipped
+command|context-sng|skipped
+command|context-policy|skipped
+command|interface|accepted
+command|intercept|rejected
+read|first|interface
+read|repeat|interface
