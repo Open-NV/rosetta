@@ -21373,6 +21373,377 @@
       }
     }
   },
+  "ios-stp-default-filter": {
+    "native_sha256": "fac4c4b77dd008992f8e4d881e8fe713edd87d7c0549c426f5136212c11a4676",
+    "statements": 1,
+    "syntax_sha256": "f41c183224494bb71e1d011a970e57d4f5ff370e9fc9bd81ba17fa86c8688579",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "bpdu-filter-portfast-edge": false,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-filter-exception": {
+    "native_sha256": "dc1febff2ca2ec27a4b03d99b4d81a435872a971093fd9b58a8e466ae320abb0",
+    "statements": 6,
+    "syntax_sha256": "3276718226e8f55e8ff2b065f06b5f082990c5e7b9d02c992d7810a4b6306f52",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/9",
+                "stp-bpdu-filter": {
+                  "enabled": false,
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "bpdu-filter-portfast-edge": false,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-filter-reset": {
+    "native_sha256": "a88741f1595d4c283b2938c25c64e73e289ef3c9bc004362306e461a7d579559",
+    "statements": 1,
+    "syntax_sha256": "9e2480bdbc9dc9a0a31cd29944a9fa28a29a9db81d472566e9126d1fcf1b12c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": false,
+              "bpdu-filter-portfast-edge": false,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-guard": {
+    "native_sha256": "8c203f05a3be755ef1482cb7ca24fc01d463c31b8615454cb05486eb11293e3e",
+    "statements": 1,
+    "syntax_sha256": "9dcf8c161704ad1edd7fbf0e61fd1ba14cef366a005a14612ee8f9ac73219f3c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "bpdu-guard-portfast-edge": false,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-guard-exception": {
+    "native_sha256": "6c91bca325037d25466e3b7a86c9f38459c9232b9fdd77a2766b03f88556ae7c",
+    "statements": 6,
+    "syntax_sha256": "17ee318a1fbafc45d5d0512e7d72aba7f5d1121cf94faca330fd96387e3b18b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "ios-bpdu-guard": {
+                  "enabled": false,
+                  "profile": "ios"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "bpdu-guard-portfast-edge": false,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-guard-reset": {
+    "native_sha256": "f1395f1ec5b92cdeb2673d37deb7ebbb348e275210b9d72188283359ddebde05",
+    "statements": 1,
+    "syntax_sha256": "5ef0bc0573881ba308b1660353edb4592e865399f98acc247c284519be64ca6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": false,
+              "bpdu-guard-portfast-edge": false,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-inherited": {
+    "native_sha256": "6fddc13dbeacbee65be43c0af054800d28ae33e0bb984deea64adc4aaeeb7cab",
+    "statements": 5,
+    "syntax_sha256": "35a557e7b78193918219f58794d917e2a0b358e667fb0794b460872b88762509",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "bpdu-guard-portfast-edge": false,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-portfast": {
+    "native_sha256": "932a5c763dbff3880e80c80fa35df5191601660efff138ac300afe0a5f68e237",
+    "statements": 1,
+    "syntax_sha256": "4d10c7c858292437d048162e0a061ac6bcb86fc1a1293d6e061c59672356c7bf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": true,
+                "mode": "portfast"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-protected-access": {
+    "native_sha256": "6ca07765c365a48c49810087f34f0db18910a5db5783bf3a933762494e2de16d",
+    "statements": 2,
+    "syntax_sha256": "65eb0b49fdec4e43c85ffe46cea58d00c167a667e694f18afcc60a8f1cf6e306",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "bpdu-guard-portfast-edge": true,
+              "port-role": {
+                "enabled": true,
+                "mode": "edge"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-reset-role-edge": {
+    "native_sha256": "b8e06babc6f42c3e1e87b128c54222e5afe9a0a7d3d9ad5899cf4f966b448c98",
+    "statements": 1,
+    "syntax_sha256": "22a1f3def5bedcf69f1bb8354f22a53a6760396cccebb5580214313ec2130218",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": false,
+                "mode": "edge"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-reset-role-network": {
+    "native_sha256": "f85061d7bf5bd40c78ae1c5014403b05700abc938075a3426ad1e8465c4eeef2",
+    "statements": 1,
+    "syntax_sha256": "1869b44ba707f2d72b64cfc37cc081462bdf23c64f1a259749d44a7a3a11bb0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": false,
+                "mode": "network"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-reset-role-normal": {
+    "native_sha256": "82707df745af01e24e499d7453cbbcaffc82ae42d72a789cd7d4a58743858ba7",
+    "statements": 1,
+    "syntax_sha256": "c1583e5acb7c2a579ec126451e95ef1c844acdabaa0594cc9f5654cd42ddb6c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": false,
+                "mode": "normal"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-role-edge": {
+    "native_sha256": "5a6f649e1b686c0b47627502ebbf24bb5b6c4be0648cdaf835e7b37476aad663",
+    "statements": 1,
+    "syntax_sha256": "ac1bf2450fe24b2a8129a5b04d6ea02141007ea6d6d48a8480e7eb0a0a4aa843",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": true,
+                "mode": "edge"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-role-network": {
+    "native_sha256": "bc00d2b4ac4d77a842cb5067ddf970d7f3e10c0e3d51d5e52cad2102574fb05b",
+    "statements": 1,
+    "syntax_sha256": "73a21ac3180233d3b13f07b3c5196e6851ac878e0f92912390af38ecaed36e7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": true,
+                "mode": "network"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-role-normal": {
+    "native_sha256": "9a66a6f209fc0271b657c791bfffe73564ec6dcfbcb57a69be18d90a5872930a",
+    "statements": 1,
+    "syntax_sha256": "91bbb7ef0d5f9e065c76a1887dd5bd788e0badc89d45276d548a150c7ad9f98a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": true,
+                "mode": "normal"
+              },
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-sxi-filter": {
+    "native_sha256": "08ec293df892c7cef910b076f604970fd919c51c4a51acd622609c5be1860d65",
+    "statements": 1,
+    "syntax_sha256": "ff52287e676aa3d15624c3958c8dbb851a83dc81800cb81d8a119f3a498f259f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "bpdu-filter-portfast-edge": true,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-stp-default-sxi-guard": {
+    "native_sha256": "cfe75c8498db94183ed6f5f4e2962e7d30b17660fcdeb15c4ec6785072ccc446",
+    "statements": 1,
+    "syntax_sha256": "b33a1c3f2277cfee3f88f708af5dbf0ac895336e49a238efd084b5833879a990",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "bpdu-guard-portfast-edge": true,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
+  },
   "ios-stp-edge-guard": {
     "native_sha256": "59900371d88a1a970bf1427c510e731efb8cdd268c896834f8597a5604ce2c6f",
     "statements": 4,

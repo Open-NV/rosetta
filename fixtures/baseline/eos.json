@@ -22865,6 +22865,169 @@
       }
     }
   },
+  "eos-stp-default-filter": {
+    "native_sha256": "894c371c8e69c97c8bad4cacc076c864a5c519c4dc97bf42cd550e5bcce2e70c",
+    "statements": 1,
+    "syntax_sha256": "34a9e76ac9e4ece566ffeb0fba0b77d6df957eac5d68fcde2f3cd639d3eab67f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-stp-default-filter-exception": {
+    "native_sha256": "a832f88034c24dc12362ea05d1b44b7a2e01642a60c094a9c41b3e8d6eb55563",
+    "statements": 6,
+    "syntax_sha256": "fd10c43e926a59609201fe28c8f0f7df7a7901171dbbc4d69cd67c73acdf8c7f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2",
+                "stp-bpdu-filter": {
+                  "enabled": false,
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-stp-default-filter-reset": {
+    "native_sha256": "02e7c2616c5dc6b92b1ddbf76a78e142015d33c1d10dea962387f4454abc052a",
+    "statements": 1,
+    "syntax_sha256": "fad5230ebf25677659c23307e3b08439067c194a39675885de9288a28ac87b0f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": false,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-stp-default-guard": {
+    "native_sha256": "19c3f24157d43091c7647f43ee6507e7f3edd23c9de988a8f28a6f7f2f6fa297",
+    "statements": 1,
+    "syntax_sha256": "f614da8e62e8769c6d54c9d11c84e5f74907f84e7feac0f607468cdc842830dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-stp-default-guard-exception": {
+    "native_sha256": "807611f7d00b90ef308eaf73cd41156b72bf280ef7c4fff69854e00299c4e76f",
+    "statements": 6,
+    "syntax_sha256": "fb986033c90bef387dc08e58a433786ef56a4d0ade9c1d15e91fbed71da7528b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": false,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-stp-default-guard-reset": {
+    "native_sha256": "714c80e5317f57412dbe7f36ef6138a669788321247a459d939cd1980a059f48",
+    "statements": 1,
+    "syntax_sha256": "ba90a8b403290c67223622f03b82c2c0fca28440d0cd026bc5e4f092e8648287",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": false,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-stp-default-inherited": {
+    "native_sha256": "e5c43cffd3c8608dbfe0b6905b143873674f696c46afc11f16fd014012b7db59",
+    "statements": 5,
+    "syntax_sha256": "626861cb4889f97aff4d78ca0766cac4af45ff5138c0668b2b0a721bcd53ce98",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
+  },
   "eos-stp-edge-bpdu-guard": {
     "native_sha256": "8ff05163ad53db6b063f585e5a957209e7ec179b314d734e1c88be309958ff54",
     "statements": 3,

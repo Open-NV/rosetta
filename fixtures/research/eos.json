@@ -4842,5 +4842,54 @@
     "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
     "assumption": "The explicit override requests disabled filtering. Compare both running configuration and effective state before treating it as equivalent to inherited behavior.",
     "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter disable\n"
+  },
+  {
+    "id": "eos-stp-default-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Enable BPDU Guard for eligible edge ports. Check the operational port role and any more specific interface setting.",
+    "native": "spanning-tree edge-port bpduguard default\n"
+  },
+  {
+    "id": "eos-stp-default-guard-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Request removal of the global guard default. A switch may omit the reset from its saved configuration. Retain explicit per-port settings.",
+    "native": "no spanning-tree edge-port bpduguard default\n"
+  },
+  {
+    "id": "eos-stp-default-filter",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Global edge filtering has a different scope from unconditional interface filtering. Check initial transmission and the response to an incoming BPDU on this release.",
+    "native": "spanning-tree edge-port bpdufilter default\n"
+  },
+  {
+    "id": "eos-stp-default-filter-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Remove the global edge filter default. This command does not remove a filter configured directly on a port.",
+    "native": "no spanning-tree edge-port bpdufilter default\n"
+  },
+  {
+    "id": "eos-stp-default-inherited",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Use the global guard default on a directly connected VLAN 53 host. There is no explicit per-port guard command. Verify the port is operationally an edge.",
+    "native": "spanning-tree edge-port bpduguard default\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n"
+  },
+  {
+    "id": "eos-stp-default-guard-exception",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "A local exception disables the guard on this edge port. Removing the exception restores inheritance. Review topology before using this test case.",
+    "native": "spanning-tree edge-port bpduguard default\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard disable\n"
+  },
+  {
+    "id": "eos-stp-default-filter-exception",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Override the global filtering policy only for this port. Confirm the effective filter state separately from the saved command.",
+    "native": "spanning-tree edge-port bpdufilter default\ninterface Ethernet2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpdufilter disable\n"
   }
 ]

@@ -1,0 +1,166 @@
+{
+  "plan": "3a9ecd4c1cccb364e664538f4dd1e24fbda5d1d4ced5bc8b730db9c2fc4b12d2",
+  "peer": "2e2352fd6a51f5f7e5419ab3f4665946aaeb5a36949c5b44045e0b02c012b936",
+  "phases": {
+    "translated": {
+      "before": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 0,
+      "detached": false,
+      "status": "connected",
+      "received": [
+        4,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    },
+    "explicit": {
+      "before": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 2,
+      "detached": true,
+      "status": "errdisabled",
+      "received": [
+        0,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    },
+    "recovered": {
+      "before": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 0,
+      "detached": false,
+      "status": "connected",
+      "received": [
+        4,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree bpduguard enable",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    },
+    "override": {
+      "before": [
+        "spanning-tree bpduguard disable",
+        "spanning-tree edge-port bpduguard default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 2,
+      "detached": true,
+      "status": "connected",
+      "received": [
+        4,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree bpduguard disable",
+        "spanning-tree edge-port bpduguard default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    },
+    "inherited": {
+      "before": [
+        "spanning-tree edge-port bpduguard default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 2,
+      "detached": true,
+      "status": "errdisabled",
+      "received": [
+        0,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree edge-port bpduguard default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    },
+    "restored": {
+      "before": [
+        "spanning-tree edge-port bpduguard default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 0,
+      "detached": false,
+      "status": "connected",
+      "received": [
+        4,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree edge-port bpduguard default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    },
+    "global-filter": {
+      "before": [
+        "spanning-tree edge-port bpdufilter default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 0,
+      "detached": false,
+      "status": "connected",
+      "received": [
+        4,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree edge-port bpdufilter default",
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    },
+    "defaults-removed": {
+      "before": [
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ],
+      "bpdu_sent": 0,
+      "detached": false,
+      "status": "connected",
+      "received": [
+        4,
+        4,
+        0
+      ],
+      "after": [
+        "spanning-tree portfast edge",
+        "switchport access vlan 53"
+      ]
+    }
+  }
+}

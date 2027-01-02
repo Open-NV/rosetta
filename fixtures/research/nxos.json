@@ -3484,5 +3484,89 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
     "assumption": "A directly attached server tags multiple VLANs. The trunk keyword is essential. Confirm the peer does not bridge traffic before enabling immediate forwarding.",
     "native": "interface Ethernet1/8\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree port type edge trunk\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "nxos-stp-default-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Enable BPDU Guard for eligible edge ports. Check the operational port role and any more specific interface setting.",
+    "native": "spanning-tree port type edge bpduguard default\n"
+  },
+  {
+    "id": "nxos-stp-default-guard-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Request removal of the global guard default. A switch may omit the reset from its saved configuration. Retain explicit per-port settings.",
+    "native": "no spanning-tree port type edge bpduguard default\n"
+  },
+  {
+    "id": "nxos-stp-default-filter",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Global edge filtering has a different scope from unconditional interface filtering. Check initial transmission and the response to an incoming BPDU on this release.",
+    "native": "spanning-tree port type edge bpdufilter default\n"
+  },
+  {
+    "id": "nxos-stp-default-filter-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Remove the global edge filter default. This command does not remove a filter configured directly on a port.",
+    "native": "no spanning-tree port type edge bpdufilter default\n"
+  },
+  {
+    "id": "nxos-stp-default-inherited",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Use the global guard default on a directly connected VLAN 53 host. There is no explicit per-port guard command. Verify the port is operationally an edge.",
+    "native": "spanning-tree port type edge bpduguard default\ninterface Ethernet1/2\n switchport mode access\n switchport access vlan 53\n spanning-tree port type edge\n"
+  },
+  {
+    "id": "nxos-stp-default-guard-exception",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "A local exception disables the guard on this edge port. Removing the exception restores inheritance. Review topology before using this test case.",
+    "native": "spanning-tree port type edge bpduguard default\ninterface Ethernet1/2\n switchport mode access\n switchport access vlan 53\n spanning-tree port type edge\n spanning-tree bpduguard disable\n"
+  },
+  {
+    "id": "nxos-stp-default-filter-exception",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Override the global filtering policy only for this port. Confirm the effective filter state separately from the saved command.",
+    "native": "spanning-tree port type edge bpdufilter default\ninterface Ethernet1/2\n switchport mode access\n switchport access vlan 53\n spanning-tree port type edge\n spanning-tree bpdufilter disable\n"
+  },
+  {
+    "id": "nxos-stp-default-role-edge",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "An edge role can expose a loop if a switch is connected. Check all affected access ports. This example does not request a guard default.",
+    "native": "spanning-tree port type edge default\n"
+  },
+  {
+    "id": "nxos-stp-default-reset-role-edge",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
+    "native": "no spanning-tree port type edge default\n"
+  },
+  {
+    "id": "nxos-stp-default-protected-access",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Two commands request the global role and its BPDU Guard policy independently. Verify which access ports inherit both after startup.",
+    "native": "spanning-tree port type edge default\nspanning-tree port type edge bpduguard default\n"
+  },
+  {
+    "id": "nxos-stp-default-role-network",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Check Bridge Assurance and the connected peers. A host connected to a network port could be blocked.",
+    "native": "spanning-tree port type network default\n"
+  },
+  {
+    "id": "nxos-stp-default-reset-role-network",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html",
+    "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
+    "native": "no spanning-tree port type network default\n"
   }
 ]

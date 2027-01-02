@@ -43,6 +43,7 @@ Commands:
   macsec-status  compare switch status with a detached MACsec profile
   dns-order      check resolver suffix order, source, host overrides and removal
   stp-filter     check explicit BPDU filter and guard overrides and removal
+  stp-live       check an OpenConfig edge port against an isolated Linux bridge
   stp-guard      read back Ethernet1 PortFast, BPDU guard, root guard and loop guard
   license-help   check licensing command help and keyless hardware entropy selection
   ospf-paths     verify OSPF equal-cost path limits across two routing contexts
@@ -414,7 +415,7 @@ run_configuration() {
       run_bounded 420 "$relay_dir/session.log" python3 "$SCRIPT_DIR/smart_relay/probe.py" "$cid" "$relay_dir/observations.json" || return $?
       return 0
       ;;
-    views|secondary|macsec|l2_forwarding|learning)
+    views|secondary|macsec|l2_forwarding|learning|stp_live)
       local views_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$views_dir" || return 1
       run_bounded 420 "$views_dir/session.log" python3 "$SCRIPT_DIR/$mode/probe.py" "$cid" "$views_dir/observations.json" || return $?
@@ -995,7 +996,7 @@ start_container() {
   if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec || "$scenario" == macsec-portable || "$scenario" == environment ]]; then mode=views; fi
-  if [[ "$scenario" == learning ]]; then mode=fdb; fi
+  if [[ "$scenario" == learning || "$scenario" == stp_live ]]; then mode=fdb; fi
   if [[ "$scenario" == isis-exchange ]]; then mode=isis-peer; fi
   if [[ "$scenario" == ospf-portable || "$scenario" == pause-link || "$scenario" == pause-priority || "$scenario" == acl-portable ]]; then mode=rip-peer; fi
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
@@ -1271,6 +1272,7 @@ case "$command_name" in
   lldp) start_container lldp ;;
   ospf-portable|pause-link|pause-priority|acl-portable) start_container "$command_name" ;;
   learning) start_container learning ;;
+  stp-live) start_container stp_live ;;
   l2-forwarding) start_container l2_forwarding ;;
   bindings) start_container bindings ;;
   routing) start_container routing ;;

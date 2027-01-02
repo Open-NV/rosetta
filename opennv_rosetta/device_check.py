@@ -717,6 +717,28 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     ):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
+    if defaults := system.get("stp-edge-defaults"):
+        issues.add("stp-edge-defaults-operational-port-role-review-required")
+        if defaults.get("bpdu-filter"):
+            issues.add("stp-edge-default-filter-topology-review-required")
+        role = defaults.get("port-role", {})
+        if role.get("enabled") and role["mode"] in {"edge", "portfast"}:
+            issues.add("stp-default-edge-uplink-and-loop-review-required")
+        if profile == "nxos" and role == {"mode": "network", "enabled": True}:
+            issues.add("nxos-default-network-bridge-assurance-review-required")
+        for port in port_configs:
+            guard = port.get("ios-bpdu-guard", {}).get("enabled")
+            if profile in {"nxos", "eos"}:
+                guard = port.get(profile + "-bpdu-guard")
+            filtering = port.get("stp-bpdu-filter", {}).get("enabled")
+            if (
+                "bpdu-guard" in defaults and guard is not None and guard != defaults["bpdu-guard"]
+            ) or (
+                "bpdu-filter" in defaults
+                and filtering is not None
+                and filtering != defaults["bpdu-filter"]
+            ):
+                issues.add("stp-port-overrides-edge-default-review-required")
     if system.keys() & {
         "nxos-name-server",
         "nxos-domain-vrf",

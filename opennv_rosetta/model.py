@@ -149,7 +149,7 @@ _GUARD_PORTS = {
 }
 
 
-def _validate_port_guards(name, cfg):
+def _validate_port_guards(name, cfg, defaults_profile=None):
     guard = cfg.get("stp-guard", {})
     profiles = {
         cfg[key]["profile"]
@@ -160,6 +160,8 @@ def _validate_port_guards(name, cfg):
         profiles.add("nxos")
     if {"eos-portfast", "eos-bpdu-guard"} & cfg.keys():
         profiles.add("eos")
+    if defaults_profile is not None:
+        profiles.add(defaults_profile)
     if len(profiles) != 1 or "managed-switching" in cfg:
         raise ConfigError("Conflicting spanning-tree guard profiles")
     profile = profiles.pop()
@@ -267,6 +269,16 @@ def validate(candidate):
 
     xr_bundle.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     system = device.get("system", {}).get("config", {})
+    defaults_profile = system.get("stp-edge-defaults", {}).get("profile")
+    if defaults_profile is not None and (
+        ("eos-spanning-tree" in system and defaults_profile != "eos")
+        or (
+            {"spanning-tree-mode", "vlan-priority", "campus-switching"} & system.keys()
+            and defaults_profile == "eos"
+        )
+        or "managed-switching" in system
+    ):
+        raise ConfigError("Global STP edge defaults conflict with the switch profile")
     address_client.validate(device)
     icmp.validate(system, device.get("interfaces", {}).get("interface", []))
     eos_tracking.validate(system)
@@ -764,7 +776,13 @@ def validate(candidate):
             "stp-bpdu-filter",
             "stp-edge-mode",
         } & cfg.keys():
-            _validate_port_guards(row["name"], cfg)
+            _validate_port_guards(row["name"], cfg, defaults_profile)
+        elif defaults_profile is not None and (
+            (defaults_profile != "eos" and {"eos-portfast", "eos-bpdu-guard"} & cfg.keys())
+            or (defaults_profile == "eos" and "edge-port" in cfg)
+            or "managed-switching" in cfg
+        ):
+            raise ConfigError("Incompatible global STP edge defaults and port settings")
         if "access-vlan" in cfg and cfg.get("mode") == "trunk":
             raise ConfigError("Access VLAN on a trunk is outside the profile")
         if {"native-vlan", "trunk-allowed"}.intersection(cfg) and (
@@ -1574,6 +1592,7 @@ def merge(candidate, running):
                 "stp-guard",
                 "stp-bpdu-filter",
                 "stp-edge-mode",
+                "stp-edge-defaults",
             }
             and old != new
         ):

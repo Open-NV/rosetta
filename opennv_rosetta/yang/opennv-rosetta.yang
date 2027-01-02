@@ -7660,6 +7660,40 @@ module opennv-rosetta {
           type enumeration { enum hardware; }
           description "Management security entropy source requested on EOS.";
         }
+        container stp-edge-defaults {
+          presence "Explicit global port roles or protection defaults.";
+          must "port-role or bpdu-guard or bpdu-filter";
+          must "not(profile = 'ios' or profile = 'iosxe') or not(bpdu-guard) or bpdu-guard-portfast-edge";
+          must "not(profile = 'ios' or profile = 'iosxe') or not(bpdu-filter) or bpdu-filter-portfast-edge";
+          leaf profile {
+            type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+            mandatory true;
+          }
+          container port-role {
+            presence "Explicit switch-wide default role or its removal.";
+            must "../profile != 'eos'";
+            must "mode != 'portfast' or ../profile = 'ios' or ../profile = 'iosxe'";
+            must "mode != 'normal' or ../profile != 'nxos'";
+            leaf mode {
+              type enumeration { enum edge; enum network; enum normal; enum portfast; }
+              mandatory true;
+              description "Portfast denotes the unqualified PortFast spelling.";
+            }
+            leaf enabled { type boolean; mandatory true; }
+          }
+          leaf bpdu-guard { type boolean; }
+          leaf bpdu-filter { type boolean; }
+          leaf bpdu-guard-portfast-edge {
+            type boolean;
+            must "(../profile = 'ios' or ../profile = 'iosxe') and ../bpdu-guard";
+            description "Preserve the PortFast edge qualifier on BPDU Guard.";
+          }
+          leaf bpdu-filter-portfast-edge {
+            type boolean;
+            must "(../profile = 'ios' or ../profile = 'iosxe') and ../bpdu-filter";
+            description "Preserve the PortFast edge qualifier on BPDU filtering.";
+          }
+        }
         container campus-switching {
           presence "Explicit campus VTP and MST settings.";
           leaf vtp-mode { type enumeration { enum transparent; enum off; } }

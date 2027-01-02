@@ -233,6 +233,7 @@ def arguments(argv=None):
                 "ospf-paths",
                 "dns-order",
                 "stp-guard",
+                "stp-live",
                 "stp-filter",
                 "license-help",
                 "macsec-status",
@@ -484,6 +485,11 @@ def case_counts(job, folder):
         from lab.eos.peer.reflect_session import counts
 
         report = json.loads((folder / "captures/bgp-reflector/observations.json").read_bytes())
+        passed, total = counts(report)
+    elif job.profile == "eos" and job.args == ("stp-live",):
+        from lab.eos.stp_live.probe import counts
+
+        report = json.loads((folder / "captures/stp_live/observations.json").read_bytes())
         passed, total = counts(report)
     elif job.profile == "eos" and job.args in {("stp-guard",), ("stp-filter",)}:
         from lab.eos.stp_guard import counts

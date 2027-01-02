@@ -4219,5 +4219,124 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
     "assumption": "A classic Catalyst access port explicitly overrides PortFast. Removing the command can restore the configured global default.",
     "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast disable\n"
+  },
+  {
+    "id": "ios-stp-default-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Enable BPDU Guard for eligible edge ports. Check the operational port role and any more specific interface setting.",
+    "native": "spanning-tree portfast bpduguard default\n"
+  },
+  {
+    "id": "ios-stp-default-guard-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Request removal of the global guard default. A switch may omit the reset from its saved configuration. Retain explicit per-port settings.",
+    "native": "no spanning-tree portfast bpduguard default\n"
+  },
+  {
+    "id": "ios-stp-default-filter",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Global edge filtering has a different scope from unconditional interface filtering. Check initial transmission and the response to an incoming BPDU on this release.",
+    "native": "spanning-tree portfast bpdufilter default\n"
+  },
+  {
+    "id": "ios-stp-default-filter-reset",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Remove the global edge filter default. This command does not remove a filter configured directly on a port.",
+    "native": "no spanning-tree portfast bpdufilter default\n"
+  },
+  {
+    "id": "ios-stp-default-inherited",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Use the global guard default on a directly connected VLAN 53 host. There is no explicit per-port guard command. Verify the port is operationally an edge.",
+    "native": "spanning-tree portfast bpduguard default\ninterface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n"
+  },
+  {
+    "id": "ios-stp-default-guard-exception",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "A local exception disables the guard on this edge port. Removing the exception restores inheritance. Review topology before using this test case.",
+    "native": "spanning-tree portfast bpduguard default\ninterface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpduguard disable\n"
+  },
+  {
+    "id": "ios-stp-default-filter-exception",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Override the global filtering policy only for this port. Confirm the effective filter state separately from the saved command.",
+    "native": "spanning-tree portfast bpdufilter default\ninterface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpdufilter disable\n"
+  },
+  {
+    "id": "ios-stp-default-sxi-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "The IOS 12.2(33)SXI command history introduces the edge qualifier. Check the exact train before changing a classic switch.",
+    "native": "spanning-tree portfast edge bpduguard default\n"
+  },
+  {
+    "id": "ios-stp-default-sxi-filter",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "The IOS 12.2(33)SXI command history introduces the edge qualifier. Check the exact train before changing a classic switch.",
+    "native": "spanning-tree portfast edge bpdufilter default\n"
+  },
+  {
+    "id": "ios-stp-default-portfast",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "The shorter command sets the default role for nontrunking ports. Confirm all connected peers before deployment.",
+    "native": "spanning-tree portfast default\n"
+  },
+  {
+    "id": "ios-stp-default-role-edge",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "An edge role can expose a loop if a switch is connected. Check all affected access ports. This example does not request a guard default.",
+    "native": "spanning-tree portfast edge default\n"
+  },
+  {
+    "id": "ios-stp-default-reset-role-edge",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
+    "native": "no spanning-tree portfast edge default\n"
+  },
+  {
+    "id": "ios-stp-default-protected-access",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Two commands request the global role and its BPDU Guard policy independently. Verify which access ports inherit both after startup.",
+    "native": "spanning-tree portfast edge default\nspanning-tree portfast edge bpduguard default\n"
+  },
+  {
+    "id": "ios-stp-default-role-network",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Review links to other switches and the applicable STP protection before selecting network as the default role.",
+    "native": "spanning-tree portfast network default\n"
+  },
+  {
+    "id": "ios-stp-default-reset-role-network",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
+    "native": "no spanning-tree portfast network default\n"
+  },
+  {
+    "id": "ios-stp-default-role-normal",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Explicitly select normal mode. Preserve the request separately from removing an edge default.",
+    "native": "spanning-tree portfast normal default\n"
+  },
+  {
+    "id": "ios-stp-default-reset-role-normal",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html",
+    "assumption": "Remove only the named global role setting. Review interface overrides and read back the resulting default on the target.",
+    "native": "no spanning-tree portfast normal default\n"
   }
 ]

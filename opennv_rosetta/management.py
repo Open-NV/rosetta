@@ -250,6 +250,8 @@ def log_target(cfg, host, **attrs):
 
 def cli(platform, cfg, line):
     global_cdp = CDP_GLOBAL.get(platform, "cdp run")
+    if _read_stp_default(platform, cfg, line):
+        return True
     if platform == "nxos" and nexus_mgmt_vrf.consume(cfg, line):
         pass
     elif platform in CDP and line in (global_cdp, "no " + global_cdp):
@@ -441,6 +443,66 @@ def cli(platform, cfg, line):
     return True
 
 
+_PORTFAST_ROLES = {
+    "portfast": "portfast",
+    **{v: f"portfast {v}" for v in ("edge", "network", "normal")},
+}
+_PORT_ROLES = {
+    "ios": _PORTFAST_ROLES,
+    "iosxe": _PORTFAST_ROLES,
+    "nxos": {v: f"port type {v}" for v in ("edge", "network")},
+}
+_GUARD_SCOPES = {
+    "ios": ("portfast", "portfast edge"),
+    "iosxe": ("portfast", "portfast edge"),
+    "nxos": ("port type edge",),
+    "eos": ("edge-port",),
+}
+_PROTECTIONS = {"bpduguard": "bpdu-guard", "bpdufilter": "bpdu-filter"}
+
+
+def _read_stp_default(platform, cfg, line):
+    """A port role and the BPDU policy for a role are independent global settings."""
+    if platform not in _GUARD_SCOPES or not line.endswith(" default"):
+        return False
+    match = re.fullmatch(r"(no )?spanning-tree (.+) default", line)
+    if not match:
+        return False
+    enabled = match[1] is None
+    body = match[2]
+    prefix, _, kind = body.rpartition(" ")
+    option = {}
+    if kind in _PROTECTIONS and prefix in _GUARD_SCOPES[platform]:
+        field = _PROTECTIONS[kind]
+        value = enabled
+        if platform in {"ios", "iosxe"}:
+            option[field + "-portfast-edge"] = prefix == "portfast edge"
+    elif body in _PORT_ROLES.get(platform, {}).values():
+        mode = next(k for k, v in _PORT_ROLES[platform].items() if v == body)
+        field = "port-role"
+        value = {"mode": mode, "enabled": enabled}
+    else:
+        return False
+    stp = cfg.setdefault("stp-edge-defaults", {"profile": platform})
+    if stp["profile"] != platform or field in stp:
+        raise ConfigError("Repeated or conflicting global STP default")
+    stp[field] = value
+    stp.update(option)
+    return True
+
+
+def _stp_default_lines(platform, stp):
+    if platform != stp["profile"] or platform not in _GUARD_SCOPES:
+        raise ConfigError("Global STP defaults require their source switching profile")
+    if role := stp.get("port-role"):
+        kind = _PORT_ROLES[platform][role["mode"]]
+        yield ("" if role["enabled"] else "no ") + f"spanning-tree {kind} default"
+    for kind, field in _PROTECTIONS.items():
+        if field in stp:
+            prefix = _GUARD_SCOPES[platform][int(stp.get(field + "-portfast-edge", False))]
+            yield ("" if stp[field] else "no ") + f"spanning-tree {prefix} {kind} default"
+
+
 def vyos(cfg, fields):
     if fields[:3] == ("set", "service", "lldp") and vyos_lldp.consume(cfg, fields):
         return True
@@ -505,6 +567,8 @@ def vyos(cfg, fields):
 def lines(platform, cfg):
     out = []
     vy = platform == "vyos"
+    if "stp-edge-defaults" in cfg:
+        out.extend(_stp_default_lines(platform, cfg["stp-edge-defaults"]))
     if cfg.keys() & nexus_mgmt_vrf.NXOS_KEYS and platform != "nxos":
         raise ConfigError("NX-OS scoped DNS name servers require NX-OS")
     _validate_vyos_recovery(cfg)

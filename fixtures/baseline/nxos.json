@@ -17265,6 +17265,270 @@
       }
     }
   },
+  "nxos-stp-default-filter": {
+    "native_sha256": "90a560d63c40d0c41723b46b398e642ce17084728ed5c37df3d7a7c38220b750",
+    "statements": 1,
+    "syntax_sha256": "fd5f00b65ddf04f141404faa51b5045c65debf9320e3d41a3a2cf749cf058bcf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-filter-exception": {
+    "native_sha256": "9f95ab9680326d2fb2fe1cf9adcd2faffed6d7fc628efbf0052a5132cdf9df7c",
+    "statements": 6,
+    "syntax_sha256": "685f75dbec4573f0b8a43f18530a62f160ee2f581cad58fb4a91fdf72400e3dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "stp-bpdu-filter": {
+                  "enabled": false,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": true,
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-filter-reset": {
+    "native_sha256": "09379c51dae4c7b303a0580baec65b452d88f76ed6f55f2cb55b18e8f8b9350e",
+    "statements": 1,
+    "syntax_sha256": "6ac340e7c1fd399fdae05a4cfc65a80e26294fb8bea2d56e81ec999afaa8d841",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-filter": false,
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-guard": {
+    "native_sha256": "25bd07e8c4ceb3dfd5f9e8b49f8cfa3585652b7550111f0a249199492c05d865",
+    "statements": 1,
+    "syntax_sha256": "80d7eefb46d6039761d129d77fbc7ce2532be8339747be3a19bb0eeed49b8377",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-guard-exception": {
+    "native_sha256": "cfdbb8f1dcfa9b9dfa1d193299f710ef4616dcc5a5624eea63d8b3be41b308c9",
+    "statements": 6,
+    "syntax_sha256": "81c701bad237916046b06a61d52119f85e3f672fe5fa56e65f7628e857f2758c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "nxos-bpdu-guard": false
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-guard-reset": {
+    "native_sha256": "546310d2d1975a3442593d5b5022c6a7f5ef4a10cae49ceb00e1e6e43a06d9df",
+    "statements": 1,
+    "syntax_sha256": "10455fdad59a2ee8352836b5c04f267ab3895627813d39ed0287b553f62e97aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": false,
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-inherited": {
+    "native_sha256": "114b52e90bb492f5491435ae1d66e46775a3f8be10307315e9362555ec92695b",
+    "statements": 5,
+    "syntax_sha256": "27db8442b6355811c38f85cb0f01ec29648167a47ba1cc244d298ff026ceaf89",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-protected-access": {
+    "native_sha256": "d3d19fa37bdac713d24c8483dde9a3959a50b5e5829dce8856227b8c5e8ba8d1",
+    "statements": 2,
+    "syntax_sha256": "63f7aa30a0fc266ab706af7e7c491b4df901eda5c339a9e0a62ab40d4fbd74c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "bpdu-guard": true,
+              "port-role": {
+                "enabled": true,
+                "mode": "edge"
+              },
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-reset-role-edge": {
+    "native_sha256": "da1837e15ca38663fed1a078ab3b8c701e63505dd10434b8686eacb02a2292a9",
+    "statements": 1,
+    "syntax_sha256": "7591bb970dd65e6e7c2edc947047ac5a6ee16f092e892573f7ff2ff0d894d000",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": false,
+                "mode": "edge"
+              },
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-reset-role-network": {
+    "native_sha256": "725c6b3f959e37f345f20d59b9ca7031ba00a834d3da1ff4bf1c91df597ff3fe",
+    "statements": 1,
+    "syntax_sha256": "12017fa0d806ce900f838717029fa50ced9e8b91463edbc58aabc2693e2c42b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": false,
+                "mode": "network"
+              },
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-role-edge": {
+    "native_sha256": "6c6d732d92076a71054d5b048e3c60ed70e46e7ae43f9279b035652519018652",
+    "statements": 1,
+    "syntax_sha256": "9704d5611c58afa953b4832b4338319dcdd022c32016cd65c6d6c12484910ae8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": true,
+                "mode": "edge"
+              },
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-stp-default-role-network": {
+    "native_sha256": "6eb93b785bf16412f91dd133b5fa51cfa4bd43bcd382d4b507cb4e9e612b671e",
+    "statements": 1,
+    "syntax_sha256": "fd9de8f3fc8ea401e3918c2940acbb6e8a9d4d0a285dada59681b059baad6402",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "stp-edge-defaults": {
+              "port-role": {
+                "enabled": true,
+                "mode": "network"
+              },
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
+  },
   "nxos-stp-edge-trunk": {
     "native_sha256": "99003f7f0873dea2c6e88a7b17ef7ee0f71a38431e440dd6ca069be1832cc7ba",
     "statements": 5,

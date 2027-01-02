@@ -1,0 +1,24 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "docker_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "network": "none",
+  "removed": true,
+  "command": "python -m lab.batch --eos stp-live",
+  "capture_sha256": "926e0033ffc88bbc1a04dd00bfe8f752216e1766cbc0e69527fea4cb8454974b",
+  "plan_sha256": "3a9ecd4c1cccb364e664538f4dd1e24fbda5d1d4ced5bc8b730db9c2fc4b12d2",
+  "peer_sha256": "2e2352fd6a51f5f7e5419ab3f4665946aaeb5a36949c5b44045e0b02c012b936",
+  "input": "fixtures/devices/stp/iosxe.cfg",
+  "source_port": "GigabitEthernet1/0/9",
+  "target_port": "Ethernet2",
+  "receivers": [
+    "Ethernet2",
+    "Ethernet4",
+    "Ethernet6"
+  ],
+  "sender": "Ethernet3",
+  "frames_per_phase": 4,
+  "elapsed_seconds": 162.1,
+  "scope": "Private Linux STP bridge on Ethernet2 only. Four test broadcasts per phase from VLAN 53. Same-VLAN and other-VLAN controls. Manual recovery after peer removal. No hardware, timer recovery, restart or loop test."
+}

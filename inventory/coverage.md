@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [603](../fixtures/research/ios.json) | 595 | 0 | 167 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [828](../fixtures/research/iosxe.json) | 805 | 0 | 187 |
+| ios | [256](../fixtures/typed/ios.json) | [620](../fixtures/research/ios.json) | 612 | 0 | 167 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [845](../fixtures/research/iosxe.json) | 822 | 0 | 187 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [340](../fixtures/research/iosxe_sdwan.json) | 330 | 0 | 108 |
-| nxos | [249](../fixtures/typed/nxos.json) | [498](../fixtures/research/nxos.json) | 474 | 0 | 153 |
+| nxos | [249](../fixtures/typed/nxos.json) | [510](../fixtures/research/nxos.json) | 486 | 0 | 153 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
-| eos | [274](../fixtures/typed/eos.json) | [692](../fixtures/research/eos.json) | 673 | 0 | 174 |
+| eos | [274](../fixtures/typed/eos.json) | [699](../fixtures/research/eos.json) | 680 | 0 | 174 |
 | sonic | [147](../fixtures/typed/sonic.json) | [779](../fixtures/research/sonic.json) | 767 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [682](../fixtures/research/vyos.json) | 671 | 0 | 189 |
 
@@ -622,6 +622,23 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-stp-filter-disable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
 | ios-stp-edge-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
 | ios-stp-portfast-disable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-default-guard | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-guard-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-filter | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-filter-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-inherited | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-guard-exception | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-filter-exception | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-sxi-guard | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-sxi-filter | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-portfast | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-default-role-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-reset-role-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-protected-access | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-reset-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
+| ios-stp-default-reset-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s2.html) |
 
 ## iosxe
 
@@ -1455,6 +1472,23 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-stp-edge-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/command_reference/b_1716_9300_cr/layer_2_3_commands.pdf#page=161) |
 | iosxe-stp-portfast-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/command_reference/b_1716_9300_cr/layer_2_3_commands.pdf#page=161) |
 | iosxe-stp-portfast-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/lyr2/b_26x_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) |
+| iosxe-stp-default-guard | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-guard-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-filter | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-filter-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-inherited | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-guard-exception | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-filter-exception | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-unqualified-guard | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-unqualified-filter | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-portfast | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3850/software/release/16-9/configuration_guide/lyr2/b_169_lyr2_3850_cg.pdf#page=81) |
+| iosxe-stp-default-role-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-reset-role-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-protected-access | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-reset-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
+| iosxe-stp-default-reset-role-normal | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/26-x/command_reference/b_26x_9200_cr/layer_2_3_commands.html) |
 
 ## iosxe_sdwan
 
@@ -2303,6 +2337,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-stp-filter-enable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
 | nxos-stp-filter-disable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
 | nxos-stp-edge-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-default-guard | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-guard-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-filter | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-filter-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-inherited | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-guard-exception | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-filter-exception | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-role-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-reset-role-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-protected-access | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
+| nxos-stp-default-reset-role-network | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html) |
 
 ## iosxr
 
@@ -3603,6 +3649,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-stp-loop-guard-access | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-stp-filter-enable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-stp-filter-disable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-default-guard | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-default-guard-reset | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-default-filter | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-default-filter-reset | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-default-inherited | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-default-guard-exception | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-default-filter-exception | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 
 ## sonic
 

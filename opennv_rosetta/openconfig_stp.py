@@ -49,6 +49,10 @@ def _mst(campus, priorities, timers):
 
 def _global(device, platform):
     cfg = device.get("system", {}).get("config", {})
+    _require(
+        "stp-edge-defaults" not in cfg,
+        "Keep global STP edge defaults native. Per-port settings cannot preserve inheritance",
+    )
     campus = cfg.get("campus-switching", {})
     mode, priorities, timers = None, [], {}
     if (

@@ -1,5 +1,7 @@
 # Arista cEOS isolated lab
 
+[The BPDU Guard trial](../../docs/openconfig-stp.md#what-happened-to-traffic) tests an IOS XE port translated for EOS, an explicit exception, inheritance and manual recovery. Run `python -m lab.batch --eos stp-live` with the local image. A single Linux bridge connects only to the private test port inside the guest.
+
 [DCBX and storage traffic priorities](dcbx/README.md) compares switch settings with the LLDP advertisements received at the peer.
 
 [Port-security traffic and MACsec profile trials](ethernet_security/README.md) show how a previously learned address changes the result and which profile settings cEOS returned.

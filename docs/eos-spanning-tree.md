@@ -10,7 +10,7 @@ The [isolated cases](../lab/eos/campaign/stp-v1.json) check exact selected setti
 
 On cEOSarm-lab 4.35.8M, [all six checks](../fixtures/captures/eos/stp/trial-1.json) matched on 2026-12-28. Each check used its own running configuration readback. The isolated Ethernet port had no external peer, and the aggregate had no member links. LACP, port failure, BPDU handling and physical forwarding remain untested in this experiment.
 
-For port protection overrides and the two cEOS readback trials, see [OpenConfig spanning tree](openconfig-stp.md#what-the-virtual-switches-returned).
+See [port protection overrides and the two cEOS readback trials](openconfig-stp.md#what-the-virtual-switches-returned). In a [separate forwarding test](openconfig-stp.md#what-happened-to-traffic), removing a local exception let the global guard disable the port when the peer sent a BPDU.
 
 ## Isolated MLAG control VLANs
 

@@ -108,7 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Private VLAN | P | — | [Path](../schema/search.md#match-nxos-private-vlan) | [Strict 1](../../fixtures/research/nxos.json#L829) | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | V | [documented 1650](#source-1650) | — | [Vector 3](../../fixtures/typed/nxos.json#L3690) · [Strict 12](../../fixtures/research/nxos.json#L1571) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
 | STP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-stp) | [Strict 5](../../fixtures/research/nxos.json#L1207) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | — | [Path](../schema/search.md#match-nxos-stp-edge-protection) | [Vector 1](../../fixtures/typed/nxos.json#L2407) · [Strict 9](../../fixtures/research/nxos.json#L3426) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP edge protection | V | [documented 1862](#source-1862) | [Path](../schema/search.md#match-nxos-stp-edge-protection) | [Vector 1](../../fixtures/typed/nxos.json#L2407) · [Strict 21](../../fixtures/research/nxos.json#L3426) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L843) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-cdp) | [Strict 3](../../fixtures/research/nxos.json#L1179) | Version, timers, holdtime, global and per-interface overrides |
@@ -601,3 +601,9 @@ Ingress IPv4 and IPv6 port ACLs have distinct syntax from routed filters. Check 
 **documented** · [Nexus 9000 NX-OS 10.7 DNS client](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html)
 
 The enclosing VRF owns the DNS client. A use-vrf qualifier specifies fallback. Source-interface availability depends on platform and DME support. Check static address family syntax on older versions.
+
+### Source 1862
+
+**documented** · [Nexus 7000 Layer 2 command reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/layer2/command/cisco_nexus7000_layer2_command_ref/cisco_nexus7000_layer2_command_ref_chapter_0111.html)
+
+Global port type edge guard and filter defaults are separate from the default edge role. Check each release and port type.
