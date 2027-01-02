@@ -24,6 +24,12 @@ The [OpenNV YANG model](../opennv_rosetta/yang/opennv-cisco-capture-setup.yang) 
 
 For full, fixed example procedures with cleanup, see the separate [Cisco EPC procedure guide](cisco-ethernet-capture.md).
 
+## What the virtual router recorded
+
+The [Catalyst 8000V test](../lab/c8000v/README.md#second-attempt) compared inbound, outbound and reverse traffic on two isolated Ethernet links. All nine intended packets and all twelve controls reached their peers. Each capture stayed at zero after the four controls, then counted the three matching packets. After clearing each buffer, the count was zero.
+
+**One configuration difference remains open.** The second parameter view for the reverse filter contained one extra unrecognized item. The status views also contained text Rosetta could not classify. The regression suite preserves those findings even when the traffic counts match. This test used standalone IOS XE 17.18.05. It does not qualify managed XE, classic IOS or physical switching hardware.
+
 ## Compare the setup with what the router reports
 
 For standalone IOS XE, save two parameter views from the same temporary point. Keep only complete setup commands. Exclude the terminal prompt, status text and packet output. The [first 8000V trial](../fixtures/captures/iosxe/c8000v-epc/trial-1/partial.txt) reported the buffer size before the word `circular`. The comparison recognizes both orders and the optional space in an Ethernet port name.

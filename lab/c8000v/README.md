@@ -1023,3 +1023,23 @@ The reader exits with status 1 for failed comparisons and status 2 for incomplet
 The [saved prefix](../../fixtures/captures/iosxe/c8000v-epc/trial-1/partial.txt) contains 16 complete rows. The two parameter views agree on the port, filter, buffer and 60 second limit. The router reported the buffer as `size 5 circular`. Four excluded packets reached their peers while the capture stood at zero. Three matching packets then reached their peer. We recovered the partial report before a console timeout removed the guest. The counter for those three packets and later cleanup are unknown.
 
 Cisco's [capture example](https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/221087-configure-and-troubleshoot-a-dhcp-server.pdf#page=24) shows an additional confirmation when clearing a buffer. We could not identify the exact command that timed out in the first attempt. The revised reader writes each observation immediately, preserves incomplete runs separately and acknowledges only the specific clear prompt for the three temporary test buffers. An unrelated confirmation, login or license prompt cannot authorize a clear.
+
+### Second attempt
+
+[Standalone 17.18.05](../../fixtures/captures/iosxe/c8000v-epc/trial-2/provenance.json) completed all three points in a single boot. The [records](../../fixtures/captures/iosxe/c8000v-epc/trial-2/observations.psv) retain known fields, counters and explicit labels for unrecognized lines. No packets were archived.
+
+| Point | Controls delivered | Counter after controls | Matches delivered | Counter after matches | After stop | After clear |
+|---|---:|---:|---:|---:|---:|---:|
+| [IN1](../../fixtures/captures/iosxe/c8000v-epc/trial-2/in1-setup.txt) | 4 | 0 | 3 | 3 | 3 | 0 |
+| [OUT2](../../fixtures/captures/iosxe/c8000v-epc/trial-2/out2-setup.txt) | 4 | 0 | 3 | 3 | 3 | 0 |
+| [REV2](../../fixtures/captures/iosxe/c8000v-epc/trial-2/rev2-setup.txt) | 4 | 0 | 3 | 3 | 3 | 0 |
+
+Every point reported zero drops and an empty inventory after removal. IN1 and OUT2 returned the requested parameters twice. REV2 returned all four requested settings twice and one extra unrecognized setting on its second read. The status and clearing views also contained unclassified lines. The three traffic checks pass. The overall result remains open for review.
+
+Replay the observations offline with the following command. The expected exit status is 1 because of the unclassified lines. The regression tests require both the matching counts and the remaining differences.
+
+```sh
+python -m lab.c8000v.replay_epc fixtures/captures/iosxe/c8000v-epc/trial-2/observations.psv
+```
+
+A follow-up test should isolate the extra setting, change only the selected direction and exercise timeout expiry without stopping early. The earlier run and this one never used the same settings on a physical switch.

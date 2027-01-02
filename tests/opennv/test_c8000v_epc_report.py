@@ -186,3 +186,41 @@ def test_first_attempt_is_only_a_prefix_and_does_not_prove_a_positive_match():
         "statistic",
     ]
     assert records["match"] == [3, 0, 0, 0] and "match-count" not in records
+
+
+def test_second_attempt_measured_counts_and_retained_unexplained_parameter():
+    trial = ROOT / "fixtures/captures/iosxe/c8000v-epc/trial-2"
+    path = trial / "observations.psv"
+    report = replay_epc.summary(path)
+    assert set(report) == {"IN1", "OUT2", "REV2"}
+    for name, result in report.items():
+        assert result["traffic_counts_matched"] and not result["passed"]
+        expected = {"all_lines_classified"}
+        if name == "REV2":
+            expected.add("parameters_twice")
+            assert result["unclassified_lines"]["second-parameters"] == 1
+        assert {k for k, v in result["checks"].items() if not v} == expected
+        assert result["unclassified_lines"]["active"] > 0
+        assert (trial / (name.lower() + "-setup.txt")).read_text() == replay_epc.setup(name)
+    assert "config:REV2:other" in path.read_text()
+    # The selection counters must not hide a regression in the filters.
+    assert path.read_text().count("confirmed-clear") == 3
+
+
+@pytest.mark.parametrize("attempt", [1, 2])
+def test_live_trials_pin_artifacts_and_guest_identity(attempt):
+    from hashlib import sha256
+
+    base = ROOT / "fixtures/captures/iosxe"
+    trial = base / f"c8000v-epc/trial-{attempt}"
+    info = json.loads((trial / "provenance.json").read_bytes())
+    prior = json.loads((base / "c8000v-levels/trial-2/provenance.json").read_bytes())
+    for key in ("platform", "release", "image", "image_sha512", "resources"):
+        assert info[key] == prior[key]
+    assert info["started_utc"] < info["ended_utc"]
+    assert info["artifact_sha256"] == {
+        f.name: sha256(f.read_bytes()).hexdigest()
+        for f in trial.iterdir()
+        if f.name != "provenance.json"
+    }
+    assert {"lab/c8000v/run-c8000v-epc.exp", "lab/c8000v/epc_peer.py"} <= set(info["runner_sha256"])

@@ -24,6 +24,7 @@ Missing, native only and typed example partition the working set. The CSV indexe
 
 A `local-operation` observation records a diagnostic command with a measured result. Check the linked evidence for the exact operation. A one-time command can work even when there is no corresponding saved setting. These observations leave the primary example, configuration readback and forwarding counts unchanged.
 
+- [iosxe · Packet capture](platforms/iosxe.md) · [source rows 1087 1400 1424 1425 1427 1902 1903](virtual-evidence.psv)
 - [eos · Zero-touch provisioning](platforms/eos.md) · [source rows 390 1576 1577 1578](virtual-evidence.psv)
 - [eos · Licensing](platforms/eos.md) · [source rows 1760 1761 1762 1763 1765 1766](virtual-evidence.psv)
 - [eos · MACsec policy](platforms/eos.md) · [source rows 1458 1460 1461 1462 1463 1558 1559 1690 1693 1694 1696 1697 1760 1764 1765 1766 1767 1888](virtual-evidence.psv)
@@ -45,10 +46,10 @@ The Native only column includes commands that have their own checks and examples
 | eos | [Configuration transactions](../docs/eos-session.md) | Separate workflow | Virtual EOS showed how a stale session can erase another edit. We also tested timed rollback and confirmation. |
 | ios | [OTV](hardware.md#ios-lab-iosv-otv-unsupported-command) | Negative example | The IOSv lab image excludes OTV. The IOS XE examples apply to a different system. |
 | ios | [Packet capture](../docs/cisco-ethernet-capture.md) | Separate workflow | Rosetta reads the capture setup. The target router still needs to run it. |
-| iosxe | [Packet capture](../docs/capture-plan.md) | Separate workflow | The virtual router returned some capture settings. We could not verify the entire setup. |
+| iosxe | [Packet capture](../docs/capture-plan.md) | Separate workflow | The 8000V counted nine matches and excluded twelve controls. One extra parameter remains unidentified. |
 | iosxe_sdwan | [Central data policy](../docs/controller-policy.md) | Separate workflow | Rosetta checks the Controller policy separately. We still need to verify its effect on the edge. |
 | iosxe_sdwan | [Configuration transactions](../tests/opennv/test_sdwan_session.py) | Separate workflow | Rosetta tracks pending and committed changes. Manager and device results still need comparison. |
-| iosxe_sdwan | [Packet capture](../tests/opennv/test_capture_plan.py) | Separate workflow | The capture checks cover IPv4 and IPv6 filters. A managed router still needs to run them. |
+| iosxe_sdwan | [Packet capture](../tests/opennv/test_capture_plan.py) | Separate workflow | Rosetta checks inline filters, service ports, ACLs and class maps. An onboarded router still needs to run them. |
 | iosxe_sdwan | [Reverse path validation](../docs/managed-urpf.md) | Negative example | This example reproduces a reported issue. We need an approved command and proof the edge keeps it. |
 | iosxr | [Configuration transactions](../tests/opennv/test_session.py) | Separate workflow | Rosetta tracks an explicit commit. The router still needs to confirm what changed. |
 | nxos | [Configuration transactions](../docs/change-marker.md#nx-os-checkpoint-creation) | Separate workflow | Rosetta reads a checkpoint command and rejects the invalid name. Actual rollback remains unverified. |

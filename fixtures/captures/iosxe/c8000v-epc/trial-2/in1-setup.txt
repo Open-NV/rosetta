@@ -1,0 +1,4 @@
+monitor capture IN1 interface GigabitEthernet 1 in
+monitor capture IN1 match ipv4 host 192.0.2.53 host 198.51.100.10
+monitor capture IN1 buffer circular size 5
+monitor capture IN1 limit duration 60

@@ -180,7 +180,7 @@ NATIVE_ONLY_NOTES = {
     ),
     ("iosxe", "Packet capture"): (
         "Separate workflow",
-        "The virtual router returned some capture settings. We could not verify the entire setup.",
+        "The 8000V counted nine matches and excluded twelve controls. One extra parameter remains unidentified.",
         "../docs/capture-plan.md",
     ),
     ("iosxe_sdwan", "Configuration transactions"): (
@@ -190,7 +190,7 @@ NATIVE_ONLY_NOTES = {
     ),
     ("iosxe_sdwan", "Packet capture"): (
         "Separate workflow",
-        "The capture checks cover IPv4 and IPv6 filters. A managed router still needs to run them.",
+        "Rosetta checks inline filters, service ports, ACLs and class maps. An onboarded router still needs to run them.",
         "../tests/opennv/test_capture_plan.py",
     ),
     ("iosxe_sdwan", "Reverse path validation"): (
@@ -493,7 +493,7 @@ LAB_OBJECTIVES = {
     (
         "iosxe",
         "Packet capture",
-    ): "On autonomous XE, test a bounded named Ethernet capture with synthetic endpoints. Verify direction, filters, limits, stop and deletion without archiving payloads.",
+    ): "Identify the extra parameter on the second reverse read. Hold the port and traffic fixed while changing direction. Test timer expiry, buffer wrap and cleanup without retaining packet data.",
     ("ios", "BGP large communities"): (
         "Find explicit type 32 support for the classic IOS train. Check receive and export "
         "separately in IOSv. Ordinary and extended community commands alone are insufficient."

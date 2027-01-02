@@ -1,0 +1,4 @@
+monitor capture REV2 interface GigabitEthernet 2 in
+monitor capture REV2 match ipv4 host 198.51.100.10 host 192.0.2.53
+monitor capture REV2 buffer circular size 5
+monitor capture REV2 limit duration 60

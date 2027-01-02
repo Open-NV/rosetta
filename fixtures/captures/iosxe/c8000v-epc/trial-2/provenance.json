@@ -1,0 +1,37 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, two private Ethernet links over loopback inside the isolated container",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2027-01-02T04:40:01Z",
+  "ended_utc": "2027-01-02T05:01:12Z",
+  "runner_image_id": "sha256:12af4e3751be193cda5f6bc322518378ede461018c44a08baeffb96ae0fca6db",
+  "runner_revision": "23737a609a3a5616ecd5eacc4a44842529732f9e",
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "b031eb135478f47037a7604fdfaa09d98135071d1b6a2167f15b72d632f4d6ec",
+    "lab/c8000v/run.sh": "8771e25cf503173173e4c77cb568dfafd4b9bbe96bcc9775c07deeadea78f1ca",
+    "lab/c8000v/run-container.sh": "1ed83f2c10615425ee39ff0c406a635fe08b43b41ebc9fbe8f4d73bb795433cb",
+    "lab/c8000v/run-c8000v.exp": "cb6bf927c96b93b78e5e91916bb654fdae3ba50592cc60ec7c348751949c5e2e",
+    "lab/c8000v/run-c8000v-epc.exp": "84ab250543096366a15473bce05827ff99515877c8450b462b521e2b0a0f039d",
+    "lab/c8000v/run-c8000v-survey.exp": "9be212f564ef8c38d2591052c3b309006b83e048965b64d985d74dff05cc7d60",
+    "lab/c8000v/epc_peer.py": "35b33472fecc2e43d29a939d0308282a863748e3752753f0196534d939748c88",
+    "lab/c8000v/acl_portable_peer.py": "b1dd3e5fbd0b127d764385b0cde206bcda2dd765c2b35a11d571127a44ed0091",
+    "lab/c8000v/acl6_peer.py": "53014de97d0d6eeb42dffc70b3d400af7f51ce70d6fa30a6cb2041a50bee4b2b"
+  },
+  "artifact_sha256": {
+    "in1-setup.txt": "6a549f19cf5cab3cb9f6570ab5fbd347501070b51b2f1f0098d8487c3a443113",
+    "observations.psv": "0129ace2c5cb69b8bf30d38258b59b901cfafdbe21170f23e335f6d33cd74c66",
+    "out2-setup.txt": "30cfaf8ddbc1922a1a21f4bebebbe5e1fd41a819666f5dfa564310a1a1b59a1b",
+    "rev2-setup.txt": "0d0be48685afa44a9a0347fab738c6d44452c108a1983859fb0f9449ec0479e5"
+  },
+  "outcome": "traffic-counts-matched-with-unclassified-lines",
+  "scope": "All three point settings were read twice. Twenty-one synthetic UDP probes reached the opposite side, plus a pair of warmup packets per point. The buffer held zero packets after each group of four controls, three after each matching group and after stop, then zero after clear. No drops reported. Empty inventory after each removal. Some status and clearing text was not classified. No packet identity, export, timer expiry or physical behavior inferred."
+}

@@ -65,6 +65,13 @@ def setup(point: str) -> str:
     )
 
 
+def _clear_response(facts):
+    # A confirmed disposal still requires a separate zero counter. Other
+    # console lines remain visible in the unclassified lines check.
+    known = [f for f in facts if f != "unknown"]
+    return known in (["confirmed-clear"], ["confirmed-clear", "transition"])
+
+
 def _read(point, key, fields):
     if key in WIRE:
         if (
@@ -80,7 +87,7 @@ def _read(point, key, fields):
     facts = fields[2:]
     if len(facts) > 1 and {"empty", "absent"}.intersection(facts):
         raise ValueError("Conflicting EPC observation")
-    if key == "clear" and facts in (["confirmed-clear"], ["confirmed-clear", "transition"]):
+    if key == "clear" and _clear_response(facts):
         return facts
     pattern = None
     if key.endswith("-parameters"):
@@ -117,7 +124,8 @@ def _report(name, data):
         )
 
     def counter(key, n):
-        facts = [item for item in data[key] if item != "statistic"]
+        ignored = {"statistic", "unknown"} if key == "clear-count" else {"statistic"}
+        facts = [item for item in data[key] if item not in ignored]
         return Counter(facts) == Counter([f"kib:{size * 1024}", f"packets:{n}", "dropped:0"])
 
     def actions(*keys):
@@ -125,7 +133,11 @@ def _report(name, data):
 
     # Preserve a separate failure when additional status text did not
     # match a known label. Named fields and counters stand on their own.
-    unclassified = {key: row.count("unknown") for key, row in data.items() if "unknown" in row}
+    unclassified = {}
+    for key, row in data.items():
+        count = row.count("unknown") + row.count(prefix + "other")
+        if count:
+            unclassified[key] = count
     checks = {
         "all_lines_classified": not unclassified,
         "empty_before": data["before"] in (["empty"], ["absent"]),
@@ -140,10 +152,7 @@ def _report(name, data):
         "matches_counted": counter("match-count", 3),
         "stopped": actions("stop") and status("stopped", ("inactive", "stopped")),
         "count_preserved": counter("final-count", 3),
-        "cleared": (
-            actions("clear")
-            or data["clear"] in (["confirmed-clear"], ["confirmed-clear", "transition"])
-        )
+        "cleared": (actions("clear") or _clear_response(data["clear"]))
         and counter("clear-count", 0),
         "removed": actions("remove") and data["after"] in (["empty"], ["absent"]),
     }

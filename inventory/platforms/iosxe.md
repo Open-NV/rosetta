@@ -66,7 +66,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxe-netflow-and-ipfix) | [Strict 5](../../fixtures/research/iosxe.json#L73) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | [caveat 1033](#source-1033) | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | V | [caveat 1087](#source-1087) · [local-mismatch 1400](#source-1400) · [documented 1424](#source-1424) · [caveat 1425](#source-1425) · [local-mismatch 1427](#source-1427) | — | [Inspect 15](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | V | [caveat 1087](#source-1087) · [local-mismatch 1400](#source-1400) · [documented 1424](#source-1424) · [caveat 1425](#source-1425) · [local-mismatch 1427](#source-1427) · [local-incomplete 1902](#source-1902) · [local-operation 1903](#source-1903) | — | [Inspect 15](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | [local-readback 927](#source-927) · [caveat 951](#source-951) · [local-readback 1703](#source-1703) · [local-mismatch 1705](#source-1705) | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 10](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 3](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 2](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
@@ -2028,3 +2028,15 @@ Across 48 CDPv2 advertisements the global list suppressed capability and platfor
 **documented** · [IOS XE 17.x IP split horizon](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html)
 
 Autonomous Ethernet port control. Check behavior on the actual tagged handoff and release.
+
+### Source 1902
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 isolated capture attempt 1](../../fixtures/captures/iosxe/c8000v-epc/trial-1/provenance.json)
+
+Both parameter reads matched one inbound filter. Four controls crossed the link while the counter stayed at zero. The console timed out after the three matching packets crossed and before their count or cleanup was preserved.
+
+### Source 1903
+
+**local-operation** · [Catalyst 8000V 17.18.05 isolated capture attempt 2](../../fixtures/captures/iosxe/c8000v-epc/trial-2/provenance.json)
+
+Three separate filters on two isolated Ethernet links. Nine positive and twelve control probes were delivered. Counts at each point were zero after controls, three after matches and stop, then zero after clear. All three removals returned empty inventories. The second reverse view had one extra unclassified parameter. Status text also remains unresolved. No packet data saved.

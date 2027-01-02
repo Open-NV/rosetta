@@ -13,6 +13,10 @@ A single Catalyst 8000V running IOS XE 17.18.5 returned 18 of 21 management comm
 | gNMI | `gnxi`, `gnxi server` and `gnxi port 50000` each returned invalid input. | Check image and feature availability before retrying. The secure listener was not tried. |
 | Packet capture | The three setup commands and cleanup returned to EXEC. Neither parameter query matched the expected settings. | Determine how this release reports a capture point, then test direction, filters and cleanup with synthetic traffic. |
 
+## Active filter test
+
+A later [two-port experiment](../lab/c8000v/README.md#second-attempt) measured packet counts on three temporary points. Nine matching packets and twelve excluded controls all reached their destinations. The buffer counts matched expectations. The extra item in the second reverse parameter view remains unexplained.
+
 ## Inactive capture points
 
 On a second [survey run](../fixtures/captures/iosxe/c8000v-survey/trial-2/provenance.json), the router answered two queries about each temporary setup twice. We never started a capture. No packets were collected.

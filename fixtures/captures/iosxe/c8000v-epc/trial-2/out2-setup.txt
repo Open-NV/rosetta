@@ -1,0 +1,4 @@
+monitor capture OUT2 interface GigabitEthernet 2 out
+monitor capture OUT2 match ipv4 host 192.0.2.53 host 198.51.100.10
+monitor capture OUT2 buffer circular size 10
+monitor capture OUT2 limit duration 60

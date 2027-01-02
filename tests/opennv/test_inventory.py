@@ -155,6 +155,10 @@ def test_sensitive_material_and_images_are_not_in_new_fixtures():
             assert not re.search(
                 r"(?i)<!DOCTYPE|<!ENTITY|password|private-key|secret|token", path.read_text()
             )
+        elif path == FIXTURES / "captures/iosxe/c8000v-epc/trial-2/observations.psv":
+            from lab.c8000v.replay_epc import summary
+
+            assert all(point["traffic_counts_matched"] for point in summary(path).values())
         elif path == FIXTURES / "captures/iosxe/c8000v-levels/trial-2/levels.psv":
             from lab.c8000v.survey_report import levels
 
