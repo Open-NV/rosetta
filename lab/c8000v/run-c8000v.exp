@@ -65,7 +65,7 @@ set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C
 set cdp_wire [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-wire"}]
 set epc [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "epc"}]
 set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "edge-traffic"}]
-set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-static" "vrf-pat" "vrf-tcp" "vrf-idle"}}]
+set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-static" "vrf-mixed" "vrf-pat" "vrf-tcp" "vrf-idle"}}]
 set link_alerts [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "link-alerts"}]
 set dual_wan [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "dual-wan"}]
 set link_control {}
@@ -446,7 +446,7 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-static" "vrf-pat" "vrf-tcp" "vrf-idle" "dual-wan"}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-static" "vrf-mixed" "vrf-pat" "vrf-tcp" "vrf-idle" "dual-wan"}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-edge.exp]
     if {$dual_wan} {
@@ -461,6 +461,9 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
         if {$env(ROSETTA_C8000V_READBACK) eq "vrf-static"} {
             edge_readback vrf-static.cfg
             set peer /lab/vrf_static_peer.py
+        } elseif {$env(ROSETTA_C8000V_READBACK) eq "vrf-mixed"} {
+            edge_readback vrf-mixed.cfg
+            set peer /lab/vrf_mixed_peer.py
         } elseif {$env(ROSETTA_C8000V_READBACK) eq "vrf-idle"} {
             edge_readback vrf-idle.cfg
             set peer /lab/vrf_idle_peer.py

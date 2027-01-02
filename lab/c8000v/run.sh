@@ -26,6 +26,7 @@ Commands:
   link-alerts   verify interface trap and logging suppression across carrier changes
   dual-wan      check primary, backup and restored Ethernet NAT paths and persistent UDP tuples
   vrf-static    check two overlapping servers with separate public IPv4 addresses
+  vrf-mixed     verify per-VRF static NAT and interface overload on isolated Ethernet
   vrf-idle      compare active, idle and reopened UDP translations on separate customer VLANs
   vrf-tcp       check four simultaneous TCP sessions using interface and pool overload
   vrf-pat       verify overlapping clients on two tagged Ethernet VRFs sharing one WAN address
@@ -191,7 +192,7 @@ start_container() {
   umask 077
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
-  if [[ "$readback_mode" == 'vrf-static' || "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' || "$readback_mode" == 'vrf-idle' || "$readback_mode" == 'dual-wan' ]]; then
+  if [[ "$readback_mode" == 'vrf-static' || "$readback_mode" == 'vrf-mixed' || "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' || "$readback_mode" == 'vrf-idle' || "$readback_mode" == 'dual-wan' ]]; then
     test ! -e "$CAPTURE_DIR/$readback_mode.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
       echo "Use a fresh cache for $readback_mode." >&2
       exit 1
@@ -225,7 +226,7 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
   elif [[ "$readback_mode" == 'rip-peer' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip-peer)
-  elif [[ "$readback_mode" == 'edge' || "$readback_mode" == 'edge-traffic' || "$readback_mode" == 'link-alerts' || "$readback_mode" == 'vrf-static' || "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' || "$readback_mode" == 'vrf-idle' || "$readback_mode" == 'dual-wan' ]]; then
+  elif [[ "$readback_mode" == 'edge' || "$readback_mode" == 'edge-traffic' || "$readback_mode" == 'link-alerts' || "$readback_mode" == 'vrf-static' || "$readback_mode" == 'vrf-mixed' || "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' || "$readback_mode" == 'vrf-idle' || "$readback_mode" == 'dual-wan' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
   elif [[ "$readback_mode" == 'rip' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
@@ -387,7 +388,7 @@ PY
   else
     start_status=$?
   fi
-  if [[ "$readback_mode" == 'vrf-static' || "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' || "$readback_mode" == 'vrf-idle' || "$readback_mode" == 'dual-wan' ]]; then
+  if [[ "$readback_mode" == 'vrf-static' || "$readback_mode" == 'vrf-mixed' || "$readback_mode" == 'vrf-pat' || "$readback_mode" == 'vrf-tcp' || "$readback_mode" == 'vrf-idle' || "$readback_mode" == 'dual-wan' ]]; then
     local proof="$CAPTURE_DIR/$readback_mode.json" filtered="$CAPTURE_DIR/c8000v-readback-verified.txt"
     docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$filtered" >/dev/null || return 1
     chmod 600 "$filtered"
@@ -794,7 +795,7 @@ case "$command_name" in
   build) build_image ;;
   start) start_container scoped ;;
   full) start_container full ;;
-  edge|edge-traffic|link-alerts|vrf-static|vrf-pat|vrf-tcp|vrf-idle|dual-wan|rip|rip-peer) start_container "$command_name" ;;
+  edge|edge-traffic|link-alerts|vrf-static|vrf-mixed|vrf-pat|vrf-tcp|vrf-idle|dual-wan|rip|rip-peer) start_container "$command_name" ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;

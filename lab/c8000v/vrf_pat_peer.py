@@ -114,18 +114,20 @@ def replay(raw, capture):
     return report
 
 
-def arp(vlan, answer=False):
+def arp(vlan, answer=False, *, client=CLIENT, mac=None):
+    if mac is None:
+        mac = MAC[vlan]
     router = edge.ROUTER_MAC[LAN if vlan else WAN]
     dest = router if answer else b"\xff" * 6
-    host = socket.inet_aton(CLIENT if vlan else edge.REMOTE)
+    host = socket.inet_aton(client if vlan else edge.REMOTE)
     gateway = socket.inet_aton("192.0.2.1" if vlan else edge.PUBLIC)
     return (
         dest
-        + MAC[vlan]
+        + mac
         + tag(vlan)
         + ARP
         + (b"\0\2" if answer else b"\0\1")
-        + MAC[vlan]
+        + mac
         + host
         + (router if answer else bytes(6))
         + gateway
@@ -137,7 +139,7 @@ def send(sock, data):
         raise OSError("partial Ethernet write")
 
 
-def receive(links, seconds, confirmed, *, vlans=VLAN, tcp=False, all_udp=False):
+def receive(links, seconds, confirmed, *, vlans=VLAN, tcp=False, all_udp=False, hosts=None):
     """Handle router ARP on the private links, including during the silent control."""
     end = time.monotonic() + seconds
     while (left := end - time.monotonic()) > 0:
@@ -149,19 +151,27 @@ def receive(links, seconds, confirmed, *, vlans=VLAN, tcp=False, all_udp=False):
                 if data[12 : offset + 8] != tag(vlan) + ARP:
                     continue
                 body = data[offset + 8 : offset + 30]
-                peer = arp(vlan, True)[offset + 8 : offset + 30]
+                if len(body) != 22:
+                    continue
+                # With multiple hosts on one tag the target IP selects the peer MAC.
+                target = socket.inet_ntoa(body[18:22])
+                key = vlan if hosts is None else (vlan, target)
+                mac = MAC[vlan] if hosts is None else hosts.get(key)
+                if mac is None:
+                    continue
+                reply = arp(vlan, True, client=CLIENT if hosts is None else target, mac=mac)
+                peer = reply[offset + 8 : offset + 30]
                 if (
-                    len(body) != 22
-                    or data[6:12] != body[2:8]
+                    data[6:12] != body[2:8]
                     or body[2:8] != peer[12:18]
                     or body[8:12] != peer[18:22]
                     or body[18:22] != peer[8:12]
                 ):
                     continue
-                if body[:2] == b"\0\1" and data[:6] in (MAC[vlan], b"\xff" * 6):
-                    send(sock, arp(vlan, True))
-                elif body[:2] == b"\0\2" and data[:6] == body[12:18] == MAC[vlan]:
-                    confirmed.add(vlan)
+                if body[:2] == b"\0\1" and data[:6] in (mac, b"\xff" * 6):
+                    send(sock, reply)
+                elif body[:2] == b"\0\2" and data[:6] == body[12:18] == mac:
+                    confirmed.add(key)
             # Do not filter a leaked or malformed tagged response by its expected VLAN.
             # An ICMP unreachable may quote the UDP request and is not UDP delivery.
             offset = 18 if data[12:14] == b"\x81\x00" else 14

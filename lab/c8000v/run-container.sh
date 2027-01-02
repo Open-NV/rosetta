@@ -402,6 +402,10 @@ case "${ROSETTA_C8000V_READBACK:-scoped}" in
         test ! -e /captures/vrf-static.json
         echo '84a531da5da9248f69245f41016ffc1dba323ce37fedc1774930eb779a137f90  /lab/vrf-static.cfg' | sha256sum -c - >/dev/null
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    vrf-mixed)
+        test ! -e /captures/vrf-mixed.json
+        echo 'cf3936bb46ffc286a8ba0363b63f41a15c2f72c2899be62370c0172f569045d9  /lab/vrf-mixed.cfg' | sha256sum -c - >/dev/null
+        readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     vrf-idle)
         test ! -e /captures/vrf-idle.json
         echo '22022c71b2909ee35013f7b0829a40ba0cc141a7ca556ed2c7410f239ea636eb  /lab/vrf-idle.cfg' | sha256sum -c - >/dev/null
@@ -450,6 +454,11 @@ fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-static ]; then
     test -s /captures/vrf-static.json
     python3 -I /lab/vrf_static_peer.py --verify /captures/vrf-static.json "$capture"
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-mixed ]; then
+    test -s /captures/vrf-mixed.json
+    python3 -I /lab/vrf_mixed_peer.py --verify /captures/vrf-mixed.json "$capture"
     exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-idle ]; then
