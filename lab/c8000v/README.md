@@ -29,6 +29,31 @@ python -m lab.c8000v.replay_edge "$cap/c8000v-readback-verified.txt" --traffic "
 
 The report links the observations to the filtered configuration by its SHA-256 hash. It contains the two learned ports, test order and digests of matched datagrams. Replay reconstructs the expected headers and payloads. The check verifies IPv4 and transport checksums before excluding variable IP identifiers, IPv4 header checksums and Ethernet padding from the digests. No raw frames or complete console logs enter the report. An interrupted run can leave a partial report that fails replay. Use a fresh directory on the next run.
 
+## Reach two servers with the same private address
+
+The [static NAT configuration](vrf-static.cfg) puts one server in BLUE on VLAN 10 and the other in GREEN on VLAN 20. Both listen at `192.0.2.21:45000`. A client at `198.51.100.10:9500` initiates UDP traffic to two public addresses through GigabitEthernet2. The virtual router has no connection to a real provider.
+
+With a licensed Catalyst 8000V image, build the runner before starting the guest.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh vrf-static
+```
+
+The peer sends to both public addresses before either server answers. It reverses the order for the replies. Next it probes the unassigned address `198.51.100.23` and checks for three seconds that no UDP frame is delivered. Then it repeats the successful traffic in the opposite customer order. Each delivery check includes the link, VLAN, MAC addresses, translated IP addresses, ports, checksums and test payload. A missing, duplicate, late or unexpected delivery fails the trial.
+
+The client sends frames directly to the router's WAN MAC. The trial checks translation on a routed handoff. It leaves discovery of the public addresses by ARP and Internet routing to separate tests.
+
+Replay the two files together without a running guest.
+
+```sh
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_vrf_static "$cap/c8000v-readback-verified.txt" "$cap/vrf-static.json"
+```
+
+Review [static mappings and public address ownership](../../docs/nat44.md#publish-servers-with-overlapping-private-addresses) before adapting the example.
+
 ## Check overlapping NAT clients in two VRFs
 
 The [fixed candidate](vrf-pat.cfg) gives BLUE and GREEN the same LAN subnet, with GigabitEthernet1.10 and GigabitEthernet1.20 on distinct VLANs. Both use the same access list and the address on GigabitEthernet2 for overload. Each default route uses [global next-hop lookup](../../docs/tracked-static-routes.md#share-a-wan-gateway-across-vrfs). The receiver at 198.51.100.10 also serves as the gateway on the private WAN. This follows Cisco's [VRF-to-global example](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html).

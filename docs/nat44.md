@@ -92,6 +92,30 @@ For a literal address, the [Cisco command reference](https://www.cisco.com/c/en/
 | [SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md) | STATIC_NAT, STATIC_NAPT, NAT_GLOBAL, NAT_POOL and NAT_BINDINGS | Confirm table schemas on the selected image, NAT zones, ACLs and ASIC programming |
 | [VyOS](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) | Numbered source and destination rules, masquerade, fixed address, source pool, translated port and paired hairpin rules | Rule execution order, route lookup, connection tracking, firewall direction and unintended matches |
 
+## Publish servers with overlapping private addresses
+
+Two customers can use the same server address in separate routing tables (VRFs). In the [standalone IOS XE example](../lab/c8000v/vrf-static.cfg), a shared WAN uses a different public address for each server.
+
+```text
+ip nat inside source static 192.0.2.21 198.51.100.21 vrf BLUE
+ip nat inside source static 192.0.2.21 198.51.100.22 vrf GREEN
+```
+
+| Incoming destination | Inside routing table | Ethernet VLAN | Server |
+|---|---|---|---|
+| 198.51.100.21 | BLUE | 10 | 192.0.2.21 |
+| 198.51.100.22 | GREEN | 20 | 192.0.2.21 |
+
+Each static rule maps the whole address. Review access controls separately before exposing any services. Rosetta saves the routing table in `nat44/static-mapping/vrf`. It rejects repeated public addresses in this shared table and two address mappings for the same private address in one VRF. It also checks that the VRF exists.
+
+`check_device` flags missing inside roles for the named VRFs, a missing outside role in the global table and public addresses shared with an interface, another published port or a dynamic pool in use. If the input is a fragment, pull in the relevant interface settings before deciding whether a warning indicates a problem. A defined VRF alone cannot establish which VLAN should own a server.
+
+A [virtual IOS XE 17.18.5 router](../fixtures/captures/iosxe/c8000v-vrf-static/README.md) delivered all four inbound UDP requests to the correct VLAN and all four replies with the expected public source. The client sent directly to the router's Ethernet address. Check public address discovery and provider routing separately.
+
+The [two saved examples](../fixtures/research/iosxe.json) cover static addresses alone (`iosxe-vrf-static-overlap`) and alongside separate outbound clients using overload (`iosxe-vrf-static-plus-overload`). The latter has offline checks only. See the [lab procedure](../lab/c8000v/README.md#reach-two-servers-with-the-same-private-address).
+
+The syntax follows [Cisco's VRF-aware NAT example](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=7). This profile covers a shared outside network. Rosetta rejects port-specific rules with `vrf` and the separate [same-VRF mode](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-match-vrf.html) that uses `match-in-vrf`.
+
 ## Keep NAT rules in their own routing tables
 
 On standalone IOS XE, two customers can use the same private subnet and the same access list. The `vrf` on each dynamic mapping identifies which customer's traffic the rule selects. In the [saved configurations](../fixtures/research/iosxe.json), both LAN ports have address `10.10.0.1/24`. One example uses separate public pools and the other uses a shared WAN interface.

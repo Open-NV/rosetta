@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from dataclasses import dataclass, field
 from ipaddress import IPv4Address, IPv4Network
 
@@ -531,9 +532,51 @@ def review_route_maps(nat, policy, issues):
                 issues.add("nat44-match-and-address-interface-differ-review-required")
 
 
+def _review_static_vrfs(nat, ports, issues):
+    """Check the shared outside table expected by the static VRF examples."""
+    scoped = [row for row in nat.get(STATIC, []) if "vrf" in row]
+    if not scoped:
+        return
+    roles = {
+        (port["nat44-role"]["side"], port.get("vrf")) for port in ports if "nat44-role" in port
+    }
+    if any(("inside", row["vrf"]) not in roles for row in scoped):
+        issues.add("nat44-static-vrf-inside-interface-review-required")
+    if ("outside", None) not in roles:
+        issues.add("nat44-static-global-outside-interface-review-required")
+
+    # Whole-address mappings can compete with an interface address, a published
+    # service or a pool in use. Keep the input intact for operator review.
+    public = {row["global-address"] for row in scoped}
+    occupied = {
+        address.split("/", 1)[0]
+        for port in ports
+        if "vrf" not in port
+        for address in port.get("address", [])
+    }
+    occupied.update(
+        row["global-address"]
+        for row in nat[STATIC]
+        if "protocol" in row and "global-address" in row
+    )
+    used = {row["pool"] for row in nat.get(DYNAMIC, []) if "pool" in row}
+    warning = "nat44-static-public-address-overlap-review-required"
+    if public & occupied:
+        issues.add(warning)
+    elif used:
+        addresses = sorted(map(IPv4Address, public))
+        for pool in nat.get(POOL, []):
+            if pool["name"] in used:
+                start = bisect_left(addresses, IPv4Address(pool["first"]))
+                if start < len(addresses) and addresses[start] <= IPv4Address(pool["last"]):
+                    issues.add(warning)
+                    break
+
+
 def review_interfaces(nat, ports, issues):
     """Flag suspect address selection without resolving a dynamic address to a literal."""
     by_name = {port["name"].casefold(): port["config"] for port in ports}
+    _review_static_vrfs(nat, by_name.values(), issues)
     # An address source can be a loopback, so only an explicit inside role
     # triggers a side warning. Missing names are handled by reference checks.
     for key, leaf, kind in (

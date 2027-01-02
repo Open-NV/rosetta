@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [256](../fixtures/typed/ios.json) | [663](../fixtures/research/ios.json) | 651 | 0 | 169 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [916](../fixtures/research/iosxe.json) | 879 | 0 | 189 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [918](../fixtures/research/iosxe.json) | 881 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [536](../fixtures/research/nxos.json) | 514 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
@@ -1603,6 +1603,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-static-vrf-tagged-ethernet | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | iosxe-dual-wan-pat-failover | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html) |
 | iosxe-bgp-provider-failover | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) |
+| iosxe-vrf-static-overlap | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=7) |
+| iosxe-vrf-static-plus-overload | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/200255-Configure-VRF-Aware-Software-Infrastruct.pdf#page=7) |
 
 ## iosxe_sdwan
 

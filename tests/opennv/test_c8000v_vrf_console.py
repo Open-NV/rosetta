@@ -8,6 +8,7 @@ import pytest
 
 from lab.c8000v.replay_vrf_idle import SOURCE as IDLE
 from lab.c8000v.replay_vrf_pat import SOURCE as UDP
+from lab.c8000v.replay_vrf_static import SOURCE as STATIC
 from lab.c8000v.replay_vrf_tcp import SOURCE as TCP
 
 
@@ -25,7 +26,7 @@ from lab.c8000v.replay_vrf_tcp import SOURCE as TCP
         "bad-timer",
     ],
 )
-@pytest.mark.parametrize("source", [UDP, TCP, IDLE], ids=["udp", "tcp", "idle"])
+@pytest.mark.parametrize("source", [UDP, TCP, IDLE, STATIC], ids=["udp", "tcp", "idle", "static"])
 def test_require_one_complete_response_before_saving(tmp_path, scenario, source):
     shutil.copyfile(source, tmp_path / source.name)
     stub = tmp_path / "router.py"

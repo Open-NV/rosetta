@@ -5291,3 +5291,5 @@ nxos-vxlan-peer-range|VXLAN
 eos-vxlan-static-tenants|VXLAN
 eos-vxlan-two-access-ports|VXLAN
 eos-vxlan-flood-range|VXLAN
+iosxe-vrf-static-overlap|NAT44
+iosxe-vrf-static-plus-overload|NAT44

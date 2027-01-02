@@ -1,0 +1,70 @@
+{
+  "arp_confirmed": [
+    0,
+    10,
+    20
+  ],
+  "complete": true,
+  "observed": [
+    {
+      "address": "198.51.100.21",
+      "direction": "to-server",
+      "phase": "first",
+      "sha256": "cb27d28ee59c80cef61393755adf1edae55d7a9258b3c9eb149b3626433bc14d",
+      "vlan": 10
+    },
+    {
+      "address": "198.51.100.22",
+      "direction": "to-server",
+      "phase": "first",
+      "sha256": "7c5a6ca32b4c40a3a3ad24fbbb254875325aa7460fa6a457760c4fc8c9f07bda",
+      "vlan": 20
+    },
+    {
+      "address": "198.51.100.22",
+      "direction": "to-client",
+      "phase": "first",
+      "sha256": "8a27ee4fcdf8c09ddb0c5d457e7e2349df10ebe36db79deb0de60ac029fc5469",
+      "vlan": 20
+    },
+    {
+      "address": "198.51.100.21",
+      "direction": "to-client",
+      "phase": "first",
+      "sha256": "51b03ea1d5c57966f1ac8fdff182e1b02d121dfc8682f7669849d71351954e9e",
+      "vlan": 10
+    },
+    {
+      "address": "198.51.100.22",
+      "direction": "to-server",
+      "phase": "repeat",
+      "sha256": "319c0ba5e6a0dcc17e3528985e420d4f0e8fe84b031a636b99a08c5960bb65ca",
+      "vlan": 20
+    },
+    {
+      "address": "198.51.100.21",
+      "direction": "to-server",
+      "phase": "repeat",
+      "sha256": "d016f19b36e6f6b0cb7982b63625971ba94bf8edcc9058db3b3709b274787ee3",
+      "vlan": 10
+    },
+    {
+      "address": "198.51.100.21",
+      "direction": "to-client",
+      "phase": "repeat",
+      "sha256": "033ae46b0986b7c6d41ab37688d4acd9b9e1bbfc51fb35bcec6e8a6f6efe5d57",
+      "vlan": 10
+    },
+    {
+      "address": "198.51.100.22",
+      "direction": "to-client",
+      "phase": "repeat",
+      "sha256": "413357e3522b046288cc0ba0ac70c9a4f10e6bb3527ec02adaf88d754e1cfa14",
+      "vlan": 20
+    }
+  ],
+  "readback_sha256": "b0c3c1d4da6f3abb7f371c73153cac980ab4a6e59dbf7663c8a56e92db531abb",
+  "schema": "opennv-c8000v-vrf-static-v1",
+  "silent_seconds": 3,
+  "unmapped": "198.51.100.23"
+}

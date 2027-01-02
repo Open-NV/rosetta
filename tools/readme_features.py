@@ -15,6 +15,7 @@ NAMES = {
 }
 # Some inventory rows group several protocols. Name just the part represented here.
 FEATURE_NAMES = {
+    **{(profile, "NAT44"): "[NAT44](docs/nat44.md#platform-coverage)" for profile in NAMES},
     **{
         (profile, "STP edge protection"): "[STP port guards](docs/openconfig-stp.md)"
         for profile in ("ios", "iosxe", "iosxe_sdwan", "nxos", "eos")
