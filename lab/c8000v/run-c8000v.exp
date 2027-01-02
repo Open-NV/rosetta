@@ -67,20 +67,26 @@ set epc [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V
 set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "edge-traffic"}]
 set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-pat" "vrf-tcp" "vrf-idle"}}]
 set link_alerts [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "link-alerts"}]
+set dual_wan [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "dual-wan"}]
 set link_control {}
-if {$link_alerts} {
+set backup_link {}
+if {$dual_wan} {
+    set backup_link [list -netdev socket,id=isolated2,udp=127.0.0.1:21703,localaddr=127.0.0.1:21713 \
+        -device virtio-net-pci,netdev=isolated2,mac=52:54:00:12:34:58]
+}
+if {$link_alerts || $dual_wan} {
     set link_control [list -qmp unix:/tmp/rosetta-link.sock,server=on,wait=off]
 }
 set mac0 ""
 set mac1 ""
-if {$acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $link_alerts} {
+if {$acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $link_alerts || $dual_wan} {
     set mac0 ",mac=52:54:00:12:34:56"
     set mac1 ",mac=52:54:00:12:34:57"
 }
 # Deliver both VLANs on this private trunk to IOS XE. The receiver checks
 # tags and MACs independently. Keep ordinary NIC defaults on every other link.
 if {$vrf_pat} { append mac0 ",ctrl_vlan=off" }
-if {$rip_peer || $bfd_static || $acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $link_alerts} {
+if {$rip_peer || $bfd_static || $acl6 || $portable || $cdp_wire || $epc || $edge_traffic || $vrf_pat || $link_alerts || $dual_wan} {
     set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
     set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
 }
@@ -98,7 +104,7 @@ spawn qemu-system-x86_64 \
     -netdev $partner \
     -device virtio-net-pci,netdev=isolated0$mac0 \
     -netdev $lan \
-    -device virtio-net-pci,netdev=isolated1$mac1
+    -device virtio-net-pci,netdev=isolated1$mac1 {*}$backup_link
 
 set_stage_timeout "boot" $boot_timeout_seconds "waiting for the privileged IOS XE prompt"
 
@@ -440,9 +446,16 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-pat" "vrf-tcp" "vrf-idle"}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "link-alerts" "vrf-pat" "vrf-tcp" "vrf-idle" "dual-wan"}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-edge.exp]
+    if {$dual_wan} {
+        edge_readback dual-wan.cfg
+        source [file join [file dirname [info script]] run-c8000v-alerts.exp]
+        source [file join [file dirname [info script]] run-c8000v-dual-wan.exp]
+        dual_wan_trial
+        exit 0
+    }
     if {$vrf_pat} {
         set peer_timeout 300
         if {$env(ROSETTA_C8000V_READBACK) eq "vrf-idle"} {

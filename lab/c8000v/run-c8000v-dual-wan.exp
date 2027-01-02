@@ -1,0 +1,33 @@
+# The private peer changes only the primary carrier. Confirm the IOS XE
+# line protocol and selected static default before permitting any probe.
+proc dual_wan_state {name direction distance gateway} {
+    for {set i 0} {$i < 12} {incr i} {
+        set text [alert_query "show interfaces GigabitEthernet1 | include line protocol is"]
+        set routes [alert_query "show ip route static"]
+        if {[regexp {GigabitEthernet1 is (up|down), line protocol is (up|down)\M} $text -> port protocol] &&
+            $port eq $direction && $protocol eq $direction &&
+            [regexp -all {S\* +0\.0\.0\.0/0 +\[([0-9]+)/0\] +via +([0-9.]+)} $routes -> cost hop] == 1 &&
+            $cost eq $distance && $hop eq $gateway} {
+            puts stderr "C8000V stage: $name confirmed primary $direction and default via $gateway distance $distance"
+            return
+        }
+        after 2500
+    }
+    full_mismatch "dual-wan-state-$name"
+}
+
+proc dual_wan_trial {} {
+    set channel [open {|timeout 480 python3 -I /lab/dual_wan_peer.py --observe 2>@stderr} r+]
+    fconfigure $channel -buffering line -translation lf
+    foreach {phase carrier distance gateway} {
+        before up 1 198.51.100.10
+        failed down 200 203.0.113.10
+        restored up 1 198.51.100.10
+    } {
+        alert_wait $channel $phase
+        dual_wan_state $phase $carrier $distance $gateway
+        puts $channel "$phase $carrier $gateway $distance"
+    }
+    alert_wait $channel finished
+    close $channel
+}

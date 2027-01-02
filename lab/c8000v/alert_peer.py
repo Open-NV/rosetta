@@ -13,11 +13,13 @@ from pathlib import Path
 if __package__:
     from lab.eos.link.alert_packets import trap
 
+    from .link_carrier import carrier
     from .rip_peer import checksum
 else:
     # The image runner copies the shared decoder alongside the lab scripts.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from alert_packets import trap
+    from link_carrier import carrier
     from rip_peer import checksum
 
 PROOF = Path("/captures/link-alerts.json")
@@ -87,30 +89,6 @@ def decode(frame, key, ifindex):
         if b"GigabitEthernet1" in data and (b"%LINK-" in data or b"%LINEPROTO-" in data):
             raise ValueError("unrecognized port message")
     return None
-
-
-def carrier(direction):
-    """Only the isolated router's first backend can change, through a private Unix socket."""
-    with socket.socket(socket.AF_UNIX) as sock:
-        sock.settimeout(4)
-        sock.connect("/tmp/rosetta-link.sock")
-        with sock.makefile("rb") as handle:
-            if "QMP" not in json.loads(handle.readline()):
-                raise RuntimeError("missing QEMU greeting")
-            for request in (
-                {"execute": "qmp_capabilities"},
-                {
-                    "execute": "set_link",
-                    "arguments": {"name": "isolated0", "up": direction == "up"},
-                },
-            ):
-                sock.sendall(json.dumps(request).encode() + b"\r\n")
-                while True:
-                    reply = json.loads(handle.readline())
-                    if "event" not in reply:
-                        break
-                if reply.get("return") != {}:
-                    raise RuntimeError("carrier control failed")
 
 
 def observe(sock, key, index, direction, seconds, unexpected, window, trap_times=None):

@@ -394,6 +394,10 @@ case "${ROSETTA_C8000V_READBACK:-scoped}" in
         echo '091daedcbc3db96462286b678a42a05c81ea929c258fe37afeaabdf21ae9306d  /lab/rip.cfg' | sha256sum -c - >/dev/null
         test ! -e /captures/rip-peer.json
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    dual-wan)
+        test ! -e /captures/dual-wan.json
+        echo 'c79e4eae9c0db5986c0988bdf8424072e4a10b6f91b6083281895d510533492f  /lab/dual-wan.cfg' | sha256sum -c - >/dev/null
+        readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     vrf-idle)
         test ! -e /captures/vrf-idle.json
         echo '22022c71b2909ee35013f7b0829a40ba0cc141a7ca556ed2c7410f239ea636eb  /lab/vrf-idle.cfg' | sha256sum -c - >/dev/null
@@ -432,6 +436,11 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then
     [ "$(cat /captures/c8000v-ipsec-status.txt)" = complete ] || exit 1
     [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 6 ] || exit 1
     echo 'C8000V independent IKEv2 proposal and policy readback completed.'
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = dual-wan ]; then
+    test -s /captures/dual-wan.json
+    python3 -I /lab/dual_wan_peer.py --verify /captures/dual-wan.json "$capture"
     exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-idle ]; then
