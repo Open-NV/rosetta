@@ -23,6 +23,9 @@ else:
 PROOF = Path("/captures/link-alerts.json")
 EDGE = Path("/captures/c8000v-readback-verified.txt")
 SECONDS = 45
+# Keep the initial notification in the baseline until the receiver has had
+# time to start. All later transitions keep the original fixed window.
+FIRST_DOWN_SECONDS = 120
 QUIET = 4
 # GigabitEthernet1 is the subject. GigabitEthernet2 stays up for all deliveries.
 ETHERNET = bytes.fromhex("0200000000805254001234570800")
@@ -110,9 +113,10 @@ def carrier(direction):
                     raise RuntimeError("carrier control failed")
 
 
-def observe(sock, key, index, direction, seconds, unexpected, window):
+def observe(sock, key, index, direction, seconds, unexpected, window, trap_times=None):
     counts = dict.fromkeys(CATEGORIES, 0)
-    deadline = time.monotonic() + seconds
+    start = time.monotonic()
+    deadline = start + seconds
     while time.monotonic() < deadline:
         if not select.select([sock], [], [], max(0, deadline - time.monotonic()))[0]:
             break
@@ -125,6 +129,8 @@ def observe(sock, key, index, direction, seconds, unexpected, window):
             # phases to distinguish slow delivery from an unrelated port problem.
             unexpected.append({"window": window, "channel": kind, "state": state})
             continue
+        if kind == "snmp" and trap_times is not None:
+            trap_times.append(int((time.monotonic() - start) * 1000))
         counts[kind] += 1
     return counts
 
@@ -150,6 +156,7 @@ def run():
         raise ValueError("unexpected receiver parameters")
     samples = {}
     unexpected = []
+    first_down_traps = []
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.bind(("127.0.0.1", 21702))
         sock.connect(("127.0.0.1", 21712))
@@ -163,7 +170,17 @@ def run():
                 observe(sock, key, index, None, QUIET, unexpected, "before " + window)
                 carrier(direction)
                 print("probe", flush=True)
-                counts = observe(sock, key, index, direction, SECONDS, unexpected, window)
+                initial = window == "before/down"
+                counts = observe(
+                    sock,
+                    key,
+                    index,
+                    direction,
+                    FIRST_DOWN_SECONDS if initial else SECONDS,
+                    unexpected,
+                    window,
+                    first_down_traps if initial else None,
+                )
                 print("check", flush=True)
                 require_input(f"confirmed {direction}")
                 sample[direction] = {"confirmed": direction, **counts}
@@ -179,6 +196,8 @@ def run():
             raise RuntimeError("UDP receive errors")
     report = {
         "edge_sha256": hashlib.sha256(EDGE.read_bytes()).hexdigest(),
+        "first_down_seconds": FIRST_DOWN_SECONDS,
+        "first_down_traps_ms": first_down_traps,
         "seconds_per_transition": SECONDS,
         "ifindex": index,
         "quiet_seconds": QUIET,
@@ -195,7 +214,19 @@ def verify(report, edge):
     index = report.get("ifindex")
     if type(index) is not int or not 1 <= index <= 2147483647:
         raise ValueError("invalid IOS XE interface index")
+    if report.get("unexpected"):
+        raise ValueError("unexpected IOS XE link observations outside the requested window")
+    times = report.get("first_down_traps_ms")
+    if not (
+        isinstance(times, list)
+        and len(times) == 1
+        and type(times[0]) is int
+        and 0 <= times[0] < 1000 * FIRST_DOWN_SECONDS
+    ):
+        raise ValueError("missing, duplicate or late initial linkDown trap")
     expected = {
+        "first_down_seconds": FIRST_DOWN_SECONDS,
+        "first_down_traps_ms": times,
         "edge_sha256": hashlib.sha256(edge).hexdigest(),
         "seconds_per_transition": SECONDS,
         "ifindex": index,
