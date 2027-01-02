@@ -90,7 +90,8 @@ def test_only_vlan_mac_vrf_policy_is_emitted_below_bgp():
         CASES[0]["native"].replace("192.0.2.21 192.0.2.22", "192.0.2.21 192.0.2.21"),
         CASES[0]["native"].replace("vlan 120 flood", "vlan 121 flood"),
         CASES[1]["native"].replace(
-            "route-target both 64512:10120", "route-target import 64512:10120"
+            "route-target both 64512:10120",
+            "route-target import 64512:10120\n  route-target import 64512:10120",
         ),
         CASES[1]["native"].replace("rd 192.0.2.20:120", "rd bad"),
         CASES[2]["native"].replace("00aa:bbbb:cccc:dddd:eeee", "00aa:bbbb:cccc:dddd:eeeg"),

@@ -35,6 +35,11 @@ def parse_cli(profile: str, command: str) -> dict | None:
         return _setting(profile, graceful_restart=True)
     if profile in {"nxos", "eos"} and command == "graceful-restart":
         return _setting(profile, graceful_restart=True)
+    if profile == "eos" and command in {
+        "bgp default ipv4-unicast",
+        "no bgp default ipv4-unicast",
+    }:
+        return _setting(profile, default_ipv4_unicast=not command.startswith("no "))
     if profile in {"ios", "iosxe"}:
         m = re.fullmatch(
             r"bgp graceful-restart (restart-time|stalepath-time) ([0-9]{1,4})", command
@@ -72,6 +77,8 @@ def merge(config: dict, incoming: dict) -> None:
     for key, value in tuning.items():
         if key == "profile":
             continue
+        if key == "default-ipv4-unicast" and key in current:
+            raise ConfigError("Duplicate EOS BGP default IPv4 unicast setting")
         if key in current and current[key] != value:
             raise ConfigError("Conflicting BGP process tuning")
     config["process-tuning"] = current | tuning
@@ -90,6 +97,7 @@ def _validate(tuning: dict) -> None:
         "restart-time",
         "stale-path-time",
         "ebgp-requires-policy",
+        "default-ipv4-unicast",
     }
     if set(tuning) - allowed:
         raise ConfigError("Unsupported BGP process tuning")
@@ -140,6 +148,10 @@ def _validate(tuning: dict) -> None:
         profile != "vyos" or tuning["ebgp-requires-policy"] != [None]
     ):
         raise ConfigError("Invalid native VyOS eBGP policy requirement")
+    if "default-ipv4-unicast" in tuning and (
+        profile != "eos" or type(tuning["default-ipv4-unicast"]) is not bool
+    ):
+        raise ConfigError("Invalid EOS default IPv4 unicast activation state")
     if profile == "vyos" and set(tuning) - {
         "profile",
         "stale-path-time",
@@ -182,6 +194,11 @@ def lines(profile: str, tuning: dict) -> list[str]:
         if "stale-path-time" in tuning:
             out.append(f" graceful-restart stalepath-time {tuning['stale-path-time']}")
     elif profile == "eos":
+        if "default-ipv4-unicast" in tuning:
+            command = "bgp default ipv4-unicast"
+            if not tuning["default-ipv4-unicast"]:
+                command = "no " + command
+            out.append(" " + command)
         if tuning.get("graceful-restart"):
             out.append(" graceful-restart")
         if "stale-path-time" in tuning:

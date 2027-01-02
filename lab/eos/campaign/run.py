@@ -357,6 +357,7 @@ MODES = {
     "fabric-dci-vrf-af": r"\(config-router-bgp-vrf-LAB-DCI-af\)#",
     "l3vpn-vrf": r"\(config-router-bgp-vrf-ROSETTA-L3VPN\)#",
     "fabric-mac": r"\(config-macvrf-120\)#",
+    "fabric-mac130": r"\(config-macvrf-130\)#",
     "fabric-es": r"\(config-evpn-es\)#",
     "rip": r"\(config-router-rip\)#",
     "management-console": r"\(config-mgmt-console\)#",

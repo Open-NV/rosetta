@@ -17,7 +17,8 @@ module opennv-rosetta {
        Model dynamic NAT selection by route map, ACL and outgoing Ethernet interface.
        Preserve global next-hop lookup for static IPv4 routes in IOS and IOS XE VRFs.
        Preserve interface SNMP link notifications independently from link event logging.
-       Model static EOS source and destination NAT on the configured interface.";
+       Model static EOS source and destination NAT on the configured interface.
+       Keep per-VLAN EOS EVPN import and export targets independent.";
   }
   revision 2027-01-01 {
     description
@@ -3091,7 +3092,19 @@ module opennv-rosetta {
         key "vlan";
         leaf vlan { type uint16 { range "1..4094"; } }
         leaf rd { type string { length "3..64"; } mandatory true; }
-        leaf route-target { type string { length "3..64"; } mandatory true; }
+        choice targets {
+          mandatory true;
+          case shared {
+            leaf route-target {
+              type string { length "3..64"; }
+              description "One shared route target for both directions.";
+            }
+          }
+          case directional {
+            leaf-list import-target { type string { length "3..64"; } }
+            leaf-list export-target { type string { length "3..64"; } }
+          }
+        }
         leaf redistribute-learned { type boolean; }
       }
     }
@@ -12153,7 +12166,7 @@ module opennv-rosetta {
           leaf router-id { type ip-literal; }
           container process-tuning {
             presence "Explicit global BGP controls independent of individual peer settings.";
-            must "keepalive-interval or hold-time or graceful-restart or restart-time or stale-path-time or ebgp-requires-policy";
+            must "keepalive-interval or hold-time or graceful-restart or restart-time or stale-path-time or ebgp-requires-policy or default-ipv4-unicast";
             must "boolean(keepalive-interval) = boolean(hold-time)";
             leaf profile {
               type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum eos; enum vyos; }
@@ -12179,6 +12192,11 @@ module opennv-rosetta {
               type empty;
               must "../profile = 'vyos'";
               description "Explicit native VyOS eBGP import and export policy requirement.";
+            }
+            leaf default-ipv4-unicast {
+              type boolean;
+              must "../profile = 'eos'";
+              description "Explicit EOS default activation state for IPv4 unicast on BGP neighbors.";
             }
           }
           leaf iosxr-nsr-disabled {

@@ -86,6 +86,31 @@ def _rd_rt(value: str) -> str:
     return value
 
 
+def _add_target(row, direction, target):
+    """Expand shared targets while collecting the two independent MAC-VRF policies."""
+    _rd_rt(target)
+    sides = ("import", "export") if direction in ("both", "import export") else (direction,)
+    for side in sides:
+        values = row.setdefault(side + "-target", [])
+        _require(target not in values)
+        values.append(target)
+
+
+def _validate_targets(row):
+    if "route-target" in row:
+        _require(not {"import-target", "export-target"}.intersection(row))
+        _rd_rt(row["route-target"])
+        return
+    _require("import-target" in row or "export-target" in row)
+    for side in ("import-target", "export-target"):
+        if side in row:
+            values = row[side]
+            _require(isinstance(values, list) and values)
+            for target in values:
+                _rd_rt(target)
+            _require(len(values) == len(set(values)))
+
+
 def _mac(value: str) -> str:
     _require(isinstance(value, str) and (_MAC_DOT.fullmatch(value) or _MAC_COLON.fullmatch(value)))
     raw = value.replace(".", "").replace(":", "").lower()
@@ -229,14 +254,22 @@ def validate(data: dict) -> None:
     for row in data.get("bgp-vlan", []):
         _require(
             isinstance(row, dict)
-            and set(row) <= {"vlan", "rd", "route-target", "redistribute-learned"}
+            and set(row)
+            <= {
+                "vlan",
+                "rd",
+                "route-target",
+                "import-target",
+                "export-target",
+                "redistribute-learned",
+            }
         )
-        _require({"vlan", "rd", "route-target"} <= set(row))
+        _require({"vlan", "rd"} <= set(row))
         vlan = row["vlan"]
         _require(type(vlan) is int and 1 <= vlan <= 4094 and vlan not in bgp_vlans)
         bgp_vlans.add(vlan)
         _rd_rt(row["rd"])
-        _rd_rt(row["route-target"])
+        _validate_targets(row)
         _require(row.get("redistribute-learned", True) is True)
 
 
@@ -382,8 +415,10 @@ class Projection:
             if match := re.fullmatch(r"rd (\S+)", line):
                 _one(row, "rd", match[1])
                 return True
-            if match := re.fullmatch(r"route-target both (\S+)", line):
-                _one(row, "route-target", match[1])
+            if match := re.fullmatch(
+                r"route-target (both|import export|import|export) (\S+)", line
+            ):
+                _add_target(row, match[1], match[2])
                 return True
             if line == "redistribute learned":
                 _one(row, "redistribute-learned", True)
@@ -393,6 +428,15 @@ class Projection:
     def data(self) -> dict | None:
         if len(self.config) == 1:
             return None
+        for row in self.config.get("bgp-vlan", []):
+            for key in ("import-target", "export-target"):
+                if key in row:
+                    row[key].sort()
+            imports = row.get("import-target", [])
+            if len(imports) == 1 and imports == row.get("export-target"):
+                # Preserve the public representation of a single shared target.
+                row["route-target"] = imports[0]
+                del row["import-target"], row["export-target"]
         validate(self.config)
         return self.config
 
@@ -454,9 +498,13 @@ def bgp_lines(data: dict) -> list[str]:
     _require(data["profile"] == "eos")
     lines = []
     for row in data.get("bgp-vlan", []):
-        lines.extend(
-            [f"vlan {row['vlan']}", f" rd {row['rd']}", f" route-target both {row['route-target']}"]
-        )
+        lines.extend([f"vlan {row['vlan']}", f" rd {row['rd']}"])
+        if "route-target" in row:
+            lines.append(f" route-target both {row['route-target']}")
+        else:
+            for direction in ("import", "export"):
+                for target in sorted(row.get(direction + "-target", [])):
+                    lines.append(f" route-target {direction} {target}")
         if row.get("redistribute-learned", False):
             lines.append(" redistribute learned")
     return lines
