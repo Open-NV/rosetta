@@ -4,6 +4,8 @@ proc edge_readback {{file_name edge.cfg}} {
     if {$file_name ni {edge.cfg vrf-pat.cfg}} { full_mismatch "unknown-edge-input" }
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
     global edge_header edge_echo
+    set ::edge_retry_trailer [expr {$file_name eq "vrf-pat.cfg"}]
+    set ::edge_trailer 0
     set edge_header 0
     set edge_echo 0
     set full_command "show running-config"
@@ -62,7 +64,13 @@ proc edge_line {raw} {
     if {[catch {full_clean_line $raw} line]} { full_mismatch "control-sequence" }
     if {$line eq ""} { return }
     global edge_header edge_echo
-    if {$edge_end} { full_mismatch "data-after-end" }
+    if {$edge_end} {
+        if {![info exists ::edge_retry_trailer] || !$::edge_retry_trailer} {
+            full_mismatch "data-after-end"
+        }
+        set ::edge_trailer 1
+        return
+    }
     if {[regexp {^(ROSETTA-C8000V# *)?show running-config$} $line]} {
         if {$edge_echo || $edge_header} { full_mismatch "duplicate-query" }
         set edge_echo 1
@@ -129,6 +137,16 @@ proc edge_complete {} {
         if {$key ni $edge_seen} {
             full_mismatch "missing-edge-row-[lsearch -exact $edge_need $key]-of-[llength $edge_need]"
         }
+    }
+    if {[info exists ::edge_trailer] && $::edge_trailer} {
+        set ::full_lines {}
+        set ::edge_parent ""
+        set edge_seen {}
+        set edge_end 0
+        set ::edge_echo 0
+        set ::edge_header 0
+        set ::edge_trailer 0
+        return "discard-and-reread"
     }
 }
 

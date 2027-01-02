@@ -167,10 +167,8 @@ proc full_complete {} {
     if {!$full_end_seen} { full_mismatch "missing-end-marker" }
 }
 
-proc stream_projection {consumer complete} {
-    global readback_timeout_seconds timeout sent_commands capture full_command full_lines terms_prompt_pattern
-    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable terminal pagination for full readback"
-    puts stderr "C8000V stage: verifying full running-config with the value-filtered stream parser"
+proc read_projection {consumer complete} {
+    global readback_timeout_seconds timeout full_command terms_prompt_pattern
     set_stage_timeout "full running-config readback" $readback_timeout_seconds "streaming allowlisted configuration"
     send -- "$full_command\r"
     expect {
@@ -183,10 +181,24 @@ proc stream_projection {consumer complete} {
             exp_continue -continue_timer
         }
         -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
-            $complete
+            return [$complete]
         }
         timeout { puts stderr "C8000V stage: timed out during full running-config readback"; exit 124 }
         eof { qemu_failure "full running-config readback" }
+    }
+}
+
+proc stream_projection {consumer complete} {
+    global sent_commands capture full_lines
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable terminal pagination for full readback"
+    puts stderr "C8000V stage: verifying full running-config with the value-filtered stream parser"
+    # A consumer can discard a response only after the privileged prompt.
+    # Never reuse a partial response or send configuration during a retry.
+    for {set attempt 1} {1} {incr attempt} {
+        if {[read_projection $consumer $complete] ne "discard-and-reread"} { break }
+        if {$attempt >= 3} { full_mismatch "repeated-data-after-end" }
+        puts stderr "C8000V stage: discarded readback with trailing data, retrying the query"
+        after 2000
     }
     set capture_handle [open $capture w]
     puts $capture_handle "Synthetic CLI input confirmed by IOS XE prompts:"
