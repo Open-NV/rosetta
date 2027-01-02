@@ -52,7 +52,7 @@ python -m lab.c8000v.replay_vrf_pat "$cap/c8000v-readback-verified.txt" "$cap/vr
 
 ## Compare active and idle UDP translations
 
-The [idle configuration](vrf-idle.cfg) applies seven global timers to the same two customer networks as the UDP test. The [peer](vrf_idle_peer.py) uses UDP port 9500 with a 60-second UDP timer. It checks that BLUE receives an early reply, then leaves BLUE idle while GREEN sends a request every 15 seconds. After at least 180 seconds it sends two replies to BLUE's old public endpoint. Each must be followed by three seconds without UDP delivery and a successful reply on GREEN. BLUE then opens a new session using the original inside address and port. The router can reuse the old public port or allocate a new one.
+The [idle configuration](vrf-idle.cfg) applies seven global timers to the same two customer networks as the UDP test. The [peer](vrf_idle_peer.py) uses UDP port 9500 with a 60-second UDP timer. It checks that BLUE receives an early reply, then leaves BLUE idle while GREEN sends a request every 15 seconds. After at least 180 seconds it sends two replies to BLUE's old public endpoint. Each must be followed by three seconds without delivery of a test packet and a successful reply on GREEN. BLUE then opens a new session using the original inside address and port. The router can reuse the old public port or allocate a new one.
 
 ```sh
 export ROSETTA_CACHE_DIR="$(mktemp -d)"
@@ -62,7 +62,7 @@ cap="$ROSETTA_CACHE_DIR/captures"
 python -m lab.c8000v.replay_vrf_idle "$cap/c8000v-readback-verified.txt" "$cap/vrf-idle.json"
 ```
 
-The report records the sent and received packet fingerprints, the public ports and elapsed milliseconds measured by the lab peer. This checks delivery before and after inactivity. The test does not poll the router's translation table or measure the exact deletion time.
+The [saved report](../../fixtures/captures/iosxe/c8000v-vrf-idle/README.md) records the sent and received packet fingerprints, the public ports and elapsed milliseconds measured by the lab peer. The peer counts unrelated UDP packets separately and keeps the original deadlines. For the three VRF labs, an incomplete or noisy console response can trigger up to two fresh queries. A single response must contain every required setting. This checks delivery before and after inactivity. The test does not poll the router's translation table or measure the exact deletion time.
 
 ## Check overlapping TCP sessions with interface and pool overload
 

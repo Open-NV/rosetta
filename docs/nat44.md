@@ -44,7 +44,9 @@ Rosetta stores the settings in `nat44/translation-timeouts`. It writes the gener
 
 The model uses the [IOS XE 17.18.1 NAT schema](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-nat.yang#L865-L878) as a shared input bound for both profiles. It accepts 0 through 536870 seconds or `never`. Rosetta keeps zero and `never` distinct and flags either for review. Verify support on the device, especially on classic IOS. A non-expiring translation can consume capacity long after a client disconnects.
 
-The [saved tests](../tests/opennv/test_common_nat_timers.py) include an Ethernet WAN with PAT, SNMP link traps disabled on the LAN and link logging disabled on the WAN. They detect removed overrides and changed port settings. Actual session expiry and table usage still need live tests. Per-service port timers, entry limits and SD-WAN Manager timers are outside these examples.
+The [saved tests](../tests/opennv/test_common_nat_timers.py) include an Ethernet WAN with PAT, SNMP link traps disabled on the LAN and link logging disabled on the WAN. They detect removed overrides and changed port settings. Per-service port timers, entry limits and SD-WAN Manager timers are outside these examples.
+
+A [virtual IOS XE 17.18.5 router](../fixtures/captures/iosxe/c8000v-vrf-idle/README.md) returned all seven configured values. With a 60-second UDP timer, two probes to a customer idle for three minutes showed no delivery. Both replies to an active customer reached the right VLAN. When the idle customer sent another request, replies resumed on the same public port. The test sampled delivery before and after inactivity. The exact deletion time, other protocols' expiry behavior and table usage remain open.
 
 ## Check the address used for overload
 
