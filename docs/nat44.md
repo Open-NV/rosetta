@@ -28,7 +28,9 @@ The `nat44/dynamic-mapping` row identifies the route map and the address source.
 
 The [tests](../tests/opennv/test_common_nat_route_maps.py) include [dual WAN selection](https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html) and [different pools for different destinations](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13739-nat-routemap.html). They check named and numbered ACLs, permit and deny sequences, rules before and after their definitions, missing references and overload. An additional [IOS XE model example](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-nat.yang#L1406-L1416) reuses one selector across two inside VRFs.
 
-These examples have offline coverage. Confirm route selection, pool use and existing connections during failover in a lab. The examples require one ACL per statement. They exclude reversible rules, match-all statements, multiple interfaces in one match and policy-based routing next-hop actions. The SD-WAN Manager profile has separate syntax and deployment checks.
+In the [IOS XE 17.18.5 Ethernet failover test](../fixtures/captures/iosxe/c8000v-dual-wan/README.md), new UDP flows used the primary, then the backup, then the restored primary. An existing flow went out the backup with the primary address while its return link was down. After recovery, a flow opened on the backup left via the primary and received its reply via the backup. Check provider source filtering and both return paths before assuming session continuity. The test used interface overload. Pool selection during failover and TCP continuity still need testing.
+
+The examples require one ACL per statement. They exclude reversible rules, match-all statements, multiple interfaces in one match and policy-based routing next-hop actions. The SD-WAN Manager profile has separate syntax and deployment checks.
 
 ## Keep explicit session timers
 

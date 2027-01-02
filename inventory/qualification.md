@@ -11,21 +11,21 @@ The table counts each platform and feature pair separately. The working set excl
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [ios](platforms/ios.md) | 177 | 19 | 19 | 2 | 156 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 180 | 6 | 6 | 1 | 173 | 84 | 8 | 11 | 46 |
+| [iosxe](platforms/iosxe.md) | 180 | 6 | 6 | 1 | 173 | 84 | 8 | 12 | 46 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 196 | 41 | 46 | 4 | 146 | 0 | 0 | 0 | 0 |
 | [nxos](platforms/nxos.md) | 175 | 13 | 14 | 1 | 160 | 0 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 173 | 12 | 13 | 1 | 159 | 0 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 173 | 15 | 16 | 1 | 156 | 128 | 30 | 33 | 75 |
 | [sonic](platforms/sonic.md) | 169 | 34 | 45 | 0 | 124 | 128 | 27 | 10 | 34 |
 | [vyos](platforms/vyos.md) | 161 | 15 | 17 | 0 | 144 | 123 | 24 | 28 | 19 |
-| Total | 1404 | 155 | 176 | 10 | 1218 | 463 | 89 | 82 | 174 |
+| Total | 1404 | 155 | 176 | 10 | 1218 | 463 | 89 | 83 | 174 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [EOS flash and USB ZTP inputs](../docs/eos-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. [Native only](../docs/audit.md#what-to-do-if-the-file-is-unsupported) includes separate checks for operations, transactions and Controller policies as well as deliberate rejections. Some cases in a family can remain unsupported even when one is typed.
 
 A `local-operation` observation records a diagnostic command with a measured result. Check the linked evidence for the exact operation. A one-time command can work even when there is no corresponding saved setting. These observations leave the primary example, configuration readback and forwarding counts unchanged.
 
-- [iosxe · Syslog](platforms/iosxe.md) · [source rows 1140 1181 1911 1912 1918 1919 1920 1921](virtual-evidence.psv)
-- [iosxe · SNMP](platforms/iosxe.md) · [source rows 1335 1911 1912 1918 1919 1920 1921](virtual-evidence.psv)
+- [iosxe · Syslog](platforms/iosxe.md) · [source rows 1140 1181 1911 1912 1918 1919 1920 1921 1934](virtual-evidence.psv)
+- [iosxe · SNMP](platforms/iosxe.md) · [source rows 1335 1911 1912 1918 1919 1920 1921 1934](virtual-evidence.psv)
 - [iosxe · Packet capture](platforms/iosxe.md) · [source rows 1087 1400 1424 1425 1427 1902 1903](virtual-evidence.psv)
 - [eos · Zero-touch provisioning](platforms/eos.md) · [source rows 390 1576 1577 1578](virtual-evidence.psv)
 - [eos · Licensing](platforms/eos.md) · [source rows 1760 1761 1762 1763 1765 1766](virtual-evidence.psv)

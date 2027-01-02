@@ -39,7 +39,7 @@ def verify_projection(capture: bytes, source: Path, count: int, reviews: tuple[s
     if not capture.startswith(header):
         raise ConfigError("Unexpected command order or missing readback heading")
     observed = capture[len(header) :].decode("ascii")
-    # The two enable commands can be absent from show running-config.
+    # IOS XE can omit no shutdown from show running-config.
     # Compare only the settings that the collector explicitly selects.
     expected = [line for line in lines if line not in {"!", " no shutdown"}]
     if len(expected) != count or sorted(observed.split("\n")) != sorted([*expected, ""]):

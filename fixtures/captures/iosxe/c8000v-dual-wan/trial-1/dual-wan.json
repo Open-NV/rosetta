@@ -1,0 +1,134 @@
+{
+  "complete": true,
+  "phases": [
+    {
+      "distance": 1,
+      "exchanges": [
+        {
+          "address": "198.51.100.1",
+          "exit": 0,
+          "kind": "new",
+          "port": 5062,
+          "reply": "5f9590161ed05db57f13b945c881ef0a6fecb5f8fa884d6a45ae3263b2685691",
+          "request": "76034e20114d54bfc90f53262fa571ed00065ed0ca14f3af3411c7f9ecd2a21c",
+          "result": "returned",
+          "session": 0
+        },
+        {
+          "address": "198.51.100.1",
+          "exit": 0,
+          "kind": "control",
+          "port": 5062,
+          "reply": "623cf6cf90fecf43a24e7c0b1c4d0b56999bcd8da3e1526edfd3d0cc211d71cb",
+          "request": "ca11741990cbbab75084e5f4af13e3d7de6cab2c5621663f3cdf610f04943ab7",
+          "result": "returned",
+          "session": 0
+        }
+      ],
+      "name": "before",
+      "neighbors": [
+        0,
+        1,
+        2
+      ],
+      "next_hop": "198.51.100.10",
+      "primary": "up"
+    },
+    {
+      "distance": 200,
+      "exchanges": [
+        {
+          "address": "203.0.113.1",
+          "exit": 2,
+          "kind": "new",
+          "port": 5062,
+          "reply": "2652ed250e532ac35d49d7c74686ea38cce0925825c5a70fa4b0862d98d2ba7c",
+          "request": "a7668e2b134d5b32e9e7ba316e274bf7cf7730fbc6b194c8691881b698aa75b8",
+          "result": "returned",
+          "session": 1
+        },
+        {
+          "address": "198.51.100.1",
+          "exit": 2,
+          "kind": "existing",
+          "port": 5062,
+          "request": "b50431cd2b15ac38b13220866029f4830e38e755c3fd52685bfb4029c26dd72b",
+          "result": "return-link-down",
+          "session": 0
+        },
+        {
+          "address": "203.0.113.1",
+          "exit": 2,
+          "kind": "control",
+          "port": 5062,
+          "reply": "97260ef556639379c51a69646d538afec66a79340bdcf46d33d9d4e736073851",
+          "request": "9a06ff247889b6b75a121a5c11446f228694aa1955f1f88657a5d5f24031cce6",
+          "result": "returned",
+          "session": 1
+        }
+      ],
+      "name": "failed",
+      "neighbors": [
+        1,
+        2
+      ],
+      "next_hop": "203.0.113.10",
+      "primary": "down"
+    },
+    {
+      "distance": 1,
+      "exchanges": [
+        {
+          "address": "198.51.100.1",
+          "exit": 0,
+          "kind": "new",
+          "port": 5063,
+          "reply": "3c85161bf0c09f7ac3bdae5cb58c92da6458d70d63ec00258af9080d7b5774c7",
+          "request": "e83b1dc34b48ae7e6f7d0220d824a9b5b6cc3a5b89a00a306bd0fe9d8e238aec",
+          "result": "returned",
+          "session": 2
+        },
+        {
+          "address": "203.0.113.1",
+          "exit": 0,
+          "kind": "existing",
+          "port": 5062,
+          "reply": "fea266ee56b912ac72de8e3cec9cc1143a13b8202032b5ecef9bc491fca192c4",
+          "request": "80b7c34038c63d49193cf94cee4f5ea7aff4245291a852271a100f8f91cd3dd0",
+          "result": "returned",
+          "session": 1
+        },
+        {
+          "address": "198.51.100.1",
+          "exit": 0,
+          "kind": "existing",
+          "port": 5062,
+          "reply": "6bb688a7441fe4ff6c2b45a1923f668e36f42035e6aa79082b605019f1a104d2",
+          "request": "bdc848b6351921f9bde8fa91421d132539f50c6f16adfab2a2c51626ae736ca8",
+          "result": "returned",
+          "session": 0
+        },
+        {
+          "address": "198.51.100.1",
+          "exit": 0,
+          "kind": "control",
+          "port": 5063,
+          "reply": "6646b45800725fb288fc8deb8bd21995900a815597bae877633463b296144500",
+          "request": "f911fd8ad50d7611bc570199593c92385238697a35c0e4a5bd93156a4d629a50",
+          "result": "returned",
+          "session": 2
+        }
+      ],
+      "name": "restored",
+      "neighbors": [
+        0,
+        1,
+        2
+      ],
+      "next_hop": "198.51.100.10",
+      "primary": "up"
+    }
+  ],
+  "readback_sha256": "b447027d29ff59ff9912a1d74d7a21f49d647a1ae5743e4384291d2ace26aa36",
+  "schema": "opennv-c8000v-dual-wan-v1"
+}

@@ -50,6 +50,20 @@ cap="$ROSETTA_CACHE_DIR/captures"
 python -m lab.c8000v.replay_vrf_pat "$cap/c8000v-readback-verified.txt" "$cap/vrf-pat.json"
 ```
 
+## Check dual WAN NAT
+
+Use the licensed image described below. The [input](dual-wan.cfg) connects one client to two simulated providers over three isolated Ethernet links. The [peer](dual_wan_peer.py) disconnects the primary carrier, then restores it. The runner checks the router’s current default route before testing each phase.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/c8000v/run.sh build
+bash lab/c8000v/run.sh dual-wan
+cap="$ROSETTA_CACHE_DIR/captures"
+python -m lab.c8000v.replay_dual_wan "$cap/c8000v-readback-verified.txt" "$cap/dual-wan.json"
+```
+
+Each new UDP flow and its repeat must use the active link and its public address and receive a reply. The report records older flows separately. Replies follow the public address back to its owner. If that link is down, the peer skips the reply and reports `return-link-down`. See the [recorded results and offline replay](../../fixtures/captures/iosxe/c8000v-dual-wan/README.md).
+
 ## Compare active and idle UDP translations
 
 The [idle configuration](vrf-idle.cfg) applies seven global timers to the same two customer networks as the UDP test. The [peer](vrf_idle_peer.py) uses UDP port 9500 with a 60-second UDP timer. It checks that BLUE receives an early reply, then leaves BLUE idle while GREEN sends a request every 15 seconds. After at least 180 seconds it sends two replies to BLUE's old public endpoint. Each must be followed by three seconds without delivery of a test packet and a successful reply on GREEN. BLUE then opens a new session using the original inside address and port. The router can reuse the old public port or allocate a new one.

@@ -33,9 +33,12 @@ def main():
             if row["kind"] == "existing":
                 print(
                     phase["name"],
-                    45000 + row["session"],
-                    row.get("address"),
-                    row.get("port"),
+                    f"client-port={45000 + row['session']}",
+                    "exit="
+                    + {peer.PRIMARY: "primary", peer.BACKUP: "backup", None: "none"}[
+                        row.get("exit")
+                    ],
+                    f"source={row['address']}:{row['port']}" if "address" in row else "source=none",
                     row["result"],
                 )
 
