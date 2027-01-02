@@ -6067,5 +6067,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html",
     "assumption": "Request global CDP activation before defining the same two lists and bindings as the original handoff. Compare readings on the router and confirm actual field suppression on a separate receiving peer.",
     "native": "cdp run\ncdp tlv-list LAB-GLOBAL\n platform\n capability\n cos\n!\ncdp filter-tlv-list LAB-GLOBAL\ncdp tlv-list LAB-EDGE\n version\n native-vlan\n mgmt-address\n!\ninterface GigabitEthernet1\n cdp filter-tlv-list LAB-EDGE\n"
+  },
+  {
+    "id": "iosxe-cdp-filter-wire-baseline",
+    "feature": "cdp",
+    "native": "cdp run\ncdp advertise-v2\ncdp timer 5\ninterface GigabitEthernet1\n no shutdown\n cdp enable\n!\ninterface GigabitEthernet2\n no shutdown\n cdp enable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html",
+    "assumption": "Both Ethernet ports explicitly enable CDPv2 with no named filters. Count announcements containing capability, software version and platform on each link."
+  },
+  {
+    "id": "iosxe-cdp-filter-wire-global",
+    "feature": "cdp",
+    "native": "cdp run\ncdp advertise-v2\ncdp timer 5\ncdp tlv-list LAB-GLOBAL\n platform\n capability\n cos\n!\ncdp tlv-list LAB-EDGE\n version\n native-vlan\n mgmt-address\n!\ncdp filter-tlv-list LAB-GLOBAL\ninterface GigabitEthernet1\n no shutdown\n cdp enable\n!\ninterface GigabitEthernet2\n no shutdown\n cdp enable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html",
+    "assumption": "Bind the global list only. Compare both links before introducing a port override and after removing it."
+  },
+  {
+    "id": "iosxe-cdp-filter-wire-override",
+    "feature": "cdp",
+    "native": "cdp run\ncdp advertise-v2\ncdp timer 5\ncdp tlv-list LAB-GLOBAL\n platform\n capability\n cos\n!\ncdp tlv-list LAB-EDGE\n version\n native-vlan\n mgmt-address\n!\ncdp filter-tlv-list LAB-GLOBAL\ninterface GigabitEthernet1\n no shutdown\n cdp enable\n cdp filter-tlv-list LAB-EDGE\n!\ninterface GigabitEthernet2\n no shutdown\n cdp enable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html",
+    "assumption": "On port one apply the other list while port two keeps the default. Verify capability and platform return on the first link while its software version is suppressed."
+  },
+  {
+    "id": "iosxe-cdp-filter-wire-restored",
+    "feature": "cdp",
+    "native": "cdp run\ncdp advertise-v2\ncdp timer 5\ncdp tlv-list LAB-GLOBAL\n platform\n capability\n cos\n!\ncdp tlv-list LAB-EDGE\n version\n native-vlan\n mgmt-address\n!\ninterface GigabitEthernet1\n no shutdown\n cdp enable\n!\ninterface GigabitEthernet2\n no shutdown\n cdp enable\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html",
+    "assumption": "Keep both named lists after removing their bindings. Verify the two Ethernet ports return to baseline advertisements without deleting the lists."
   }
 ]

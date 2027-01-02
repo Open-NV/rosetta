@@ -52,6 +52,8 @@ For GigabitEthernet1, the lookup returns the following selection.
 {"scope": "interface", "name": "PARTNER", "blocked-tlv": ["mgmt-address"]}
 ```
 
+Run `rosetta check-device iosxe handoff.cfg` to review a candidate. The warning `cdp-port-list-leaves-global-fields-unfiltered` means a port list omits at least one field hidden by the global list. `cdp-filter-global-activation-unconfirmed` means the supplied configuration does not explicitly enable CDP globally. Verify the current device state.
+
 A declared port without either binding returns `None`. An undeclared port raises an error. This lookup reports configuration only. It cannot tell whether a device actually sent a packet.
 
 Rosetta stores named lists under `system/config/cdp-tlv-list`. The `cdp-filter-tlv-list` reference can appear in system or interface configuration. These fields use [Rosetta’s YANG model](../opennv_rosetta/yang/opennv-rosetta.yang). Exporting a filtered configuration to OpenConfig or a profile without an equivalent mapping fails so the filter cannot disappear silently.
@@ -63,7 +65,7 @@ Rosetta stores named lists under `system/config/cdp-tlv-list`. The `cdp-filter-t
 - Check the actual release. Cisco lists [IOS 15.4(1)T](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) and [IOS XE 3.10S](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html). The command reference describes one binding per interface, port precedence and limitations after reload or failover. Translation gives a complete configuration. Replacing an existing binding on a running router can require explicit removal first.
 - Observe the receiving peer before and after the change. Check phone VLAN selection, power negotiation and any topology tool that relies on the blocked fields. Repeat after reboot and after switching to the standby router if applicable.
 
-The [IOS](../fixtures/research/ios.json) and [IOS XE](../fixtures/research/iosxe.json) files include twelve and thirteen cases respectively with `cdp-filter` in the ID. They cover 18 member names, activation, port ranges, standalone definitions and overrides. The comparison ignores member ordering and flags missing fields and changed bindings.
+The [IOS](../fixtures/research/ios.json) and [IOS XE](../fixtures/research/iosxe.json) files include 12 and 17 cases respectively with `cdp-filter` in the ID. They cover 18 member names, activation, port ranges, standalone definitions and overrides. The comparison ignores member ordering and flags missing fields and changed bindings.
 
 ## What the Cisco image did
 
@@ -72,6 +74,24 @@ On a fresh Catalyst 8000V running IOS XE 17.18.05, the [first attempt](../fixtur
 On a [second boot](../fixtures/captures/iosxe/c8000v-cdp-filter/trial-2/projection.psv), `show cdp` reported that discovery was disabled. After `cdp run`, it reported an advertisement interval. This time the router accepted both bindings. The global binding appeared in two reads. The exact interface binding did not match either time.
 
 The [first command plan](../lab/c8000v/cdp-filter.psv) is unchanged between the two trials. To reproduce the second trial, use `python -m lab.batch --iosxe cdp-filter-active`. A command prompt alone cannot tell us what a neighbor sees.
+
+## What actually reached the two neighbors
+
+The [first two-link run](../fixtures/captures/iosxe/c8000v-cdp-filter/trial-3/provenance.json) timed out while changing the router hostname, before any CDP commands ran. The [repeat](../fixtures/captures/iosxe/c8000v-cdp-filter/trial-4/projection.psv) used the factory prompt and explicitly enabled CDP and both Ethernet links. This time the interface binding appeared in the selected running configuration. Several setup details changed, so the earlier missing line remains unexplained.
+
+The global list hid capability and platform. The port list hid software version. The observer checked those three fields on both links in each of five 22-second windows. The table lists which of the three fields were visible in **every** advertisement in each window.
+
+| Change | GigabitEthernet1 | Frames | GigabitEthernet2 | Frames |
+| --- | --- | ---: | --- | ---: |
+| Start without filters | All three | 5 | All three | 5 |
+| Apply global list | Version | 5 | Version | 5 |
+| Override port 1 | Capability and platform | 4 | Version | 5 |
+| Remove the override | Version | 4 | Version | 5 |
+| Remove global binding | All three | 5 | All three | 5 |
+
+The exception replaced the global filter. It let capability and platform through on port 1 again. All 48 CDPv2 frames matched the predictions. This checks outgoing announcements only. The test did not measure the other fields, forwarding, failover or persistence.
+
+Run `python -m lab.batch --iosxe cdp-wire` for this two-link test. The [test plan](../lab/c8000v/run-c8000v-cdp-wire.exp) uses one boot for all five stages. The [saved record](../fixtures/captures/iosxe/c8000v-cdp-filter/trial-4/provenance.json) links each stage to an IOS XE example. To review the counts without starting Docker, run `python -m lab.c8000v.replay_cdp_wire fixtures/captures/iosxe/c8000v-cdp-filter/trial-4/projection.psv`.
 
 ## What the Arista image did
 

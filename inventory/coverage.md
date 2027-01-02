@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [256](../fixtures/typed/ios.json) | [638](../fixtures/research/ios.json) | 630 | 0 | 167 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [867](../fixtures/research/iosxe.json) | 844 | 0 | 187 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [871](../fixtures/research/iosxe.json) | 848 | 0 | 187 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [340](../fixtures/research/iosxe_sdwan.json) | 330 | 0 | 108 |
 | nxos | [249](../fixtures/typed/nxos.json) | [517](../fixtures/research/nxos.json) | 493 | 0 | 153 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
@@ -1529,6 +1529,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-cdp-filter-two-ports | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
 | iosxe-cdp-filter-forward-reference | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/cdp-15-mt-book_chapter_01.html) |
 | iosxe-cdp-filter-override-active | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
+| iosxe-cdp-filter-wire-baseline | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
+| iosxe-cdp-filter-wire-global | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
+| iosxe-cdp-filter-wire-override | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
+| iosxe-cdp-filter-wire-restored | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html) |
 
 ## iosxe_sdwan
 

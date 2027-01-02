@@ -953,12 +953,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
         issues.add("ssh-source-address-and-vrf-review-required")
     if "cdp-tlv-list" in system:
         issues.add("cdp-filter-advertisement-and-reload-review-required")
-        if "cdp-filter-tlv-list" in system and any(
-            cfg.get("cdp-filter-tlv-list", system["cdp-filter-tlv-list"])
-            != system["cdp-filter-tlv-list"]
-            for cfg in port_configs
-        ):
+        blocked = {row["name"]: set(row["blocked-tlv"]) for row in system["cdp-tlv-list"]}
+        default = system.get("cdp-filter-tlv-list")
+        bound = {cfg["cdp-filter-tlv-list"] for cfg in port_configs if "cdp-filter-tlv-list" in cfg}
+        if (default or bound) and not system.get("cdp-enabled"):
+            issues.add("cdp-filter-global-activation-unconfirmed")
+        if default and bound - {default}:
             issues.add("cdp-interface-filter-overrides-global")
+            if any(blocked[default] - blocked[name] for name in bound):
+                issues.add("cdp-port-list-leaves-global-fields-unfiltered")
     if profile == "iosxr":
         if any(c.get("cdp-enabled") for c in port_configs) and not system.get("cdp-enabled"):
             issues.add("xr-cdp-global-activation-review-required")

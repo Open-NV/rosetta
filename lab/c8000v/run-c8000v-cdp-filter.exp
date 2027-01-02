@@ -1,7 +1,9 @@
 # Bounded CDP TLV filter probe. Only approved commands from cdp-filter.psv.
+set cdp_prompt_name ROSETTA-C8000V
 proc cdp_filter_probe {id command before enters expected_scope} {
     global timeout terms_prompt_pattern command_timeout_seconds
     set_stage_timeout "CDP TLV filter command" $command_timeout_seconds $id
+    set mode_pattern [format {%s\((config[-a-zA-Z0-9_]*)\)# *$} $::cdp_prompt_name]
     set state accepted
     send -- "$command\r"
     expect {
@@ -14,7 +16,7 @@ proc cdp_filter_probe {id command before enters expected_scope} {
             if {$state ne "rejected"} { set state error }
             exp_continue -continue_timer
         }
-        -re {ROSETTA-C8000V\((config[-a-zA-Z0-9_]*)\)# *$} {
+        -re $mode_pattern {
             set actual $expect_out(1,string)
             if {$state eq "accepted" && $enters && $actual eq $before} { set state unchanged }
             if {$state eq "accepted" && $actual ne $expected_scope} { exit 1 }
@@ -30,6 +32,7 @@ proc cdp_filter_probe {id command before enters expected_scope} {
 proc cdp_filter_readback {stage} {
     global timeout terms_prompt_pattern readback_timeout_seconds
     set_stage_timeout "CDP TLV filter readback" $readback_timeout_seconds $stage
+    set exec_pattern [format {%s# *$} $::cdp_prompt_name]
     set scope global
     set selected {}
     send -- "show running-config\r"
@@ -58,7 +61,7 @@ proc cdp_filter_readback {stage} {
             }
             exp_continue -continue_timer
         }
-        -re {ROSETTA-C8000V#[ \t]*$} { }
+        -re $exec_pattern { }
         timeout { puts stderr "C8000V CDP filter readback timeout"; exit 124 }
         eof { qemu_failure "CDP TLV filter readback" }
     }
@@ -87,8 +90,8 @@ proc cdp_filter_status {} {
     }
 }
 
-proc cdp_filter_run {{active 0}} {
-    global capture cdp_filter_allowed
+proc cdp_filter_plan {} {
+    global cdp_filter_allowed
     set f [open [file join [file dirname [info script]] cdp-filter.psv] r]
     set rows [split [string trimright [read $f]] "\n"]
     close $f
@@ -115,6 +118,12 @@ proc cdp_filter_run {{active 0}} {
         {edge-list|mgmt-address} edge-mgmt-address
         {interface|cdp filter-tlv-list LAB-EDGE} interface-apply
     } { dict set cdp_filter_allowed $key $id }
+    return [list $ids $commands]
+}
+
+proc cdp_filter_run {{active 0}} {
+    global capture
+    lassign [cdp_filter_plan] ids commands
     array set state {}
     foreach id $ids { set state($id) skipped }
 

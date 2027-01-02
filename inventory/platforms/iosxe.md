@@ -110,7 +110,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | P | [documented 1281](#source-1281) · [documented 1861](#source-1861) · [documented 1867](#source-1867) · [documented 1869](#source-1869) | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2993) · [Strict 40](../../fixtures/research/iosxe.json#L3573) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | H | — | — | [Plan 14](../../fixtures/hardware/iosxe.json#L633) | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [documented 896](#source-896) | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) · [Plan 3](../../fixtures/hardware/iosxe.json#L345) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | T | [vendor-pass 12](#source-12) · [documented 1879](#source-1879) · [local-readback 1881](#source-1881) · [local-mismatch 1882](#source-1882) · [local-readback 1883](#source-1883) · [local-mismatch 1884](#source-1884) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 16](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
+| CDP | T | [vendor-pass 12](#source-12) · [documented 1879](#source-1879) · [local-readback 1881](#source-1881) · [local-mismatch 1882](#source-1882) · [local-readback 1883](#source-1883) · [local-mismatch 1884](#source-1884) · [local-incomplete 1885](#source-1885) · [local-readback 1886](#source-1886) · [local-control-plane 1887](#source-1887) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 20](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-readback 1142](#source-1142) · [local-readback 1183](#source-1183) | [Path](../schema/search.md#match-iosxe-lldp) | [Vector 6](../../fixtures/typed/iosxe.json#L1851) · [Strict 10](../../fixtures/research/iosxe.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-multichassis-aggregation) | [Strict 1](../../fixtures/research/iosxe.json#L1291) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing and XR nV satellite links |
@@ -2004,3 +2004,21 @@ After explicit cdp run on a fresh guest the status described an advertisement in
 **local-mismatch** · [Catalyst 8000V 17.18.05 CDP port binding trial 2](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-2/projection.psv)
 
 The router accepted the GigabitEthernet1 filter command but its exact line did not match on either scoped read. This trial measured no peer advertisements.
+
+### Source 1885
+
+**local-incomplete** · [Catalyst 8000V 17.18.05 CDP peer trial 3](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-3/provenance.json)
+
+Setup timed out before any CDP commands or observations. The repeat used the original router prompt.
+
+### Source 1886
+
+**local-readback** · [Catalyst 8000V 17.18.05 CDP peer trial 4](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-4/projection.psv)
+
+With both links and CDP explicitly enabled the port binding matched in the override window. The global binding remained when the override was removed. Both were absent after removing the global binding.
+
+### Source 1887
+
+**local-control-plane** · [Catalyst 8000V 17.18.05 CDP peer trial 4](../../fixtures/captures/iosxe/c8000v-cdp-filter/trial-4/projection.psv)
+
+Across 48 CDPv2 advertisements the global list suppressed capability and platform. The override on port one restored both and suppressed software version. Port two kept the default. Removing each binding restored the predicted fields.

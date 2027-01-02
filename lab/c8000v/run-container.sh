@@ -268,7 +268,7 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = appnav ]; then
 fi
 
 cdp_trial=$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)
-if [ "$cdp_trial" = cdp-filter ] || [ "$cdp_trial" = cdp-filter-active ]; then
+if [ "$cdp_trial" = cdp-filter ] || [ "$cdp_trial" = cdp-filter-active ] || [ "$cdp_trial" = cdp-wire ]; then
     target="/captures/c8000v-$cdp_trial.psv"
     status="/captures/c8000v-$cdp_trial-status.txt"
     test ! -e "$target"

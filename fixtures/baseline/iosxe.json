@@ -9343,6 +9343,207 @@
       }
     }
   },
+  "iosxe-cdp-filter-wire-baseline": {
+    "native_sha256": "683982e9a703b56c92f34095abf8f7f4ad5bf6ef403d74ed63d7ebcdf2a1bd9a",
+    "statements": 9,
+    "syntax_sha256": "58693db479e968462347e7b1d3589a4bc26de9a50cd59d3ee9e9713e9a078ca6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "cdp-enabled": true,
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-timer": 5,
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-wire-global": {
+    "native_sha256": "311c27c44d6d07436231f5aacd52cd708901358b3d8d9630c5733461d8585a3d",
+    "statements": 18,
+    "syntax_sha256": "b6840384dae9155c4ce101cdb4475635a8abc2dd84b5ee5b33fda57b9c6a774d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "cdp-enabled": true,
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-filter-tlv-list": "LAB-GLOBAL",
+            "cdp-timer": 5,
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "platform",
+                  "capability",
+                  "cos"
+                ],
+                "name": "LAB-GLOBAL"
+              },
+              {
+                "blocked-tlv": [
+                  "version",
+                  "native-vlan",
+                  "mgmt-address"
+                ],
+                "name": "LAB-EDGE"
+              }
+            ],
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-wire-override": {
+    "native_sha256": "c83ad76ce20926abd2333544a9922e74fa3f5d08694745af8e26517736d950dc",
+    "statements": 19,
+    "syntax_sha256": "b755ef982144c2afe9469ea7dc4ed0d6a50ec6cc3285afff79a7ee956f9e9402",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "cdp-filter-tlv-list": "LAB-EDGE",
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "cdp-enabled": true,
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-filter-tlv-list": "LAB-GLOBAL",
+            "cdp-timer": 5,
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "platform",
+                  "capability",
+                  "cos"
+                ],
+                "name": "LAB-GLOBAL"
+              },
+              {
+                "blocked-tlv": [
+                  "version",
+                  "native-vlan",
+                  "mgmt-address"
+                ],
+                "name": "LAB-EDGE"
+              }
+            ],
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-filter-wire-restored": {
+    "native_sha256": "fc880e3b9a7a62eccb94df786049860338d5adceeac18ec9346239daca3789b1",
+    "statements": 17,
+    "syntax_sha256": "565fd0b969d5b52aecbf2cc355c2d9ffc1496fe03adb68552f1a8067a704f08e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "cdp-enabled": true,
+                "enabled": true,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-timer": 5,
+            "cdp-tlv-list": [
+              {
+                "blocked-tlv": [
+                  "platform",
+                  "capability",
+                  "cos"
+                ],
+                "name": "LAB-GLOBAL"
+              },
+              {
+                "blocked-tlv": [
+                  "version",
+                  "native-vlan",
+                  "mgmt-address"
+                ],
+                "name": "LAB-EDGE"
+              }
+            ],
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
   "iosxe-cdp-suppression": {
     "native_sha256": "a7f8052fb17683ecef1b02e83e23d957bb3e8548fbbcafb1b74f7d43818aa3f3",
     "statements": 3,

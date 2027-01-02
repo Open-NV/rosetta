@@ -1,0 +1,14 @@
+read|baseline|interface
+frames|baseline|5 5 5 5 5 5 5 5
+command|global|accepted
+read|global|global-list,global-capability,global-platform,global-cos,edge-list,edge-version,edge-native-vlan,edge-mgmt-address,global-apply,interface
+frames|global|5 0 5 0 5 0 5 0
+command|override|accepted
+read|override|global-list,global-capability,global-platform,global-cos,edge-list,edge-version,edge-native-vlan,edge-mgmt-address,global-apply,interface,interface-apply
+frames|override|4 4 0 4 5 0 5 0
+command|inherit|accepted
+read|inherit|global-list,global-capability,global-platform,global-cos,edge-list,edge-version,edge-native-vlan,edge-mgmt-address,global-apply,interface
+frames|inherit|4 0 4 0 5 0 5 0
+command|restored|accepted
+read|restored|global-list,global-capability,global-platform,global-cos,edge-list,edge-version,edge-native-vlan,edge-mgmt-address,interface
+frames|restored|5 5 5 5 5 5 5 5

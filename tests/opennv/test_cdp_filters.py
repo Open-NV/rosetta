@@ -47,7 +47,7 @@ def test_cross_platform_preserves_all_documented_filters(profile):
     members = set()
     for raw in samples(profile).values():
         data = parse(profile, raw)
-        for row in data[ROOT]["system"]["config"][LISTS]:
+        for row in data[ROOT]["system"]["config"].get(LISTS, []):
             members.update(row["blocked-tlv"])
         for target in IOS:
             rendered = translate(target, data)
@@ -199,3 +199,18 @@ def test_readback_ignores_member_order_but_detects_a_lost_field_or_binding():
     )
     assert moved.comparison == "different"
     assert moved.changed_fields == ("interfaces/interface/config/cdp-filter-tlv-list",)
+
+
+def test_override_review_only_flags_fields_absent_from_the_selected_list():
+    raw = samples("iosxe")["override"]
+    global_off = "cdp-filter-global-activation-unconfirmed"
+    exposure = "cdp-port-list-leaves-global-fields-unfiltered"
+    assert {global_off, exposure} <= set(check_device("iosxe", raw).candidate.issues)
+    active = samples("iosxe")["override-active"]
+    verdict = check_device("iosxe", active).candidate
+    assert global_off not in verdict.issues and exposure in verdict.issues
+    strict = active.replace(" version\n", " version\n platform\n capability\n cos\n")
+    extra = check_device("iosxe", strict).candidate
+    assert "cdp-interface-filter-overrides-global" in extra.issues
+    assert exposure not in extra.issues
+    assert global_off not in check_device("iosxe", samples("iosxe")["staged"]).candidate.issues

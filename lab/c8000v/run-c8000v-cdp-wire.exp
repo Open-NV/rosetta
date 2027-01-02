@@ -1,0 +1,60 @@
+# Observe both private Ethernet links before, between and after the bindings.
+proc cdp_wire_window {out phase} {
+    checked_command end [format {%s# *$} $::cdp_prompt_name] "finish $phase"
+    after 8000
+    puts $out "read|$phase|[join [cdp_filter_readback $phase] ,]"
+    set numbers [exec timeout 36 python3 -I /lab/cdp_peer.py]
+    if {![regexp {^[0-9]{1,2}( [0-9]{1,2}){7}$} $numbers]} { exit 1 }
+    puts $out "frames|$phase|$numbers"
+    flush $out
+    puts stderr "C8000V stage: CDP $phase observed"
+    if {$phase ne "restored"} {
+        checked_command "configure terminal" [format {%s\(config\)# *$} $::cdp_prompt_name] "enter config after $phase"
+    }
+}
+
+proc cdp_wire_run {} {
+    global capture
+    lassign [cdp_filter_plan] ids commands
+    set global_mode [format {%s\(config\)# *$} $::cdp_prompt_name]
+    set interface_mode [format {%s\(config-if\)# *$} $::cdp_prompt_name]
+    set list_mode [format {%s\(config-tlv-list\)# *$} $::cdp_prompt_name]
+    # Use the factory prompt. Avoid changing hostname on a guest still starting services.
+    after 25000
+    checked_command "terminal length 0" [format {%s# *$} $::cdp_prompt_name] "disable pagination"
+    checked_command "configure terminal" $global_mode "enable advertisement controls"
+    foreach command {"cdp run" "cdp advertise-v2" "cdp timer 5"} {
+        checked_command $command $global_mode "set CDP controls"
+    }
+    foreach port {1 2} {
+        checked_command "interface GigabitEthernet$port" $interface_mode "select private link $port"
+        checked_command "no shutdown" $interface_mode "activate private link $port"
+        checked_command "cdp enable" $interface_mode "enable CDP on private link $port"
+        checked_command exit $global_mode "leave private link $port"
+    }
+    set out [open "$capture.part" {WRONLY CREAT EXCL} 0600]
+    cdp_wire_window $out baseline
+    foreach id {global-list global-platform global-capability global-cos global-exit edge-list edge-version edge-native-vlan edge-mgmt-address edge-exit} {
+        set mode [expr {[string match "*-exit" $id] ? $global_mode : $list_mode}]
+        checked_command [dict get $commands $id] $mode "define $id"
+    }
+    puts $out "command|global|[cdp_filter_probe global [dict get $commands global-apply] config 0 config]"
+    cdp_wire_window $out global
+    foreach phase {override inherit} {
+        checked_command [dict get $commands interface] $interface_mode "select port for $phase"
+        set command [dict get $commands interface-apply]
+        if {$phase eq "inherit"} { set command "no $command" }
+        puts $out "command|$phase|[cdp_filter_probe $phase $command config-if 0 config-if]"
+        cdp_wire_window $out $phase
+    }
+    set command "no [dict get $commands global-apply]"
+    puts $out "command|restored|[cdp_filter_probe restored $command config 0 config]"
+    cdp_wire_window $out restored
+    close $out
+    file rename "$capture.part" $capture
+    set status_path "[file rootname $capture]-status.txt"
+    set status [open "$status_path.part" {WRONLY CREAT EXCL} 0600]
+    puts $status complete
+    close $status
+    file rename "$status_path.part" $status_path
+}

@@ -5146,3 +5146,7 @@ iosxe-cdp-filter-staged|CDP
 iosxe-cdp-filter-two-ports|CDP
 iosxe-cdp-filter-forward-reference|CDP
 iosxe-cdp-filter-override-active|CDP
+iosxe-cdp-filter-wire-baseline|CDP
+iosxe-cdp-filter-wire-global|CDP
+iosxe-cdp-filter-wire-override|CDP
+iosxe-cdp-filter-wire-restored|CDP

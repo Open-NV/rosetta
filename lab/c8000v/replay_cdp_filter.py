@@ -74,6 +74,24 @@ def select_readback(text: str) -> list[str]:
     return selected
 
 
+def parse_read(line, stage):
+    known = set(SCOPED_LINES)
+    fields = line.split("|")
+    if len(fields) != 3 or fields[:2] != ["read", stage]:
+        raise ValueError("Malformed CDP readback phase")
+    ids = fields[2].split(",") if fields[2] else []
+    if not set(ids) <= known or len(ids) != len(set(ids)):
+        raise ValueError("malformed or invalid CDP readback")
+    scope = "global"
+    for row_id in ids:
+        expected = SCOPED_LINES[row_id][0]
+        if expected == "global":
+            scope = row_id if row_id in {"interface", "global-list", "edge-list"} else "global"
+        elif expected != scope:
+            raise ValueError("CDP readback outside its configured scope")
+    return ids
+
+
 def replay(text: str) -> dict:
     """Validate command outcomes and scoped selected-read observations."""
     _plan()
@@ -121,22 +139,8 @@ def replay(text: str) -> dict:
         states[row_id] = status
         by_status[status].append(row_id)
     readback = {}
-    known = set(SCOPED_LINES)
     for line, stage in zip(lines[len(ROWS) :], ("first", "repeat"), strict=True):
-        fields = line.split("|")
-        if len(fields) != 3 or fields[:2] != ["read", stage]:
-            raise ValueError("Malformed CDP readback phase")
-        ids = fields[2].split(",") if fields[2] else []
-        if not set(ids) <= known or len(ids) != len(set(ids)):
-            raise ValueError("malformed or invalid CDP readback")
-        scope = "global"
-        for row_id in ids:
-            expected = SCOPED_LINES[row_id][0]
-            if expected == "global":
-                scope = row_id if row_id in {"interface", "global-list", "edge-list"} else "global"
-            elif expected != scope:
-                raise ValueError("CDP readback outside its configured scope")
-        readback[stage] = ids
+        readback[stage] = parse_read(line, stage)
     return {"by_status": by_status, "readback": readback, **activation}
 
 

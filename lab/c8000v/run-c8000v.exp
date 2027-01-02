@@ -62,13 +62,14 @@ set partner hubport,id=isolated0,hubid=1
 set lan hubport,id=isolated1,hubid=2
 set acl6 [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "acl6"}]
 set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "acl-portable"}]
+set cdp_wire [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-wire"}]
 set mac0 ""
 set mac1 ""
-if {$acl6 || $portable} {
+if {$acl6 || $portable || $cdp_wire} {
     set mac0 ",mac=52:54:00:12:34:56"
     set mac1 ",mac=52:54:00:12:34:57"
 }
-if {$rip_peer || $bfd_static || $acl6 || $portable} {
+if {$rip_peer || $bfd_static || $acl6 || $portable || $cdp_wire} {
     set partner socket,id=isolated0,udp=127.0.0.1:21701,localaddr=127.0.0.1:21711
     set lan socket,id=isolated1,udp=127.0.0.1:21702,localaddr=127.0.0.1:21712
 }
@@ -231,6 +232,14 @@ proc checked_command {command expected_prompt description} {
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "levels"} {
     source [file join [file dirname [info script]] run-c8000v-survey.exp]
     survey_levels $base_name
+    exit 0
+}
+
+if {$cdp_wire} {
+    source [file join [file dirname [info script]] run-c8000v-cdp-filter.exp]
+    source [file join [file dirname [info script]] run-c8000v-cdp-wire.exp]
+    set cdp_prompt_name $base_name
+    cdp_wire_run
     exit 0
 }
 

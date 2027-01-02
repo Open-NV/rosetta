@@ -49,6 +49,7 @@ IOSXE = (
     "appnav",
     "cdp-filter",
     "cdp-filter-active",
+    "cdp-wire",
     "dhcpv6-pd",
     "eogre",
     "handoff",
@@ -434,6 +435,11 @@ def case_counts(job, folder):
             "accepted_without_two_matches": len(accepted - (first & repeat)),
             **{key: len(ids) for key, ids in states.items() if key != "accepted"},
         }
+    elif job.profile == "c8000v" and job.args == ("cdp-wire",):
+        from lab.c8000v.replay_cdp_wire import counts, replay
+
+        report = replay((folder / "captures/c8000v-cdp-wire.psv").read_bytes())
+        passed, total = counts(report)
     elif job.profile == "c8000v" and job.args == ("eogre",):
         from lab.c8000v.replay_eogre import replay
 

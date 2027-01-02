@@ -1,0 +1,50 @@
+{
+  "platform": "iosxe",
+  "image": "Catalyst 8000V IOS XE 17.18.05",
+  "image_checksum": "sha512:4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "network": "none",
+  "cpus": 1,
+  "removed": true,
+  "command": "python -m lab.batch --iosxe cdp-wire",
+  "capture_file": "projection.psv",
+  "capture_sha256": "e0891eec96094ae4f396164054d3f0d0e150385fa1f008d3a6bb7339981003e0",
+  "trial": {
+    "inputs": [
+      "cdp-wire"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1338.7,
+    "passed": 5,
+    "failed": 0
+  },
+  "source_fixtures": {
+    "baseline": "iosxe-cdp-filter-wire-baseline",
+    "global": "iosxe-cdp-filter-wire-global",
+    "override": "iosxe-cdp-filter-wire-override",
+    "inherit": "iosxe-cdp-filter-wire-global",
+    "restored": "iosxe-cdp-filter-wire-restored"
+  },
+  "runner_sha256": {
+    "lab/c8000v/Dockerfile": "75223daac6c04fd20a9f48c50d556777b09e42f58a780858607d056e6c54f6e1",
+    "lab/c8000v/cdp-filter.psv": "5728a5b4631fa40ee1cabef23b6253469475d95e018f418e2e90eb2d3bb06c0d",
+    "lab/c8000v/cdp_peer.py": "aef898f45b46994706893e2bb32bbf5be207f2701a540378ca1af77fe3e2ce56",
+    "lab/c8000v/run-c8000v-cdp-filter.exp": "3e3955c13ff46076d4b649fa3e39bd33c54efc7984d823c86ce0acd8e301903c",
+    "lab/c8000v/run-c8000v-cdp-wire.exp": "08c35816c6743cfe67e1ee1ba457aeff2962e66fa15bdf16c7a07aeac12ffe2d",
+    "lab/c8000v/run-c8000v.exp": "080ef44d961b7241163accaa9a94cad89c5a6784bd0521d7ae1ea27b2dae43b8",
+    "lab/c8000v/run-container.sh": "2757974e21427a9ad68e1917b54c031c182a2b477160dc63456a9844fb30b10e",
+    "lab/c8000v/run.sh": "3edc397beab61cae276238fd26d63417e2d597efe144592c398f117a4e4fbc13"
+  },
+  "links": [
+    "GigabitEthernet1",
+    "GigabitEthernet2"
+  ],
+  "counters_per_link": [
+    "valid_cdpv2",
+    "capability",
+    "software_version",
+    "platform"
+  ],
+  "settle_seconds": 8,
+  "window_seconds": 22,
+  "scope": "Each stage measures selected fields in unsolicited frames on two isolated links. The later stages remove the port filter and then the global filter. No packet contents were saved. Other fields, reload, failover and hardware behavior remain untested."
+}

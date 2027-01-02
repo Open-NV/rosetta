@@ -33,5 +33,6 @@
     "lab/c8000v/run-container.sh": "1bb48686ea5886df1f038eee4395f51990327c9c8751f561e4a9adcac37a7464",
     "lab/c8000v/run.sh": "8f3236bbb018746bb1b92ec22ba8832d17b651813d94fd202ac040697de2cce6"
   },
-  "scope": "A fresh guest reported disabled before cdp run and described an advertising interval afterwards. The router accepted both bindings. Only the global one matched the exact scoped lines on both reads. No peer traffic was measured."
+  "scope": "A fresh guest reported disabled before cdp run and described an advertising interval afterwards. The router accepted both bindings. Only the global one matched the exact scoped lines on both reads. No peer traffic was measured.",
+  "runner_revision": "407b43ba8a43e96e400896255f1f8cb0cb048733"
 }

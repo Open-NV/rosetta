@@ -18,6 +18,8 @@ The host verifies the local image digest, streams it into the private container 
 
 Run `python -m lab.batch --iosxe cdp-filter` to try two named lists, one global binding and one Ethernet override in one boot. The [command plan](cdp-filter.psv) and [replay tool](replay_cdp_filter.py) keep accepted commands separate from two scoped reads. See [which outbound fields a port selects](../../docs/cdp-filters.md).
 
+The `cdp-filter-active` variant adds an explicit `cdp run` between two checks of the global discovery status. Use `python -m lab.batch --iosxe cdp-wire` to observe the selected fields on [two separate Ethernet links](../../docs/cdp-filters.md#what-actually-reached-the-two-neighbors). The observer accepts CDPv2 frames from the assigned guest MAC and corresponding QEMU loopback port. The links have no uplink. It saves only counts. Five phases share one boot.
+
 ## AppNav-XE and WAAS
 
 Run `python -m lab.batch --iosxe appnav` from the checkout to probe a disabled WAAS context. The test uses fixed documentation addresses and never sends an enable command for the service. It records command results and two selected reads. A rejected parent skips its children. The ordinary Ethernet interface alone contributes no AppNav match. See [what the commands test and how to replay the results](../../docs/appnav.md).
