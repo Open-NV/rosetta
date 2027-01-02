@@ -1,0 +1,87 @@
+# Runs only after saving the filtered edge configuration. Never log the trap community.
+proc alert_query {command} {
+    global timeout terms_prompt_pattern
+    set_stage_timeout "link status" 30 "check per-interface state"
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% invalid input|% incomplete command|% ambiguous command|% error|--more--)} {
+            full_mismatch "alert-query-rejected"
+        }
+        -re {ROSETTA-C8000V# *$} { return $expect_out(buffer) }
+        timeout { exit 124 }
+        eof { qemu_failure "link status" }
+    }
+}
+
+proc assert_link_state {direction} {
+    set text [alert_query "show interfaces GigabitEthernet1 | include line protocol is"]
+    if {![regexp {GigabitEthernet1 is (up|down), line protocol is (up|down)\M} $text -> port protocol] ||
+            $port ne $direction || $protocol ne $direction} {
+        full_mismatch "unexpected-carrier-$direction"
+    }
+}
+
+proc alert_wait {channel marker} {
+    if {[gets $channel reply] < 0 || $reply ne $marker} {
+        full_mismatch "alert-receiver-$marker"
+    }
+}
+
+proc alert_trial {} {
+    set exec_prompt {ROSETTA-C8000V# *$}
+    set cfg {ROSETTA-C8000V\(config\)# *$}
+    set iface {ROSETTA-C8000V\(config-if\)# *$}
+    set key [exec python3 -I -c {import secrets; print(secrets.token_hex(10))}]
+    checked_command "configure terminal" $cfg "enable local receivers"
+    checked_command "arp 198.51.100.10 0200.0000.0080 arpa" $cfg "isolated receiver address"
+    checked_command "logging host 198.51.100.10" $cfg "local syslog destination"
+    checked_command "logging trap informational" $cfg "include line protocol messages"
+    checked_command "snmp-server enable traps snmp linkdown linkup" $cfg "enable global link traps"
+    checked_command "snmp-server host 198.51.100.10 traps version 2c $key snmp" $cfg "temporary SNMP destination"
+    set ::sent_commands {}
+    checked_command end $exec_prompt "check receiver setup"
+    after 12000
+    set indexes [alert_query "show snmp mib ifmib ifindex"]
+    if {![regexp -nocase {GigabitEthernet1: +Ifindex *= *([0-9]+)} $indexes -> idx]} {
+        full_mismatch "missing-link-ifindex"
+    }
+    assert_link_state up
+    set channel [open {|timeout 420 python3 -I /lab/alert_peer.py --observe 2>@stderr} r+]
+    fconfigure $channel -buffering line -translation lf
+    puts $channel $key
+    unset key
+    puts $channel $idx
+    alert_wait $channel ready
+    foreach {phase snmp logging} {before 1 1 snmp-off 0 1 logging-off 1 0 both-off 0 0 restored 1 1} {
+        checked_command "configure terminal" $cfg "start $phase"
+        checked_command "interface GigabitEthernet1" $iface "select subject port"
+        set trap_command "snmp trap link-status"
+        set log_command "logging event link-status"
+        if {!$snmp} { set trap_command "no $trap_command" }
+        if {!$logging} { set log_command "no $log_command" }
+        checked_command $trap_command $iface "set SNMP $phase"
+        checked_command $log_command $iface "set logging $phase"
+        checked_command end $exec_prompt "finish $phase"
+        after 2000
+        set cfg_text [alert_query "show running-config interface GigabitEthernet1"]
+        if {![regexp {[\r\n]interface GigabitEthernet1[\r\n]} $cfg_text] ||
+            ![regexp {[\r\n] +ip nat inside[\r\n]} $cfg_text] ||
+            [regexp {[\r\n] +no snmp trap link-status[\r\n]} $cfg_text] == $snmp ||
+            [regexp {[\r\n] +no logging event link-status[\r\n]} $cfg_text] == $logging} {
+            full_mismatch "alert-readback-$phase"
+        }
+        puts $channel "$phase $snmp $logging"
+        foreach direction {down up} {
+            alert_wait $channel probe
+            checked_command "ping 198.51.100.10 repeat 1 timeout 1" $exec_prompt "send collector control $phase $direction"
+            alert_wait $channel check
+            assert_link_state $direction
+            puts $channel "confirmed $direction"
+            alert_wait $channel recorded
+            puts stderr "C8000V stage: observed $phase $direction"
+        }
+    }
+    alert_wait $channel finished
+    close $channel
+}

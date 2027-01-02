@@ -23,6 +23,7 @@ Commands:
   rip-peer check live RIP advertisements, import controls, forwarding and withdrawal
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
   edge     verify interface PAT, inbound BGP policy and per-port link notifications
+  link-alerts   verify interface trap and logging suppression across carrier changes
   edge-traffic  also verify NAT traffic and replies on two isolated Ethernet links
   ethernet check Ethernet first and record individual uRPF/MPLS/LDP parser outcomes
   urpf     check fixed isolated dual-stack strict/loose uRPF command forms
@@ -185,6 +186,12 @@ start_container() {
   umask 077
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
+  if [[ "$readback_mode" == 'link-alerts' ]]; then
+    test ! -e "$CAPTURE_DIR/link-alerts.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
+      echo 'Use a fresh cache for link-alerts.' >&2
+      exit 1
+    }
+  fi
   if [[ "$readback_mode" == 'edge-traffic' ]]; then
     test ! -e "$CAPTURE_DIR/edge-traffic.json" && test ! -e "$CAPTURE_DIR/c8000v-readback-verified.txt" || {
       echo 'Use a fresh cache for edge-traffic.' >&2
@@ -207,7 +214,7 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
   elif [[ "$readback_mode" == 'rip-peer' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip-peer)
-  elif [[ "$readback_mode" == 'edge' || "$readback_mode" == 'edge-traffic' ]]; then
+  elif [[ "$readback_mode" == 'edge' || "$readback_mode" == 'edge-traffic' || "$readback_mode" == 'link-alerts' ]]; then
     readback_env=(-e "ROSETTA_C8000V_READBACK=$readback_mode")
   elif [[ "$readback_mode" == 'rip' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
@@ -334,6 +341,9 @@ start_container() {
   printf '%s\n' "$OWNED_CID" > "${CONTAINER_PATH}.part"
   mv "${CONTAINER_PATH}.part" "$CONTAINER_PATH"
   echo 'Created the owned C8000V container.'
+  if [[ "$readback_mode" == 'link-alerts' ]]; then
+    docker cp "$SCRIPT_DIR/../eos/link/alert_packets.py" "$OWNED_CID:/lab/alert_packets.py" || return 1
+  fi
   echo 'Copying the verified image into the private container storage.'
   need_cmd python3
   python3 - "$IMAGE_PATH" <<'PY' | docker cp - "$OWNED_CID:/inputs"
@@ -365,6 +375,17 @@ PY
     start_status=0
   else
     start_status=$?
+  fi
+  if [[ "$readback_mode" == 'link-alerts' ]]; then
+    local alerts="$CAPTURE_DIR/link-alerts.json" edge_config="$CAPTURE_DIR/c8000v-readback-verified.txt"
+    docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$edge_config" >/dev/null || return 1
+    chmod 600 "$edge_config"
+    docker cp "$OWNED_CID:/captures/link-alerts.json" "$alerts" >/dev/null || return 1
+    chmod 600 "$alerts"
+    [[ "$start_status" == 0 ]] || return "$start_status"
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.replay_edge "$edge_config" || return 1
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 -m lab.c8000v.alert_peer --verify "$alerts" "$edge_config"
+    return $?
   fi
   if [[ "$readback_mode" == 'edge-traffic' ]]; then
     local traffic="$CAPTURE_DIR/edge-traffic.json"
@@ -751,7 +772,7 @@ case "$command_name" in
   build) build_image ;;
   start) start_container scoped ;;
   full) start_container full ;;
-  edge|edge-traffic|rip|rip-peer) start_container "$command_name" ;;
+  edge|edge-traffic|link-alerts|rip|rip-peer) start_container "$command_name" ;;
   mpls) start_container mpls ;;
   ethernet) start_container ethernet ;;
   urpf) start_container urpf ;;
