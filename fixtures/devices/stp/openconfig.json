@@ -1,0 +1,35 @@
+{
+  "openconfig-spanning-tree:stp": {
+    "interfaces": {
+      "interface": [
+        {
+          "name": "GigabitEthernet1/0/9",
+          "config": {
+            "name": "GigabitEthernet1/0/9",
+            "edge-port": "openconfig-spanning-tree-types:EDGE_ENABLE",
+            "bpdu-guard": true
+          }
+        }
+      ]
+    }
+  },
+  "openconfig-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet1/0/9",
+        "config": {
+          "name": "GigabitEthernet1/0/9",
+          "type": "iana-if-type:ethernetCsmacd"
+        },
+        "openconfig-if-ethernet:ethernet": {
+          "openconfig-vlan:switched-vlan": {
+            "config": {
+              "interface-mode": "ACCESS",
+              "access-vlan": 53
+            }
+          }
+        }
+      }
+    ]
+  }
+}

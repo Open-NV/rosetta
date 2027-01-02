@@ -5416,5 +5416,40 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
     "assumption": "Keep the two suffixes in user order. Verify array ordering in CONFIG_DB separately from resolver behavior or service reload.",
     "native": "{\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\n      \"search\": [\n        \"z.lab.invalid\",\n        \"a.lab.invalid\"\n      ]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-mst-mode",
+    "feature": "stp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "Select MST explicitly. Region membership and instance priorities are outside this global mode setting.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"mst\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-mst-edge-link",
+    "feature": "stp-edge-protection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "A directly connected host uses an MST edge port and a point-to-point link. Check the port and active STP service before connecting an endpoint.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"mst\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"edge_port\": \"true\",\n      \"link_type\": \"point-to-point\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-mst-root-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "The downstream link must not become the root port. Explicitly retaining a non-edge role is separate from root protection.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"mst\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"edge_port\": \"false\",\n      \"root_guard\": \"true\",\n      \"link_type\": \"point-to-point\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-mst-shared",
+    "feature": "stp-edge-protection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "Shared link type is explicit. Verify actual link behavior and STP convergence separately.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"mst\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"link_type\": \"shared\",\n      \"edge_port\": \"false\",\n      \"path_cost\": \"20000\",\n      \"priority\": \"128\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-pvst-protected",
+    "feature": "stp-edge-protection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "PVST PortFast and BPDU guard with port disablement. Never infer Rapid PVST or silently discard the shutdown action.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"pvst\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"portfast\": \"true\",\n      \"bpdu_guard\": \"true\",\n      \"bpdu_guard_do_disable\": \"true\",\n      \"root_guard\": \"false\"\n    }\n  }\n}\n"
   }
 ]

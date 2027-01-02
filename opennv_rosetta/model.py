@@ -140,6 +140,57 @@ def text_value(value):
     return value
 
 
+_IOS_GUARD_PORT = r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
+_GUARD_PORTS = {
+    "ios": _IOS_GUARD_PORT,
+    "iosxe": _IOS_GUARD_PORT,
+    "nxos": r"Ethernet[1-9][0-9]*/[1-9][0-9]*(?:/[1-9][0-9]*)?",
+    "eos": r"Ethernet[1-9][0-9]*(?:/[1-9][0-9]*){0,2}",
+}
+
+
+def _validate_port_guards(name, cfg):
+    guard = cfg.get("stp-guard", {})
+    profiles = {
+        cfg[key]["profile"]
+        for key in ("stp-guard", "ios-bpdu-guard", "stp-bpdu-filter", "stp-edge-mode")
+        if key in cfg
+    }
+    if "nxos-bpdu-guard" in cfg:
+        profiles.add("nxos")
+    if {"eos-portfast", "eos-bpdu-guard"} & cfg.keys():
+        profiles.add("eos")
+    if len(profiles) != 1 or "managed-switching" in cfg:
+        raise ConfigError("Conflicting spanning-tree guard profiles")
+    profile = profiles.pop()
+    # cEOS omits the default mode on an access port. Preserve the omission
+    # here. OpenConfig export requires explicit mode or switchport evidence.
+    omitted = profile == "eos" and "mode" not in cfg and "access-vlan" in cfg
+    if (
+        not re.fullmatch(_GUARD_PORTS[profile], name)
+        or (not omitted and cfg.get("mode") not in {"access", "trunk"})
+        or "channel-group" in cfg
+        or (profile == "eos" and "edge-port" in cfg)
+    ):
+        raise ConfigError("STP guard requires a physical Ethernet access or trunk port")
+    form = cfg.get("stp-edge-mode", {}).get("form")
+    if form:
+        supported = {
+            "ios": {"trunk", "disable"},
+            "iosxe": {"edge", "edge-trunk", "trunk"},
+            "nxos": {"trunk"},
+        }
+        required_mode = "trunk" if form.endswith("trunk") else "access"
+        if form not in supported[profile] or cfg["mode"] != required_mode:
+            raise ConfigError("Spanning-tree edge setting does not match the port mode or platform")
+    if guard.get("mode") == "loop" and (
+        cfg.get("edge-port")
+        or form not in {None, "disable"}
+        or cfg.get("eos-portfast") in {"enabled", "edge"}
+    ):
+        raise ConfigError("Loop guard cannot be configured on an edge port")
+
+
 def validate(candidate):
     """Reject unknown leaves, invalid keys and unrepresentable native values before rendering."""
     if (
@@ -706,23 +757,14 @@ def validate(candidate):
             }.intersection(cfg)
         ):
             raise ConfigError("Conflicting switched and routed interface attributes")
-        if "ios-bpdu-guard" in cfg:
-            if (
-                not re.fullmatch(
-                    r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}",
-                    row["name"],
-                )
-                or cfg.get("mode") not in {"access", "trunk"}
-                or {
-                    "eos-bpdu-guard",
-                    "eos-portfast",
-                    "channel-group",
-                    "managed-switching",
-                }.intersection(cfg)
-            ):
-                raise ConfigError(
-                    "IOS BPDU guard requires an explicit physical access or trunk port"
-                )
+        if {
+            "stp-guard",
+            "ios-bpdu-guard",
+            "nxos-bpdu-guard",
+            "stp-bpdu-filter",
+            "stp-edge-mode",
+        } & cfg.keys():
+            _validate_port_guards(row["name"], cfg)
         if "access-vlan" in cfg and cfg.get("mode") == "trunk":
             raise ConfigError("Access VLAN on a trunk is outside the profile")
         if {"native-vlan", "trunk-allowed"}.intersection(cfg) and (
@@ -1524,8 +1566,18 @@ def merge(candidate, running):
             prior = {s["name"]: s for s in old}
             if any(s["name"] in prior and s != prior[s["name"]] for s in new):
                 raise ConfigError("Review replacement of mirror sessions separately")
-        if member == "ios-bpdu-guard" and old != new:
-            raise ConfigError("Review changes to IOS BPDU guard separately")
+        if (
+            member
+            in {
+                "ios-bpdu-guard",
+                "nxos-bpdu-guard",
+                "stp-guard",
+                "stp-bpdu-filter",
+                "stp-edge-mode",
+            }
+            and old != new
+        ):
+            raise ConfigError("Review changes to native STP guard controls separately")
         if member in {"eos-spanning-tree", "eos-portfast", "eos-bpdu-guard"} and old != new:
             raise ConfigError("Review changes to EOS spanning tree separately")
         if (

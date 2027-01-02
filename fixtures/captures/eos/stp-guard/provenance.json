@@ -1,0 +1,15 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "network": "none",
+  "removed": true,
+  "plan": "lab/eos/stp_guard.py",
+  "command": "python -m lab.batch --eos stp-guard --sonic campaign-stp-5.json",
+  "capture_file": "observations.json",
+  "capture_sha256": "97a1c11e84f92506486aa38f6016ff122d2811a4fed37b8488e756d73163dba3",
+  "plan_sha256": "ac619324955fd580281204adafe2d2e9caf745540048539757a7aec8c0acd146",
+  "source_fixture_id": "eos-stp-protected-host",
+  "matched_phases": 7,
+  "changed_phases": 0,
+  "scope": "Two selected running configuration and switchport status reads on Ethernet1 per stage. The access mode was visible in port status. No BPDU injection, topology, recovery, forwarding or restart checks."
+}

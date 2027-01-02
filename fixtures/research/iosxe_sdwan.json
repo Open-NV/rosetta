@@ -2364,5 +2364,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html",
     "assumption": "Explicitly remove WAAS interception from one transport tunnel. Verify the managed preview preserves the other transport and the existing service context.",
     "native": "no service-insertion waas interface Tunnel3\n"
+  },
+  {
+    "id": "iosxe-sdwan-stp-protected-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html",
+    "assumption": "Use a directly attached host on VLAN 53. Guard enablement is explicit and independent of the global default. Verify the connected device before enabling edge behavior.",
+    "native": "interface GigabitEthernet0/1/2\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "iosxe-sdwan-stp-protected-downstream",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html",
+    "assumption": "An explicit root guard protects this downstream port from taking the root role. Review the topology and recovery on the target platform.",
+    "native": "interface GigabitEthernet0/1/2\n switchport mode access\n switchport access vlan 53\n spanning-tree guard root\n"
   }
 ]

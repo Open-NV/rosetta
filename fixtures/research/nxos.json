@@ -3421,5 +3421,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
     "assumption": "The 10.7 Nexus 9000 guide allows IPv6 under ip host. Check the actual address family syntax for older releases. Compare static mappings and address order with show hosts.",
     "native": "ip host local.lab.invalid 192.0.2.52 192.0.2.51\nip host v6.lab.invalid 2001:db8::51\n"
+  },
+  {
+    "id": "nxos-stp-protected-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "Use a directly attached host on VLAN 53. Guard enablement is explicit and independent of the global default. Verify the connected device before enabling edge behavior.",
+    "native": "interface Ethernet1/8\n switchport mode access\n switchport access vlan 53\n spanning-tree port type edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "nxos-stp-protected-downstream",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "An explicit root guard protects this downstream port from taking the root role. Review the topology and recovery on the target platform.",
+    "native": "interface Ethernet1/8\n switchport mode access\n switchport access vlan 53\n spanning-tree guard root\n"
+  },
+  {
+    "id": "nxos-stp-loop-guard-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "A point-to-point non-edge trunk has explicit loop protection. Inspect the actual port role, peer and BPDU loss response in a separate lab.",
+    "native": "interface Ethernet1/8\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree guard loop\n"
+  },
+  {
+    "id": "nxos-stp-guard-none",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "Explicitly disable both guard choices on this port. This is different from restoring inheritance through the no form.",
+    "native": "interface Ethernet1/8\n switchport mode access\n switchport access vlan 53\n spanning-tree guard none\n"
+  },
+  {
+    "id": "nxos-stp-host-override",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "A deliberate BPDU override is a review case. Verify whether the port should ever be permitted to accept control frames from a host.",
+    "native": "interface Ethernet1/8\n switchport mode access\n switchport access vlan 53\n spanning-tree port type edge\n spanning-tree bpduguard disable\n"
+  },
+  {
+    "id": "nxos-stp-guard-uplink",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "Explicit BPDU Guard on a trunk can shut it down. Test only on a dedicated host trunk and review the recovery plan first.",
+    "native": "interface Ethernet1/8\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "nxos-stp-filter-enable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "Per-port filtering can suppress loop prevention. Check on a physically isolated port only. Verify explicit filtering separately from BPDU Guard and global defaults.",
+    "native": "interface Ethernet1/8\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter enable\n"
+  },
+  {
+    "id": "nxos-stp-filter-disable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "The explicit override requests disabled filtering. Compare both running configuration and effective state before treating it as equivalent to inherited behavior.",
+    "native": "interface Ethernet1/8\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter disable\n"
+  },
+  {
+    "id": "nxos-stp-edge-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html",
+    "assumption": "A directly attached server tags multiple VLANs. The trunk keyword is essential. Confirm the peer does not bridge traffic before enabling immediate forwarding.",
+    "native": "interface Ethernet1/8\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree port type edge trunk\n spanning-tree bpduguard enable\n"
   }
 ]

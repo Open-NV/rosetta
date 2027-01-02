@@ -1,0 +1,230 @@
+{
+  "plan": "ac619324955fd580281204adafe2d2e9caf745540048539757a7aec8c0acd146",
+  "baseline": {
+    "lines": [
+      "interface Ethernet1"
+    ],
+    "unknown": 0
+  },
+  "phases": {
+    "access_edge_bpdu_on": {
+      "commands": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "first": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree portfast edge",
+          "   spanning-tree bpduguard enable"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree portfast edge",
+          "   spanning-tree bpduguard enable"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      }
+    },
+    "bpdu_guard_disable": {
+      "commands": [
+        "accepted"
+      ],
+      "first": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree portfast edge",
+          "   spanning-tree bpduguard disable"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree portfast edge",
+          "   spanning-tree bpduguard disable"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      }
+    },
+    "remove_edge_and_bpdu": {
+      "commands": [
+        "accepted",
+        "accepted"
+      ],
+      "first": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      }
+    },
+    "root_guard": {
+      "commands": [
+        "accepted"
+      ],
+      "first": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree guard root"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree guard root"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      }
+    },
+    "remove_root_guard": {
+      "commands": [
+        "accepted"
+      ],
+      "first": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      }
+    },
+    "loop_guard": {
+      "commands": [
+        "accepted"
+      ],
+      "first": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree guard loop"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53",
+          "   spanning-tree guard loop"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      }
+    },
+    "remove_loop_guard": {
+      "commands": [
+        "accepted"
+      ],
+      "first": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      },
+      "repeat": {
+        "lines": [
+          "interface Ethernet1",
+          "   switchport access vlan 53"
+        ],
+        "unknown": 0,
+        "switchport": {
+          "Administrative Mode": "static access",
+          "Operational Mode": "static access",
+          "Access Mode VLAN": "53"
+        }
+      }
+    }
+  }
+}

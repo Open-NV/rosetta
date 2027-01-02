@@ -404,6 +404,16 @@
         "conformance-type": "implement"
       },
       {
+        "name": "openconfig-spanning-tree",
+        "revision": "2018-11-21",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "openconfig-spanning-tree-types",
+        "revision": "2018-11-21",
+        "conformance-type": "implement"
+      },
+      {
         "name": "openconfig-lldp",
         "revision": "2018-11-21",
         "conformance-type": "implement"

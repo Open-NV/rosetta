@@ -4786,5 +4786,61 @@
     "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
     "assumption": "The explicit default VRF renders using the unqualified spelling. Verify the interface exists and is in the default VRF before use.",
     "native": "ip domain lookup vrf default source-interface Management1\n"
+  },
+  {
+    "id": "eos-stp-protected-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Use a directly attached host on VLAN 53. Guard enablement is explicit and independent of the global default. Verify the connected device before enabling edge behavior.",
+    "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "eos-stp-protected-downstream",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "An explicit root guard protects this downstream port from taking the root role. Review the topology and recovery on the target platform.",
+    "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree guard root\n"
+  },
+  {
+    "id": "eos-stp-loop-guard-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "A point-to-point non-edge trunk has explicit loop protection. Inspect the actual port role, peer and BPDU loss response in a separate lab.",
+    "native": "interface Ethernet1\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree guard loop\n"
+  },
+  {
+    "id": "eos-stp-guard-none",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Explicitly disable both guard choices on this port. This is different from restoring inheritance through the no form.",
+    "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree guard none\n"
+  },
+  {
+    "id": "eos-stp-host-override",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "A deliberate BPDU override is a review case. Verify whether the port should ever be permitted to accept control frames from a host.",
+    "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n spanning-tree bpduguard disable\n"
+  },
+  {
+    "id": "eos-stp-loop-guard-access",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Loop guard is configured independently of PortFast. The isolated virtual switch can retain this setting without a connected peer.",
+    "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree guard loop\n"
+  },
+  {
+    "id": "eos-stp-filter-enable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "Per-port filtering can suppress loop prevention. Check on a physically isolated port only. Verify explicit filtering separately from BPDU Guard and global defaults.",
+    "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter enable\n"
+  },
+  {
+    "id": "eos-stp-filter-disable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "The explicit override requests disabled filtering. Compare both running configuration and effective state before treating it as equivalent to inherited behavior.",
+    "native": "interface Ethernet1\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter disable\n"
   }
 ]

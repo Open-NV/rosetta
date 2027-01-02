@@ -5724,5 +5724,75 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html",
     "assumption": "An explicit list takes precedence over the configured domain for unqualified host lookups. Keep both values and verify the primary and secondary server path on this release.",
     "native": "ip domain name branch.invalid\nip domain list region.invalid\nip domain list global.invalid\nip name-server 192.0.2.52 192.0.2.51\n"
+  },
+  {
+    "id": "iosxe-stp-protected-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html",
+    "assumption": "Use a directly attached host on VLAN 53. Guard enablement is explicit and independent of the global default. Verify the connected device before enabling edge behavior.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "iosxe-stp-protected-downstream",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html",
+    "assumption": "An explicit root guard protects this downstream port from taking the root role. Review the topology and recovery on the target platform.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree guard root\n"
+  },
+  {
+    "id": "iosxe-stp-loop-guard-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html",
+    "assumption": "A point-to-point non-edge trunk has explicit loop protection. Inspect the actual port role, peer and BPDU loss response in a separate lab.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree guard loop\n"
+  },
+  {
+    "id": "iosxe-stp-guard-none",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html",
+    "assumption": "Explicitly disable both guard choices on this port. This is different from restoring inheritance through the no form.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree guard none\n"
+  },
+  {
+    "id": "iosxe-stp-host-override",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html",
+    "assumption": "A deliberate BPDU override is a review case. Verify whether the port should ever be permitted to accept control frames from a host.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpduguard disable\n"
+  },
+  {
+    "id": "iosxe-stp-filter-enable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html",
+    "assumption": "Per-port filtering can suppress loop prevention. Check on a physically isolated port only. Verify explicit filtering separately from BPDU Guard and global defaults.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter enable\n"
+  },
+  {
+    "id": "iosxe-stp-filter-disable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html",
+    "assumption": "The explicit override requests disabled filtering. Compare both running configuration and effective state before treating it as equivalent to inherited behavior.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter disable\n"
+  },
+  {
+    "id": "iosxe-stp-edge-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/command_reference/b_1716_9300_cr/layer_2_3_commands.pdf#page=161",
+    "assumption": "A directly attached server tags multiple VLANs. The trunk keyword is essential. Confirm the peer does not bridge traffic before enabling immediate forwarding.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree portfast edge trunk\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "iosxe-stp-portfast-edge",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/command_reference/b_1716_9300_cr/layer_2_3_commands.pdf#page=161",
+    "assumption": "The Catalyst 9300 IOS XE 17.16 spelling makes the host edge role explicit on an access port.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast edge\n"
+  },
+  {
+    "id": "iosxe-stp-portfast-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/lyr2/b_26x_lyr2_9300_cg/configuring_optional_spanning_tree_features.html",
+    "assumption": "The IOS XE configuration guide also shows PortFast trunk without the edge keyword. Native rendering retains that form. The target profile uses the explicit edge spelling.",
+    "native": "interface GigabitEthernet1/0/9\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree portfast trunk\n"
   }
 ]

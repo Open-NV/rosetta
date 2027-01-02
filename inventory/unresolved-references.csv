@@ -1230,6 +1230,10 @@ sonic,research,sonic-storm-unknown,sonic-storm-port,1
 sonic,research,sonic-storm-unknown,sonic-storm-port,2
 sonic,research,sonic-stp-global,sonic-stp-port,1
 sonic,research,sonic-stp-host-guard,sonic-stp-port,1
+sonic,research,sonic-stp-mst-edge-link,sonic-stp-port,1
+sonic,research,sonic-stp-mst-root-guard,sonic-stp-port,1
+sonic,research,sonic-stp-mst-shared,sonic-stp-port,1
+sonic,research,sonic-stp-pvst-protected,sonic-stp-port,1
 sonic,hardware,sonic-hw-pfc-disable-masks,sonic-qos-port,1
 sonic,hardware,sonic-hw-pfc-priorities,sonic-qos-port,1
 sonic,hardware,sonic-hw-pfc-watchdog,sonic-pfc-watchdog-port,1

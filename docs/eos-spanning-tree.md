@@ -10,6 +10,8 @@ The [isolated cases](../lab/eos/campaign/stp-v1.json) check exact selected setti
 
 On cEOSarm-lab 4.35.8M, [all six checks](../fixtures/captures/eos/stp/trial-1.json) matched on 2026-12-28. Each check used its own running configuration readback. The isolated Ethernet port had no external peer, and the aggregate had no member links. LACP, port failure, BPDU handling and physical forwarding remain untested in this experiment.
 
+For port protection overrides and the two cEOS readback trials, see [OpenConfig spanning tree](openconfig-stp.md#what-the-virtual-switches-returned).
+
 ## Isolated MLAG control VLANs
 
 The [EOS VLAN guide](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) describes VLAN membership through trunk groups. The VLAN's `trunk group` and the Port-Channel's `switchport trunk group` are distinct bindings. Rosetta preserves repeated groups and checks the group names, VLAN declarations and referenced interfaces. The [MLAG examples](ethernet-pairs.md#independent-eos-heartbeat-and-reload-behavior) use an SVI with `no autostate` and a single explicit `no spanning-tree vlan-id` command. The device check flags a peer VLAN group on another trunk, or spanning tree disabled outside the declared control VLAN. Check for other paths before accepting an exception. A loop can disrupt the entire broadcast domain.

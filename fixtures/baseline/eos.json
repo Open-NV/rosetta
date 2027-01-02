@@ -18208,29 +18208,29 @@
     "syntax_sha256": "a205f0d219b30792da9c3f0a5036a349dd23202e6c7826a35e3063dcac1afd23",
     "typed": {
       "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
         "pfc": {
-          "profile": "eos",
           "interface": [
             {
               "name": "Ethernet1",
               "priority": [
                 {
-                  "id": 5,
-                  "disposition": "no-drop"
+                  "disposition": "no-drop",
+                  "id": 5
                 }
               ]
             }
-          ]
-        },
-        "interfaces": {
-          "interface": [
-            {
-              "name": "Ethernet1",
-              "config": {
-                "name": "Ethernet1"
-              }
-            }
-          ]
+          ],
+          "profile": "eos"
         }
       }
     }
@@ -22880,6 +22880,202 @@
                 "name": "Ethernet3"
               },
               "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-filter-disable": {
+    "native_sha256": "80260bb9d16e179097825096b66111b0c78f8568e8430c3ae74e2fea202bb33e",
+    "statements": 4,
+    "syntax_sha256": "88f48481bebb94b6d01267ebeb5d39ad9a50f2e4270126bd967385c999d97077",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1",
+                "stp-bpdu-filter": {
+                  "enabled": false,
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-filter-enable": {
+    "native_sha256": "b02862ef87e26e89270572f223c4be0dfd05bfb5e8c0ab36c8982bf5c2cf0b96",
+    "statements": 4,
+    "syntax_sha256": "d2dcf596c5ffb92d963591e876bfcb48ef927f1465bcd5aca4c7c639ec3f21fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1",
+                "stp-bpdu-filter": {
+                  "enabled": true,
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-guard-none": {
+    "native_sha256": "b07206a50e9f26a5208451b73e5eb807aba78e4933fb1f0a67e0ffa712c7980a",
+    "statements": 4,
+    "syntax_sha256": "144b865bdc6e61e4c8b97c4b35575f29504009e9f433bf7c59d9a94897d4d949",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1",
+                "stp-guard": {
+                  "mode": "none",
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-host-override": {
+    "native_sha256": "31a7f35587324146cb021ab2ce426272401c06d61a9d97271601c5feb5bbe555",
+    "statements": 5,
+    "syntax_sha256": "46e2c5d8eb75db09edd606e8b70487fc1da3de54463e28a95b0c77e0d7949440",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": false,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-loop-guard-access": {
+    "native_sha256": "fa752dd713bccb6ac60ecf886245d457dd6aff65197c373b977430e9b209a6f4",
+    "statements": 4,
+    "syntax_sha256": "97901b748549feb4402a51e0ca7b8e90f2233c5e20b7ec8f43ae78b6f7e4b9e6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1",
+                "stp-guard": {
+                  "mode": "loop",
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-loop-guard-trunk": {
+    "native_sha256": "60118a6efdb09b073b6b54b25f18b902fa8bb51d6ab15f1d71d76e000fee5831",
+    "statements": 4,
+    "syntax_sha256": "e31cd3b5bdd89ce68ba70d7372e530f539f6c2aac6e09c195186a6d613fdd097",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1",
+                "stp-guard": {
+                  "mode": "loop",
+                  "profile": "eos"
+                },
+                "trunk-allowed": "53,55-57"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-protected-downstream": {
+    "native_sha256": "1e79bb9494feb6eecd11588651e3e769e8eabafde633cb7a1c2f5b1569a85b53",
+    "statements": 4,
+    "syntax_sha256": "98af79b0f99c59a0d1eb90c8f28d84a92185770645869e8b6fe26ad6b9161754",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1",
+                "stp-guard": {
+                  "mode": "root",
+                  "profile": "eos"
+                }
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-stp-protected-host": {
+    "native_sha256": "003172717037e14d92047c06dc80afc88bc86253a2a9f9f58b63ac9e5ea9db5d",
+    "statements": 5,
+    "syntax_sha256": "2a14bf182fb5319dfb41c2f3ae1683a16029b96fa7daf59164719d32ba5244aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "eos-bpdu-guard": true,
+                "eos-portfast": "edge",
+                "mode": "access",
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
             }
           ]
         }

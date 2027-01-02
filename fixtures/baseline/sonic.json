@@ -26794,6 +26794,118 @@
       }
     }
   },
+  "sonic-stp-mst-edge-link": {
+    "native_sha256": "e0dc1070644e80abf6f06de00234aaee46eac0eaa3c3169776612add72748410",
+    "statements": 2,
+    "syntax_sha256": "8d01fa61e59437de760ab009727a68b9617de0989274abf010615e778b181f83",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "global": {
+            "mode": "mst"
+          },
+          "port": [
+            {
+              "edge-port": true,
+              "enabled": true,
+              "interface": "Ethernet8",
+              "link-type": "point-to-point"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-stp-mst-mode": {
+    "native_sha256": "1971a5e81c6a43bdc2e0bc0409a0bbb6e37d99ddc4a0752cff1ed0db0e387072",
+    "statements": 1,
+    "syntax_sha256": "0e08e36c96b59a80539e546e18b774087859242e7bc222202bc56c3dad28ce22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "global": {
+            "mode": "mst"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-stp-mst-root-guard": {
+    "native_sha256": "e78a1935b9f012ff39de5b48af521b7915603bbf4762a954c9efbf2b525a5183",
+    "statements": 2,
+    "syntax_sha256": "ed755933fdc5a62bcaae684a6c136bd2d75e8547e8aee2d09eecc00957ab6c7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "global": {
+            "mode": "mst"
+          },
+          "port": [
+            {
+              "edge-port": false,
+              "enabled": true,
+              "interface": "Ethernet8",
+              "link-type": "point-to-point",
+              "root-guard": true
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-stp-mst-shared": {
+    "native_sha256": "4b980a88e27015c8ee10b130ebd98775493b7a73f00e5a66a5206966d99c8a9e",
+    "statements": 2,
+    "syntax_sha256": "1e3af01101846d9c50b8017ae4a0299505f9c6056280bc719061efeedba7ea66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "global": {
+            "mode": "mst"
+          },
+          "port": [
+            {
+              "edge-port": false,
+              "enabled": true,
+              "interface": "Ethernet8",
+              "link-type": "shared",
+              "path-cost": 20000,
+              "priority": 128
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-stp-pvst-protected": {
+    "native_sha256": "4af8e2c1b3fe846cd61b9bbc66759fad827b1824deab7157e1bdf66717eb92d9",
+    "statements": 2,
+    "syntax_sha256": "5b7ac5fd4bdf3e8e3f8f5c143ed00945e91d0d8e6f1dd4ac50a5b47fb87b768f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-switching": {
+          "global": {
+            "mode": "pvst"
+          },
+          "port": [
+            {
+              "bpdu-guard": true,
+              "bpdu-guard-do-disable": true,
+              "enabled": true,
+              "interface": "Ethernet8",
+              "portfast": true,
+              "root-guard": false
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-system-banner": {
     "native_sha256": "b982aa799700a1c9654384212b83cfc784a4e77df7971b446d05bcfb6e8014ae",
     "statements": 1,

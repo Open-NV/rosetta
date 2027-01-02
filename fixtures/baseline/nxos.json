@@ -17265,6 +17265,225 @@
       }
     }
   },
+  "nxos-stp-edge-trunk": {
+    "native_sha256": "99003f7f0873dea2c6e88a7b17ef7ee0f71a38431e440dd6ca069be1832cc7ba",
+    "statements": 5,
+    "syntax_sha256": "6852eddf832353121574df72cc65b04f0e2f3974f94b576e4ae4d34f39f0d0e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/8",
+                "nxos-bpdu-guard": true,
+                "stp-edge-mode": {
+                  "form": "trunk",
+                  "profile": "nxos"
+                },
+                "trunk-allowed": "53,55-57"
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-filter-disable": {
+    "native_sha256": "cbac999d9e9e95104d478e797ada53ce6e43af3cf0337293e30388700843fc1f",
+    "statements": 4,
+    "syntax_sha256": "66c2da33f4019efb54d229c9a730e8a20da5cf7d588efe34e68c6b1597f3553a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1/8",
+                "stp-bpdu-filter": {
+                  "enabled": false,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-filter-enable": {
+    "native_sha256": "51e7942dd004809a165acd8119b7b871ce5902ee98df2fed88a9b77ab32e6529",
+    "statements": 4,
+    "syntax_sha256": "95da73cf3a76bf684a4296fe74098c2185f8482369f50d735025198c9bdf9333",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1/8",
+                "stp-bpdu-filter": {
+                  "enabled": true,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-guard-none": {
+    "native_sha256": "b201b38b25c25d367e060d03d1baf5c58483819659d64d6669679edd4c334c8e",
+    "statements": 4,
+    "syntax_sha256": "002b209af684ca6f3fb60b582f0d602350f77b8d415a3f4e8da32743918b8635",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1/8",
+                "stp-guard": {
+                  "mode": "none",
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-guard-uplink": {
+    "native_sha256": "0a87d27e8e5d8a9e1964bad4fda12dbb4e52e21ac078163623e4e1b2c9c5abcb",
+    "statements": 4,
+    "syntax_sha256": "55e890f6354ff8653f9456477cf965e4e695463d1ed7d872048b74a6e71fa2ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/8",
+                "nxos-bpdu-guard": true,
+                "trunk-allowed": "53,55-57"
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-host-override": {
+    "native_sha256": "c4d450f59d153567599f68d9b81d3409cd9d92bf7486cedd1f55d22946522e75",
+    "statements": 5,
+    "syntax_sha256": "08a32a0b9b3ed43deed09734c3a1041612e6d09c5fb7ef3bf1990011ffb91df4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "Ethernet1/8",
+                "nxos-bpdu-guard": false
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-loop-guard-trunk": {
+    "native_sha256": "ea1f666fdf4f744f47b245b3fa686bdff23a96e127b8ece5e10a65b30f4e8ad2",
+    "statements": 4,
+    "syntax_sha256": "d95d47dbf30430e2403d8c957a9dec9ad91921b63414d0af1996ee3b1c98ae42",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/8",
+                "stp-guard": {
+                  "mode": "loop",
+                  "profile": "nxos"
+                },
+                "trunk-allowed": "53,55-57"
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-protected-downstream": {
+    "native_sha256": "8abc25e34397eccfc29efbf6dc83fb5aa4e792a763ab4cf1a841bca20ff77aa9",
+    "statements": 4,
+    "syntax_sha256": "edaa9d15bacf1ef4c33eaf17d8a95138fb46cd25bd5e2b6acfdaf83b27693930",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "Ethernet1/8",
+                "stp-guard": {
+                  "mode": "root",
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-stp-protected-host": {
+    "native_sha256": "da6033a87abedd1b2b8a24baaf01138342542af4a2b9603b35f659673d1a412d",
+    "statements": 5,
+    "syntax_sha256": "c538d7b7aa667cdb968177515101dacf138521c52742ff2c162c33b7691f0c02",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "mode": "access",
+                "name": "Ethernet1/8",
+                "nxos-bpdu-guard": true
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-syslog-server": {
     "native_sha256": "2248cc97b3a811f990a223ac9ed5a306fdf28e530f6f35bf344089d4d0031330",
     "statements": 1,

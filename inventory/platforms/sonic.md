@@ -106,8 +106,8 @@ Example links open the first case in each group. Vector includes independent exp
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | [caveat 1662](#source-1662) | — | — | Local protected ports, isolated bridge members, XR attachment split horizon, isolated and community VLANs, promiscuous ports, associations and trunk mapping |
 | Bridging and FDB | V | [local-readback 310](#source-310) · [local-readback 1701](#source-1701) | — | [Strict 8](../../fixtures/research/sonic.json#L892) | Bridge groups, STP domains, global and scoped MAC aging, per-port and VLAN learning, static unicast forwarding and discard, unknown unicast and multicast flood blocking |
-| STP | P | [local-readback 42](#source-42) | [Path](../schema/search.md#match-sonic-stp) | [Strict 1](../../fixtures/research/sonic.json#L143) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | P | [local-readback 235](#source-235) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Strict 1](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP | P | [local-readback 42](#source-42) · [local-readback 1857](#source-1857) | [Path](../schema/search.md#match-sonic-stp) | [Strict 2](../../fixtures/research/sonic.json#L143) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP edge protection | P | [local-readback 235](#source-235) · [local-readback 1857](#source-1857) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Strict 5](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Cisco REP | - | — | — | — | Ethernet ring segment IDs, edge roles, link timers, topology change notices, administrative VLANs, alternate ports and preemption |
 | Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Strict 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | P | [local-control-plane 1739](#source-1739) | — | — | Version, timers, holdtime, global and per-interface overrides |
@@ -3498,3 +3498,9 @@ One L3V6 egress table and seven active rules on Ethernet0. The simulated entries
 **local-readback** · [SONiC VS master.1318746-cbd805516 DNS options](../../fixtures/captures/sonic/campaigns/sonic-dns-order-5/manifest.json)
 
 Five exact comparisons including nonalphabetical suffixes, singleton and two-item arrays and low and high option values. CONFIG_DB storage leaves actual query behavior open.
+
+### Source 1857
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 spanning tree](../../fixtures/captures/sonic/campaigns/sonic-stp-5/manifest.json)
+
+Five exact CONFIG_DB comparisons for MST and PVST. No STP service, traffic, recovery or restart check.

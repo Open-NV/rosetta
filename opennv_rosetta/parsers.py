@@ -1385,12 +1385,40 @@ class Projection:
                 if "ios-bpdu-guard" in cfg:
                     raise ConfigError("Repeated IOS BPDU guard setting")
                 assign(cfg, "ios-bpdu-guard", {"profile": os, "enabled": m[1] == "enable"})
+            elif os in {"ios", "iosxe", "nxos", "eos"} and (
+                m := re.fullmatch(r"spanning-tree guard (root|loop|none)", line)
+            ):
+                if "stp-guard" in cfg:
+                    raise ConfigError("Repeated spanning-tree guard setting")
+                assign(cfg, "stp-guard", {"profile": os, "mode": m[1]})
+            elif os in {"ios", "iosxe", "nxos", "eos"} and (
+                m := re.fullmatch(r"spanning-tree bpdufilter (enable|disable)", line)
+            ):
+                if "stp-bpdu-filter" in cfg:
+                    raise ConfigError("Repeated spanning-tree BPDU filter")
+                assign(cfg, "stp-bpdu-filter", {"profile": os, "enabled": m[1] == "enable"})
+            elif os == "nxos" and (
+                m := re.fullmatch(r"spanning-tree bpduguard (enable|disable)", line)
+            ):
+                if "nxos-bpdu-guard" in cfg:
+                    raise ConfigError("Repeated NX-OS BPDU guard setting")
+                assign(cfg, "nxos-bpdu-guard", m[1] == "enable")
             elif os == "eos" and (
                 m := re.fullmatch(r"spanning-tree bpduguard (enable|disable)", line)
             ):
                 if "eos-bpdu-guard" in cfg:
                     raise ConfigError("Repeated EOS BPDU guard setting")
                 assign(cfg, "eos-bpdu-guard", m[1] == "enable")
+            elif os in {"ios", "iosxe", "nxos"} and (
+                (os == "nxos" and line == "spanning-tree port type edge trunk")
+                or (os != "nxos" and line.startswith("spanning-tree portfast "))
+            ):
+                if "stp-edge-mode" in cfg:
+                    raise ConfigError("Repeated spanning-tree edge setting")
+                form = "trunk" if os == "nxos" else line.removeprefix("spanning-tree portfast ")
+                if form not in {"trunk", "disable", "edge", "edge trunk"}:
+                    raise ConfigError("Unsupported spanning-tree edge setting")
+                assign(cfg, "stp-edge-mode", {"profile": os, "form": form.replace(" ", "-")})
             elif (os in {"ios", "iosxe", "iosxe_sdwan"} and line == "spanning-tree portfast") or (
                 os == "nxos" and line == "spanning-tree port type edge"
             ):

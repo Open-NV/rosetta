@@ -19,6 +19,7 @@ from . import openconfig_macsec as macsec
 from . import openconfig_ospf as ospf
 from . import openconfig_policy as policy
 from . import openconfig_sonic_policy as sonic_policy
+from . import openconfig_stp as stp
 from . import openconfig_switching as switched
 from .model import PLATFORMS, ROOT, ConfigError, validate
 from .openconfig_system import (
@@ -63,6 +64,7 @@ def _check_schema(data):
             lag.LACP,
             policy.ROOT,
             lldp.LLDP,
+            stp.ROOT,
             macsec.ROOT,
             access.ROOT,
         }
@@ -250,6 +252,7 @@ def _export(
     isis_protocol = isis.take_native(device, platform, _ETHERNET)
     entries = fdb.take_native(device, platform) if imported_fdb is None else imported_fdb
     lldp_controls = lldp.take_native(device, platform)
+    spanning_tree = stp.take_native(device, platform, _ETHERNET)
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         if imported_clients is not None:
@@ -276,7 +279,9 @@ def _export(
     macsec_ports = (
         macsec.take_ports(device, platform) if imported_macsec is None else imported_macsec
     )
-    if (not device and not any(lldp_controls.values()) and not access_lists) or device.keys() - {
+    if (
+        not device and not any(lldp_controls.values()) and not access_lists and not spanning_tree
+    ) or device.keys() - {
         "macsec",
         "mac-aging",
         "system",
@@ -288,6 +293,8 @@ def _export(
     }:
         raise ConfigError(_ERROR)
     result = {}
+    if spanning_tree:
+        result[stp.ROOT] = spanning_tree
     policies = {}
     if access_lists:
         result[access.ROOT] = access_lists
@@ -675,6 +682,12 @@ def from_openconfig(
         raise ConfigError("Unknown platform")
     _check_schema(data)
     data = isis.rename(data, INSTANCES, platform, isis_instance)
+    # Port protections must be checked against the final, renamed switchports.
+    spanning_tree = data.get(stp.ROOT)
+    if spanning_tree is not None:
+        if platform is None:
+            raise ConfigError("Specify a target platform for spanning tree")
+        data = {key: value for key, value in data.items() if key != stp.ROOT}
     device = {}
     bindings = {}
     clients = {}
@@ -740,19 +753,23 @@ def from_openconfig(
             raise ConfigError("Specify a target platform for DHCP clients")
         if egresses and platform is None:
             raise ConfigError("Specify a target platform for a route with an interface reference")
-        if bindings or _ordered(
-            _export(
-                candidate,
-                imported_clients=clients,
-                imported_egresses=egresses,
-                imported_groups=groups,
-                imported_controls=controls,
-                imported_macsec=macsec_ports,
-                imported_fdb=entries,
-                imported_ospf=ospf_process,
-                imported_acl_platform=platform if access.ROOT in data else None,
+        if bindings or (
+            data
+            and _ordered(
+                _export(
+                    candidate,
+                    imported_clients=clients,
+                    imported_egresses=egresses,
+                    imported_groups=groups,
+                    imported_controls=controls,
+                    imported_macsec=macsec_ports,
+                    imported_fdb=entries,
+                    imported_ospf=ospf_process,
+                    imported_acl_platform=platform if access.ROOT in data else None,
+                )
             )
-        ) != _ordered(data):
+            != _ordered(data)
+        ):
             raise ConfigError(_ERROR)
     except (KeyError, IndexError, TypeError, AttributeError):
         raise ConfigError(_ERROR) from None
@@ -776,4 +793,6 @@ def from_openconfig(
     openconfig_static.bind_egresses(device, egresses, platform, interface_map or {})
     fdb.bind(device, entries, platform, interface_map or {})
     switched.prepare_target(device, platform)
+    if spanning_tree is not None:
+        stp.bind(spanning_tree, device, platform, interface_map or {}, _ETHERNET)
     return validate({ROOT: device})

@@ -679,6 +679,15 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
 
     if any("ipsec-esp" in port.get("ospfv3", {}) for port in port_configs):
         issues.add("nxos-ospfv3-esp-key-chains-peer-spi-and-platform-review-required")
+    if any(
+        port.get("stp-edge-mode", {}).get("form") in {"trunk", "edge-trunk"}
+        for port in port_configs
+    ):
+        issues.add("stp-edge-trunk-direct-host-review-required")
+    if any(port.get("stp-bpdu-filter", {}).get("enabled") for port in port_configs):
+        issues.add("stp-bpdu-filter-loop-risk-review-required")
+    if any({"stp-guard", "nxos-bpdu-guard"} & port.keys() for port in port_configs):
+        issues.add("stp-guard-topology-inheritance-and-recovery-review-required")
     if any("ios-bpdu-guard" in port for port in port_configs):
         issues.add("ios-bpdu-guard-port-role-defaults-and-recovery-review-required")
     if any("nxos-fabricpath" in port for port in port_configs):

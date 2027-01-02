@@ -21398,6 +21398,237 @@
       }
     }
   },
+  "ios-stp-edge-trunk": {
+    "native_sha256": "8b4cbcd58d9165c2153038de69814764aee67bdc1b3dcd4af023aec6dd628a28",
+    "statements": 5,
+    "syntax_sha256": "11e3ec7b88819cd26b1b8f16c29389970e2ffa4f8962fd0312a9e29376a270c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-bpdu-guard": {
+                  "enabled": true,
+                  "profile": "ios"
+                },
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/8",
+                "stp-edge-mode": {
+                  "form": "trunk",
+                  "profile": "ios"
+                },
+                "trunk-allowed": "53,55-57"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-filter-disable": {
+    "native_sha256": "445fb20bd181b51b2dc86ea2afefbba76321de50b35cae07e6e0d0e43a7e7511",
+    "statements": 4,
+    "syntax_sha256": "cefa8f2270e55d705965c73d35baf24090eba602cb716aa5520d037a02f6dfe9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8",
+                "stp-bpdu-filter": {
+                  "enabled": false,
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-filter-enable": {
+    "native_sha256": "147f1cd439a3d72da6017b4c95948fd331587ba8fd85207c41abd0c88ef5a5b2",
+    "statements": 4,
+    "syntax_sha256": "f9637337c01da6665e8367e334d0e3d1f58a3ccba1b39077a8c028551d151412",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8",
+                "stp-bpdu-filter": {
+                  "enabled": true,
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-guard-none": {
+    "native_sha256": "db06e0d43f753493644697cdfefb4e964b9ca775f34118280ed40aab8ea55c48",
+    "statements": 4,
+    "syntax_sha256": "4c2352bdb25c3b5856d1d56827558a15be9e066e8b5a5df1e2f05c6298f08b36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8",
+                "stp-guard": {
+                  "mode": "none",
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-host-override": {
+    "native_sha256": "78f697a7fb2bf68fbf1672f44ba7528074f094303ae7863668d4f93b967c8298",
+    "statements": 5,
+    "syntax_sha256": "a6824d9fddfc8f4e94296444970674fd9f6d8b79913c840b73ee5bdec55e4cde",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "ios-bpdu-guard": {
+                  "enabled": false,
+                  "profile": "ios"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-loop-guard-trunk": {
+    "native_sha256": "2a3ff71ae4e6fed0075ec9df30ed72596e05ca328303b2c7282bd217c84e6529",
+    "statements": 4,
+    "syntax_sha256": "4b628fa9bd6c52c1e60c7abf7fcbeb988561e041863f6bdc7ecb444700cdb285",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/8",
+                "stp-guard": {
+                  "mode": "loop",
+                  "profile": "ios"
+                },
+                "trunk-allowed": "53,55-57"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-portfast-disable": {
+    "native_sha256": "7a605af23c4d8fb633b9b06d1a4b93ea6350301d9b817e4759a92e17d39b51ef",
+    "statements": 4,
+    "syntax_sha256": "b3b906181c9f29d73e48aa5706aae6b2404bf5bef0df50422df12b2e8c1ac896",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8",
+                "stp-edge-mode": {
+                  "form": "disable",
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-protected-downstream": {
+    "native_sha256": "483674772b1451d9d7fe1d2895e9688824f7805b51c10e83986ee295de75e0e1",
+    "statements": 4,
+    "syntax_sha256": "f92ba9663cacaaa85a0fb4aebfb954c5633fdc77a24dc81432ec58dd920728fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8",
+                "stp-guard": {
+                  "mode": "root",
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-stp-protected-host": {
+    "native_sha256": "5ad21911148c28cc3eee0669084d11df7e39ff7711f58c55cb1b42a7e4c397ff",
+    "statements": 5,
+    "syntax_sha256": "b0c606cf04a3117c6a8778fce467cdbd31826777957ae3f8a5b37611da468e6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "ios-bpdu-guard": {
+                  "enabled": true,
+                  "profile": "ios"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet1/0/8"
+              },
+              "name": "GigabitEthernet1/0/8"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-stp-root": {
     "native_sha256": "ef0e94ffcae05caab6755ebdd6d41bb553e5906b6c6697033b042435597b1953",
     "statements": 2,

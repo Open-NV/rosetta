@@ -4976,3 +4976,46 @@ ios-campus-vxlan-site-overlap|VXLAN
 ios-campus-vxlan-site-exact-ipv6|VXLAN
 ios-campus-vxlan-resolver-roles|VXLAN
 ios-campus-vxlan-two-pools|VXLAN
+sonic-stp-mst-mode|STP
+sonic-stp-mst-edge-link|STP edge protection
+sonic-stp-mst-root-guard|STP edge protection
+sonic-stp-mst-shared|STP edge protection
+sonic-stp-pvst-protected|STP edge protection
+ios-stp-protected-host|STP edge protection
+ios-stp-protected-downstream|STP edge protection
+ios-stp-loop-guard-trunk|STP edge protection
+ios-stp-guard-none|STP edge protection
+ios-stp-host-override|STP edge protection
+iosxe-stp-protected-host|STP edge protection
+iosxe-stp-protected-downstream|STP edge protection
+iosxe-stp-loop-guard-trunk|STP edge protection
+iosxe-stp-guard-none|STP edge protection
+iosxe-stp-host-override|STP edge protection
+nxos-stp-protected-host|STP edge protection
+nxos-stp-protected-downstream|STP edge protection
+nxos-stp-loop-guard-trunk|STP edge protection
+nxos-stp-guard-none|STP edge protection
+nxos-stp-host-override|STP edge protection
+nxos-stp-guard-uplink|STP edge protection
+eos-stp-protected-host|STP edge protection
+eos-stp-protected-downstream|STP edge protection
+eos-stp-loop-guard-trunk|STP edge protection
+eos-stp-guard-none|STP edge protection
+eos-stp-host-override|STP edge protection
+eos-stp-loop-guard-access|STP edge protection
+iosxe-sdwan-stp-protected-host|STP edge protection
+iosxe-sdwan-stp-protected-downstream|STP edge protection
+ios-stp-filter-enable|STP edge protection
+ios-stp-filter-disable|STP edge protection
+iosxe-stp-filter-enable|STP edge protection
+iosxe-stp-filter-disable|STP edge protection
+nxos-stp-filter-enable|STP edge protection
+nxos-stp-filter-disable|STP edge protection
+eos-stp-filter-enable|STP edge protection
+eos-stp-filter-disable|STP edge protection
+ios-stp-edge-trunk|STP edge protection
+ios-stp-portfast-disable|STP edge protection
+iosxe-stp-edge-trunk|STP edge protection
+iosxe-stp-portfast-edge|STP edge protection
+iosxe-stp-portfast-trunk|STP edge protection
+nxos-stp-edge-trunk|STP edge protection

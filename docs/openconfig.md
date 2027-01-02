@@ -4,6 +4,10 @@
 
 Omit the flag to use Rosetta’s broader model, whose top-level key is `opennv-rosetta:device`. Rosetta stops if it cannot represent the whole input. For example, translating a complete router configuration that includes RIP through this OpenConfig subset will fail. Use the broader model for RIP.
 
+## Move a host port with spanning-tree protection
+
+[Translate VLAN 53 and BPDU Guard together](openconfig-stp.md). The example shows how to confirm an omitted access mode with the switch's own port status and compare the result with the requested settings.
+
 ## Move IPv4 and IPv6 access lists
 
 [Translate ordered rules and Ethernet bindings](openconfig-acl.md) and compare what SONiC saved with which rules it activated. The examples include separate VyOS rulesets and native Nexus port filters.

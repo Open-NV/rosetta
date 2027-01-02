@@ -340,11 +340,17 @@ def test_a_switched_parent_cannot_also_own_a_routed_subinterface():
         to_openconfig(parse("eos", raw), platform="eos")
 
 
-def test_default_vlan_database_and_bound_port_reject_managed_options_outside_mapping():
+def test_managed_switching_preserves_stp_and_rejects_other_unmapped_controls():
     raw = SOURCES[4]["native"] + "spanning-tree mode rapid-pvst\n"
     original = parse("iosxe_sdwan", raw)
+    mapped = to_openconfig(original, platform="iosxe_sdwan")
+    assert mapped["openconfig-spanning-tree:stp"]["global"]["config"]["enabled-protocol"] == [
+        "openconfig-spanning-tree-types:RAPID_PVST"
+    ]
+    assert mapped[INSTANCES] == source(SOURCES[4])[INSTANCES]
+    extra = parse("iosxe_sdwan", raw + "lacp system-priority 1234\n")
     with pytest.raises(ConfigError):
-        to_openconfig(original, platform="iosxe_sdwan")
+        to_openconfig(extra, platform="iosxe_sdwan")
     assert (
         original[ROOT]["system"]["config"]["managed-switching"]["spanning-tree-mode"]
         == "rapid-pvst"

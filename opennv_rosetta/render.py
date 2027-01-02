@@ -486,6 +486,21 @@ def _cli(
             lines.append(
                 " spanning-tree bpduguard " + ("enable" if guard["enabled"] else "disable")
             )
+        if edge := cfg.get("stp-edge-mode"):
+            if os == "nxos":
+                lines.append(" spanning-tree port type edge trunk")
+            else:
+                lines.append(" spanning-tree portfast " + edge["form"].replace("-", " "))
+        if bpdu_filter := cfg.get("stp-bpdu-filter"):
+            lines.append(
+                " spanning-tree bpdufilter " + ("enable" if bpdu_filter["enabled"] else "disable")
+            )
+        if guard := cfg.get("stp-guard"):
+            lines.append(" spanning-tree guard " + guard["mode"])
+        if "nxos-bpdu-guard" in cfg:
+            lines.append(
+                " spanning-tree bpduguard " + ("enable" if cfg["nxos-bpdu-guard"] else "disable")
+            )
         lines.extend(managed_switching.interface_lines(cfg))
         if group := cfg.get("channel-group"):
             if not xr and os not in SWITCHES | {managed_switching.PROFILE}:
@@ -1186,6 +1201,13 @@ def translate(platform, candidate):
         if (setting := row["config"].get("ios-bpdu-guard"))
     ):
         raise ConfigError("BPDU guard requires its source IOS switching profile")
+    if any(
+        setting["profile"] != platform
+        for row in args[1]
+        for key in ("stp-guard", "stp-bpdu-filter", "stp-edge-mode")
+        if (setting := row["config"].get(key))
+    ) or (platform != "nxos" and any("nxos-bpdu-guard" in row["config"] for row in args[1])):
+        raise ConfigError("STP guard requires its source switching profile")
     if platform != "eos" and (
         "eos-spanning-tree" in args[0]
         or "eos-track" in args[0]

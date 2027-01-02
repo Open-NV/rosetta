@@ -8,7 +8,8 @@ module opennv-rosetta {
      identify resources. Omitted configuration is unspecified.";
   revision 2027-01-01 {
     description
-      "Model Catalyst 6500 campus VXLAN control planes and borders.
+      "Add explicit per-port BPDU filter settings, root and loop guard overrides and NX-OS BPDU Guard.
+       Model Catalyst 6500 campus VXLAN control planes and borders.
        Keep resolver search order, source interfaces, per-VRF settings and host mappings.
        Model IOS XE AppNav-XE controllers, service nodes and traffic policies.
        Distinguish managed WAAS interception from autonomous WAN attachment.
@@ -9869,6 +9870,33 @@ module opennv-rosetta {
             leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
             leaf enabled { type boolean; mandatory true; }
           }
+          container stp-guard {
+            presence "Explicit native IOS, IOS XE, NX-OS, or EOS per-interface STP guard.";
+            must "../mode = 'access' or ../mode = 'trunk' or (profile = 'eos' and not(../mode) and ../access-vlan)";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+              mandatory true;
+            }
+            leaf mode { type enumeration { enum root; enum loop; enum none; } mandatory true; }
+          }
+          container stp-edge-mode {
+            presence "Explicit Cisco edge role or override.";
+            must "not(../edge-port)";
+            leaf profile { type enumeration { enum ios; enum iosxe; enum nxos; } mandatory true; }
+            leaf form {
+              type enumeration { enum trunk; enum edge; enum edge-trunk; enum disable; }
+              mandatory true;
+            }
+          }
+          container stp-bpdu-filter {
+            presence "Explicit per-port BPDU filtering override.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+              mandatory true;
+            }
+            leaf enabled { type boolean; mandatory true; }
+          }
+          leaf nxos-bpdu-guard { type boolean; }
           container lacp {
             presence "Explicit port-channel or member controls. Membership is configured separately.";
             leaf profile {

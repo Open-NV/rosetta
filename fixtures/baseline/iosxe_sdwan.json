@@ -9002,6 +9002,57 @@
       }
     }
   },
+  "iosxe-sdwan-stp-protected-downstream": {
+    "native_sha256": "bf2a3d90bdce2d2288ca8daf2b0fb49fe8079e79548a74c331468558bb5d4aae",
+    "statements": 4,
+    "syntax_sha256": "2d1bf9048a43beda8e9f22360cdf3c37fb2652e161a4169cb4e19f7cebecf92f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "managed-switching": {
+                  "profile": "iosxe_sdwan",
+                  "root-guard": true
+                },
+                "mode": "access",
+                "name": "GigabitEthernet0/1/2"
+              },
+              "name": "GigabitEthernet0/1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-stp-protected-host": {
+    "native_sha256": "876a938496a41268f97fb8e11f78a98e10b7682c737cc938749073e1ecbbdcdc",
+    "statements": 5,
+    "syntax_sha256": "1523a184b04683d70ae0d518a2ed06576097669a6b23b71029b17f2323b13d65",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 53,
+                "edge-port": true,
+                "managed-switching": {
+                  "bpdu-guard": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "mode": "access",
+                "name": "GigabitEthernet0/1/2"
+              },
+              "name": "GigabitEthernet0/1/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-switch-trunk": {
     "native_sha256": "14246b5dc0001ef1800b7ea0da3eb2a3bec840d587a0022ad06ee129a34fc2b1",
     "statements": 4,

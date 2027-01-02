@@ -4156,5 +4156,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html",
     "assumption": "Two distinct IPv4 pools exercise repeated map requests in one context. Confirm their reachability and registrations independently.",
     "native": "router lisp\n encapsulation vxlan\n eid-table default instance-id 0\n  map-cache 198.51.100.0/24 map-request\n  map-cache 203.0.113.0/24 map-request\n exit\n ipv4 itr map-resolver 192.0.2.20\n"
+  },
+  {
+    "id": "ios-stp-protected-host",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "Use a directly attached host on VLAN 53. Guard enablement is explicit and independent of the global default. Verify the connected device before enabling edge behavior.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "ios-stp-protected-downstream",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "An explicit root guard protects this downstream port from taking the root role. Review the topology and recovery on the target platform.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree guard root\n"
+  },
+  {
+    "id": "ios-stp-loop-guard-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "A point-to-point non-edge trunk has explicit loop protection. Inspect the actual port role, peer and BPDU loss response in a separate lab.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree guard loop\n"
+  },
+  {
+    "id": "ios-stp-guard-none",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "Explicitly disable both guard choices on this port. This is different from restoring inheritance through the no form.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree guard none\n"
+  },
+  {
+    "id": "ios-stp-host-override",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "A deliberate BPDU override is a review case. Verify whether the port should ever be permitted to accept control frames from a host.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast\n spanning-tree bpduguard disable\n"
+  },
+  {
+    "id": "ios-stp-filter-enable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "Per-port filtering can suppress loop prevention. Check on a physically isolated port only. Verify explicit filtering separately from BPDU Guard and global defaults.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter enable\n"
+  },
+  {
+    "id": "ios-stp-filter-disable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "The explicit override requests disabled filtering. Compare both running configuration and effective state before treating it as equivalent to inherited behavior.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree bpdufilter disable\n"
+  },
+  {
+    "id": "ios-stp-edge-trunk",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "A directly attached server tags multiple VLANs. The trunk keyword is essential. Confirm the peer does not bridge traffic before enabling immediate forwarding.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode trunk\n switchport trunk allowed vlan 53,55-57\n spanning-tree portfast trunk\n spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "ios-stp-portfast-disable",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html",
+    "assumption": "A classic Catalyst access port explicitly overrides PortFast. Removing the command can restore the configured global default.",
+    "native": "interface GigabitEthernet1/0/8\n switchport mode access\n switchport access vlan 53\n spanning-tree portfast disable\n"
   }
 ]

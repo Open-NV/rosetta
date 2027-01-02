@@ -1,0 +1,15 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab 4.35.8M",
+  "network": "none",
+  "removed": true,
+  "plan": "lab/eos/stp_guard.py",
+  "command": "python -m lab.batch --eos stp-filter",
+  "capture_file": "observations.json",
+  "capture_sha256": "1a7873dbe3a87ca253d1c4bd124fec5a267647d1f28772c0f1ea7f1b3ac6aef9",
+  "plan_sha256": "b94e3da544286da60bee99ee440224a91edc5f114e0c94e189d34f50945259d3",
+  "source_fixture_id": "eos-stp-filter-enable",
+  "matched_phases": 5,
+  "changed_phases": 0,
+  "scope": "Two selected running configuration and switchport status reads on Ethernet1 per stage. Explicit filter disablement and guard none both remained visible until removed. No BPDU injection, topology, recovery, forwarding or restart checks."
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-stp-5",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-stp-mst-mode",
+      "status": "passed",
+      "input_sha256": "1971a5e81c6a43bdc2e0bc0409a0bbb6e37d99ddc4a0752cff1ed0db0e387072"
+    },
+    {
+      "case_id": "sonic-stp-mst-edge-link",
+      "status": "passed",
+      "input_sha256": "e0dc1070644e80abf6f06de00234aaee46eac0eaa3c3169776612add72748410"
+    },
+    {
+      "case_id": "sonic-stp-mst-root-guard",
+      "status": "passed",
+      "input_sha256": "e78a1935b9f012ff39de5b48af521b7915603bbf4762a954c9efbf2b525a5183"
+    },
+    {
+      "case_id": "sonic-stp-mst-shared",
+      "status": "passed",
+      "input_sha256": "4b980a88e27015c8ee10b130ebd98775493b7a73f00e5a66a5206966d99c8a9e"
+    },
+    {
+      "case_id": "sonic-stp-pvst-protected",
+      "status": "passed",
+      "input_sha256": "4af8e2c1b3fe846cd61b9bbc66759fad827b1824deab7157e1bdf66717eb92d9"
+    }
+  ]
+}

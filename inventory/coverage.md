@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [594](../fixtures/research/ios.json) | 586 | 0 | 167 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [818](../fixtures/research/iosxe.json) | 795 | 0 | 187 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [338](../fixtures/research/iosxe_sdwan.json) | 328 | 0 | 107 |
-| nxos | [249](../fixtures/typed/nxos.json) | [489](../fixtures/research/nxos.json) | 465 | 0 | 152 |
+| ios | [256](../fixtures/typed/ios.json) | [603](../fixtures/research/ios.json) | 595 | 0 | 167 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [828](../fixtures/research/iosxe.json) | 805 | 0 | 187 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [340](../fixtures/research/iosxe_sdwan.json) | 330 | 0 | 108 |
+| nxos | [249](../fixtures/typed/nxos.json) | [498](../fixtures/research/nxos.json) | 474 | 0 | 153 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
-| eos | [274](../fixtures/typed/eos.json) | [684](../fixtures/research/eos.json) | 665 | 0 | 174 |
-| sonic | [147](../fixtures/typed/sonic.json) | [774](../fixtures/research/sonic.json) | 762 | 0 | 212 |
+| eos | [274](../fixtures/typed/eos.json) | [692](../fixtures/research/eos.json) | 673 | 0 | 174 |
+| sonic | [147](../fixtures/typed/sonic.json) | [779](../fixtures/research/sonic.json) | 767 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [682](../fixtures/research/vyos.json) | 671 | 0 | 189 |
 
 ## ios
@@ -613,6 +613,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-campus-vxlan-site-exact-ipv6 | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
 | ios-campus-vxlan-resolver-roles | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
 | ios-campus-vxlan-two-pools | campus-vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/Campus_Fabric.html) |
+| ios-stp-protected-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-protected-downstream | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-loop-guard-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-guard-none | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-host-override | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-filter-enable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-filter-disable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-edge-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
+| ios-stp-portfast-disable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_1_se/command/reference/cr_2960/cli3.html) |
 
 ## iosxe
 
@@ -1436,6 +1445,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-dns-suffix-order | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_vrf_aware_dns.html) |
 | iosxe-dns-scoped-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-addressing/ip-addressing/m_vrf_aware_dns.html) |
 | iosxe-dns-default-and-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-i3.html) |
+| iosxe-stp-protected-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-protected-downstream | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-loop-guard-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-guard-none | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-host-override | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-filter-enable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-filter-disable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/layer_2_3_commands.html) |
+| iosxe-stp-edge-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/command_reference/b_1716_9300_cr/layer_2_3_commands.pdf#page=161) |
+| iosxe-stp-portfast-edge | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/command_reference/b_1716_9300_cr/layer_2_3_commands.pdf#page=161) |
+| iosxe-stp-portfast-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/lyr2/b_26x_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) |
 
 ## iosxe_sdwan
 
@@ -1779,6 +1798,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html) |
 | iosxe-sdwan-appnav-overlay | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html) |
 | iosxe-sdwan-appnav-detach | appnav-waas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appnav-commands.html) |
+| iosxe-sdwan-stp-protected-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html) |
+| iosxe-sdwan-stp-protected-downstream | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html) |
 
 ## nxos
 
@@ -2273,6 +2294,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dns-source-only | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
 | nxos-dns-six-servers | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
 | nxos-dns-static-hosts | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-stp-protected-host | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-protected-downstream | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-loop-guard-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-guard-none | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-host-override | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-guard-uplink | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-filter-enable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-filter-disable | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
+| nxos-stp-edge-trunk | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-stp-extensions.html) |
 
 ## iosxr
 
@@ -3565,6 +3595,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dns-host-order | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
 | eos-dns-vrf-source | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
 | eos-dns-explicit-default-source | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-switch-administration-commands) |
+| eos-stp-protected-host | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-protected-downstream | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-loop-guard-trunk | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-guard-none | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-host-override | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-loop-guard-access | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-filter-enable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-stp-filter-disable | stp-edge-protection | Typed | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 
 ## sonic
 
@@ -4344,6 +4382,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
 | sonic-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
 | sonic-dns-options-nonalphabetical | domain-and-resolver | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
+| sonic-stp-mst-mode | stp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-mst-edge-link | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-mst-root-guard | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-mst-shared | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
+| sonic-stp-pvst-protected | stp-edge-protection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
 
 ## vyos
 
