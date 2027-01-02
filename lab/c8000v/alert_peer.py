@@ -22,7 +22,7 @@ else:
 
 PROOF = Path("/captures/link-alerts.json")
 EDGE = Path("/captures/c8000v-readback-verified.txt")
-SECONDS = 15
+SECONDS = 45
 QUIET = 4
 # GigabitEthernet1 is the subject. GigabitEthernet2 stays up for all deliveries.
 ETHERNET = bytes.fromhex("0200000000805254001234570800")

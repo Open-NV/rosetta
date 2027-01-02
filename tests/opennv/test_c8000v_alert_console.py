@@ -15,9 +15,10 @@ source run-c8000v-full-readback.exp
 source run-c8000v-alerts.exp
 rename after real_after
 proc after {ms} {}
+proc set_stage_timeout {stage seconds description} {}
 rename open real_open
 proc open {cmd mode} {
-    if {$cmd ne "|timeout 420 python3 -I /lab/alert_peer.py --observe 2>@stderr"} {
+    if {$cmd ne "|timeout 900 python3 -I /lab/alert_peer.py --observe 2>@stderr"} {
         error "unexpected collector"
     }
     return [real_open [list | $::env(TEST_PYTHON) -I $::env(TEST_PEER)] $mode]

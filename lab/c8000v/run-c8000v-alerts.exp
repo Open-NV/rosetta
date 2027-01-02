@@ -41,13 +41,16 @@ proc alert_trial {} {
     checked_command "snmp-server host 198.51.100.10 traps version 2c $key snmp" $cfg "temporary SNMP destination"
     set ::sent_commands {}
     checked_command end $exec_prompt "check receiver setup"
-    after 12000
+    # In the first complete exchange some startup notifications crossed
+    # phase boundaries. Allow time for the isolated router to settle.
+    set_stage_timeout "link alert warmup" 130 "wait for local notification services"
+    after 120000
     set indexes [alert_query "show snmp mib ifmib ifindex"]
     if {![regexp -nocase {GigabitEthernet1: +Ifindex *= *([0-9]+)} $indexes -> idx]} {
         full_mismatch "missing-link-ifindex"
     }
     assert_link_state up
-    set channel [open {|timeout 420 python3 -I /lab/alert_peer.py --observe 2>@stderr} r+]
+    set channel [open {|timeout 900 python3 -I /lab/alert_peer.py --observe 2>@stderr} r+]
     fconfigure $channel -buffering line -translation lf
     puts $channel $key
     unset key

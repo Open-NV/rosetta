@@ -89,7 +89,7 @@ def report():
     return {
         "phases": phases,
         "ifindex": 1,
-        "seconds_per_transition": 15,
+        "seconds_per_transition": 45,
         "quiet_seconds": 4,
         "unexpected": [],
         "edge_sha256": hashlib.sha256(b"readback").hexdigest(),
