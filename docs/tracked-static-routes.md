@@ -2,8 +2,8 @@
 
 For EOS static BFD tracking and administrative distance, see the [Ethernet BFD trials](bfd.md#eos-static-neighbors-and-route-tracking).
 
-Rosetta models a bounded autonomous IOS and IOS XE IPv4 static-route form with
-an optional administrative distance and numeric object-tracking ID:
+On IOS and standalone IOS XE, Rosetta keeps the administrative distance and
+tracking ID on each IPv4 static route that uses them.
 
 ```text
 ip route 203.0.113.0 255.255.255.0 192.0.2.2 1 track 101
@@ -12,10 +12,8 @@ ip route 203.0.113.0 255.255.255.0 198.51.100.2 250
 
 Each route is a separate row keyed by prefix and next hop. This preserves
 parallel next hops to one prefix and their different distances. The tracked
-form is limited to IPv4 next-hop routes. Route interfaces, named routes,
-permanent routes, tags, IPv6 tracking, object lists,
-and same-prefix/same-next-hop rows distinguished only by distance remain
-outside this subset.
+form is limited to IPv4 next-hop routes. Permanent routes, IPv6 tracking
+and paths distinguished only by distance remain outside this subset.
 
 The `track` value must resolve to an IOS or IOS XE `active-probes/track`
 object or a `system/interface-track` entry when checking references. An
@@ -53,6 +51,30 @@ on a specific platform and release before broadening this profile.
 Multiple next hops may share a destination. The list
 key combines destination and next hop, so two entries differing only by
 distance or tracking ID for the same next hop are rejected.
+
+## Keep the Ethernet handoff with the gateway
+
+```text
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/1.17 192.0.2.2 name PRIMARY track 101 tag 101
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/2.22 198.51.100.2 200 name BACKUP tag 102
+```
+
+The first path depends on tracking object 101. The backup has distance 200.
+Tags 101 and 102 identify the two routes for redistribution policy. The tracking
+ID and route tag are independent even when their numbers match.
+
+In the native model, `exit-interface`, `route-name` and `tag` belong to one
+gateway. IOS and autonomous IOS XE accept a physical Ethernet interface,
+a routed Port-channel, a tagged unit of either, or a VLAN interface alongside
+the gateway in this profile. Include the interface in the lookup table.
+For a VRF route with `global`, supply the interface in the default table.
+The [OpenConfig conversion](static-routes.md#keep-a-gateway-on-the-right-ethernet-port)
+supports fewer settings and rejects options it cannot preserve.
+
+The [offline tests](../tests/opennv/test_ios_wan_paths.py) follow the
+[Cisco command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html)
+and the [IOS XE tag range](https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17181/Cisco-IOS-XE-ip.yang#L1939-L1959).
+Check platform support, withdrawal and redistribution on the target release.
 
 ## VRF and service VPN examples
 

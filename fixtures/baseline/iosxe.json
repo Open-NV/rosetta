@@ -12202,6 +12202,162 @@
       }
     }
   },
+  "iosxe-dual-wan-pat-failover": {
+    "native_sha256": "c79e4eae9c0db5986c0988bdf8424072e4a10b6f91b6083281895d510533492f",
+    "statements": 27,
+    "syntax_sha256": "7d9b6751e638e744e376acfec912ffe52d145df9cf491e2c989c3873b251b1ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAN",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet3"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet3",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "interface": "GigabitEthernet1",
+              "overload": true,
+              "position": 1,
+              "route-map": "ISP1"
+            },
+            {
+              "interface": "GigabitEthernet3",
+              "overload": true,
+              "position": 2,
+              "route-map": "ISP2"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.10",
+              "prefix": "0.0.0.0/0"
+            },
+            {
+              "distance": 200,
+              "next-hop": "203.0.113.10",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "ISP1",
+              "statement": [
+                {
+                  "action": "permit",
+                  "nat-match": {
+                    "access-list": "LAN",
+                    "interface": "GigabitEthernet1"
+                  },
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "ISP2",
+              "statement": [
+                {
+                  "action": "permit",
+                  "nat-match": {
+                    "access-list": "LAN",
+                    "interface": "GigabitEthernet3"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-C8000V"
+          }
+        }
+      }
+    }
+  },
   "iosxe-ecmp-max-paths": {
     "native_sha256": "df8bfa4b90377c3eedad071b6562c205e3e726e12c687ceaad252228c0022cb6",
     "statements": 2,
@@ -32264,6 +32420,123 @@
                 "vlan-id": 232
               },
               "vlan-id": 232
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-static-tagged-ethernet-standby": {
+    "native_sha256": "7b29dd47acd04908df45fbe8a25986c528d4927a9bd030cd62e76653d904afcc",
+    "statements": 9,
+    "syntax_sha256": "4e0dee52748e0e583e63fd6d2a2f6f8cbfdff907852bebcf85b9e10452315808",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "name": "GigabitEthernet0/1.17"
+              },
+              "name": "GigabitEthernet0/1.17"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 222
+                },
+                "name": "GigabitEthernet0/2.22"
+              },
+              "name": "GigabitEthernet0/2.22"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "exit-interface": "GigabitEthernet0/1.17",
+              "next-hop": "192.0.2.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "route-name": "PRIMARY",
+              "tag": 101,
+              "track": 101
+            },
+            {
+              "distance": 200,
+              "exit-interface": "GigabitEthernet0/2.22",
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "iosxe",
+              "route-name": "BACKUP",
+              "tag": 102
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 101,
+                "interface": "GigabitEthernet0/1.17",
+                "mode": "line-protocol"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-static-vrf-tagged-ethernet": {
+    "native_sha256": "479193e556e797ce2632f28785a64479e4d2b7dea64987f7a6025dfb78ed50c9",
+    "statements": 6,
+    "syntax_sha256": "5a1ab0e2d299cc7ee76d0e5235bcf1cc896e4e233fc74331f2c41ee7664a5508",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "name": "GigabitEthernet0/1.17",
+                "vrf": "PARTNER"
+              },
+              "name": "GigabitEthernet0/1.17"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "exit-interface": "GigabitEthernet0/1.17",
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "iosxe",
+              "vrf": "PARTNER"
             }
           ]
         }

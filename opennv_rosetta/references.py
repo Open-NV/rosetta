@@ -1831,6 +1831,8 @@ def check_references(
     }
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
+        if "exit-interface" in row:
+            ref("vrf-static-route-exit-interface", index, row["exit-interface"] in interface_names)
         if "track" in row:
             ref("vrf-static-route-track", index, row["track"] in tracks)
         if row.get("profile") == "iosxe_sdwan" and row.get("tracker"):

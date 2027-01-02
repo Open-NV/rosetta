@@ -122,7 +122,9 @@ puts [join $full_lines "\n"]
 
 
 @pytest.mark.skipif(not shutil.which("tclsh"), reason="requires Tcl")
-@pytest.mark.parametrize("mode", ["vrf-pat", "vrf-tcp", "vrf-idle", "edge-traffic", "link-alerts"])
+@pytest.mark.parametrize(
+    "mode", ["vrf-pat", "vrf-tcp", "vrf-idle", "edge-traffic", "link-alerts", "dual-wan"]
+)
 def test_private_trunk_option_is_scoped_to_the_first_vrf_pat_nic(mode):
     source = SOURCE.with_name("run-c8000v.exp").read_text()
     setup = source[source.index("set rip_peer [expr") : source.index('set_stage_timeout "boot"')]
@@ -135,13 +137,17 @@ def test_private_trunk_option_is_scoped_to_the_first_vrf_pat_nic(mode):
     assert run.returncode == 0 and not run.stderr
     args = run.stdout.splitlines()
     trunk = ",ctrl_vlan=off" if mode in {"vrf-pat", "vrf-tcp", "vrf-idle"} else ""
-    assert [arg for arg in args if arg.startswith("virtio-net-pci,")] == [
+    devices = [
         "virtio-net-pci,netdev=isolated0,mac=52:54:00:12:34:56" + trunk,
         "virtio-net-pci,netdev=isolated1,mac=52:54:00:12:34:57",
     ]
+    if mode == "dual-wan":
+        devices.append("virtio-net-pci,netdev=isolated2,mac=52:54:00:12:34:58")
+        assert args[args.index("-qmp") + 1] == "unix:/tmp/rosetta-link.sock,server=on,wait=off"
+    assert [arg for arg in args if arg.startswith("virtio-net-pci,")] == devices
     assert [arg for arg in args if arg.startswith("socket,id=")] == [
         f"socket,id=isolated{i},udp=127.0.0.1:{21701 + i},localaddr=127.0.0.1:{21711 + i}"
-        for i in (0, 1)
+        for i in range(len(devices))
     ]
 
 

@@ -55,7 +55,7 @@ The route in [switch.json](../examples/sonic-static-port.json) now uses `Etherne
 
 The [OpenConfig interface reference](../ntc_rosetta/yang/openconfig/release/models/local-routing/openconfig-local-routing.yang) limits this path to one port. Include the routed interface and its address in the input. Rosetta checks that the gateway is on that link and in the same routing table. For multiple paths, each gateway keeps its own port.
 
-- IOS and standalone IOS XE support this conversion for IPv4 routes in the default table on physical Ethernet ports.
+- IOS and standalone IOS XE support this conversion for IPv4 routes in the default table and named VRFs on physical Ethernet ports and single-tagged subinterfaces. For `GigabitEthernet0/1.17` with `encapsulation dot1q 217`, the reference uses unit `17`. VLAN `217` stays on the interface. [Port rename tests](../tests/opennv/test_ios_wan_paths.py) check both directions.
 - SONiC supports IPv4 and IPv6, named VRFs and single-tagged Ethernet subinterfaces. The [virtual restart test](../lab/sonic/rip/startup/README.md#static-route-control) used the same two port definitions, IPv4 addresses and static route as this conversion. It also supplied SONiC routing metadata and a separate FRR file. [Follow-up traffic tests](sonic-routes.md#static-routes-after-restart) show why the switch tables need a separate check even when packets reach the expected gateway.
 - Other targets reject this conversion. A missing interface, unnumbered port, off-link gateway or unsupported route option also stops the conversion.
 
@@ -75,7 +75,7 @@ The [bundled local routing model](../ntc_rosetta/yang/openconfig/release/models/
 | SONiC | The default table uses a bare prefix key. A named key includes the VRF name before the prefix. Multiple gateways share one `nexthop` field. |
 | [VyOS](https://docs.vyos.io/en/rolling/configuration/vrf/) | Supply the local table number for each VRF. Check the table assignment on the target first. |
 
-Use Rosetta’s native model to keep attributes outside this conversion. These include administrative distance, tags, tracking and BFD, discard and reject actions, and next hops resolved in another VRF. The conversion also stops at extra VRF attributes such as route distinguishers and route targets. A metric in the bundled model cannot safely stand in for all vendor-specific preferences.
+Use Rosetta’s native model to keep attributes outside this conversion. These include administrative distance, [route names and tags](tracked-static-routes.md#keep-the-ethernet-handoff-with-the-gateway), tracking and BFD, discard and reject actions, and next hops resolved in another VRF. The conversion also stops at extra VRF attributes such as route distinguishers and route targets. A metric in the bundled model cannot safely stand in for all vendor-specific preferences.
 
 ### VyOS table numbers
 

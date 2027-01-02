@@ -12,6 +12,7 @@ module opennv-rosetta {
        Keep a static IOS port mapping bound to its global address or interface.
        Preserve the inside VRF on IOS XE dynamic pool and interface mappings.
        Retain explicit IOS and IOS XE NAT44 timers, including never.
+       Keep Ethernet exits, route names and redistribution tags on IPv4 static paths.
        Model dynamic NAT selection by route map, ACL and outgoing Ethernet interface.
        Preserve global next-hop lookup for static IPv4 routes in IOS and IOS XE VRFs.
        Preserve interface SNMP link notifications independently from link event logging.";
@@ -466,6 +467,25 @@ module opennv-rosetta {
     }
   }
   grouping static-path {
+    leaf exit-interface {
+      type string {
+        pattern '((Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE)[0-9]+(/[0-9]+){0,3}|Port-channel[1-9][0-9]*)(\.[1-9][0-9]{0,9})?|Vlan[1-9][0-9]{0,3}';
+      }
+      must "../profile='ios' or ../profile='iosxe'";
+      must "not(contains(../prefix, ':')) and not(contains(../next-hop, ':'))";
+      must "not(../outgoing-interface or ../sonic-options)";
+      description "Ethernet interface or routed unit specified alongside the IPv4 gateway.";
+    }
+    leaf route-name {
+      type identifier;
+      must "../profile='ios' or ../profile='iosxe'";
+      description "Explicit name on this IOS static next hop.";
+    }
+    leaf tag {
+      type uint32 { range "1..4294967295"; }
+      must "../profile='ios' or ../profile='iosxe'";
+      description "Static route tag for redistribution policy.";
+    }
     leaf outgoing-interface { type sonic-path-slot; }
     container sonic-options {
       presence "Explicit CONFIG_DB attributes";
@@ -12036,7 +12056,7 @@ module opennv-rosetta {
         must "not(tracker) or (profile = 'iosxe_sdwan' and distance and not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
         must "not(distance) or tracker or profile = 'ios' or profile = 'iosxe' or profile = 'vyos'";
         must "not(track) or ((profile = 'ios' or profile = 'iosxe' or (profile = 'iosxe_sdwan' and not(distance))) and not(tracker) and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and next-hop != 'Null0')";
-        must "not(profile = 'ios' or profile = 'iosxe') or ((distance or track or global) and not(tracker))";
+        must "not(profile = 'ios' or profile = 'iosxe') or ((distance or track or global or exit-interface or route-name or tag) and not(tracker))";
         must "not(global) or ((profile = 'ios' or profile = 'iosxe') and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and next-hop != 'Null0')";
       }
       list static-route {
@@ -12064,16 +12084,6 @@ module opennv-rosetta {
           type uint16 { range "1..500"; }
           description "Numeric IOS route reference, narrower than the tracking object range.";
         }
-        leaf exit-interface {
-          type string {
-            pattern '(Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|FortyGigabitEthernet|HundredGigE)[0-9]+(/[0-9]+){0,3}';
-          }
-          must "not(contains(../prefix, ':')) and not(contains(../next-hop, ':'))";
-          must "not(../outgoing-interface or ../sonic-options)";
-          description
-            "Physical exit port in a fully specified autonomous IPv4 static
-             route. The SONiC positional ECMP slot is represented separately.";
-        }
         leaf track-bfd {
           type boolean;
           must "../profile = 'eos' and . = 'true'";
@@ -12082,7 +12092,7 @@ module opennv-rosetta {
              alone does not express this dependency.";
         }
         must "not(distance or track or track-bfd or exit-interface) or profile";
-        must "not(profile) or distance or track or track-bfd or exit-interface or vyos-options";
+        must "not(profile) or distance or track or track-bfd or exit-interface or route-name or tag or vyos-options";
         must "not(profile = 'eos') or (not(track or exit-interface or outgoing-interface or sonic-options) and not(contains(prefix, ':')) and not(contains(next-hop, ':')) and contains(next-hop, '.'))";
         must "not(track) or (not(contains(prefix, ':')) and not(contains(next-hop, ':')))";
       }

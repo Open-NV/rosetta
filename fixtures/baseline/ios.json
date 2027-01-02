@@ -22942,6 +22942,123 @@
       }
     }
   },
+  "ios-static-tagged-ethernet-standby": {
+    "native_sha256": "7b29dd47acd04908df45fbe8a25986c528d4927a9bd030cd62e76653d904afcc",
+    "statements": 9,
+    "syntax_sha256": "4e0dee52748e0e583e63fd6d2a2f6f8cbfdff907852bebcf85b9e10452315808",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "name": "GigabitEthernet0/1.17"
+              },
+              "name": "GigabitEthernet0/1.17"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 222
+                },
+                "name": "GigabitEthernet0/2.22"
+              },
+              "name": "GigabitEthernet0/2.22"
+            }
+          ]
+        },
+        "routing": {
+          "static-route": [
+            {
+              "exit-interface": "GigabitEthernet0/1.17",
+              "next-hop": "192.0.2.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "ios",
+              "route-name": "PRIMARY",
+              "tag": 101,
+              "track": 101
+            },
+            {
+              "distance": 200,
+              "exit-interface": "GigabitEthernet0/2.22",
+              "next-hop": "198.51.100.2",
+              "prefix": "0.0.0.0/0",
+              "profile": "ios",
+              "route-name": "BACKUP",
+              "tag": 102
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 101,
+                "interface": "GigabitEthernet0/1.17",
+                "mode": "line-protocol"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-static-vrf-tagged-ethernet": {
+    "native_sha256": "959303f747551332c2978a4f312c4318aaf326404327a5658ea91ea08fb83469",
+    "statements": 6,
+    "syntax_sha256": "06a888b904611aa3369e450d246bde79b2f28f940b63ea7b2757f2ff18dfbe36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "name": "GigabitEthernet0/1.17",
+                "vrf": "PARTNER"
+              },
+              "name": "GigabitEthernet0/1.17"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "exit-interface": "GigabitEthernet0/1.17",
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24",
+              "profile": "ios",
+              "vrf": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-storm-control": {
     "native_sha256": "f111f6c457f8acfa5ded1af5d776428eb9dfa70841ac9a1ddfdcf788f2eec287",
     "statements": 3,

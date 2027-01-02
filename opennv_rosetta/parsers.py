@@ -105,7 +105,7 @@ from .bgp import (
     update_source,
     vrf_family_header,
 )
-from .instances import declaration
+from .instances import declaration, ios_ipv4_route
 from .macsec import (
     check_binding_interface,
     check_xe_fallback,
@@ -1057,39 +1057,23 @@ class Projection:
                     raise ConfigError("Tracked static route requires a managed service VPN")
                 self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, "iosxe_sdwan", m[5], m[6])
             elif (
-                os in {"ios", "iosxe", "iosxe_sdwan"}
-                and (
-                    m := re.fullmatch(
-                        r"ip route vrf (\S+) (\d+\.\d+\.\d+\.\d+) "
-                        r"(\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+)"
-                        r"(?P<global_lookup> global)?(?: (?P<distance>[0-9]+))?"
-                        r"(?: track (?P<track>[0-9]+))?",
-                        line,
-                    )
-                )
-                and any(m.groupdict().values())
+                os in {"ios", "iosxe"}
+                and line.startswith("ip route ")
+                and (route := ios_ipv4_route(os, line))
             ):
-                if os == "iosxe_sdwan":
-                    from .sdwan import is_service_vpn
-
-                    if m["global_lookup"]:
-                        raise ConfigError(
-                            "Global next-hop lookup requires an autonomous IOS profile"
-                        )
-                    if not is_service_vpn(m[1]) or m["distance"] is not None:
-                        raise ConfigError(
-                            "Numeric managed route tracking requires a service VPN and no explicit distance"
-                        )
-                self.vrf_route(
-                    m[1],
-                    f"{m[2]}/{m[3]}",
-                    m[4],
-                    4,
-                    os,
-                    m["distance"],
-                    track=m["track"],
-                    global_lookup=bool(m["global_lookup"]),
+                (self.scoped_routes if "vrf" in route else self.routes).append(route)
+            elif os == "iosxe_sdwan" and (
+                m := re.fullmatch(
+                    r"ip route vrf (\S+) (\d+\.\d+\.\d+\.\d+) "
+                    r"(\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) track ([0-9]+)",
+                    line,
                 )
+            ):
+                from .sdwan import is_service_vpn
+
+                if not is_service_vpn(m[1]):
+                    raise ConfigError("Numeric managed route tracking requires a service VPN")
+                self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4, os, track=m[5])
             elif legacy and (
                 m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)
             ):
@@ -1129,26 +1113,6 @@ class Projection:
                 assign(self.bgp, "local-as", number(m[1]))
             elif legacy and (m := re.fullmatch(r"ip route (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)):
                 self.route(f"{m[1]}/{m[2]}", m[3])
-            elif os in {"ios", "iosxe"} and (
-                m := re.fullmatch(
-                    r"ip route (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) "
-                    r"(?:([A-Za-z]+) ?([0-9/]+) )?(\d+\.\d+\.\d+\.\d+)"
-                    r"(?: ([0-9]+))?(?: track ([0-9]+))?",
-                    line,
-                )
-            ):
-                route = {
-                    "prefix": ip(f"{m[1]}/{m[2]}", "network"),
-                    "next-hop": ip(m[5], family=4),
-                    "profile": os,
-                }
-                if m[3] is not None:
-                    route["exit-interface"] = m[3] + m[4]
-                if m[6] is not None:
-                    route["distance"] = number(m[6])
-                if m[7] is not None:
-                    route["track"] = number(m[7])
-                self.routes.append(route)
             elif os == "eos" and (
                 m := re.fullmatch(r"(ip|ipv6) route vrf (\S+) (\S+/\d+) (\S+)", line)
             ):

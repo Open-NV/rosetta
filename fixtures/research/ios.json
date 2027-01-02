@@ -4618,5 +4618,19 @@
     "source": "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13739-nat-routemap.html",
     "assumption": "Select a pool for partner destinations and a separate overloaded internet pool. Confirm the deny exception, policy selection order, address allocation and return routes on the target.",
     "native": "interface GigabitEthernet0/0\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet0/1\n ip address 198.51.100.2 255.255.255.0\n ip nat outside\n!\nip access-list extended PARTNER\n 10 permit ip 192.0.2.0 0.0.0.255 203.0.113.0 0.0.0.255\n!\nip access-list standard OFFICE\n 10 permit 192.0.2.0 0.0.0.255\n!\nip nat pool PARTNER-POOL 198.51.100.32 198.51.100.47 netmask 255.255.255.0\nip nat pool INTERNET-POOL 198.51.100.48 198.51.100.55 netmask 255.255.255.0\nip nat inside source route-map TO-PARTNER pool PARTNER-POOL\nip nat inside source route-map TO-INTERNET pool INTERNET-POOL overload\n!\nroute-map TO-PARTNER permit 10\n match ip address PARTNER\n!\nroute-map TO-INTERNET deny 10\n match ip address PARTNER\n!\nroute-map TO-INTERNET permit 20\n match ip address OFFICE\n match interface GigabitEthernet0/1\n"
+  },
+  {
+    "id": "ios-static-tagged-ethernet-standby",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Two Ethernet handoffs use different subinterface numbers and VLAN tags. Confirm the named primary is withdrawn on a tracking failure, the higher-distance backup takes over and each path keeps its own redistribution tag.",
+    "native": "interface GigabitEthernet0/1.17\n encapsulation dot1Q 217\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet0/2.22\n encapsulation dot1Q 222\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 101 interface GigabitEthernet0/1.17 line-protocol\n!\nip route 0.0.0.0 0.0.0.0 GigabitEthernet0/1.17 192.0.2.2 name PRIMARY track 101 tag 101\nip route 0.0.0.0 0.0.0.0 GigabitEthernet0/2.22 198.51.100.2 200 name BACKUP tag 102\n"
+  },
+  {
+    "id": "ios-static-vrf-tagged-ethernet",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Select the specified Ethernet unit and its gateway within the partner VRF. Check that VLAN 217 stays on unit 17 after a port rename. Verify VRF IPv4 activation on the target.",
+    "native": "ip vrf PARTNER\n!\ninterface GigabitEthernet0/1.17\n encapsulation dot1Q 217\n ip vrf forwarding PARTNER\n ip address 192.0.2.1 255.255.255.252\n!\nip route vrf PARTNER 203.0.113.0 255.255.255.0 GigabitEthernet0/1.17 192.0.2.2\n"
   }
 ]

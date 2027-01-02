@@ -166,7 +166,8 @@ def _tracking_review(profile, device, issues):
     ]
     exits = {
         (route["exit-interface"], route["next-hop"])
-        for route in routing.get("static-route", [])
+        for kind in ("static-route", "vrf-static-route")
+        for route in routing.get(kind, [])
         if "exit-interface" in route
     }
     if exits:

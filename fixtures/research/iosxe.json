@@ -6382,5 +6382,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
     "assumption": "Two clients reuse a UDP tuple in separate VRFs. Keep GREEN active while BLUE idles for at least three configured UDP intervals. Check late replies and recovery without inferring the exact expiration time.",
     "native": "hostname ROSETTA-C8000V\nvrf definition BLUE\n rd 64512:10\n address-family ipv4\n exit-address-family\n!\nvrf definition GREEN\n rd 64512:20\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet1\n no shutdown\n!\ninterface GigabitEthernet1.10\n encapsulation dot1Q 10\n vrf forwarding BLUE\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet1.20\n encapsulation dot1Q 20\n vrf forwarding GREEN\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n!\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nip route vrf BLUE 0.0.0.0 0.0.0.0 198.51.100.10 global\nip route vrf GREEN 0.0.0.0 0.0.0.0 198.51.100.10 global\nip nat translation timeout 14400\nip nat translation tcp-timeout 3600\nip nat translation udp-timeout 60\nip nat translation dns-timeout 90\nip nat translation icmp-timeout 75\nip nat translation syn-timeout 90\nip nat translation finrst-timeout 120\nip nat inside source list LAN interface GigabitEthernet2 vrf BLUE overload\nip nat inside source list LAN interface GigabitEthernet2 vrf GREEN overload\n"
+  },
+  {
+    "id": "iosxe-static-tagged-ethernet-standby",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Two Ethernet handoffs use different subinterface numbers and VLAN tags. Confirm the named primary is withdrawn on a tracking failure, the higher-distance backup takes over and each path keeps its own redistribution tag.",
+    "native": "interface GigabitEthernet0/1.17\n encapsulation dot1Q 217\n ip address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet0/2.22\n encapsulation dot1Q 222\n ip address 198.51.100.1 255.255.255.252\n!\ntrack 101 interface GigabitEthernet0/1.17 line-protocol\n!\nip route 0.0.0.0 0.0.0.0 GigabitEthernet0/1.17 192.0.2.2 name PRIMARY track 101 tag 101\nip route 0.0.0.0 0.0.0.0 GigabitEthernet0/2.22 198.51.100.2 200 name BACKUP tag 102\n"
+  },
+  {
+    "id": "iosxe-static-vrf-tagged-ethernet",
+    "feature": "static-route",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html",
+    "assumption": "Select the specified Ethernet unit and its gateway within the partner VRF. Check that VLAN 217 stays on unit 17 after a port rename. Verify VRF IPv4 activation on the target.",
+    "native": "vrf definition PARTNER\n!\ninterface GigabitEthernet0/1.17\n encapsulation dot1Q 217\n vrf forwarding PARTNER\n ip address 192.0.2.1 255.255.255.252\n!\nip route vrf PARTNER 203.0.113.0 255.255.255.0 GigabitEthernet0/1.17 192.0.2.2\n"
+  },
+  {
+    "id": "iosxe-dual-wan-pat-failover",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html",
+    "assumption": "One client uses two interface overload rules with a shared ACL. Drop the primary Ethernet carrier and restore it. Compare the actual exit and translated source for new and existing UDP flows separately. Keep SNMP and logging controls independent.",
+    "native": "hostname ROSETTA-C8000V\ninterface GigabitEthernet1\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no snmp trap link-status\n no shutdown\n!\ninterface GigabitEthernet2\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n no shutdown\n!\ninterface GigabitEthernet3\n ip address 203.0.113.1 255.255.255.0\n ip nat outside\n no logging event link-status\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nroute-map ISP1 permit 10\n match ip address LAN\n match interface GigabitEthernet1\n!\nroute-map ISP2 permit 10\n match ip address LAN\n match interface GigabitEthernet3\n!\nip route 0.0.0.0 0.0.0.0 198.51.100.10\nip route 0.0.0.0 0.0.0.0 203.0.113.10 200\nip nat inside source route-map ISP1 interface GigabitEthernet1 overload\nip nat inside source route-map ISP2 interface GigabitEthernet3 overload\n"
   }
 ]

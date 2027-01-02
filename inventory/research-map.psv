@@ -5278,3 +5278,8 @@ iosxe-nat44-dual-wan-route-map|NAT44
 iosxe-nat44-destination-pools|NAT44
 iosxe-nat44-route-map-overlap|NAT44
 iosxe-vrf-idle-overlap|NAT44
+ios-static-tagged-ethernet-standby|Static routes
+ios-static-vrf-tagged-ethernet|Static routes
+iosxe-static-tagged-ethernet-standby|Static routes
+iosxe-static-vrf-tagged-ethernet|Static routes
+iosxe-dual-wan-pat-failover|NAT44

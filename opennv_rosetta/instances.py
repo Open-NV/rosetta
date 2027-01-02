@@ -156,6 +156,62 @@ def xr_static_routes(global_routes, rows):
     return [*lines, "!"]
 
 
+_IPV4 = r"[0-9]+(?:\.[0-9]+){3}"
+_IOS_ROUTE = re.compile(
+    rf"ip route (?:vrf (?P<vrf>\S+) )?(?P<network>{_IPV4}) (?P<mask>{_IPV4}) "
+    rf"(?:(?P<port>[A-Za-z-]+ ?[0-9./]+) )?(?P<gateway>{_IPV4})"
+    r"(?P<shared> global)?(?: (?P<distance>[0-9]{1,10}))?(?: name (?P<name>\S+))?"
+    r"(?: track (?P<track>[0-9]{1,10}))?(?: tag (?P<tag>[0-9]{1,10}))?"
+)
+
+
+def ios_ipv4_route(platform, line):
+    """Parse global and VRF IPv4 paths with the same option order."""
+    if not (m := _IOS_ROUTE.fullmatch(line)):
+        return None
+    row = {}
+    if m["shared"]:
+        if not m["vrf"]:
+            raise ConfigError("Global lookup requires a VRF route")
+        row["global"] = True
+    if m["port"]:
+        row["exit-interface"] = m["port"].replace(" ", "")
+    if m["name"]:
+        row["route-name"] = m["name"]
+    for key in ("distance", "track", "tag"):
+        if m[key] is not None:
+            row[key] = int(m[key])
+    if row:
+        row["profile"] = platform
+    if m["vrf"]:
+        row["vrf"] = m["vrf"]
+    row["prefix"] = ip(f"{m['network']}/{m['mask']}", "network", 4)
+    row["next-hop"] = ip(m["gateway"], family=4)
+    return row
+
+
+def ipv4_route_command(row):
+    network = ip_network(row["prefix"])
+    prefix = "ip route"
+    if "vrf" in row:
+        prefix += " vrf " + row["vrf"]
+    path = f"{prefix} {network.network_address} {network.netmask}"
+    if "exit-interface" in row:
+        path += " " + row["exit-interface"]
+    path += " " + row["next-hop"]
+    if row.get("global"):
+        path += " global"
+    for key, keyword in (
+        ("distance", ""),
+        ("route-name", "name "),
+        ("track", "track "),
+        ("tag", "tag "),
+    ):
+        if key in row:
+            path += f" {keyword}{row[key]}"
+    return path
+
+
 def render_vrf_routes(platform, rows):
     if platform == "nxos":
         return []  # These commands appear inside their VRF declarations.
@@ -176,14 +232,7 @@ def render_vrf_routes(platform, rows):
         if "track" in row or row.get("profile") in {"ios", "iosxe"}:
             if platform != row.get("profile") or network.version != 4 or "tracker" in row:
                 raise ConfigError("Numeric VRF route options require the original profile")
-            command = f"ip route vrf {vrf} {network.network_address} {network.netmask} {hop}"
-            if row.get("global") is True:
-                command += " global"
-            if "distance" in row:
-                command += f" {row['distance']}"
-            if "track" in row:
-                command += f" track {row['track']}"
-            lines.append(command)
+            lines.append(ipv4_route_command(row))
         elif "tracker" in row:
             if platform != "iosxe_sdwan" or row.get("profile") != "iosxe_sdwan":
                 raise ConfigError("Tracked static routes require the managed IOS XE SD-WAN profile")

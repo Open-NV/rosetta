@@ -136,12 +136,7 @@ def bind_egresses(device, egresses, platform, interface_map):
             name = interface_map.get(parent, parent) + dot + unit
             if platform == "sonic":
                 row["outgoing-interface"] = name
-            elif (
-                platform in {"ios", "iosxe"}
-                and kind == GLOBAL
-                and not dot
-                and ":" not in row["prefix"]
-            ):
+            elif platform in {"ios", "iosxe"} and ":" not in row["prefix"]:
                 row.update({"profile": platform, "exit-interface": name})
             else:
                 raise ConfigError("Target cannot preserve this static route's Ethernet interface")

@@ -193,6 +193,26 @@ def _validate_port_guards(name, cfg, defaults_profile=None):
         raise ConfigError("Loop guard cannot be configured on an edge port")
 
 
+def _validate_static_exit(route, ports):
+    name = route["exit-interface"]
+    parent, dot, unit = name.partition(".")
+    # YANG restricts the accepted Ethernet names and forbids an empty unit.
+    if (dot and int(unit) > 4294967295) or (parent.startswith("Vlan") and int(parent[4:]) > 4094):
+        raise ConfigError("Invalid routed Ethernet unit")
+    gateway = ip_address(route["next-hop"])
+    if gateway.is_multicast or gateway.is_loopback or gateway.is_reserved or not int(gateway) >> 24:
+        raise ConfigError("Expected a unicast IPv4 Ethernet next hop")
+    port = ports.get(name)
+    if port is not None:
+        lookup = None if route.get("global") else route.get("vrf")
+        if (
+            port.get("routed") is False
+            or {"mode", "channel-group"} & port.keys()
+            or port.get("vrf") != lookup
+        ):
+            raise ConfigError("Static route requires a routed port in the next-hop table")
+
+
 def validate(candidate):
     """Reject unknown leaves, invalid keys and unrepresentable native values before rendering."""
     if (
@@ -821,6 +841,9 @@ def validate(candidate):
 
     if "vyos-interface-route" in routing:
         vyos_interface_route.validate(routing["vyos-interface-route"])
+    ipv4_options = {"distance", "track", "exit-interface", "route-name", "tag"}
+    global_options = ipv4_options | {"track-bfd"}
+    vrf_options = ipv4_options | {"global"}
     route_ports = {
         port["name"]: port["config"] for port in device.get("interfaces", {}).get("interface", [])
     }
@@ -836,7 +859,7 @@ def validate(candidate):
         if row.get("profile") == "vyos" or "vyos-options" in row:
             vyos_static.validate(row)
             continue
-        if {"profile", "distance", "track", "track-bfd", "exit-interface"} & row.keys():
+        if "profile" in row or global_options.intersection(row):
             if row.get("profile") not in {"ios", "iosxe", "eos"}:
                 raise ConfigError("Unknown IPv4 static route profile")
             if "distance" in row and (
@@ -849,21 +872,16 @@ def validate(candidate):
                 raise ConfigError("Static route track bfd requires explicit EOS activation")
             if ip_network(prefix).version != 4 or hop in {"Null0", "blackhole", "reject"}:
                 raise ConfigError("Static route options require an IPv4 next-hop route")
-            if not {"distance", "track", "track-bfd", "exit-interface"}.intersection(row):
+            if not global_options.intersection(row):
                 raise ConfigError("A static route profile requires an explicit option")
             if {"outgoing-interface", "sonic-options"} & row.keys():
                 raise ConfigError("Static route options cannot be combined with SONiC settings")
-            if row["profile"] == "eos" or "exit-interface" in row:
+            if row["profile"] == "eos":
                 addr = ip_address(hop)
                 if addr.is_multicast or addr.is_loopback or addr.is_reserved or not int(addr) >> 24:
                     raise ConfigError("Expected a unicast IPv4 Ethernet next hop")
             if "exit-interface" in row:
-                name = row["exit-interface"]
-                if not bfd.IOS_ETHERNET.fullmatch(name):
-                    raise ConfigError("Expected a physical Ethernet exit interface")
-                port = route_ports.get(name, {})
-                if port.get("routed") is False or {"vrf", "mode", "channel-group"} & port.keys():
-                    raise ConfigError("Global static route requires a routed default-VRF port")
+                _validate_static_exit(row, route_ports)
             if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 500):
                 raise ConfigError("Static route track ID must be between 1 and 500")
     for row in routing.get("vrf-static-route", []):
@@ -889,9 +907,11 @@ def validate(candidate):
                 or ip_network(prefix).version != 4
                 or hop == "Null0"
                 or {"outgoing-interface", "sonic-options"}.intersection(row)
-                or not {"distance", "track", "global"}.intersection(row)
+                or not vrf_options.intersection(row)
             ):
                 raise ConfigError("Invalid profile or next hop for IPv4 VRF static-route options")
+            if "exit-interface" in row:
+                _validate_static_exit(row, route_ports)
             if "track" in row and (type(row["track"]) is not int or not 1 <= row["track"] <= 500):
                 raise ConfigError("Static route track ID must be between 1 and 500")
             if row["profile"] == "iosxe_sdwan":

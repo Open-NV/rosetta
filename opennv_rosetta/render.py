@@ -115,7 +115,7 @@ from .bgp import (
     render_vrf_families,
     session_lines,
 )
-from .instances import instances, render_vrf_routes, xr_static_routes
+from .instances import instances, ipv4_route_command, render_vrf_routes, xr_static_routes
 from .macsec import check_binding_interface, check_xe_fallback, policy_lines, transport_lines
 from .macsec import lines as macsec_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, ordered_lists, validate
@@ -621,14 +621,7 @@ def _cli(
             if version == 6:
                 lines.append(f"ipv6 route {prefix} {hop}")
             elif legacy:
-                net = ip_network(prefix)
-                path = f"{route['exit-interface']} {hop}" if "exit-interface" in route else hop
-                command = f"ip route {net.network_address} {net.netmask} {path}"
-                if "distance" in route:
-                    command += f" {route['distance']}"
-                if "track" in route:
-                    command += f" track {route['track']}"
-                lines.append(command)
+                lines.append(ipv4_route_command(route))
             else:
                 distance = f" {route['distance']}" if "distance" in route else ""
                 tracking = " track bfd" if route.get("track-bfd") else ""
