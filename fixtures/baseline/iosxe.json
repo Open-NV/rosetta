@@ -24446,6 +24446,77 @@
       }
     }
   },
+  "iosxe-nat44-subnet-ethernet": {
+    "native_sha256": "2fef54240db71885f8a4a3cd1c1ef8bf0156f760407bc2957562adb2eadae737",
+    "statements": 12,
+    "syntax_sha256": "3bff5b6173df84ddf300f6da847a394969dc81597dbd7a97878d4ea7a7025bcb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interface-logging": {
+          "global-event": [],
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "snmp-link-status": "disabled"
+            },
+            {
+              "link-status": "disabled",
+              "name": "GigabitEthernet2"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet1",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet2",
+                "nat44-role": {
+                  "profile": "iosxe",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "nat44": {
+          "profile": "iosxe",
+          "static-mapping": [
+            {
+              "global-address": "203.0.113.128",
+              "local-address": "192.0.2.64",
+              "network-prefix-length": 26,
+              "position": 1
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "hostname": "ROSETTA-C8000V"
+          }
+        }
+      }
+    }
+  },
   "iosxe-nat44-vrf-interface-pat": {
     "native_sha256": "1849ebf3af44bd5f498c506e8158fc27fb536a431e5aab8f16b43103d3cea465",
     "statements": 27,

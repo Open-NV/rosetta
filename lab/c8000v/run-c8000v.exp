@@ -65,7 +65,7 @@ set portable [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C
 set cdp_wire [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "cdp-wire"}]
 set epc [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "epc"}]
 set edge_traffic [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge-traffic" "edge-filter"}}]
-set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-static" "vrf-mixed" "vrf-filter" "vrf-pat" "vrf-tcp" "vrf-idle"}}]
+set vrf_pat [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"vrf-static" "subnet-nat" "vrf-mixed" "vrf-filter" "vrf-pat" "vrf-tcp" "vrf-idle"}}]
 set vrf_filter [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "vrf-filter"}]
 set link_alerts [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "link-alerts"}]
 set dual_wan [expr {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "dual-wan"}]
@@ -447,7 +447,7 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ipsec_readback
     exit 0
 }
-if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "edge-filter" "link-alerts" "vrf-static" "vrf-mixed" "vrf-filter" "vrf-pat" "vrf-tcp" "vrf-idle" "dual-wan"}} {
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) in {"edge" "edge-traffic" "edge-filter" "link-alerts" "subnet-nat" "vrf-static" "vrf-mixed" "vrf-filter" "vrf-pat" "vrf-tcp" "vrf-idle" "dual-wan"}} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-edge.exp]
     if {$dual_wan} {
@@ -474,7 +474,10 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     }
     if {$vrf_pat} {
         set peer_timeout 300
-        if {$env(ROSETTA_C8000V_READBACK) eq "vrf-static"} {
+        if {$env(ROSETTA_C8000V_READBACK) eq "subnet-nat"} {
+            edge_readback subnet-nat.cfg
+            set peer /lab/subnet_nat_peer.py
+        } elseif {$env(ROSETTA_C8000V_READBACK) eq "vrf-static"} {
             edge_readback vrf-static.cfg
             set peer /lab/vrf_static_peer.py
         } elseif {$env(ROSETTA_C8000V_READBACK) eq "vrf-mixed"} {

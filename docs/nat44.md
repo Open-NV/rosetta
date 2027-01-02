@@ -186,6 +186,16 @@ The `static-mapping` row keeps `local-address`, `global-address` and `network-pr
 
 The examples draw on the [Cisco IOS configuration guide](https://www.cisco.com/c/en/us/td/docs/ios/12_4t/ip_addr/configuration/guide/htaddrs.html) and [an overlapping-network example on Cisco Community](https://community.cisco.com/t5/routing-and-sd-wan/overlapping-network-nat-question/m-p/3057362/highlight/true). The [automated tests](../tests/opennv/test_common_nat_subnets.py) check address arithmetic for every offset in both directions. Verify permitted hosts, routing of the translated block back to the router, filters, session behavior and forwarding separately. A `no-match` result means this configuration selects no translation for that flow. It does not imply a packet drop.
 
+### What the partner actually received
+
+In a [separate live test on standalone IOS XE 17.18.5](../fixtures/captures/iosxe/c8000v-subnet-nat/README.md), both endpoints of the usable /26 range exchanged UDP traffic with a partner. TCP connections initiated from opposite sides also returned the expected replies. The test checked twelve TCP segments and ten UDP datagrams.
+
+**The two adjacent private addresses reached the WAN untranslated.** The partner saw `192.0.2.63` and `192.0.2.128`. If the WAN should only see translated sources, check the [output filter](#verify-the-output-filter-after-translation) as well. Use the [ten saved cases](../examples/iosxe-subnet-nat-flows.json) to compare your expected address decisions with the router's returned settings.
+
+```sh
+rosetta check-nat iosxe fixtures/captures/iosxe/c8000v-subnet-nat/trial-1/running-readback.cfg --flows examples/iosxe-subnet-nat-flows.json
+```
+
 ## Forward a port on the WAN interface
 
 The [port forwarding tests](../tests/opennv/test_common_nat_port_forward.py) add two services to the same LAN and WAN configuration.

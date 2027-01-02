@@ -418,6 +418,10 @@ case "${ROSETTA_C8000V_READBACK:-scoped}" in
         test ! -e /captures/dual-wan.json
         echo 'c79e4eae9c0db5986c0988bdf8424072e4a10b6f91b6083281895d510533492f  /lab/dual-wan.cfg' | sha256sum -c - >/dev/null
         readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    subnet-nat)
+        test ! -e /captures/subnet-nat.json
+        echo '2fef54240db71885f8a4a3cd1c1ef8bf0156f760407bc2957562adb2eadae737  /lab/subnet-nat.cfg' | sha256sum -c - >/dev/null
+        readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     vrf-static)
         test ! -e /captures/vrf-static.json
         echo '84a531da5da9248f69245f41016ffc1dba323ce37fedc1774930eb779a137f90  /lab/vrf-static.cfg' | sha256sum -c - >/dev/null
@@ -477,6 +481,11 @@ fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = dual-wan ]; then
     test -s /captures/dual-wan.json
     python3 -I /lab/dual_wan_peer.py --verify /captures/dual-wan.json "$capture"
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = subnet-nat ]; then
+    test -s /captures/subnet-nat.json
+    python3 -I /lab/subnet_nat_peer.py --verify /captures/subnet-nat.json "$capture"
     exit 0
 fi
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = vrf-static ]; then

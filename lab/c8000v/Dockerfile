@@ -22,6 +22,7 @@ COPY alert_peer.py link_carrier.py run-c8000v-alerts.exp /lab/
 COPY dual-wan.cfg dual_wan_peer.py run-c8000v-dual-wan.exp /lab/
 COPY vrf-pat.cfg vrf_pat_peer.py /lab/
 COPY vrf-static.cfg vrf_static_peer.py /lab/
+COPY subnet-nat.cfg subnet_nat_peer.py /lab/
 COPY vrf-mixed.cfg vrf_mixed_peer.py /lab/
 COPY vrf-filter.cfg run-c8000v-filter.exp /lab/
 COPY vrf-tcp.cfg vrf_tcp_peer.py /lab/

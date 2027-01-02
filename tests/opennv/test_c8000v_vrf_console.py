@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from lab.c8000v.replay_subnet_nat import SOURCE as SUBNET
 from lab.c8000v.replay_vrf_idle import SOURCE as IDLE
 from lab.c8000v.replay_vrf_mixed import SOURCE as MIXED
 from lab.c8000v.replay_vrf_pat import SOURCE as UDP
@@ -32,8 +33,8 @@ FILTER = Path(__file__).parents[2] / "lab/c8000v/vrf-filter.cfg"
 )
 @pytest.mark.parametrize(
     "source",
-    [UDP, TCP, IDLE, STATIC, MIXED, FILTER],
-    ids=["udp", "tcp", "idle", "static", "mixed", "filter"],
+    [UDP, TCP, IDLE, STATIC, MIXED, FILTER, SUBNET],
+    ids=["udp", "tcp", "idle", "static", "mixed", "filter", "subnet"],
 )
 def test_require_one_complete_response_before_saving(tmp_path, scenario, source):
     shutil.copyfile(source, tmp_path / source.name)
@@ -42,6 +43,8 @@ def test_require_one_complete_response_before_saving(tmp_path, scenario, source)
         r"""import sys
 from pathlib import Path
 cfg = Path(sys.argv[2]).read_text().splitlines()
+subnet = sys.argv[2] == "subnet-nat.cfg"
+first, second = (" no snmp trap link-status", " no logging event link-status") if subnet else (" rd 64512:10", " rd 64512:20")
 for attempt in range(1, 5):
     assert input() == "show running-config"
     if attempt == 1 or sys.argv[1] != "missing-header":
@@ -50,15 +53,15 @@ for attempt in range(1, 5):
     for line in cfg:
         if line.startswith("vrf definition "):
             green = line == "vrf definition GREEN"
-        if sys.argv[1] == "missing-footer" and attempt == 1 and green and line == " exit-address-family":
+        if sys.argv[1] == "missing-footer" and attempt == 1 and ((green and line == " exit-address-family") or (subnet and line.startswith("ip nat inside source static network "))):
             continue
-        if sys.argv[1] == "different-omissions" and line == (" rd 64512:10" if attempt % 2 else " rd 64512:20"):
+        if sys.argv[1] == "different-omissions" and line == (first if attempt % 2 else second):
             continue
         if sys.argv[1] == "bad-timer" and line == "hostname ROSETTA-C8000V":
             print("ip nat translation udp-timeout 9")
         if line == " no shutdown":
             continue
-        if attempt >= 2 and sys.argv[1] == "partial" and line == " rd 64512:10":
+        if attempt >= 2 and sys.argv[1] == "partial" and line == first:
             continue
         print(line)
     print("end")
@@ -97,7 +100,12 @@ edge_readback $candidate
         saved = capture.read_text()
         assert "untrusted trailer" not in saved
         assert saved.count("terminal length 0\n") == 1
-        assert saved.count(" rd 64512:10\n") == 1
+        if source == SUBNET:
+            assert saved.count(" no snmp trap link-status\n") == 1
+            assert saved.count(" no logging event link-status\n") == 1
+            assert saved.count("ip nat inside source static network ") == 2
+        else:
+            assert saved.count(" rd 64512:10\n") == 1
         assert saved.count(" exit-address-family\n") == source.read_text().count(
             " exit-address-family\n"
         )

@@ -61,7 +61,7 @@ class Flow(NamedTuple):
             return b""
         return MARKER + self.name.encode("ascii")
 
-    def frame(self, routed=False, *, public=PUBLIC):
+    def frame(self, routed=False, *, public=PUBLIC, macs=HOST_MAC, preserve_ports=False):
         src, dst, sport, dport = self.source, self.destination, self.sport, self.dport
         incoming = self.ingress
         # The remote peer sees the selected public address, from an
@@ -69,10 +69,11 @@ class Flow(NamedTuple):
         if incoming == INSIDE:
             if routed:
                 src = public
-            else:
+            elif not preserve_ports:
                 sport = 45000 if self.source in CLIENTS else 443
         elif routed:
-            dport = 45000 if dst in CLIENTS else 443
+            if not preserve_ports:
+                dport = 45000 if dst in CLIENTS else 443
         else:
             dst = public
 
@@ -91,9 +92,9 @@ class Flow(NamedTuple):
         segment = segment[:offset] + check + segment[offset + 2 :]
         packet = datagram(src_ip, dst_ip, proto, segment, 63 if routed else 64, 27117)
         if routed:
-            link = HOST_MAC[self.destination] + ROUTER_MAC[1 - incoming]
+            link = macs[self.destination] + ROUTER_MAC[1 - incoming]
         else:
-            link = ROUTER_MAC[incoming] + HOST_MAC[self.source]
+            link = ROUTER_MAC[incoming] + macs[self.source]
         return (link + b"\x08\x00" + packet).ljust(60, b"\0")
 
 

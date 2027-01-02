@@ -7,7 +7,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [256](../fixtures/typed/ios.json) | [666](../fixtures/research/ios.json) | 654 | 0 | 169 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [924](../fixtures/research/iosxe.json) | 887 | 0 | 189 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [925](../fixtures/research/iosxe.json) | 888 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [536](../fixtures/research/nxos.json) | 514 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [610](../fixtures/research/iosxr.json) | 535 | 52 | 149 |
@@ -1614,6 +1614,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-nat44-edge-filter-stages | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html) |
 | iosxe-nat44-partner-subnet | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/12_4t/ip_addr/configuration/guide/htaddrs.html) |
 | iosxe-nat44-network-stateless | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_stateless_static_nat.html) |
+| iosxe-nat44-subnet-ethernet | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/12_4t/ip_addr/configuration/guide/htaddrs.html) |
 
 ## iosxe_sdwan
 

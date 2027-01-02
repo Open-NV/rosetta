@@ -1,10 +1,10 @@
 # One fixed, isolated edge-router configuration. Save only exact matches
 # from the expected parent scope. Never write the whole running config.
 proc edge_readback {{file_name edge.cfg}} {
-    if {$file_name ni {edge.cfg edge-filter.cfg vrf-static.cfg vrf-mixed.cfg vrf-filter.cfg vrf-pat.cfg vrf-tcp.cfg vrf-idle.cfg dual-wan.cfg}} { full_mismatch "unknown-edge-input" }
+    if {$file_name ni {edge.cfg edge-filter.cfg vrf-static.cfg subnet-nat.cfg vrf-mixed.cfg vrf-filter.cfg vrf-pat.cfg vrf-tcp.cfg vrf-idle.cfg dual-wan.cfg}} { full_mismatch "unknown-edge-input" }
     global full_command full_lines edge_parent edge_need edge_seen edge_banner edge_end
     global edge_header edge_echo
-    set ::edge_retry_readback [expr {$file_name in {"edge-filter.cfg" "vrf-static.cfg" "vrf-mixed.cfg" "vrf-filter.cfg" "vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg" "dual-wan.cfg"}}]
+    set ::edge_retry_readback [expr {$file_name in {"edge-filter.cfg" "vrf-static.cfg" "subnet-nat.cfg" "vrf-mixed.cfg" "vrf-filter.cfg" "vrf-pat.cfg" "vrf-tcp.cfg" "vrf-idle.cfg" "dual-wan.cfg"}}]
     set ::edge_trailer 0
     set edge_header 0
     set edge_echo 0

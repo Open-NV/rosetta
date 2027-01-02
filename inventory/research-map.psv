@@ -5313,3 +5313,4 @@ iosxe-nat44-partner-subnet|NAT44
 iosxe-nat44-network-stateless|NAT44
 iosxr-snmp-link-override|SNMP
 iosxr-snmp-link-directions|SNMP
+iosxe-nat44-subnet-ethernet|NAT44

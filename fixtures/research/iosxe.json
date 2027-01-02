@@ -6466,5 +6466,12 @@
     "native": "ip nat inside source static network 192.0.2.48 203.0.113.48 /29 stateless\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_stateless_static_nat.html",
     "assumption": "Keep the explicit stateless option on one aligned block. Confirm support on the selected release and test actual sessions independently."
+  },
+  {
+    "id": "iosxe-nat44-subnet-ethernet",
+    "feature": "nat44",
+    "native": "hostname ROSETTA-C8000V\ninterface GigabitEthernet1\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n no snmp trap link-status\n no shutdown\n!\ninterface GigabitEthernet2\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no logging event link-status\n no shutdown\n!\nip nat inside source static network 192.0.2.64 203.0.113.128 /26\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/12_4t/ip_addr/configuration/guide/htaddrs.html",
+    "assumption": "Map one IPv4 subnet behind an Ethernet WAN. Suppress traps only inside and event logging only outside. A directly connected test peer sends to the router MAC. Check upstream routes and filtering separately."
   }
 ]

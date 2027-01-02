@@ -1,5 +1,26 @@
 # Catalyst 8000V isolated serial lab
 
+## Subnet NAT traffic
+
+Use the licensed image and local setup below. The [candidate](subnet-nat.cfg) maps the /26 that begins at `192.0.2.64` to the /26 that begins at `203.0.113.128`. One isolated router connects the two simulated Ethernet links. The WAN peer sends frames directly to the router's MAC address. Expect about 20 minutes for an emulated boot on the original test machine.
+
+From the repository root, first check the [ten expected decisions](../../examples/iosxe-subnet-nat-flows.json) locally. Then use a fresh external cache for the router.
+
+```sh
+rosetta check-nat iosxe lab/c8000v/subnet-nat.cfg --flows examples/iosxe-subnet-nat-flows.json
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+lab/c8000v/run.sh build
+lab/c8000v/run.sh subnet-nat
+```
+
+The [peer](subnet_nat_peer.py) confirms five neighbors by ARP. The two inside hosts share UDP ports and answer in reverse order. Each host also receives an independent inbound request. TCP clients on opposite sides complete a handshake, send data and verify a response. The controls check the two private addresses just outside the mapping for untranslated delivery and watch for traffic addressed just outside the public block. The router has no default route in this trial. A silent control cannot establish an access policy.
+
+The host checks the selected running configuration, including the two link alert overrides, before accepting a matching [packet report](replay_subnet_nat.py). The [recorded trial](../../fixtures/captures/iosxe/c8000v-subnet-nat/README.md) shows the results on IOS XE 17.18.5. Replay the saved observations with the following command.
+
+```sh
+python -m lab.c8000v.replay_subnet_nat "$ROSETTA_CACHE_DIR/captures/c8000v-readback-verified.txt" "$ROSETTA_CACHE_DIR/captures/subnet-nat.json"
+```
+
 ## Static network NAT
 
 With the licensed image below and Rosetta installed, use a fresh external cache and run these commands from the repository root.
