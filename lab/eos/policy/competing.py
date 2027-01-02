@@ -190,7 +190,7 @@ def project_bgp(output):
         if fields[0] == "*" and len(fields) > 1 and fields[1] == "-":
             continue  # status legend
         status = fields.pop(0)
-        if fields and fields[0] == ">":
+        if fields and re.fullmatch(r">?E[cC]?", fields[0]):
             status += fields.pop(0)
         if fields and "/" in fields[0]:
             prefix = fields.pop(0)
