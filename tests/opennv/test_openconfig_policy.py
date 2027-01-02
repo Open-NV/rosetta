@@ -163,7 +163,7 @@ def test_inbound_ipv4_prefix_match_can_set_local_preference(target):
         ("nxos", None),
         ("sonic", None),
         ("iosxe", "outbound"),
-        ("iosxe", "ipv6"),
+        ("iosxe", "wrong-family"),
     ],
 )
 def test_local_preference_rejects_unsupported_scope(platform, edit):
@@ -173,7 +173,7 @@ def test_local_preference_rejects_unsupported_scope(platform, edit):
     )
     if edit == "outbound":
         text = text.replace("route-map TO-PARTNER out", "route-map FROM-PARTNER out")
-    elif edit == "ipv6":
+    elif edit == "wrong-family":
         text = text.replace(
             "match ip address prefix-list PARTNER", "match ipv6 address prefix-list PARTNER"
         )

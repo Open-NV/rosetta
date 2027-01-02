@@ -3678,6 +3678,109 @@
       }
     }
   },
+  "eos-bgp-provider-failover": {
+    "native_sha256": "eeb95d22ccc3608c5b66ee688761f585f3e038cd4e660ed36255ff5e72e68aea",
+    "statements": 20,
+    "syntax_sha256": "aa86f06e9c44b00210f401f624c60ffa18ea92150d3b7f7ad5d2824fa90f27cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true,
+                      "route-map-in": "PRIMARY-IN",
+                      "route-map-out": "NO-TRANSIT"
+                    }
+                  },
+                  {
+                    "address": "192.0.2.106",
+                    "config": {
+                      "activate": true,
+                      "route-map-in": "BACKUP-IN",
+                      "route-map-out": "NO-TRANSIT"
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.106",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "CUSTOMER",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "PRIMARY-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 200,
+                  "match-ipv4-prefix-list": "CUSTOMER",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "BACKUP-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 120,
+                  "match-ipv4-prefix-list": "CUSTOMER",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "NO-TRANSIT",
+              "statement": [
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "CUSTOMER",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-bgp-route-reflector": {
     "native_sha256": "f36c31540819d652c0ae0d8b9760af8f4c5105987b8254460e2fbd3f04cc4ab1",
     "statements": 3,

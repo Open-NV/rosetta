@@ -68,6 +68,9 @@ def test_separate_guest_provenance_and_full_configuration_replay(experiment):
         historical = {
             "lab/eos/run.sh": "57fb3275fbbf73138e3381b66eb3a91ffff2561cf38a13137429bbd9e8774c45"
         }
+    historical["lab/eos/peer/peer_worker.py"] = (
+        "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9"
+    )
     for name, sha in trial["runner_sha256"].items():
         assert historical.get(name, digest(BASE / name)) == sha
     assert trial["baseline_sha256"] == {

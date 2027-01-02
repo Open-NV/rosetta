@@ -6,7 +6,7 @@ from .model import ROOT as DEVICE
 from .model import ConfigError, ip, validate
 from .openconfig import INSTANCES, to_openconfig
 from .openconfig_bgp import attach_vyos_maps
-from .openconfig_policy import ATTACHMENTS, POLICY_PLATFORMS, ROOT, export_policy
+from .openconfig_policy import ATTACHMENTS, BGP_ACTIONS, POLICY_PLATFORMS, ROOT, export_policy
 
 _KEYS = {"neighbor", "direction", "prefix", "expect"}
 _ACTION = {"ACCEPT_ROUTE": "permit", "REJECT_ROUTE": "deny"}
@@ -32,9 +32,10 @@ def _decision(statements, sets, route):
             ):
                 continue
         result = statement["actions"]["config"]["policy-result"]
-        return _ACTION[result], statement["name"]
+        actions = statement["actions"].get(BGP_ACTIONS, {}).get("config", {})
+        return _ACTION[result], statement["name"], actions.get("set-local-pref")
     # Only the explicit default REJECT_ROUTE is supported by this converter.
-    return "deny", None
+    return "deny", None, None
 
 
 def _attachments(data):
@@ -180,12 +181,20 @@ def check_filters(platform, model, cases):
     seen = set()
     results = []
     for number, case in enumerate(cases, 1):
-        if not isinstance(case, dict) or case.keys() not in (_KEYS, _KEYS | {"vrf"}):
+        if not isinstance(case, dict) or case.keys() - {"vrf", "expect-local-preference"} != _KEYS:
             raise ConfigError("Unexpected BGP test case fields")
         instance = case.get("vrf", "default")
         if not isinstance(instance, str) or not instance or instance.strip() != instance:
             raise ConfigError("Expected a nonempty VRF name")
         address, direction, expected = case["neighbor"], case["direction"], case["expect"]
+        if "expect-local-preference" in case:
+            pref = case["expect-local-preference"]
+            if (
+                (direction, expected) != ("import", "permit")
+                or type(pref) is not int
+                or not 0 <= pref <= 4294967295
+            ):
+                raise ConfigError("Expected an unsigned local preference on a permitted import")
         network = ip(case["prefix"], "network")
         if (
             network != case["prefix"]
@@ -201,6 +210,7 @@ def check_filters(platform, model, cases):
         if binding is None:
             raise ConfigError("Missing filters for the specified neighbor and address family")
         missing = required and direction + "-policy" not in binding
+        preference = None
         if ordered := direct.get((instance, address, route.version, direction)):
             missing = False
             actual, rule = "deny", None
@@ -212,15 +222,26 @@ def check_filters(platform, model, cases):
             actual, rule = "deny", None
         else:
             name = binding[direction + "-policy"][0]
-            actual, rule = _decision(definitions[name], sets, route)
+            actual, rule, preference = _decision(definitions[name], sets, route)
         row = {"case": number, "expected": expected, "actual": actual, "statement": rule}
+        if preference is not None or "expect-local-preference" in case:
+            row["local-preference"] = preference
+        if "expect-local-preference" in case:
+            row["expected-local-preference"] = case["expect-local-preference"]
         if "vrf" in case:
             row["vrf"] = instance
         if missing:
             row["reason"] = "ebgp-requires-policy"
         results.append(row)
     return {
-        "passed": all(row["expected"] == row["actual"] for row in results),
+        "passed": all(
+            row["expected"] == row["actual"]
+            and (
+                "expected-local-preference" not in row
+                or row["expected-local-preference"] == row["local-preference"]
+            )
+            for row in results
+        ),
         "network-statements-not-evaluated": networks,
         **({"prefix-limits-not-evaluated": limits} if limits else {}),
         "routes": results,

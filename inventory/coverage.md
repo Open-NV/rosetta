@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [662](../fixtures/research/ios.json) | 650 | 0 | 169 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [915](../fixtures/research/iosxe.json) | 878 | 0 | 189 |
+| ios | [256](../fixtures/typed/ios.json) | [663](../fixtures/research/ios.json) | 651 | 0 | 169 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [916](../fixtures/research/iosxe.json) | 879 | 0 | 189 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [359](../fixtures/research/iosxe_sdwan.json) | 338 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [534](../fixtures/research/nxos.json) | 512 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
-| eos | [274](../fixtures/typed/eos.json) | [726](../fixtures/research/eos.json) | 707 | 0 | 175 |
+| eos | [274](../fixtures/typed/eos.json) | [727](../fixtures/research/eos.json) | 708 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
 
@@ -681,6 +681,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-nat44-destination-pools | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13739-nat-routemap.html) |
 | ios-static-tagged-ethernet-standby | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | ios-static-vrf-tagged-ethernet | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
+| ios-bgp-provider-failover | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) |
 
 ## iosxe
 
@@ -1601,6 +1602,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-static-tagged-ethernet-standby | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | iosxe-static-vrf-tagged-ethernet | static-route | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html) |
 | iosxe-dual-wan-pat-failover | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html) |
+| iosxe-bgp-provider-failover | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) |
 
 ## iosxe_sdwan
 
@@ -3848,6 +3850,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-port-events-status | interface-link-traps | Typed | [Source](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189) |
 | eos-bgp-inbound-policy-complete | bgp-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-isis-ethernet-pair | is-is | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-bgp-provider-failover | bgp-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 
 ## sonic
 

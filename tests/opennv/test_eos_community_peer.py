@@ -14,6 +14,10 @@ COMMUNITY = "   set community 64512:120 additive\n"
 TAGS = bytes.fromhex("c0 08 04 fc 00 00 78")
 MED = bytes.fromhex("80 04 04 00 00 00 4b")
 ARCHIVED_RUNNER_SHA256 = {
+    "lab/eos/policy/invoke.py": "6610c07a327be54b09333e8e9af941dad87ca53fe003659f161517968f24117e",
+    "lab/eos/policy/session.py": "46d2c33c80680d1f1e84be3c78049992281d46eabeb5263138ccba499ab527d9",
+    "lab/eos/policy/continue_policy.py": "b16da2ade5694d0128473972873262a4b218db7a3ea2e6539b6138e45debc406",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
     "lab/eos/run.sh": "0c7aeee619a7535a5733e80d5df59e9ea6606ec95741810001105e30c856454c",
 }
 

@@ -1,0 +1,118 @@
+[
+  {
+    "paths": [
+      {
+        "as_path": [
+          64514
+        ],
+        "best": true,
+        "local_preference": 120,
+        "peer": "192.0.2.106"
+      }
+    ],
+    "phase": "backup",
+    "received": {
+      "backup": 3,
+      "denied": 0,
+      "primary": 0
+    },
+    "route": {
+      "interface": "Ethernet2",
+      "peer": "192.0.2.106"
+    }
+  },
+  {
+    "paths": [
+      {
+        "as_path": [
+          64513,
+          64513
+        ],
+        "best": true,
+        "local_preference": 200,
+        "peer": "192.0.2.102"
+      },
+      {
+        "as_path": [
+          64514
+        ],
+        "best": false,
+        "local_preference": 120,
+        "peer": "192.0.2.106"
+      }
+    ],
+    "phase": "both",
+    "received": {
+      "backup": 0,
+      "denied": 0,
+      "primary": 3
+    },
+    "route": {
+      "interface": "Ethernet1",
+      "peer": "192.0.2.102"
+    }
+  },
+  {
+    "paths": [
+      {
+        "as_path": [
+          64514
+        ],
+        "best": true,
+        "local_preference": 120,
+        "peer": "192.0.2.106"
+      }
+    ],
+    "phase": "withdrawn",
+    "received": {
+      "backup": 3,
+      "denied": 0,
+      "primary": 0
+    },
+    "route": {
+      "interface": "Ethernet2",
+      "peer": "192.0.2.106"
+    }
+  },
+  {
+    "paths": [
+      {
+        "as_path": [
+          64513,
+          64513
+        ],
+        "best": true,
+        "local_preference": 200,
+        "peer": "192.0.2.102"
+      },
+      {
+        "as_path": [
+          64514
+        ],
+        "best": false,
+        "local_preference": 120,
+        "peer": "192.0.2.106"
+      }
+    ],
+    "phase": "restored",
+    "received": {
+      "backup": 0,
+      "denied": 0,
+      "primary": 3
+    },
+    "route": {
+      "interface": "Ethernet1",
+      "peer": "192.0.2.102"
+    }
+  },
+  {
+    "paths": [],
+    "phase": "empty",
+    "received": {
+      "backup": 0,
+      "denied": 0,
+      "primary": 0
+    },
+    "route": null
+  }
+]

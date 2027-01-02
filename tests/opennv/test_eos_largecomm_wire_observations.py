@@ -11,7 +11,10 @@ BASE = Path(__file__).parents[2]
 CAPTURES = BASE / "fixtures/captures/eos/largecomm/peer"
 RESEARCH = BASE / "fixtures/research/eos.json"
 ARCHIVED_RUNNER_SHA256 = {
-    "lab/eos/run.sh": "735d0b50cccded881f9a2ac015fafd507e18613686ffb368eedc162ba7eb332a"
+    "lab/eos/policy/invoke.py": "6610c07a327be54b09333e8e9af941dad87ca53fe003659f161517968f24117e",
+    "lab/eos/policy/session.py": "46d2c33c80680d1f1e84be3c78049992281d46eabeb5263138ccba499ab527d9",
+    "lab/eos/peer/peer_worker.py": "d24d261d970cd6b81bb7ad309e5aa25130b238271c449c4eb3dfac870ae50cc9",
+    "lab/eos/run.sh": "735d0b50cccded881f9a2ac015fafd507e18613686ffb368eedc162ba7eb332a",
 }
 ARCHIVE_SHA512 = "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47"
 SEED = [64512, 120, 99]
@@ -105,9 +108,10 @@ def test_three_peer_captures_match_their_exact_wire_and_provenance():
 
         runner_hashes = provenance["runner_sha256"]
         assert set(runner_hashes) == RUNNER_PATHS
-        assert runner_hashes["lab/eos/run.sh"] == ARCHIVED_RUNNER_SHA256["lab/eos/run.sh"]
         for name, expected_hash in runner_hashes.items():
-            if name not in ARCHIVED_RUNNER_SHA256:
+            if name in ARCHIVED_RUNNER_SHA256:
+                assert ARCHIVED_RUNNER_SHA256[name] == expected_hash
+            else:
                 assert sha256(BASE / name) == expected_hash
         artifact_hashes = provenance["artifact_sha256"]
         assert set(artifact_hashes) == {"candidate.txt", "verified-lines.txt", "wire.json"}

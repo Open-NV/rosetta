@@ -6403,5 +6403,12 @@
     "source": "https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html",
     "assumption": "One client uses two interface overload rules with a shared ACL. Drop the primary Ethernet carrier and restore it. Compare the actual exit and translated source for new and existing UDP flows separately. Keep SNMP and logging controls independent.",
     "native": "hostname ROSETTA-C8000V\ninterface GigabitEthernet1\n ip address 198.51.100.1 255.255.255.0\n ip nat outside\n no snmp trap link-status\n no shutdown\n!\ninterface GigabitEthernet2\n ip address 192.0.2.1 255.255.255.0\n ip nat inside\n no shutdown\n!\ninterface GigabitEthernet3\n ip address 203.0.113.1 255.255.255.0\n ip nat outside\n no logging event link-status\n no shutdown\n!\nip access-list standard LAN\n 10 permit 192.0.2.0 0.0.0.255\n!\nroute-map ISP1 permit 10\n match ip address LAN\n match interface GigabitEthernet1\n!\nroute-map ISP2 permit 10\n match ip address LAN\n match interface GigabitEthernet3\n!\nip route 0.0.0.0 0.0.0.0 198.51.100.10\nip route 0.0.0.0 0.0.0.0 203.0.113.10 200\nip nat inside source route-map ISP1 interface GigabitEthernet1 overload\nip nat inside source route-map ISP2 interface GigabitEthernet3 overload\n"
+  },
+  {
+    "id": "iosxe-bgp-provider-failover",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html",
+    "assumption": "Each eBGP neighbor advertises two IPv4 prefixes. Prefer the longer primary path at 200 over the backup at 120 for the allowed /25. Neither provider should receive transit routes. Check withdrawal, recovery and the denied /25 independently.",
+    "native": "ip prefix-list CUSTOMER seq 10 permit 203.0.113.0/25\nroute-map PRIMARY-IN permit 10\n match ip address prefix-list CUSTOMER\n set local-preference 200\n!\nroute-map BACKUP-IN permit 10\n match ip address prefix-list CUSTOMER\n set local-preference 120\n!\nroute-map NO-TRANSIT deny 10\n match ip address prefix-list CUSTOMER\n!\nrouter bgp 64512\n bgp router-id 192.0.2.101\n neighbor 192.0.2.102 remote-as 64513\n neighbor 192.0.2.106 remote-as 64514\n address-family ipv4\n  neighbor 192.0.2.102 activate\n  neighbor 192.0.2.102 route-map PRIMARY-IN in\n  neighbor 192.0.2.102 route-map NO-TRANSIT out\n  neighbor 192.0.2.106 activate\n  neighbor 192.0.2.106 route-map BACKUP-IN in\n  neighbor 192.0.2.106 route-map NO-TRANSIT out\n exit-address-family\n!\n"
   }
 ]

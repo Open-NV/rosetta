@@ -39,6 +39,26 @@ In OpenConfig, the statements are named `10` and `20`. The first has the result 
 }
 ```
 
+## Check which provider should win
+
+Both providers can pass the same import filter even if someone swaps their preferences. To catch that error, check the value assigned by each policy. This example follows [Cisco's route-map syntax](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) and [Arista's BGP route preference rules](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp).
+
+```sh
+rosetta parse iosxe examples/iosxe-bgp-failover.cfg --openconfig > providers.json
+rosetta translate eos providers.json --openconfig > providers.cfg
+rosetta check-bgp-filters eos providers.cfg --routes examples/bgp-routes-failover.json
+```
+
+The [six checks](../examples/bgp-routes-failover.json) expect local preference 200 on the primary and 120 on the backup. Each provider must also reject the adjacent network and prevent transit. A missing or different preference fails the check even when the route is permitted.
+
+```json
+{"neighbor": "192.0.2.102", "direction": "import", "prefix": "203.0.113.0/25", "expect": "permit", "expect-local-preference": 200}
+```
+
+The optional `expect-local-preference` field checks an explicit setting on a permitted import. Rosetta makes no assumption about the router's default value. IOS, standalone IOS XE and EOS can exchange the [OpenConfig BGP action](../ntc_rosetta/yang/openconfig/release/models/bgp/openconfig-bgp-policy.yang) `openconfig-bgp-policy:bgp-actions/config/set-local-pref` on IPv4 and IPv6 prefix matches. Unsupported actions and export use stop conversion.
+
+The offline command checks policy results. The [live IPv4 test](../fixtures/captures/eos/policy-competing/README.md) also checked which link carried packets when the primary route was withdrawn and restored.
+
 ## What the virtual switch did
 
 A single Arista cEOSarm 4.35.8M switch ran the translation. An isolated test peer advertised both partner routes and recorded what EOS sent back. The [lab setup](../fixtures/captures/eos/openconfig-filters/support.cfg) supplied Ethernet1 and the two local routes separately. Both local routes were present, so the export check could detect a missing filter.

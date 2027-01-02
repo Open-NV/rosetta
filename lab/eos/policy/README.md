@@ -1,5 +1,19 @@
 # Isolated BGP prefix-policy campaign
 
+## Compare two providers
+
+The [two-provider test](competing.py) converts an IOS XE policy through OpenConfig and checks the exact EOS commands before applying them. Use the [licensed local image](../README.md#image-and-isolation) and run from the repository root with Rosetta installed.
+
+```sh
+export ROSETTA_CACHE_DIR="$(mktemp -d)"
+bash lab/eos/run.sh policy-competing
+cat "$ROSETTA_CACHE_DIR/captures/policy-competing/exchange.json"
+```
+
+The switch uses three private Ethernet links and Docker networking is disabled. Ethernet1 and Ethernet2 connect to [BGP speakers](competing_worker.py) in one separate network namespace. Ethernet3 connects a [UDP client](competing_traffic.py) in that namespace. The router ports use `192.0.2.101/30`, `192.0.2.105/30` and `198.51.100.1/30` respectively. All three are routed interfaces.
+
+The backup announces first. The primary advertises a longer AS path but receives higher local preference from the translated import policy. The primary withdraws and returns, then both neighbors withdraw. At each stage the runner checks both paths, the selected route, packet delivery, the blocked prefix and the absence of transit advertisements. The guest is removed on exit. See the [results and offline tests](../../../fixtures/captures/eos/policy-competing/README.md).
+
 ## Check an inbound preference of 150
 
 The original `eos-prefix-list-route-map` [example](../../../fixtures/research/eos.json) names a neighbor without giving its AS number. Rosetta keeps this as an incomplete input. The [regression test](../../../tests/opennv/test_eos_policy_preference.py) shows exactly which line supplies the missing context.

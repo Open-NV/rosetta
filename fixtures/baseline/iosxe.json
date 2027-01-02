@@ -5441,6 +5441,109 @@
       }
     }
   },
+  "iosxe-bgp-provider-failover": {
+    "native_sha256": "019d5f88317705a1db5023f4acafb5405333020e067cb31d23d8d4c0e3f58b7b",
+    "statements": 21,
+    "syntax_sha256": "550628772427d4fab914ada792c9bee2f5e7a7e481348bd2ce2dbfc8a1637119",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.102",
+                    "config": {
+                      "activate": true,
+                      "route-map-in": "PRIMARY-IN",
+                      "route-map-out": "NO-TRANSIT"
+                    }
+                  },
+                  {
+                    "address": "192.0.2.106",
+                    "config": {
+                      "activate": true,
+                      "route-map-in": "BACKUP-IN",
+                      "route-map-out": "NO-TRANSIT"
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.101"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "192.0.2.106",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "CUSTOMER",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "PRIMARY-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 200,
+                  "match-ipv4-prefix-list": "CUSTOMER",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "BACKUP-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 120,
+                  "match-ipv4-prefix-list": "CUSTOMER",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "NO-TRANSIT",
+              "statement": [
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "CUSTOMER",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-bgp-recovery-timers": {
     "native_sha256": "d3887eeadd6490734b5d72aadab0a9f01e46b8c4730f8d6af416c66165580b24",
     "statements": 3,

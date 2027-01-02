@@ -1,19 +1,13 @@
-from __future__ import annotations
+"""Test the actual source sent to the isolated peer, without opening sockets."""
 
-from pathlib import Path
-
-ROOT = Path(__file__).parents[2]
-EOS_DIR = ROOT / "lab" / "eos"
-PEER_DIR = EOS_DIR / "peer"
-POLICY_DIR = EOS_DIR / "policy"
+from lab.eos.policy import competing
 
 
 def _worker():
-    base = (PEER_DIR / "peer_worker.py").read_text(encoding="utf-8")
-    base = base.split('\nif __name__ == "__main__":', 1)[0]
-    extra = (POLICY_DIR / "competing_worker.py").read_text(encoding="utf-8")
-    ns = {"__name__": "competing_worker_test"}
-    exec(compile(base + "\n" + extra, "competing_worker_test", "exec"), ns)
+    code, entry = competing.worker("backup").rsplit("\nrun_competing(", 1)
+    assert entry.strip() == "'backup')"
+    ns = {"__name__": "competing_worker_test", "__package__": None}
+    exec(compile(code, "competing_worker_test", "exec"), ns)
     return ns
 
 
@@ -24,6 +18,7 @@ def test_each_competing_role_encodes_its_pinned_path_and_both_prefixes():
         ("backup", 64514, (64514,)),
     ):
         peer_ip, _eos_ip, _local_as, _remote_as, path = ns["COMPETING_PEERS"][role]
+        assert _local_as == expected_as
         assert path == expected_path
         packet = ns["competing_update"](ns["COMPETING_PREFIXES"], path, peer_ip)
         withdrawn, announced = ns["parse_update"](packet[19:])

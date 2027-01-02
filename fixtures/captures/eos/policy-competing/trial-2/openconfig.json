@@ -1,0 +1,225 @@
+{
+  "openconfig-network-instance:network-instances": {
+    "network-instance": [
+      {
+        "config": {
+          "name": "default",
+          "type": "openconfig-network-instance-types:DEFAULT_INSTANCE"
+        },
+        "name": "default",
+        "protocols": {
+          "protocol": [
+            {
+              "bgp": {
+                "global": {
+                  "config": {
+                    "as": 64512,
+                    "router-id": "192.0.2.101"
+                  }
+                },
+                "neighbors": {
+                  "neighbor": [
+                    {
+                      "afi-safis": {
+                        "afi-safi": [
+                          {
+                            "afi-safi-name": "openconfig-bgp-types:IPV4_UNICAST",
+                            "apply-policy": {
+                              "config": {
+                                "default-export-policy": "REJECT_ROUTE",
+                                "default-import-policy": "REJECT_ROUTE",
+                                "export-policy": [
+                                  "NO-TRANSIT"
+                                ],
+                                "import-policy": [
+                                  "PRIMARY-IN"
+                                ]
+                              }
+                            },
+                            "config": {
+                              "afi-safi-name": "openconfig-bgp-types:IPV4_UNICAST",
+                              "enabled": true
+                            }
+                          }
+                        ]
+                      },
+                      "config": {
+                        "neighbor-address": "192.0.2.102",
+                        "peer-as": 64513
+                      },
+                      "neighbor-address": "192.0.2.102"
+                    },
+                    {
+                      "afi-safis": {
+                        "afi-safi": [
+                          {
+                            "afi-safi-name": "openconfig-bgp-types:IPV4_UNICAST",
+                            "apply-policy": {
+                              "config": {
+                                "default-export-policy": "REJECT_ROUTE",
+                                "default-import-policy": "REJECT_ROUTE",
+                                "export-policy": [
+                                  "NO-TRANSIT"
+                                ],
+                                "import-policy": [
+                                  "BACKUP-IN"
+                                ]
+                              }
+                            },
+                            "config": {
+                              "afi-safi-name": "openconfig-bgp-types:IPV4_UNICAST",
+                              "enabled": true
+                            }
+                          }
+                        ]
+                      },
+                      "config": {
+                        "neighbor-address": "192.0.2.106",
+                        "peer-as": 64514
+                      },
+                      "neighbor-address": "192.0.2.106"
+                    }
+                  ]
+                }
+              },
+              "config": {
+                "identifier": "openconfig-policy-types:BGP",
+                "name": "BGP"
+              },
+              "identifier": "openconfig-policy-types:BGP",
+              "name": "BGP"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "openconfig-routing-policy:routing-policy": {
+    "defined-sets": {
+      "prefix-sets": {
+        "prefix-set": [
+          {
+            "config": {
+              "mode": "IPV4",
+              "name": "CUSTOMER"
+            },
+            "name": "CUSTOMER",
+            "prefixes": {
+              "prefix": [
+                {
+                  "config": {
+                    "ip-prefix": "203.0.113.0/25",
+                    "masklength-range": "exact"
+                  },
+                  "ip-prefix": "203.0.113.0/25",
+                  "masklength-range": "exact"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "policy-definitions": {
+      "policy-definition": [
+        {
+          "config": {
+            "name": "PRIMARY-IN"
+          },
+          "name": "PRIMARY-IN",
+          "statements": {
+            "statement": [
+              {
+                "actions": {
+                  "config": {
+                    "policy-result": "ACCEPT_ROUTE"
+                  },
+                  "openconfig-bgp-policy:bgp-actions": {
+                    "config": {
+                      "set-local-pref": 200
+                    }
+                  }
+                },
+                "conditions": {
+                  "match-prefix-set": {
+                    "config": {
+                      "match-set-options": "ANY",
+                      "prefix-set": "CUSTOMER"
+                    }
+                  }
+                },
+                "config": {
+                  "name": "10"
+                },
+                "name": "10"
+              }
+            ]
+          }
+        },
+        {
+          "config": {
+            "name": "BACKUP-IN"
+          },
+          "name": "BACKUP-IN",
+          "statements": {
+            "statement": [
+              {
+                "actions": {
+                  "config": {
+                    "policy-result": "ACCEPT_ROUTE"
+                  },
+                  "openconfig-bgp-policy:bgp-actions": {
+                    "config": {
+                      "set-local-pref": 120
+                    }
+                  }
+                },
+                "conditions": {
+                  "match-prefix-set": {
+                    "config": {
+                      "match-set-options": "ANY",
+                      "prefix-set": "CUSTOMER"
+                    }
+                  }
+                },
+                "config": {
+                  "name": "10"
+                },
+                "name": "10"
+              }
+            ]
+          }
+        },
+        {
+          "config": {
+            "name": "NO-TRANSIT"
+          },
+          "name": "NO-TRANSIT",
+          "statements": {
+            "statement": [
+              {
+                "actions": {
+                  "config": {
+                    "policy-result": "REJECT_ROUTE"
+                  }
+                },
+                "conditions": {
+                  "match-prefix-set": {
+                    "config": {
+                      "match-set-options": "ANY",
+                      "prefix-set": "CUSTOMER"
+                    }
+                  }
+                },
+                "config": {
+                  "name": "10"
+                },
+                "name": "10"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

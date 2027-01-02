@@ -1,14 +1,8 @@
 """Offline checks for the isolated cEOS competing traffic worker."""
 
-import importlib.util
-from pathlib import Path
-
 import pytest
 
-WORKER = Path(__file__).resolve().parents[2] / "lab/eos/policy/competing_traffic.py"
-spec = importlib.util.spec_from_file_location("competing_traffic", WORKER)
-worker = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(worker)
+from lab.eos.policy import competing_traffic as worker
 
 
 @pytest.mark.parametrize(
@@ -50,8 +44,9 @@ def test_probe_validation_rejects_wrong_ttl_payload_and_checksum():
     ],
 )
 def test_phase_contract_accepts_expected_pairs(phase, expected):
-    assert phase in {"backup", "both", "withdrawn", "restored", "empty"}
-    assert expected in {"primary", "backup", "none"}
+    assert worker.EXPECTED[phase] == expected
+    with pytest.raises(ValueError, match="invalid phase"):
+        worker.run(phase, "primary" if expected != "primary" else "backup")
 
 
 def test_invalid_phase_contract_is_rejected_before_socket_use():

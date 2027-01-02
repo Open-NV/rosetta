@@ -10,8 +10,7 @@ from .policy import LIST_PLATFORMS, decimal, validate_rule
 ROOT = "openconfig-routing-policy:routing-policy"
 POLICY_PLATFORMS = LIST_PLATFORMS | {"vyos", "iosxr", "sonic"}
 SESSION_PLATFORMS = {"ios", "iosxe", "eos"}
-LOCAL_PREF_PLATFORMS = SESSION_PLATFORMS
-_BGP_ACTIONS = "openconfig-bgp-policy:bgp-actions"
+BGP_ACTIONS = "openconfig-bgp-policy:bgp-actions"
 ATTACHMENTS = {"route-map-in": "import-policy", "route-map-out": "export-policy"}
 XR_ATTACHMENTS = {"route-policy-in": "import-policy", "route-policy-out": "export-policy"}
 _RESULTS = {"permit": "ACCEPT_ROUTE", "deny": "REJECT_ROUTE"}
@@ -77,11 +76,9 @@ def _definition(group, families, platform):
         }
         extra = row.keys() - {"sequence", "action", "local-preference"}
         if "local-preference" in row:
-            if (platform is not None and platform not in LOCAL_PREF_PLATFORMS) or row[
-                "action"
-            ] != "permit":
+            if platform not in (None, *SESSION_PLATFORMS) or row["action"] != "permit":
                 raise ConfigError("Target cannot preserve this local-preference action")
-            item["actions"][_BGP_ACTIONS] = {"config": {"set-local-pref": row["local-preference"]}}
+            item["actions"][BGP_ACTIONS] = {"config": {"set-local-pref": row["local-preference"]}}
         if not extra:
             if row is not group["statement"][-1] or not family:
                 raise ConfigError("Only a final fallback after a prefix match may be unconditional")
@@ -89,8 +86,6 @@ def _definition(group, families, platform):
             kind = next((af for af, field in _MATCH.items() if extra == {field}), None)
             if not kind or family not in (None, kind):
                 raise ConfigError("Expected a single address family and only prefix-list matches")
-            if "local-preference" in row and kind != "ipv4":
-                raise ConfigError("Local preference requires an IPv4 prefix-list match")
             family = kind
             match = row[_MATCH[kind]]
             if families.get(match) != family:
@@ -167,10 +162,10 @@ def import_policy(policy, platform):
     for group in policy.get("policy-definitions", {}).get("policy-definition", []):
         statements = []
         for item in group["statements"]["statement"]:
-            if item["actions"].keys() - {"config", _BGP_ACTIONS}:
+            if item["actions"].keys() - {"config", BGP_ACTIONS}:
                 raise ConfigError("Unsupported OpenConfig route-map action")
             actions = item["actions"]["config"]
-            bgp_container = item["actions"].get(_BGP_ACTIONS, {})
+            bgp_container = item["actions"].get(BGP_ACTIONS, {})
             if bgp_container.keys() - {"config"}:
                 raise ConfigError("Unsupported OpenConfig BGP route-map action")
             bgp_actions = bgp_container.get("config", {})
@@ -181,7 +176,7 @@ def import_policy(policy, platform):
                 "action": _ACTIONS[actions["policy-result"]],
             }
             if "set-local-pref" in bgp_actions:
-                if platform not in LOCAL_PREF_PLATFORMS or row["action"] != "permit":
+                if platform not in (None, *SESSION_PLATFORMS) or row["action"] != "permit":
                     raise ConfigError("Target cannot preserve this local-preference action")
                 row["local-preference"] = bgp_actions["set-local-pref"]
             if "conditions" in item:
@@ -204,8 +199,8 @@ def apply_policy(config, family, bindings):
         binding = bindings.get((is_xr, name))
         if not binding or binding[0] != family:
             raise ConfigError("Include the route map and prefix lists for this address family")
-        if binding[1] and (field != "route-map-in" or family != "ipv4"):
-            raise ConfigError("Local preference requires an inbound IPv4 route map")
+        if binding[1] and field != "route-map-in":
+            raise ConfigError("Local preference requires an inbound route map")
         applied[direction] = [name]
         applied["default-" + direction] = "REJECT_ROUTE"
     return {"config": applied}

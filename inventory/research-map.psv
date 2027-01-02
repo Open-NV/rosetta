@@ -5283,3 +5283,6 @@ ios-static-vrf-tagged-ethernet|Static routes
 iosxe-static-tagged-ethernet-standby|Static routes
 iosxe-static-vrf-tagged-ethernet|Static routes
 iosxe-dual-wan-pat-failover|NAT44
+ios-bgp-provider-failover|Policy attachment
+iosxe-bgp-provider-failover|Policy attachment
+eos-bgp-provider-failover|Policy attachment

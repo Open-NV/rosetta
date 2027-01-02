@@ -1,0 +1,38 @@
+{
+  "platform": "eos",
+  "image": "cEOSarm-lab-4.35.8M.tar.xz",
+  "image_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "container_image_id": "sha256:1ff397acb87dbccfa251f9b8806895066fc8193849ae39bcf23f8ae47815a9dd",
+  "trial": 1,
+  "mode": "policy-competing",
+  "started_utc": "2027-01-02T12:46:58Z",
+  "finished_utc": "2027-01-02T12:48:40Z",
+  "network": "none",
+  "cpus": 1,
+  "memory_gib": 3,
+  "host_mounts": false,
+  "removed": true,
+  "launch_revision": "c757d8d9b4eaca71634b9631deeede2e30f08061",
+  "runner_revision": "6189ea9a50f73f227f63bb471105a399720d0811",
+  "runner_sha256": {
+    "lab/eos/run.sh": "c812f381850ebf65494f526d1a7070ceaafe13249e12be73e57a242a79aadd03",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "cbdb340ed093befb5ff88e62b9136ae656a54865a6630c8871c65407aedd9664",
+    "lab/eos/peer/invoke.py": "d2d5db1df3683302cb44de09cef3c57d6d284b6306ac20088e18d96d6fb7d3d4",
+    "lab/eos/peer/openconfig_session.py": "28aab31cf5e271da4fde6f98fd7da8e26f4996b75aa9f4c02c12d22b7271cdf3",
+    "lab/eos/peer/peer_worker.py": "2aef2c864a3063ae57e6770f7a1033e7bbe325e129e9186cce77c2af80b2ff19",
+    "lab/eos/policy/competing.py": "bde23685d88c1abf10feafcb4386677c91f7668053643e979ab257c197c6d4c4",
+    "lab/eos/policy/competing_worker.py": "ff77ed508562ed93ee835fcb1c32cc6c12319146b43ffdc3adaa5f2b2bdc0b54",
+    "lab/eos/policy/competing_traffic.py": "f14ef6ea04b615d6b165756a205d824dd7f9b7fb561799ead9830cb481d09200",
+    "examples/iosxe-bgp-failover.cfg": "019d5f88317705a1db5023f4acafb5405333020e067cb31d23d8d4c0e3f58b7b",
+    "examples/eos-bgp-failover.cfg": "eeb95d22ccc3608c5b66ee688761f585f3e038cd4e660ed36255ff5e72e68aea",
+    "ntc_rosetta/yang/openconfig.json": "b9531545525423da690eea6d4b0ee514d99ba68b6c1466c6908bfcf75003465b",
+    "opennv_rosetta/openconfig_policy.py": "041e374ad7ef461e2f3ef0e5f74dde40829ce8730d403a23839e9e89600e5dc0"
+  },
+  "result": "incomplete",
+  "scope": "The switch returned the translated policy and installed the backup route. The text reader rejected the separate best-path marker before traffic tests. A separate JSON query during the same boot confirmed preference 120 via 192.0.2.106. Subsequent trials use structured BGP fields.",
+  "capture_sha256": {
+    "observed.cfg": "1e552fa7029097274d0994a1aa8b5272885743134fa4235a2ddde6b42f8c9f66",
+    "backup-bgp.json": "a73994aebd926016c3204fb14d1b2656f0900f68323ddd7ab9b9cb4854de917e"
+  }
+}
