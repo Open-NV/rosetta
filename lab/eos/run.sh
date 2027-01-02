@@ -79,6 +79,7 @@ Commands:
   routing  run an isolated cEOS routing/BGP configuration readback variant
   campaign run additional VLAN, routing, ACL and gateway readbacks on a fresh guest
   campaign-routing run the separate BFD, passive IS-IS and NAT profile definition cases
+  nat-traffic compare isolated UDP traffic with and without static NAT rules
   campaign-nat-static run synthetic static NAT44 address and port CLI readbacks
   campaign-routed-vrf run isolated routed-VRF and VPNv4 configuration readbacks
   campaign-wired-auth check 802.1X host modes, timers and MAC authentication
@@ -344,9 +345,10 @@ run_configuration() {
       test -s "$alerts_dir/observations.json"
       return $?
       ;;
-    acl-traffic|acl-icmp)
+    acl-traffic|acl-icmp|nat-traffic)
       local acl_script="acl_traffic.py"
       if [[ "$mode" == acl-icmp ]]; then acl_script="acl_icmp.py"; fi
+      if [[ "$mode" == nat-traffic ]]; then acl_script="nat_traffic.py"; fi
       local acl_dir="$CAPTURE_DIR/$mode"
       mkdir -m700 "$acl_dir" || return 1
       run_bounded 360 "$acl_dir/session.log" python3 "$SCRIPT_DIR/link/$acl_script" "$cid" "$acl_dir/observations.json" || return $?
@@ -1051,7 +1053,7 @@ run_configuration() {
 start_container() {
   local mode="${1:-baseline}" scenario="${1:-baseline}"
   # These tests share the isolated routing guest and private Ethernet links.
-  if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp ]]; then mode=static-paths; fi
+  if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp || "$scenario" == nat-traffic ]]; then mode=static-paths; fi
   # Use the same isolated switch as the view check. No network peer is needed.
   if [[ "$scenario" == macsec || "$scenario" == macsec-portable || "$scenario" == environment ]]; then mode=views; fi
   if [[ "$scenario" == macsec-attachment || "$scenario" == learning || "$scenario" == stp_live || "$scenario" == stp-recovery || "$scenario" == stp-precedence ]]; then mode=fdb; fi
@@ -1202,7 +1204,7 @@ exec /sbin/init "$@"'
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_RIP_TAGGED=1)
   elif [[ "$mode" == 'static-paths' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1 --env ROSETTA_EOS_STATIC_PATHS=1)
-    if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp ]]; then
+    if [[ "$scenario" == static-traffic || "$scenario" == acl-traffic || "$scenario" == acl-icmp || "$scenario" == nat-traffic ]]; then
       campaign_env+=(--env ROSETTA_EOS_STATIC_TRAFFIC=1)
     fi
   elif [[ "$mode" == 'client-lease' ]]; then
@@ -1340,6 +1342,7 @@ case "$command_name" in
   static-traffic) start_container static-traffic ;;
   link-alerts) start_container link-alerts ;;
   acl-traffic) start_container acl-traffic ;;
+  nat-traffic) start_container nat-traffic ;;
   acl-icmp) start_container acl-icmp ;;
   environment) start_container environment ;;
   macsec) start_container macsec ;;
