@@ -4,6 +4,15 @@
 
 Use the public device parser to check [DHCP address selection](dhcp-address-selection.md) against interface addresses and helpers. [Managed IOS XE](managed-smart-relay.md) also requires a service VPN and a separate Manager review.
 
+## Check the client interface
+
+Two configurations can list the same DHCP servers and still send clients to the wrong one. The [paired tests](../tests/opennv/test_common_relay_context.py) exchange the bindings while keeping both servers present.
+
+- On [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/enable-dhcp-relay-agent-on-an-interface.html), attach a relay profile to a port inside `dhcp ipv4`. See `iosxr-dhcp-two-profile-bindings` in the [XR examples](../fixtures/research/iosxr.json).
+- On managed IOS XE, Rosetta requires an explicit service VPN for a helper. In [the managed examples](../fixtures/research/iosxe_sdwan.json), `iosxe-sdwan-dhcp-overlapping-vpns` uses the same client address in VPNs 10 and 20. Each interface must keep its own server.
+
+These tests compare configuration offline. Check the managed configuration preview, server reachability and actual lease assignment in each VPN before deployment.
+
 ## Relay kinds
 
 | Native profile | Model kind | Scope retained |

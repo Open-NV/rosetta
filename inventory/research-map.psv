@@ -5259,3 +5259,5 @@ iosxr-vxlan-individual-groups|VXLAN
 iosxr-vxlan-single-zero-suffix|VXLAN
 nxos-isis-ethernet-pair|IS-IS
 eos-isis-ethernet-pair|IS-IS
+iosxr-dhcp-two-profile-bindings|DHCP relay
+iosxe-sdwan-dhcp-overlapping-vpns|DHCP relay

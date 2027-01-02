@@ -30,7 +30,7 @@ Virtual labs returned at least one saved setting for **186** combinations and re
 
 ## Variations still under review
 
-Among the [saved fragments](untyped-review.csv) in this scope, **4** need more context or parser work. Review the [BGP routing table examples](../docs/nxos-bgp-vrf.md), [NAT overload](../docs/nat44.md) and [SONiC VLAN mappings](../docs/sonic-vxlan.md) before using a device. Another **17** should keep failing safely and **6** contain placeholders. These are examples within topics, so their counts overlap the feature table.
+Among the [saved fragments](untyped-review.csv) in this scope, **2** need more context or parser work. Review the [BGP routing table examples](../docs/nxos-bgp-vrf.md), [NAT overload](../docs/nat44.md) and [SONiC VLAN mappings](../docs/sonic-vxlan.md) before using a device. Another **19** should keep failing safely and **6** contain placeholders. These are examples within topics, so their counts overlap the feature table.
 
 ## Open questions
 

@@ -976,7 +976,7 @@
     "id": "iosxr-dhcpv4-relay-profile",
     "feature": "dhcp-relay",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-and-enable-the-dhcp-relay-agent.html",
-    "assumption": "IOS XR DHCPv4 relay profile with TEST-NET server and client-facing interface. Confirm VRF route reachability and platform support.",
+    "assumption": "Keep the misplaced profile binding rejected. Use iosxr-dhcp-two-profile-bindings to check each interface under dhcp ipv4.",
     "native": "dhcp ipv4\n profile LAB-RELAY relay\n  helper-address vrf default 192.0.2.20\ninterface TenGigE0/0/0/6\n dhcp ipv4 relay profile LAB-RELAY"
   },
   {
@@ -4247,5 +4247,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
     "assumption": "ASR 9000 IOS XR 24.x documentation only. The single-VNI configuration example in the guide shows an explicit zero suffix. Retain it literally and verify the target release accepts it.",
     "native": "interface Loopback0\n ipv4 address 192.0.2.1/32\ninterface TenGigE0/0/0/12.100 l2transport\n encapsulation dot1q 100\ninterface nve 1\n member vni 50100 mcast-group 239.1.1.1 0.0.0.0\n overlay-encapsulation vxlan\n source-interface Loopback0\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/12.100\n   member vni 50100\n"
+  },
+  {
+    "id": "iosxr-dhcp-two-profile-bindings",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/enable-dhcp-relay-agent-on-an-interface.html",
+    "assumption": "Bind each client port to its own profile in DHCP configuration. Verify the two relay destinations on a supported XR image before use.",
+    "native": "interface TenGigE0/0/0/6\n ipv4 address 198.51.100.1/24\ninterface TenGigE0/0/0/7\n ipv4 address 203.0.113.1/24\ndhcp ipv4\n profile LAB-EAST relay\n  helper-address vrf default 192.0.2.20\n profile LAB-WEST relay\n  helper-address vrf default 192.0.2.21\n interface TenGigE0/0/0/6 relay profile LAB-EAST\n interface TenGigE0/0/0/7 relay profile LAB-WEST\n"
   }
 ]

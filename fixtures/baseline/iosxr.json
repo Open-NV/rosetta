@@ -4373,6 +4373,67 @@
       }
     }
   },
+  "iosxr-dhcp-two-profile-bindings": {
+    "native_sha256": "35054428fca7ecf49e07851635ff5774cdcdceb5c0afa8dfcfaca3d3a6c860d2",
+    "statements": 11,
+    "syntax_sha256": "c610016cf0b8edb1aa815ca1b102e422d19440fd291e3b7f03c08a6c82e54d6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "192.0.2.20",
+                  "server-vrf": "default"
+                }
+              ],
+              "interface": "TenGigE0/0/0/6",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "LAB-EAST"
+            },
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "192.0.2.21",
+                  "server-vrf": "default"
+                }
+              ],
+              "interface": "TenGigE0/0/0/7",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "LAB-WEST"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "TenGigE0/0/0/6"
+              },
+              "name": "TenGigE0/0/0/6"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "TenGigE0/0/0/7"
+              },
+              "name": "TenGigE0/0/0/7"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-dhcpv4-daps-service-profile-26": {
     "native_sha256": "7a5d4d66b69bf445f5704116afe17d927c8a01f0976b51e9ffdd2962b524424b",
     "statements": 7,

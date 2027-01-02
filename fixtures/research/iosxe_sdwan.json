@@ -115,7 +115,7 @@
     "id": "iosxe-sdwan-service-dhcp-relay",
     "feature": "sdwan-service-interface",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html",
-    "assumption": "DHCP relay on cEdge service-side interface. DHCP server must be reachable from VRF 10.",
+    "assumption": "Keep the missing service VPN rejected. Compare iosxe-sdwan-dhcp-overlapping-vpns for the same client network in two service VPNs.",
     "native": "interface GigabitEthernet3\n ip helper-address 10.10.10.53\n"
   },
   {
@@ -2497,5 +2497,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html",
     "assumption": "Set the two controls to opposite states on two ports. The qualified template reference covers the SNMP command. The logging form assumes the underlying XE interface syntax. Confirm Manager preview and attachment.",
     "native": "interface GigabitEthernet0/0/0\n snmp trap link-status\n no logging event link-status\n!\ninterface GigabitEthernet0/0/1\n no snmp trap link-status\n logging event link-status\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-overlapping-vpns",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html",
+    "assumption": "Both VPNs use the same client subnet and different DHCP servers. Check the two relay bindings in Manager preview and verify per-VPN reachability and isolation before deployment.",
+    "native": "vrf definition 10\n address-family ipv4\n exit-address-family\n!\nvrf definition 20\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet3\n vrf forwarding 10\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 10.10.10.53\ninterface GigabitEthernet4\n vrf forwarding 20\n ip address 192.0.2.1 255.255.255.0\n ip helper-address 10.10.10.54\n"
   }
 ]

@@ -3099,6 +3099,85 @@
       }
     }
   },
+  "iosxe-sdwan-dhcp-overlapping-vpns": {
+    "native_sha256": "ef307798e004a38545952282a1b2f9657591430194c3383846491b930fc112f8",
+    "statements": 14,
+    "syntax_sha256": "d5b90a84008597d1f769091742be61153e63fdd53d7dc24d7a24ae402c668f0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet3",
+              "interface-vrf": "10",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "10.10.10.53"
+              ]
+            },
+            {
+              "family": "ipv4",
+              "interface": "GigabitEthernet4",
+              "interface-vrf": "20",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe_sdwan",
+              "servers": [
+                "10.10.10.54"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet3",
+                "vrf": "10"
+              },
+              "name": "GigabitEthernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet4",
+                "vrf": "20"
+              },
+              "name": "GigabitEthernet4"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "10"
+              },
+              "name": "10"
+            },
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "20"
+              },
+              "name": "20"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-dhcp-service-vpn-option": {
     "native_sha256": "1deaeaac02a46d7022552f28f08e0260276ae36acafcfcb44b92503a93a2b9ed",
     "statements": 7,

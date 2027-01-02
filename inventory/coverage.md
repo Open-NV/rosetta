@@ -8,9 +8,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [256](../fixtures/typed/ios.json) | [655](../fixtures/research/ios.json) | 643 | 0 | 169 |
 | iosxe | [303](../fixtures/typed/iosxe.json) | [901](../fixtures/research/iosxe.json) | 864 | 0 | 189 |
-| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [357](../fixtures/research/iosxe_sdwan.json) | 336 | 0 | 110 |
+| iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [358](../fixtures/research/iosxe_sdwan.json) | 337 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [534](../fixtures/research/nxos.json) | 512 | 0 | 155 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [607](../fixtures/research/iosxr.json) | 532 | 52 | 149 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [608](../fixtures/research/iosxr.json) | 533 | 52 | 149 |
 | eos | [274](../fixtures/typed/eos.json) | [726](../fixtures/research/eos.json) | 707 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
@@ -1942,6 +1942,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-port-events-quiet | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
 | iosxe-sdwan-port-events-separate | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
 | iosxe-sdwan-port-events-mixed | interface-link-traps | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html) |
+| iosxe-sdwan-dhcp-overlapping-vpns | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/ip-dhcp-smart-relay.html) |
 
 ## nxos
 
@@ -3093,6 +3094,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-vxlan-shared-group | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
 | iosxr-vxlan-individual-groups | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
 | iosxr-vxlan-single-zero-suffix | vxlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html) |
+| iosxr-dhcp-two-profile-bindings | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/enable-dhcp-relay-agent-on-an-interface.html) |
 
 ## eos
 
