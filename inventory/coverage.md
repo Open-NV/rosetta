@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [256](../fixtures/typed/ios.json) | [638](../fixtures/research/ios.json) | 630 | 0 | 167 |
-| iosxe | [303](../fixtures/typed/iosxe.json) | [874](../fixtures/research/iosxe.json) | 851 | 0 | 187 |
+| ios | [256](../fixtures/typed/ios.json) | [645](../fixtures/research/ios.json) | 637 | 0 | 168 |
+| iosxe | [303](../fixtures/typed/iosxe.json) | [881](../fixtures/research/iosxe.json) | 858 | 0 | 188 |
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [343](../fixtures/research/iosxe_sdwan.json) | 333 | 0 | 109 |
-| nxos | [249](../fixtures/typed/nxos.json) | [517](../fixtures/research/nxos.json) | 493 | 0 | 153 |
-| iosxr | [192](../fixtures/typed/iosxr.json) | [598](../fixtures/research/iosxr.json) | 523 | 52 | 147 |
+| nxos | [249](../fixtures/typed/nxos.json) | [523](../fixtures/research/nxos.json) | 499 | 0 | 154 |
+| iosxr | [192](../fixtures/typed/iosxr.json) | [603](../fixtures/research/iosxr.json) | 528 | 52 | 148 |
 | eos | [274](../fixtures/typed/eos.json) | [719](../fixtures/research/eos.json) | 700 | 0 | 174 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
-| vyos | [260](../fixtures/typed/vyos.json) | [682](../fixtures/research/vyos.json) | 671 | 0 | 189 |
+| vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
 
 ## ios
 
@@ -657,6 +657,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-cdp-filter-staged | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
 | ios-cdp-filter-two-ports | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
 | ios-cdp-filter-forward-reference | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15) |
+| ios-rip-ip-split-horizon-on | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html) |
+| ios-rip-ip-split-horizon-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html) |
+| ios-rip-ip-split-horizon-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html) |
+| ios-ripng-process-split-and-poison-on | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html) |
+| ios-ripng-process-split-and-poison-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html) |
+| ios-ripng-two-processes-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-s6.html) |
+| ios-rip-horizon-tagged-extranet | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html) |
 
 ## iosxe
 
@@ -1536,6 +1543,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-macsec-shared-policy-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html) |
 | iosxe-macsec-distinct-policies-two-ports | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html) |
 | iosxe-macsec-xpn256-lab-gigabitethernet1 | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html) |
+| iosxe-rip-ip-split-horizon-on | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html) |
+| iosxe-rip-ip-split-horizon-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html) |
+| iosxe-rip-ip-split-horizon-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html) |
+| iosxe-ripng-process-split-and-poison-on | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html) |
+| iosxe-ripng-process-split-and-poison-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html) |
+| iosxe-ripng-two-processes-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-s6.html) |
+| iosxe-rip-horizon-tagged-extranet | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html) |
 
 ## iosxe_sdwan
 
@@ -2406,6 +2420,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bpdu-recovery-no-retry | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) |
 | nxos-bpdu-recovery-numeric-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html) |
 | nxos-bpdu-recovery-shared-reset | stp-edge-protection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html) |
+| nxos-rip-ip-poison-reverse-on | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) |
+| nxos-rip-ip-poison-reverse-off | rip | Typed | [Source](https://www.cisco.com/en/US/docs/switches/datacenter/sw/4_2/nx-os/unicast/command/reference/l3_cmds_i.html) |
+| nxos-rip-ip-poison-reverse-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) |
+| nxos-ripng-poison-reverse-on | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) |
+| nxos-ripng-poison-reverse-off | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) |
+| nxos-rip-dual-stack-poison-reverse-contrast | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) |
 
 ## iosxr
 
@@ -3009,6 +3029,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
 | iosxr-dns-suffix-order | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/m-host-service-and-application-commands-fretta.html#domain-list) |
 | iosxr-dns-default-and-search | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/m-host-service-and-application-commands-fretta.html#domain-list) |
+| iosxr-rip-split-horizon-disable | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
+| iosxr-rip-split-horizon-enable | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
+| iosxr-rip-poison-reverse | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
+| iosxr-rip-poison-and-split-two-ports | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
+| iosxr-rip-two-port-explicit-opposites | rip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) |
 
 ## eos
 
@@ -5214,3 +5239,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ospf-ethernet-point | ospfv2-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-ospf-ethernet-cost | ospfv2-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-dns-suffix-order | domain-and-resolver | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/system/name-server.html) |
+| vyos-rip-horizon-off | rip | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/rip.html) |
+| vyos-rip-horizon-poison | rip | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/rip.html) |
+| vyos-rip-horizon-tagged | rip | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/rip.html) |
+| vyos-rip-horizon-port-modes | rip | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/rip.html) |
+| vyos-rip-horizon-filter-pair | rip | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/protocols/rip.html) |
+| vyos-ripng-horizon-disable | ripng | Typed | [Source](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py) |
+| vyos-ripng-horizon-poison | ripng | Typed | [Source](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py) |
+| vyos-ripng-horizon-mixed | ripng | Typed | [Source](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py) |
+| vyos-ripng-horizon-dual | ripng | Typed | [Source](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py) |

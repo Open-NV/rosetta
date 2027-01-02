@@ -51,6 +51,7 @@ def test_pinned_syntax_report_does_not_promote_config_db_support():
         "local-incomplete",
         "local-readback",
         "local-control-plane",
+        "local-reachability",  # Separate cEOS and FRR link trial, independent of CONFIG_DB.
     ]
     assert "native CONFIG_DB integration and persistence" in row["open_checks"]
 

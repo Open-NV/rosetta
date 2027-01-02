@@ -4735,6 +4735,16 @@ module opennv-rosetta {
           key address;
           leaf address { type string { length "3..49"; } }
         }
+        leaf split-horizon {
+          type boolean;
+          must "../syntax = 'ripng' and (../../profile = 'ios' or ../../profile = 'iosxe')";
+          description "Explicit split horizon on the entire named RIPng process.";
+        }
+        leaf poison-reverse {
+          type boolean;
+          must "../syntax = 'ripng' and (../../profile = 'ios' or ../../profile = 'iosxe')";
+          description "Explicit poison reverse on the entire named RIPng process.";
+        }
         list rip-passive-interface {
           key name;
           leaf name { type identifier; }
@@ -4742,6 +4752,20 @@ module opennv-rosetta {
         }
         list rip-interface {
           key name;
+          leaf split-horizon {
+            type boolean;
+            must "../../syntax = 'xr'";
+            description "False selects split-horizon disable on the XR interface.";
+          }
+          leaf poison-reverse {
+            type boolean;
+            must "../../syntax = 'xr' or ../../syntax = 'nxos'";
+          }
+          leaf split-horizon-mode {
+            type enumeration { enum disable; enum poison-reverse; }
+            must "../../../profile = 'vyos' and ../../syntax = 'set'";
+            description "Mutually exclusive VyOS split horizon choices, scoped to one family.";
+          }
           leaf name { type identifier; }
           leaf enabled { type boolean; }
           leaf metric-offset {
@@ -9160,6 +9184,10 @@ module opennv-rosetta {
                 }
               }
             }
+          }
+          leaf ios-ip-split-horizon {
+            type boolean;
+            description "Explicit IOS or IOS XE IPv4 interface setting. Does not start RIP.";
           }
           leaf eos-vmtracer-vmware-esx {
             type boolean;

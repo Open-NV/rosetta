@@ -335,6 +335,11 @@ class Projection:
                 row = self._get(_name(m[2]), "ipv4" if m[1] == "ip" else "ipv6", syntax="nxos")
                 self._attach(row, name, enabled=True)
                 return True
+            if m := re.fullmatch(r"(no )?(ip|ipv6) rip poison-reverse", tail[0]):
+                name = _iface(head[len("interface ") :])
+                family = "ipv4" if m[2] == "ip" else "ipv6"
+                _put(self._nx_pending.setdefault((family, name), {}), "poison-reverse", not m[1])
+                return True
             if tail[0] == "ip rip passive-interface":
                 name = _iface(head[len("interface ") :])
                 self._nx_pending.setdefault(("ipv4", name), {})["passive"] = True
@@ -372,6 +377,14 @@ class Projection:
                 row = self._get("default", "ipv4")
                 return self._classic_command(row, tail)
             if m := re.fullmatch(r"ipv6 router rip (\S+)", head):
+                if (
+                    self.platform in CLASSIC
+                    and len(tail) == 1
+                    and (option := re.fullmatch(r"(no )?(split-horizon|poison-reverse)", tail[0]))
+                ):
+                    row = self._get(_name(m[1]), "ipv6", syntax="ripng")
+                    _put(row, option[2], not option[1])
+                    return True
                 if not tail:
                     self._get(_name(m[1]), "ipv6", syntax="ripng")
                     return True
@@ -506,6 +519,12 @@ class Projection:
         if m := _XR_POLICY.fullmatch(cmd):
             self._attach(row, name, **{"route-policy-" + m[2]: _name(m[1])})
             return True
+        if cmd in {"split-horizon disable", "no split-horizon disable"}:
+            self._attach(row, name, **{"split-horizon": cmd.startswith("no ")})
+            return True
+        if cmd in {"poison-reverse", "no poison-reverse"}:
+            self._attach(row, name, **{"poison-reverse": not cmd.startswith("no ")})
+            return True
         if cmd == "passive-interface":
             self._attach(row, name, passive=True)
             return True
@@ -598,6 +617,14 @@ class Projection:
             and rest[4] in {"1", "2"}
         ):
             self._attach(row, rest[1], **{rest[2] + "-version": rest[4]})
+            return True
+        if (
+            len(rest) == 4
+            and rest[0] == "interface"
+            and rest[2] == "split-horizon"
+            and rest[3] in {"disable", "poison-reverse"}
+        ):
+            self._attach(row, rest[1], **{"split-horizon-mode": rest[3]})
             return True
         if family == "ipv4" and len(rest) == 2 and rest[0] == "passive-interface":
             name = rest[1] if rest[1] == "default" else _iface(rest[1])
@@ -696,6 +723,8 @@ def validate(data):
             "rip-network",
             "rip-passive-interface",
             "service-vpn",
+            "split-horizon",
+            "poison-reverse",
             "rip-interface",
             "distance",
             "maximum-paths",
@@ -728,6 +757,11 @@ def validate(data):
             _fail("This RIP syntax does not preserve a named process ID")
         if profile == MANAGED and syntax == "ripng" and ident != "sdwan":
             _fail("Managed RIPng requires the sdwan instance")
+        for control in ("split-horizon", "poison-reverse"):
+            if control in row and (
+                profile not in CLASSIC or syntax != "ripng" or type(row[control]) is not bool
+            ):
+                _fail("Router-level RIPng controls require IOS or standalone IOS XE")
         if "service-vpn" in row:
             vpns = row["service-vpn"]
             if (
@@ -868,6 +902,21 @@ def validate(data):
                     _fail("Invalid RIP interface")
                 name = _iface(link["name"])
                 _filter_scope(link, syntax, family)
+                if "split-horizon" in link and (
+                    syntax != "xr" or type(link["split-horizon"]) is not bool
+                ):
+                    _fail("Boolean interface split horizon requires IOS XR RIP")
+                if "poison-reverse" in link and (
+                    syntax not in {"xr", "nxos"} or type(link["poison-reverse"]) is not bool
+                ):
+                    _fail("Interface poison reverse requires IOS XR or NX-OS RIP")
+                if "split-horizon-mode" in link and (
+                    syntax != "set"
+                    or link["split-horizon-mode"] not in ("disable", "poison-reverse")
+                    or not re.fullmatch(r"eth(?:0|[1-9][0-9]{0,3})(?:\.[1-9][0-9]{0,3})?", name)
+                    or ("." in name and int(name.split(".")[1]) > 4094)
+                ):
+                    _fail("Expected a VyOS RIP split horizon choice on an Ethernet port")
                 if syntax == "nxos":
                     key = (family, name.casefold())
                     if key in nx_attachments:
@@ -901,6 +950,9 @@ def validate(data):
                     "send-version",
                     "receive-version",
                     "passive",
+                    "split-horizon",
+                    "poison-reverse",
+                    "split-horizon-mode",
                     "metric-offset",
                     "summary-address",
                     *_OFFSETS,
@@ -1015,6 +1067,10 @@ def render(platform, data):
                         lines.append(
                             f"set protocols {proto} interface '{link['name']}' {key.split('-')[0]} version '{link[key]}'"
                         )
+                if mode := link.get("split-horizon-mode"):
+                    lines.append(
+                        f"set protocols {proto} interface '{link['name']}' split-horizon {mode}"
+                    )
                 for direction in ("in", "out"):
                     if policy := link.get("distribute-list-" + direction):
                         lines.append(
@@ -1091,6 +1147,9 @@ def render(platform, data):
             continue
         if syntax == "ripng":
             lines.append(f"ipv6 router rip {row['id']}")
+            for control in ("split-horizon", "poison-reverse"):
+                if control in row:
+                    lines.append((" " if row[control] else " no ") + control)
             for vpn in row.get("service-vpn", []):
                 lines.extend((f" address-family ipv6 vrf {vpn}", " exit-address-family"))
             for link in row.get("rip-interface", []):
@@ -1149,6 +1208,10 @@ def render(platform, data):
                 )
                 if link.get("passive"):
                     lines.append(" ip rip passive-interface")
+                if "poison-reverse" in link:
+                    prefix = " " if link["poison-reverse"] else " no "
+                    protocol = "ip" if family == "ipv4" else "ipv6"
+                    lines.append(f"{prefix}{protocol} rip poison-reverse")
                 for key in _NX_FILTERS:
                     if key in link:
                         kind, target = next(iter(link[key].items()))
@@ -1167,6 +1230,11 @@ def render(platform, data):
                         lines.append(f"  {key.replace('-', ' ')} {link[key]}")
                 if link.get("passive"):
                     lines.append("  passive-interface")
+                if "split-horizon" in link:
+                    prefix = "  no " if link["split-horizon"] else "  "
+                    lines.append(prefix + "split-horizon disable")
+                if "poison-reverse" in link:
+                    lines.append(("  " if link["poison-reverse"] else "  no ") + "poison-reverse")
                 lines.extend(_xr_policy_commands(link, "  "))
             continue
         if syntax == "eos":

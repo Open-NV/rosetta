@@ -24,6 +24,45 @@ EOS disables RIP by default. The [services run](../fixtures/captures/eos/service
 
 The [VyOS lab](../fixtures/captures/vyos/multicast/) confirmed IPv4 RIP network, both version settings and two timers in the committed configuration. No routing exchange was attempted.
 
+## Will a router send a learned route back to its partner?
+
+Say a partner advertises `192.0.2.0/24` over Ethernet. Three different responses are possible on the **same link**.
+
+| Setting | What the partner should see |
+|---|---|
+| Split horizon | The learned prefix is left out of the update. |
+| Split horizon with poison reverse | The prefix comes back with metric 16, meaning unreachable. |
+| Split horizon disabled | The prefix can come back with a usable metric. Review the risk of a routing loop. |
+
+A missing packet proves none of these outcomes. The [SONiC lab](../lab/sonic/rip/horizon/) refreshed the advertised routes while checking that they stayed installed. It counted updates only when they included **both** independent control networks for the address family. It tested route withdrawal separately. A metric of 16 during withdrawal alone would be ambiguous.
+
+### Where to configure it
+
+| Platform | Where the setting belongs |
+|---|---|
+| [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html) and [standalone IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html) | IPv4 `ip split-horizon` or `no ip split-horizon` belongs on the Ethernet port. Rosetta never starts RIP from this command alone. For IPv6, [split horizon](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-s6.html) and [poison reverse](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html) belong to a named RIPng process. |
+| [NX-OS IPv4](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) and [RIPng](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) | `ip rip poison-reverse` and `ipv6 rip poison-reverse` belong to the matching family on the port. Each requires its own RIP attachment. |
+| [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) | Under `router rip`, the interface can have `split-horizon disable` or `poison-reverse`. Rosetta preserves both if present and warns that the router ignores poison reverse when split horizon is off. |
+| [VyOS](https://docs.vyos.io/en/1.5/configuration/protocols/rip.html) | Choose either `split-horizon disable` or `split-horizon poison-reverse` under `set protocols rip interface eth0`. Rosetta rejects conflicting choices. |
+| [SONiC with separate FRR routing files](frr-rip.md#check-what-goes-back-to-the-same-neighbor) | IPv4 and IPv6 can have different modes on one interface. The FRR adapter and the SONiC CONFIG_DB adapter handle separate inputs. |
+
+The [VyOS IPv4 experiment](../lab/vyos/rip_horizon/) returned all 37 settings. The first partner link returned its own prefix at metric 16. The second returned a usable route. The IPv6 examples follow the [RIPng interface model](https://github.com/vyos/vyos-1x/blob/rolling/interface-definitions/protocols_ripng.xml.in) and [validation code](https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py). Verify RIPng separately on VyOS.
+
+**Check both families when rolling back.** In a [second FRR test](frr-rip.md#removing-poison-reverse-can-change-ipv6-behavior), removing poison reverse suppressed the IPv4 route but sent a usable IPv6 route back to the partner.
+
+The Cisco examples are based on documentation. Rosetta rejects these forms for managed IOS XE because we have no confirmation that [SD-WAN Manager](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) accepts them. The example set does not assume that EOS exposes a comparable switch.
+
+### Check an IOS XR handoff offline
+
+```text
+router rip
+ interface GigabitEthernet0/0/0/0
+  split-horizon disable
+  poison-reverse
+```
+
+The two settings can appear together. The [device check](project-guide.md) flags the ignored option, so a successful parse cannot be taken as evidence that unreachable metrics will reach the partner. The same review should cover each partner's import and export lists.
+
 ## Model and parser behavior
 
 `Projection(profile).consume(statement)` handles protocol-owned statements after native inspection. Interface headers stay in the main parser. This projection consumes only supported RIP children. `data()` returns `None` when no RIP statements were found. The device subtree is profile-bound and uses `rip-process`, `rip-network`, `rip-passive-interface`, and `rip-interface` lists. Rendering validates the profile again, preserves IPv4/IPv6 and VRF boundaries, emits a final newline, and rejects unsupported controls rather than silently dropping them.

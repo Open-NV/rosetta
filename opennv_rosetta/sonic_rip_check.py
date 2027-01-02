@@ -39,6 +39,11 @@ def _settings(text):
             kind: sorted(p.get("passive-interface", [])) for kind, p in protocols.items()
         },
         "timers": {kind: p.get("timers") for kind, p in protocols.items()},
+        "split-horizon": {
+            (kind, item["interface"]): item["mode"]
+            for kind, p in protocols.items()
+            for item in p.get("split-horizon", [])
+        },
         "bindings": {
             (kind, f["direction"], f["interface"]): f["prefix-list"]
             for kind, p in protocols.items()

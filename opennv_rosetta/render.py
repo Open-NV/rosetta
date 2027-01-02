@@ -371,6 +371,10 @@ def _cli(
         lines.extend(managed_lan.interface_lines(cfg))
         if "routed" not in cfg:
             lines.extend(acl.attachments(os, cfg))
+        if "ios-ip-split-horizon" in cfg:
+            if os not in {"ios", "iosxe"}:
+                raise ConfigError("IP split horizon requires IOS or standalone IOS XE")
+            lines.append((" " if cfg["ios-ip-split-horizon"] else " no ") + "ip split-horizon")
         if "cdp-enabled" in cfg:
             cdp_command = management.cdp_interface_command(os, row["name"])
             lines.append((" " if cfg["cdp-enabled"] else " no ") + cdp_command)

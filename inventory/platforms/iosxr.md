@@ -156,7 +156,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | — | [Path](../schema/search.md#match-iosxr-policy-based-routing) | [Strict 1](../../fixtures/research/iosxr.json#L1011) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | [Path](../schema/search.md#match-iosxr-ecmp-and-hashing) | [Strict 8](../../fixtures/research/iosxr.json#L1018) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxr-bfd) | [Strict 4](../../fixtures/research/iosxr.json#L2397) · [Candidate 1](../../fixtures/research/iosxr.json#L143) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
-| RIP and RIPng | V | — | [Path](../schema/search.md#match-iosxr-rip-and-ripng) | [Vector 2](../../fixtures/typed/iosxr.json#L3072) · [Strict 4](../../fixtures/research/iosxr.json#L1025) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
+| RIP and RIPng | V | [documented 1896](#source-1896) | [Path](../schema/search.md#match-iosxr-rip-and-ripng) | [Vector 2](../../fixtures/typed/iosxr.json#L3072) · [Strict 9](../../fixtures/research/iosxr.json#L1025) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
 | EIGRP | P | — | [Path](../schema/search.md#match-iosxr-eigrp) | [Strict 4](../../fixtures/research/iosxr.json#L1242) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication. SONiC VS tests start the packaged FRR processes directly |
 | OSPFv2 | V | — | [Path](../schema/search.md#match-iosxr-ospfv2) | [Vector 5](../../fixtures/typed/iosxr.json#L790) · [Strict 1](../../fixtures/research/iosxr.json#L4161) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | [Path](../schema/search.md#match-iosxr-ospfv3) | [Vector 5](../../fixtures/typed/iosxr.json#L670) · [Strict 7](../../fixtures/research/iosxr.json#L1032) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
@@ -678,3 +678,9 @@ EVI or bridge leaf marking applies to eligible local attachments. Use EVI scope 
 **documented** · [NCS 5500 E-Tree command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/b-ncs5500-vpn-cli-reference/m-evpn-commands.html)
 
 Leaf indication and route-target-based all-active leaf operation are separate commands. Verify release support and inspect the remote advertisements.
+
+### Source 1896
+
+**documented** · [NCS 5500 RIP loop prevention](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html)
+
+Per-interface split-horizon disable takes precedence over poison reverse. Confirm reset syntax and returned configuration on the target release.

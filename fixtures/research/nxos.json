@@ -3617,5 +3617,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_e_cmds.html",
     "assumption": "Reset the shared error recovery period. Check any per-cause overrides and automatic recovery policy independently.",
     "native": "no errdisable recovery interval\n"
+  },
+  {
+    "id": "nxos-rip-ip-poison-reverse-on",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "Nexus 9000 NX-OS IPv4 RIP. Split horizon is always on by default. Poison reverse is disabled by default and enabled here on the Ethernet interface.",
+    "native": "feature rip\nrouter rip LAB-RIP\n address-family ipv4 unicast\n!\ninterface Ethernet1/1\n no switchport\n ip address 192.0.2.1/30\n ip router rip LAB-RIP\n ip rip poison-reverse\n"
+  },
+  {
+    "id": "nxos-rip-ip-poison-reverse-off",
+    "feature": "rip",
+    "source": "https://www.cisco.com/en/US/docs/switches/datacenter/sw/4_2/nx-os/unicast/command/reference/l3_cmds_i.html",
+    "assumption": "Nexus NX-OS IPv4 RIP. Explicitly removes poison reverse on the Ethernet interface. Split horizon remains enabled by default.",
+    "native": "feature rip\nrouter rip LAB-RIP\n address-family ipv4 unicast\n!\ninterface Ethernet1/1\n no switchport\n ip address 192.0.2.1/30\n ip router rip LAB-RIP\n no ip rip poison-reverse\n"
+  },
+  {
+    "id": "nxos-rip-ip-poison-reverse-two-ports",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "Nexus NX-OS IPv4 RIP with poison reverse enabled on one Ethernet port and explicitly disabled on the other. Split horizon stays on for both.",
+    "native": "feature rip\nrouter rip LAB-RIP\n address-family ipv4 unicast\n!\ninterface Ethernet1/1\n no switchport\n ip address 192.0.2.1/30\n ip router rip LAB-RIP\n ip rip poison-reverse\n!\ninterface Ethernet1/2\n no switchport\n ip address 192.0.2.5/30\n ip router rip LAB-RIP\n no ip rip poison-reverse\n"
+  },
+  {
+    "id": "nxos-ripng-poison-reverse-on",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html",
+    "assumption": "Nexus 9000 NX-OS RIPng. The IPv6 feature requires a supported N9K platform/release. Split horizon defaults enabled and poison reverse disabled.",
+    "native": "feature rip\nrouter rip LAB-RIPNG\n address-family ipv6 unicast\n!\ninterface Ethernet1/1\n no switchport\n ipv6 address 2001:db8:1::1/64\n ipv6 router rip LAB-RIPNG\n ipv6 rip poison-reverse\n"
+  },
+  {
+    "id": "nxos-ripng-poison-reverse-off",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html",
+    "assumption": "Nexus 9000 NX-OS RIPng. Explicitly removes poison reverse on the Ethernet interface. Split horizon remains enabled by default.",
+    "native": "feature rip\nrouter rip LAB-RIPNG\n address-family ipv6 unicast\n!\ninterface Ethernet1/1\n no switchport\n ipv6 address 2001:db8:1::1/64\n ipv6 router rip LAB-RIPNG\n no ipv6 rip poison-reverse\n"
+  },
+  {
+    "id": "nxos-rip-dual-stack-poison-reverse-contrast",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html",
+    "assumption": "One Ethernet interface carries IPv4 RIP and RIPng with intentionally different poison-reverse settings. Both families retain their default split-horizon behavior. Validate platform and release support.",
+    "native": "feature rip\nrouter rip LAB-DUAL\n address-family ipv4 unicast\n address-family ipv6 unicast\n!\ninterface Ethernet1/1\n no switchport\n ip address 192.0.2.1/30\n ip router rip LAB-DUAL\n ip rip poison-reverse\n ipv6 address 2001:db8:1::1/64\n ipv6 router rip LAB-DUAL\n no ipv6 rip poison-reverse\n"
   }
 ]

@@ -4184,5 +4184,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/m-host-service-and-application-commands-fretta.html#domain-list",
     "assumption": "IOS XR resolves a short name using the list when present. The default domain remains in the configuration. Verify the two resolver addresses independently.",
     "native": "domain name site.invalid\ndomain list department.invalid\ndomain list lab.invalid\ndomain name-server 192.0.2.52\ndomain name-server 192.0.2.51\n"
+  },
+  {
+    "id": "iosxr-rip-split-horizon-disable",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html",
+    "assumption": "IOS XR RIP on Ethernet. RIP interface settings are process-scoped under router rip. Split horizon defaults enabled and this command disables it.",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.1 255.255.255.252\n!\nrouter rip\n interface GigabitEthernet0/0/0/0\n  split-horizon disable\n"
+  },
+  {
+    "id": "iosxr-rip-split-horizon-enable",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html",
+    "assumption": "IOS XR RIP on Ethernet. Explicitly removes the split-horizon-disable setting, restoring the documented enabled default on this interface.",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.1 255.255.255.252\n!\nrouter rip\n interface GigabitEthernet0/0/0/0\n  no split-horizon disable\n"
+  },
+  {
+    "id": "iosxr-rip-poison-reverse",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html",
+    "assumption": "IOS XR IPv4 RIP on Ethernet. Poison reverse is explicitly enabled under the process interface. It supersedes ordinary split-horizon suppression while split horizon remains enabled.",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.1 255.255.255.252\n!\nrouter rip\n interface GigabitEthernet0/0/0/0\n  poison-reverse\n"
+  },
+  {
+    "id": "iosxr-rip-poison-and-split-two-ports",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html",
+    "assumption": "IOS XR process-scoped RIP settings across two Ethernet ports. Use poison reverse on the first, split horizon disabled on the second. Poison reverse is ignored wherever split horizon is disabled.",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet0/0/0/1\n ipv4 address 192.0.2.5 255.255.255.252\n!\nrouter rip\n interface GigabitEthernet0/0/0/0\n  poison-reverse\n interface GigabitEthernet0/0/0/1\n  split-horizon disable\n"
+  },
+  {
+    "id": "iosxr-rip-two-port-explicit-opposites",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html",
+    "assumption": "IOS XR RIP Ethernet interface contrast. The first disables split horizon and configures poison reverse (which is ignored while split horizon is disabled). The second explicitly restores split horizon and leaves poison reverse unconfigured.",
+    "native": "interface GigabitEthernet0/0/0/0\n ipv4 address 192.0.2.1 255.255.255.252\n!\ninterface GigabitEthernet0/0/0/1\n ipv4 address 192.0.2.5 255.255.255.252\n!\nrouter rip\n interface GigabitEthernet0/0/0/0\n  split-horizon disable\n  poison-reverse\n interface GigabitEthernet0/0/0/1\n  no split-horizon disable\n  no poison-reverse\n"
   }
 ]

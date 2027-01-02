@@ -4772,5 +4772,68 @@
     "source": "https://docs.vyos.io/en/1.5/configuration/system/name-server.html",
     "assumption": "Preserve the nonalphabetical suffix list across OpenConfig. Test an unqualified hostname under both suffixes with an isolated resolver before relying on the order of actual queries.",
     "native": "set system domain-search z.lab.invalid\nset system domain-search a.lab.invalid\n"
+  },
+  {
+    "id": "vyos-rip-horizon-off",
+    "feature": "rip",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/rip.html",
+    "assumption": "One Ethernet port may return learned routes at a finite metric. Verify the partner policy before use.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.5/30'\nset protocols rip interface eth0 split-horizon disable\n"
+  },
+  {
+    "id": "vyos-rip-horizon-poison",
+    "feature": "rip",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/rip.html",
+    "assumption": "Return a learned route to this neighbor with the unreachable metric.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.5/30'\nset protocols rip interface eth0 split-horizon poison-reverse\n"
+  },
+  {
+    "id": "vyos-rip-horizon-tagged",
+    "feature": "rip",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/rip.html",
+    "assumption": "Keep the two partner VLANs independent. Confirm support and actual updates on both tagged ports.",
+    "native": "set interfaces ethernet eth0 vif 217 address '192.0.2.5/30'\nset interfaces ethernet eth0 vif 218 address '192.0.2.9/30'\nset protocols rip interface eth0.217 split-horizon poison-reverse\nset protocols rip interface eth0.218 split-horizon disable\n"
+  },
+  {
+    "id": "vyos-rip-horizon-port-modes",
+    "feature": "rip",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/rip.html",
+    "assumption": "Omission on the third interface does not copy either explicit setting.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.5/30'\nset interfaces ethernet eth1 address '192.0.2.9/30'\nset interfaces ethernet eth2 address '192.0.2.13/30'\nset protocols rip interface eth0 split-horizon disable\nset protocols rip interface eth1 split-horizon poison-reverse\nset protocols rip interface eth2 send version '2'\n"
+  },
+  {
+    "id": "vyos-rip-horizon-filter-pair",
+    "feature": "rip",
+    "source": "https://docs.vyos.io/en/1.5/configuration/protocols/rip.html",
+    "assumption": "Two isolated Ethernet handoffs use opposite split horizon settings, separate import and export lists and explicit RIP timers. Check both route tables and updates on the learning port.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/30'\nset interfaces ethernet eth2 address '192.0.2.5/30'\nset policy prefix-list RIP-IN-ETH0 rule 10 action 'permit'\nset policy prefix-list RIP-IN-ETH0 rule 10 prefix '203.0.113.0/24'\nset policy prefix-list RIP-IN-ETH0 rule 20 action 'deny'\nset policy prefix-list RIP-IN-ETH0 rule 20 prefix '0.0.0.0/0'\nset policy prefix-list RIP-IN-ETH0 rule 20 le '32'\nset policy prefix-list RIP-IN-ETH2 rule 10 action 'permit'\nset policy prefix-list RIP-IN-ETH2 rule 10 prefix '198.51.100.0/24'\nset policy prefix-list RIP-IN-ETH2 rule 20 action 'deny'\nset policy prefix-list RIP-IN-ETH2 rule 20 prefix '0.0.0.0/0'\nset policy prefix-list RIP-IN-ETH2 rule 20 le '32'\nset policy prefix-list RIP-OUT-ETH0 rule 10 action 'permit'\nset policy prefix-list RIP-OUT-ETH0 rule 10 prefix '203.0.113.0/24'\nset policy prefix-list RIP-OUT-ETH0 rule 20 action 'deny'\nset policy prefix-list RIP-OUT-ETH0 rule 20 prefix '0.0.0.0/0'\nset policy prefix-list RIP-OUT-ETH0 rule 20 le '32'\nset policy prefix-list RIP-OUT-ETH2 rule 10 action 'permit'\nset policy prefix-list RIP-OUT-ETH2 rule 10 prefix '198.51.100.0/24'\nset policy prefix-list RIP-OUT-ETH2 rule 20 action 'deny'\nset policy prefix-list RIP-OUT-ETH2 rule 20 prefix '0.0.0.0/0'\nset policy prefix-list RIP-OUT-ETH2 rule 20 le '32'\nset protocols rip interface eth0 send version '2'\nset protocols rip interface eth0 receive version '2'\nset protocols rip interface eth0 split-horizon poison-reverse\nset protocols rip interface eth2 send version '2'\nset protocols rip interface eth2 receive version '2'\nset protocols rip interface eth2 split-horizon disable\nset protocols rip network '192.0.2.0/30'\nset protocols rip network '192.0.2.4/30'\nset protocols rip distribute-list interface eth0 prefix-list in 'RIP-IN-ETH0'\nset protocols rip distribute-list interface eth0 prefix-list out 'RIP-OUT-ETH0'\nset protocols rip distribute-list interface eth2 prefix-list in 'RIP-IN-ETH2'\nset protocols rip distribute-list interface eth2 prefix-list out 'RIP-OUT-ETH2'\nset protocols rip timers update '10'\nset protocols rip timers timeout '180'\nset protocols rip timers garbage-collection '120'\n"
+  },
+  {
+    "id": "vyos-ripng-horizon-disable",
+    "feature": "ripng",
+    "native": "set interfaces ethernet eth0 address '2001:db8:1::1/64'\nset protocols ripng interface eth0 split-horizon disable\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py",
+    "assumption": "VyOS rolling RIPng interface definition and validation code. Verify the generated FRR command and updates on the target release. The IPv4 lab does not establish RIPng behavior."
+  },
+  {
+    "id": "vyos-ripng-horizon-poison",
+    "feature": "ripng",
+    "native": "set interfaces ethernet eth0 address '2001:db8:1::1/64'\nset protocols ripng interface eth0 split-horizon poison-reverse\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py",
+    "assumption": "VyOS rolling RIPng interface definition and validation code. Verify the generated FRR command and updates on the target release. The IPv4 lab does not establish RIPng behavior."
+  },
+  {
+    "id": "vyos-ripng-horizon-mixed",
+    "feature": "ripng",
+    "native": "set interfaces ethernet eth0 address '192.0.2.5/30'\nset interfaces ethernet eth0 address '2001:db8:1::1/64'\nset protocols rip interface eth0 split-horizon poison-reverse\nset protocols ripng interface eth0 split-horizon disable\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py",
+    "assumption": "VyOS rolling RIPng interface definition and validation code. Verify the generated FRR command and updates on the target release. The IPv4 lab does not establish RIPng behavior."
+  },
+  {
+    "id": "vyos-ripng-horizon-dual",
+    "feature": "ripng",
+    "native": "set interfaces ethernet eth1 address '2001:db8:1::1/64'\nset interfaces ethernet eth2 address '2001:db8:2::1/64'\nset protocols ripng interface eth1 split-horizon disable\nset protocols ripng interface eth2 split-horizon poison-reverse\n",
+    "source": "https://github.com/vyos/vyos-1x/blob/rolling/src/conf_mode/protocols_ripng.py",
+    "assumption": "VyOS rolling RIPng interface definition and validation code. Verify the generated FRR command and updates on the target release. The IPv4 lab does not establish RIPng behavior."
   }
 ]

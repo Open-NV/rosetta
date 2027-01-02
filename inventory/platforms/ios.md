@@ -157,7 +157,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L3568) · [Strict 1](../../fixtures/research/ios.json#L514) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Strict 7](../../fixtures/research/ios.json#L563) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | [excluded 8](#source-8) | — | [Strict 10](../../fixtures/research/ios.json#L584) · [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles, protocol binding, tracked static route withdrawal and recovery |
-| RIP and RIPng | V | [documented 4](#source-4) | — | [Vector 4](../../fixtures/typed/ios.json#L3879) · [Strict 6](../../fixtures/research/ios.json#L521) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
+| RIP and RIPng | V | [documented 4](#source-4) · [documented 1892](#source-1892) | — | [Vector 4](../../fixtures/typed/ios.json#L3879) · [Strict 13](../../fixtures/research/ios.json#L521) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offsets, timers and, on managed IOS XE cEdge only, RIPng service VPNs and summaries. SONiC VS tests use the packaged FRR processes directly |
 | EIGRP | V | [documented 4](#source-4) | — | [Strict 7](../../fixtures/research/ios.json#L528) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication. SONiC VS tests start the packaged FRR processes directly |
 | OSPFv2 | T | [vendor-pass 7](#source-7) | — | [Vector 7](../../fixtures/typed/ios.json#L565) · [Strict 2](../../fixtures/research/ios.json#L38) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L460) · [Strict 7](../../fixtures/research/ios.json#L549) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
@@ -631,3 +631,9 @@ Guard cause and shared retry interval with numeric reset. Check the hardware rol
 **documented** · [IOS 15.4(1)T Secure CDP](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15)
 
 Named outgoing field lists and port overrides require release-specific member checks. Do not rely on filtering the mandatory Address or Device ID fields.
+
+### Source 1892
+
+**documented** · [IOS Ethernet IP split horizon](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html)
+
+The IPv4 control is an interface command. Preserve explicit enable and disable without adding a RIP process. Verify scope and update behavior on the intended release.

@@ -1,0 +1,35 @@
+{
+  "image": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "build": "master.1318746-cbd805516",
+  "frr": "10.7.1",
+  "inputs_sha256": {
+    "../partner/peer.py": "6e81f2ca7e012f7a502619a9ad7973d4a2035349d7909b7fc44413adc8232267",
+    "../partner/guest.py": "2df05d7807143d839d39677e2c216e1680d3fb0d93b2f8fa62df601d6ff53e93",
+    "guest.py": "cdc1b85cd2ec8ab8bf1b89b82a5f6ad0c9c444a52b7e36b284a3eed08f370fc0",
+    "peer.py": "dfd61013b4d5f23d50325c7eece43073eba6ced1acb746d97650b731573bae78",
+    "base.cfg": "b81a82b71f0744eeaf32436028c043dce152052e328c117836f4b7a389e70dca"
+  },
+  "changes": {
+    "baseline": [],
+    "poison4": [
+      "ip rip split-horizon poisoned-reverse",
+      "no ipv6 ripng split-horizon"
+    ],
+    "poison6": [
+      "no ip rip split-horizon",
+      "ipv6 ripng split-horizon poisoned-reverse"
+    ],
+    "restored": [
+      "ip rip split-horizon",
+      "ipv6 ripng split-horizon"
+    ]
+  },
+  "complete_updates": 26,
+  "network": "none",
+  "packaged_rip_enabled": false,
+  "normal_startup": false,
+  "config_db_applied": false,
+  "forwarding_tested": false,
+  "removed": true
+}

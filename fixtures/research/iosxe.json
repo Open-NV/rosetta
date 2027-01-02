@@ -6116,5 +6116,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_wan_macsec_MKA_support_enhancements.html",
     "assumption": "Standalone IOS XE single-port XPN-256 MKA policy on physical GigabitEthernet1. Verify support and peer settings on the exact platform; no keys are included.",
     "native": "mka policy LAB\n macsec-cipher-suite gcm-aes-xpn-256\n key-server priority 32\n!\ninterface GigabitEthernet1\n mka policy LAB\n macsec\n"
+  },
+  {
+    "id": "iosxe-rip-ip-split-horizon-on",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html",
+    "assumption": "Standalone IOS XE IPv4 RIP on Ethernet. The generic interface command enables RIP split horizon. Normal Ethernet already defaults to enabled. No managed-template qualification or peer behavior is implied.",
+    "native": "interface GigabitEthernet1\n ip split-horizon\n"
+  },
+  {
+    "id": "iosxe-rip-ip-split-horizon-off",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html",
+    "assumption": "Standalone IOS XE IPv4 RIP on Ethernet. Explicitly disables split horizon for this interface. Review route-loop implications before use.",
+    "native": "interface GigabitEthernet1\n no ip split-horizon\n"
+  },
+  {
+    "id": "iosxe-rip-ip-split-horizon-two-ports",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html",
+    "assumption": "Standalone IOS XE IPv4 RIP with contrasting settings on two Ethernet interfaces. Ordinary media defaults to split horizon enabled. The explicit negative disables it on the second interface.",
+    "native": "interface GigabitEthernet1\n ip split-horizon\n!\ninterface GigabitEthernet2\n no ip split-horizon\n"
+  },
+  {
+    "id": "iosxe-ripng-process-split-and-poison-on",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html",
+    "assumption": "Standalone IOS XE RIPng named process. Split horizon is enabled and poison reverse is explicitly enabled at process scope. The Ethernet interface is associated with the process.",
+    "native": "ipv6 router rip LAB-RIPNG\n split-horizon\n poison-reverse\n!\ninterface GigabitEthernet1\n ipv6 rip LAB-RIPNG enable\n"
+  },
+  {
+    "id": "iosxe-ripng-process-split-and-poison-off",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html",
+    "assumption": "Standalone IOS XE RIPng named process. Explicitly disables split horizon and removes poison reverse. Poison reverse is not configured by default. The Ethernet interface is associated with this process.",
+    "native": "ipv6 router rip LAB-RIPNG\n no split-horizon\n no poison-reverse\n!\ninterface GigabitEthernet1\n ipv6 rip LAB-RIPNG enable\n"
+  },
+  {
+    "id": "iosxe-ripng-two-processes-two-ports",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-s6.html",
+    "assumption": "Standalone IOS XE: two named RIPng processes are associated with separate Ethernet ports to expose process-scoped differences. The first uses split horizon and poison reverse. The second explicitly negates both.",
+    "native": "ipv6 router rip LAB-A\n split-horizon\n poison-reverse\n!\nipv6 router rip LAB-B\n no split-horizon\n no poison-reverse\n!\ninterface GigabitEthernet1\n ipv6 rip LAB-A enable\n!\ninterface GigabitEthernet2\n ipv6 rip LAB-B enable\n"
+  },
+  {
+    "id": "iosxe-rip-horizon-tagged-extranet",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html",
+    "native": "interface GigabitEthernet0/1.217\n encapsulation dot1Q 217\n ip address 192.0.2.1 255.255.255.252\n no ip split-horizon\n!\nrouter rip\n version 2\n no auto-summary\n network 192.0.2.0\n",
+    "assumption": "Review disabled IPv4 split horizon on one tagged Ethernet handoff. Confirm the subinterface setting and partner routes on the target release."
   }
 ]

@@ -22,6 +22,7 @@ from .frr_rip import (
     PrefixEntry,
     PrefixList,
     RipProtocol,
+    SplitHorizon,
     parse_frr_rip,
     render_frr_rip,
     validate_frr_rip,
@@ -80,6 +81,10 @@ def _typed(candidate: dict) -> FrrRipConfig:
                 for item in row.get("filter", [])
             ),
             version=row.get("version"),
+            split_horizon=tuple(
+                SplitHorizon(interface=item["interface"], mode=item["mode"])
+                for item in row.get("split-horizon", [])
+            ),
         )
         for row in data["protocol"]
     )
@@ -155,6 +160,11 @@ def _model(config: FrrRipConfig) -> dict:
                     "prefix-list": filter_item.prefix_list,
                 }
                 for filter_item in item.filters
+            ]
+        if item.split_horizon:
+            row["split-horizon"] = [
+                {"interface": horizon.interface, "mode": horizon.mode}
+                for horizon in item.split_horizon
             ]
         protocols.append(row)
     result = {"protocol": protocols}

@@ -77,6 +77,28 @@ module opennv-sonic-frr-rip {
         leaf interface { type string; }
         leaf prefix-list { type string { pattern '[A-Za-z_][A-Za-z0-9_.-]{0,63}'; } mandatory true; }
       }
+      list split-horizon {
+        key interface;
+        ordered-by user;
+        leaf interface { type string; }
+        leaf mode {
+          type enumeration {
+            enum enabled;
+            enum disabled;
+            enum poisoned-reverse;
+            enum negated-poison-reverse;
+          }
+          mandatory true;
+        }
+        description
+          "Explicit interface-scoped FRR split-horizon setting. Omission
+           preserves the daemon default. The fully negated poison command
+           has distinct family behavior. The adapter checks membership in
+           the network statements for this protocol.";
+        reference
+          "https://docs.frrouting.org/en/stable-10.7/ripd.html
+           https://docs.frrouting.org/en/stable-10.7/ripngd.html";
+      }
       must "(kind = 'rip' and version = '2') or (kind = 'ripng' and not(version))" {
         error-message "RIP requires explicit version 2. RIPng has no version leaf.";
       }

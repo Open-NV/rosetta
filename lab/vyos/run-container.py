@@ -117,6 +117,7 @@ def main() -> int:
         "rpfpolicy",
         "urpf",
         "rip",
+        "rip-horizon",
         "rip-tagged",
         "rip-guard",
         "rip-static",
@@ -152,6 +153,7 @@ def main() -> int:
             "rpfpolicy",
             "urpf",
             "rip",
+            "rip-horizon",
             "rip-tagged",
             "rip-static",
         }
@@ -253,6 +255,8 @@ def main() -> int:
         # Only the digest-bound guest code and candidate differ.
         guest_probe = "rip_tagged"
         phase_args = ["rip"]
+    if phase == "rip-horizon":
+        guest_probe = "rip_horizon"
     iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
     iso_path = cache_dir / iso_name
     sig_path = cache_dir / f"{iso_name}.minisig"
@@ -316,6 +320,7 @@ def main() -> int:
             "qos",
             "qinq",
             "rip",
+            "rip_horizon",
             "rip_tagged",
             "relayguard",
             "rip_guard",

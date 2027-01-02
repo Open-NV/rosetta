@@ -27327,6 +27327,117 @@
       }
     }
   },
+  "iosxe-rip-horizon-tagged-extranet": {
+    "native_sha256": "89bfee8368af7f23069916da9002ce8011f5179ed5c1951fb9da68fb3ace7b4e",
+    "statements": 8,
+    "syntax_sha256": "6da00180280a601e69b71946ee104a20d4af5ae0c5c18de215575e5ac6eb97fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "ios-ip-split-horizon": false,
+                "name": "GigabitEthernet0/1.217"
+              },
+              "name": "GigabitEthernet0/1.217"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "auto-summary": false,
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "192.0.2.0"
+                }
+              ],
+              "syntax": "classic",
+              "version": 2,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rip-ip-split-horizon-off": {
+    "native_sha256": "9f6c0771629d66a8d7b120176ba87e179a2b6b86372831a16581c98be7bc5c55",
+    "statements": 2,
+    "syntax_sha256": "54f1aabb692641ebc6db3896e1d080bc0d50bde4b433720e4309838844c0ba61",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-ip-split-horizon": false,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rip-ip-split-horizon-on": {
+    "native_sha256": "9f4064de6f853d1bf0ab45ffa51447c07259e4d7f99785348fab1819d041a895",
+    "statements": 2,
+    "syntax_sha256": "e145e31eca611c722852903c84d24bf485c3c97671f00a99ffb22356737a5779",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-ip-split-horizon": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-rip-ip-split-horizon-two-ports": {
+    "native_sha256": "7241bb46a0ccb9ecbdbb5a7b3f32f7a075ac05a2fe22719e30983e3d1246a4b1",
+    "statements": 4,
+    "syntax_sha256": "59dcb0b5283ff029e8b656f4ee8081176f4b1be4b8926bdf6e1482061f374362",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-ip-split-horizon": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "ios-ip-split-horizon": false,
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-rip-partner-key-reference": {
     "native_sha256": "1e5417bc3509cbccb93362848eba6d0c2b29738c03eb783ab138fd312b032341",
     "statements": 19,
@@ -27447,6 +27558,140 @@
                   "name": "GigabitEthernet0/0/1"
                 }
               ],
+              "syntax": "ripng",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ripng-process-split-and-poison-off": {
+    "native_sha256": "30cfb8861699056ebbeacf81830e2eaff7a8d61f28fc4ebf66678c82478fd15a",
+    "statements": 5,
+    "syntax_sha256": "13c576201e7609ee5ad94e83e861aecd057936ba11bfd168c9aa0795ded69377",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "LAB-RIPNG",
+              "poison-reverse": false,
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet1"
+                }
+              ],
+              "split-horizon": false,
+              "syntax": "ripng",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ripng-process-split-and-poison-on": {
+    "native_sha256": "45ecf5007aa24061a385fc4758da82a006b8045ccc45a25563e40c1f24fe8d70",
+    "statements": 5,
+    "syntax_sha256": "e7c703111433bb8302a7577ad1e4d8885ddeb7102fae4394898e1378149c75fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "LAB-RIPNG",
+              "poison-reverse": true,
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet1"
+                }
+              ],
+              "split-horizon": true,
+              "syntax": "ripng",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ripng-two-processes-two-ports": {
+    "native_sha256": "13fa34dfc47e8d1c64b43f887cc22e38f8129d7dcc27cd38ef798eab324dbe4c",
+    "statements": 10,
+    "syntax_sha256": "a94bd2c228accea700f6622ba6621135229f59e7f5ad81436c7d7eb36a21d9cc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "LAB-A",
+              "poison-reverse": true,
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet1"
+                }
+              ],
+              "split-horizon": true,
+              "syntax": "ripng",
+              "vrf": "default"
+            },
+            {
+              "family": "ipv6",
+              "id": "LAB-B",
+              "poison-reverse": false,
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet2"
+                }
+              ],
+              "split-horizon": false,
               "syntax": "ripng",
               "vrf": "default"
             }

@@ -1,0 +1,35 @@
+{
+  "archive_sha256": "6c72f56b34e16c31ee096b65fcdf0f62c8caee98219f93e12be57fbd913a125b",
+  "candidate_sha256": "b0b764828e82ff5baa1973bb9fb3f7a0100a94aa530f44cd92fd40fe9fd9ee8a",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "independent_router_interoperability_tested": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "readback",
+  "observations": {
+    "denied_route_filtered": true,
+    "eth0_poison_reverse_metric_16": true,
+    "eth2_disabled_split_horizon_finite_metric": true,
+    "namespace_deleted": true,
+    "two_peer_interfaces": true
+  },
+  "observed_utc": "2027-01-02T04:07:06.910605+00:00",
+  "packet_forwarding_tested": false,
+  "readback_statements": 37,
+  "reason": null,
+  "schema": "opennv-vyos-rip-horizon-ethernet/v1",
+  "status": "pass",
+  "topology": "One VyOS guest with eth0/eth1 and eth2/eth3 on separate private QEMU hubs; both peer ports share a guest-only Linux namespace"
+}

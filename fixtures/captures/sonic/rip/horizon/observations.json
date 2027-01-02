@@ -1,0 +1,101 @@
+{
+  "phase": "complete",
+  "before": 0,
+  "after": 0,
+  "phases": {
+    "baseline": {
+      "routes": [
+        5,
+        5
+      ],
+      "reads": [
+        "ip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n",
+        "ip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n"
+      ],
+      "no_change_notes": 0,
+      "metrics": {
+        "ipv4": [
+          0,
+          0,
+          0
+        ],
+        "ipv6": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "poison4": {
+      "routes": [
+        5,
+        5
+      ],
+      "reads": [
+        "interface Ethernet0\n ip rip split-horizon poisoned-reverse\n no ipv6 ripng split-horizon\n!\nip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n",
+        "interface Ethernet0\n ip rip split-horizon poisoned-reverse\n no ipv6 ripng split-horizon\n!\nip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n"
+      ],
+      "no_change_notes": 0,
+      "metrics": {
+        "ipv4": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "ipv6": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "poison6": {
+      "routes": [
+        5,
+        5
+      ],
+      "reads": [
+        "interface Ethernet0\n ipv6 ripng split-horizon poisoned-reverse\n no ip rip split-horizon\n!\nip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n",
+        "interface Ethernet0\n ipv6 ripng split-horizon poisoned-reverse\n no ip rip split-horizon\n!\nip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n"
+      ],
+      "no_change_notes": 1,
+      "metrics": {
+        "ipv4": [
+          2,
+          2,
+          2
+        ],
+        "ipv6": [
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    "restored": {
+      "routes": [
+        5,
+        5
+      ],
+      "reads": [
+        "ip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n",
+        "ip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nrouter rip\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n version 2\nrouter ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n timers basic 3 40 20\n"
+      ],
+      "no_change_notes": 1,
+      "metrics": {
+        "ipv4": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ipv6": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

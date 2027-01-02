@@ -27,6 +27,8 @@ For broadband Ethernet access, the IOS and autonomous XE cases use DHCP initiati
 
 ## Partner route exchange
 
+[Check whether a learned route goes back to the same partner](rip.md#will-a-router-send-a-learned-route-back-to-its-partner). A missing route, an unreachable route and a usable route have different consequences for loop prevention.
+
 On cEOSarm-lab 4.35.8M, [two global RIPv2 filter trials](../lab/eos/rip/README.md#reversing-the-global-permits)
 selected opposite routes in both directions and withdrew them correctly. The same
 build did not enforce the expected Ethernet1 overrides. Do not approve a partner

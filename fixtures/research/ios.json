@@ -4464,5 +4464,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-secure-cdp.pdf#page=15",
     "assumption": "Resolve an out-of-order saved configuration fragment before rendering its definition ahead of the port binding. Pasting the input order into a router is untested.",
     "native": "interface GigabitEthernet1/0/11\n cdp filter-tlv-list LATER\n!\ncdp tlv-list LATER\n platform\n!\n"
+  },
+  {
+    "id": "ios-rip-ip-split-horizon-on",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html",
+    "assumption": "Classic IOS IPv4 RIP on Ethernet. The interface command enables RIP split horizon. Normal Ethernet already defaults to enabled. No peer or export behavior is tested.",
+    "native": "interface GigabitEthernet0/1\n ip split-horizon\n"
+  },
+  {
+    "id": "ios-rip-ip-split-horizon-off",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html",
+    "assumption": "Classic IOS IPv4 RIP on Ethernet. Explicitly disables split horizon for this interface. Review the route-loop implications before use.",
+    "native": "interface GigabitEthernet0/1\n no ip split-horizon\n"
+  },
+  {
+    "id": "ios-rip-ip-split-horizon-two-ports",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irr-cfg-info-prot-0.html",
+    "assumption": "Classic IOS IPv4 RIP with contrasting settings on two Ethernet interfaces. Split horizon is on by default for ordinary media. The explicit negative disables it on the second interface.",
+    "native": "interface GigabitEthernet0/1\n ip split-horizon\n!\ninterface GigabitEthernet0/2\n no ip split-horizon\n"
+  },
+  {
+    "id": "ios-ripng-process-split-and-poison-on",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html",
+    "assumption": "Classic IOS RIPng named process. Split horizon is enabled and poison reverse is explicitly enabled at process scope. The Ethernet interface is associated with this process.",
+    "native": "ipv6 router rip LAB-RIPNG\n split-horizon\n poison-reverse\n!\ninterface GigabitEthernet0/1\n ipv6 rip LAB-RIPNG enable\n"
+  },
+  {
+    "id": "ios-ripng-process-split-and-poison-off",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_10.html",
+    "assumption": "Classic IOS RIPng named process. Explicitly disables split horizon and removes poison reverse. Poison reverse is not configured by default. The Ethernet interface is associated with this process.",
+    "native": "ipv6 router rip LAB-RIPNG\n no split-horizon\n no poison-reverse\n!\ninterface GigabitEthernet0/1\n ipv6 rip LAB-RIPNG enable\n"
+  },
+  {
+    "id": "ios-ripng-two-processes-two-ports",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-s6.html",
+    "assumption": "Two named RIPng processes are associated with separate Ethernet ports to expose process-scoped differences. The first uses split horizon and poison reverse. The second explicitly negates both settings.",
+    "native": "ipv6 router rip LAB-A\n split-horizon\n poison-reverse\n!\nipv6 router rip LAB-B\n no split-horizon\n no poison-reverse\n!\ninterface GigabitEthernet0/1\n ipv6 rip LAB-A enable\n!\ninterface GigabitEthernet0/2\n ipv6 rip LAB-B enable\n"
+  },
+  {
+    "id": "ios-rip-horizon-tagged-extranet",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/command/irr-cr-book/irr-cr-rip.html",
+    "native": "interface GigabitEthernet0/1.217\n encapsulation dot1Q 217\n ip address 192.0.2.1 255.255.255.252\n no ip split-horizon\n!\nrouter rip\n version 2\n no auto-summary\n network 192.0.2.0\n",
+    "assumption": "Review disabled IPv4 split horizon on one tagged Ethernet handoff. Confirm the subinterface setting and partner routes on the target release."
   }
 ]

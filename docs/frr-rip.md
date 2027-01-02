@@ -93,6 +93,44 @@ The [dual-stack example](../lab/sonic/rip/dual-stack-partner.cfg) uses the same 
 
 Unsupported commands raise an error. Examples include authentication, route maps, redistribution, VRFs and per-interface version overrides.
 
+## Check what goes back to the same neighbor
+
+The [example file](examples/extranet-sonic/horizon.conf) sets poison reverse for IPv4 and disables split horizon for IPv6 on Ethernet0. This contrast is a lab case. Review any setting that could send a usable route back to its source.
+
+```sh
+work=$(mktemp -d)
+rosetta parse-sonic-frr-rip docs/examples/extranet-sonic/horizon.conf > "$work/modes.json"
+rosetta translate-sonic-frr-rip "$work/modes.json" > "$work/modes.conf"
+diff -u docs/examples/extranet-sonic/horizon.conf "$work/modes.conf"
+```
+
+The [JSON example](examples/extranet-sonic/horizon.json) keeps a separate mode per interface and family. Use a matching interface `network` statement under each protocol. A missing setting, `enabled`, `disabled` and `poisoned-reverse` remain distinct. The extranet checker flags a disabled setting or poison reverse for partner review.
+
+The lab used the [FRR IPv4](https://docs.frrouting.org/en/stable-10.7/ripd.html) and [RIPng](https://docs.frrouting.org/en/stable-10.7/ripngd.html) commands. Each row below represents observed route updates in one isolated SONiC VS guest.
+
+| Stage | IPv4 learned prefix | IPv6 learned prefix |
+|---|---|---|
+| Default | Omitted in 3 updates | Omitted in 3 updates |
+| Poison reverse on IPv4, split horizon off on IPv6 | Metric 16 in 4 updates | Metric 2 in 3 updates |
+| Swap the two settings | Metric 2 in 3 updates | Metric 16 in 3 updates |
+| Explicitly restore normal split horizon | Omitted in 4 updates | Omitted in 3 updates |
+
+The last two positive commands disappeared from the running configuration. Both address families resumed suppressing the learned route. See [the experiment](../lab/sonic/rip/horizon/) and [all 26 observations](../fixtures/captures/sonic/rip/horizon/observations.json). The test ran the packaged routing daemons directly. Normal switch startup, persistence and data traffic remain separate checks.
+
+### Removing poison reverse can change IPv6 behavior
+
+In a [second run](../fixtures/captures/sonic/rip/horizon/remove/observations.json), we first enabled poison reverse on both families. Then we sent the following commands on Ethernet0.
+
+```text
+interface Ethernet0
+ no ip rip split-horizon poisoned-reverse
+ no ipv6 ripng split-horizon poisoned-reverse
+```
+
+The partner's IPv4 prefix disappeared from the updates. **The IPv6 prefix came back at metric 2.** The switch kept `no ipv6 ripng split-horizon` in its running configuration. These results agree with the [IPv4 command implementation](https://github.com/FRRouting/frr/blob/stable/10.7/ripd/rip_cli.c#L647-L665) and [IPv6 implementation](https://github.com/FRRouting/frr/blob/stable/10.7/ripngd/ripng_cli.c#L440-L460) in FRR 10.7. Rosetta retains the full negative form as `negated-poison-reverse` so the distinction survives translation.
+
+In this build, the ordinary positive commands `ip rip split-horizon` and `ipv6 ripng split-horizon` restored suppression for both families. The second run recorded 25 complete updates. The [saved-state check](#check-rip-after-a-restart) reports changes in either file as `startup-split-horizon-different` or `running-split-horizon-different`. It compares what was explicitly saved. Review omitted defaults in the context of the actual daemon release.
+
 ## Filter direction and passive Ethernet
 
 A passive port can still receive routes. [Four filter trials](../lab/sonic/rip/guard/README.md) checked IPv4 and IPv6 separately, both together and a pair of prefix length ranges. The switch learned none of the four offered routes when both inbound lists denied all prefixes.

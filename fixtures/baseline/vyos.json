@@ -17185,6 +17185,350 @@
       }
     }
   },
+  "vyos-rip-horizon-filter-pair": {
+    "native_sha256": "b0b764828e82ff5baa1973bb9fb3f7a0100a94aa530f44cd92fd40fe9fd9ee8a",
+    "statements": 37,
+    "syntax_sha256": "bd99d5fad2d2ed703dc1632de86d229f63a3ebc6a670e6e95d36ca0b7a1c33b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "eth2"
+              },
+              "name": "eth2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "garbage-collection": 120,
+              "id": "default",
+              "rip-interface": [
+                {
+                  "distribute-list-in": "RIP-IN-ETH0",
+                  "distribute-list-out": "RIP-OUT-ETH0",
+                  "name": "eth0",
+                  "receive-version": "2",
+                  "send-version": "2",
+                  "split-horizon-mode": "poison-reverse"
+                },
+                {
+                  "distribute-list-in": "RIP-IN-ETH2",
+                  "distribute-list-out": "RIP-OUT-ETH2",
+                  "name": "eth2",
+                  "receive-version": "2",
+                  "send-version": "2",
+                  "split-horizon-mode": "disable"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                },
+                {
+                  "address": "192.0.2.4/30"
+                }
+              ],
+              "syntax": "set",
+              "timeout": 180,
+              "update": 10,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "RIP-IN-ETH0",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-IN-ETH2",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-OUT-ETH0",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 20
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-OUT-ETH2",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-horizon-off": {
+    "native_sha256": "def91000d1537d5287a521aad498c2dc7d7e580121dc001c8f05b3c6d0ce30c6",
+    "statements": 2,
+    "syntax_sha256": "1cb094dee75ed23c1ed24c49abd158ff58bd4da20801e5be0e63b65cb15a94ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "split-horizon-mode": "disable"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-horizon-poison": {
+    "native_sha256": "8bf4cee594f937941ae16a8d5c29d5a50139c5b76c0046e7da0af8322d0fef99",
+    "statements": 2,
+    "syntax_sha256": "d9214a7a260ca8196882f6ebdacab794a7e4086555bb8eacc404af3b915597e8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "split-horizon-mode": "poison-reverse"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-horizon-port-modes": {
+    "native_sha256": "23ac8f884f6600903b3c52e6c44c40c5c70d1235cb9bd61a1ed861b4d5983f13",
+    "statements": 6,
+    "syntax_sha256": "376244d15fd373f95c58dd190b8e8a98ca0c17d04891b8ea756aa3a3bb875c95",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.13/30"
+                ],
+                "name": "eth2"
+              },
+              "name": "eth2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "split-horizon-mode": "disable"
+                },
+                {
+                  "name": "eth1",
+                  "split-horizon-mode": "poison-reverse"
+                },
+                {
+                  "name": "eth2",
+                  "send-version": "2"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rip-horizon-tagged": {
+    "native_sha256": "120fe1f5aa284e6630c8f9ecd475c641b78d7c3178f39e6db70a21147a11ea24",
+    "statements": 4,
+    "syntax_sha256": "b8ab7b0c0edb911851210b85eb999a5c4478ada74ee13f3a4bf99214d676d9d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "dot1q": {
+                  "outer-id": 217
+                },
+                "name": "eth0.217"
+              },
+              "name": "eth0.217"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "dot1q": {
+                  "outer-id": 218
+                },
+                "name": "eth0.218"
+              },
+              "name": "eth0.218"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0.217",
+                  "split-horizon-mode": "poison-reverse"
+                },
+                {
+                  "name": "eth0.218",
+                  "split-horizon-mode": "disable"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-rip-network-auth-and-timers": {
     "native_sha256": "80b1d7ea53f4a7a76c7b96e01beb336bb8ede4bc76908e4ef3df5df076731fd9",
     "statements": 5,
@@ -17704,6 +18048,188 @@
                   "sequence": 20
                 }
               ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ripng-horizon-disable": {
+    "native_sha256": "a762f0dcacd1bd7d738b491f6d659f2095dbf662db033a33dba7acce3b54571b",
+    "statements": 2,
+    "syntax_sha256": "5e4512291f779d6f7684ff9814cc471833469ca4aeb1578a9fcb19e056ede2e5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "split-horizon-mode": "disable"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ripng-horizon-dual": {
+    "native_sha256": "2863cf396b592e433af9901c0e7e1cbde514bc3e98d01dd0e2123fd7cabb6fa1",
+    "statements": 4,
+    "syntax_sha256": "cb9a0cf01e4e7155b6f7056f3375de1db6104bf7932d2294d3cdd44644417e02",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth2"
+              },
+              "name": "eth2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth1",
+                  "split-horizon-mode": "disable"
+                },
+                {
+                  "name": "eth2",
+                  "split-horizon-mode": "poison-reverse"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ripng-horizon-mixed": {
+    "native_sha256": "3acef02dc87b6b20bd0a18e806580756313536362ee0fc8796511c9c48389954",
+    "statements": 4,
+    "syntax_sha256": "f17765536519511dac163c5fbcd4056bca4e0c4e74b3b82f3af05f6a15c3b9b2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "split-horizon-mode": "poison-reverse"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            },
+            {
+              "family": "ipv6",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "split-horizon-mode": "disable"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ripng-horizon-poison": {
+    "native_sha256": "5c093fac9add3f84632c304e073af0af09b9c3c206c221aaa5f0aae3dc996ea1",
+    "statements": 2,
+    "syntax_sha256": "e7dfc8a6e0fdcca736c9480aafeeef03fdfafa8662310935d725a46e70c066bb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "name": "eth0",
+                  "split-horizon-mode": "poison-reverse"
+                }
+              ],
+              "syntax": "set",
+              "vrf": "default"
             }
           ]
         }

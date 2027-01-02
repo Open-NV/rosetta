@@ -34,6 +34,14 @@ def test_research_fixtures_parse_to_profile_scoped_data(platform, case):
             parse(platform, case["native"])
         return
     data = project(platform, case["native"])
+    if platform in {"ios", "iosxe"} and "-rip-ip-split-horizon-" in case["id"]:
+        # An interface setting alone must never start a routing process.
+        assert data is None
+        device = parse(platform, case["native"])
+        rows = device[ROOT]["interfaces"]["interface"]
+        assert rows and all("ios-ip-split-horizon" in port["config"] for port in rows)
+        assert "router rip" not in translate(platform, device)
+        return
     assert data and data["profile"] == platform
     assert render(platform, data).endswith("\n")
     with pytest.raises(ConfigError):

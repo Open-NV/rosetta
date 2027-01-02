@@ -24,6 +24,8 @@ TMPFS = {
 
 
 def container_name(label):
+    if label == "opennv.rosetta.sonic.rip.horizon":
+        return NAME + "-rip-horizon"
     if label == "opennv.rosetta.sonic.acl-portable":
         return NAME + "-sonic-acl"
     if label == "opennv.rosetta.sonic.ospf.paths":

@@ -18116,6 +18116,100 @@
       }
     }
   },
+  "iosxr-rip-poison-and-split-two-ports": {
+    "native_sha256": "180d95c7f07e79d863e0edc4b6706cc9e661e043569fbf89af5aa962907e106e",
+    "statements": 9,
+    "syntax_sha256": "eedfcd8728554d4c516684b0a8576ee71cb45d4e043ad1ac80b7f8633726ffea",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxr",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/0",
+                  "poison-reverse": true
+                },
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/1",
+                  "split-horizon": false
+                }
+              ],
+              "syntax": "xr",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rip-poison-reverse": {
+    "native_sha256": "383cc93036502a427b2417b2642b4dd5a8add85931f326d3361b98f69edccae9",
+    "statements": 5,
+    "syntax_sha256": "917470fb0c0773ad8901f38656b4bc6dc4fe85d9d5abdef1fbeb541604d2d54f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxr",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/0",
+                  "poison-reverse": true
+                }
+              ],
+              "syntax": "xr",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-rip-process-directional-policy": {
     "native_sha256": "8b17954e68a0ca48be706644806aea222c5ee0864bc9e4f6c01ff47360d13fbd",
     "statements": 23,
@@ -18164,6 +18258,142 @@
             {
               "name": "TX",
               "prefix-set-ref": "TO-PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rip-split-horizon-disable": {
+    "native_sha256": "70951baa96d8c2ffd5286ba6df5b0029e1501666b488fffbdadb243f944ed8c8",
+    "statements": 5,
+    "syntax_sha256": "2fff6a50ef2e19722b36c0854e182dafcf3eccaddd862d1ed5e0bcec52958aa6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxr",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/0",
+                  "split-horizon": false
+                }
+              ],
+              "syntax": "xr",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rip-split-horizon-enable": {
+    "native_sha256": "9d70d9b6ab7f94ecb7710e4141a5b85903e09254a35cac2511a544f5a6850160",
+    "statements": 5,
+    "syntax_sha256": "02182194d97ed3dc08809f8a27a8e29500c09273fef4e0849c12bad546c625bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxr",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/0",
+                  "split-horizon": true
+                }
+              ],
+              "syntax": "xr",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rip-two-port-explicit-opposites": {
+    "native_sha256": "6262058a29a74d7eb43a7fa629450793ceda9eb05f9e19f29e089dab41b69672",
+    "statements": 11,
+    "syntax_sha256": "16aebcc79bd6233877d5ec4a0018231a926811b6b1fb1ab54b2f81a138a02d62",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "GigabitEthernet0/0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "GigabitEthernet0/0/0/1"
+              },
+              "name": "GigabitEthernet0/0/0/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxr",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/0",
+                  "poison-reverse": true,
+                  "split-horizon": false
+                },
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/1",
+                  "poison-reverse": false,
+                  "split-horizon": true
+                }
+              ],
+              "syntax": "xr",
+              "vrf": "default"
             }
           ]
         }

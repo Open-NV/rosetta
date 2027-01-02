@@ -13612,6 +13612,68 @@
       }
     }
   },
+  "nxos-rip-dual-stack-poison-reverse-contrast": {
+    "native_sha256": "f3f8b0ae42317eaa4b3b14abe6ce99a8b5de275c11f56ee2e9b073c8f738c5b6",
+    "statements": 12,
+    "syntax_sha256": "d0a82a17b28ff6123471e5ace6f414380455532f57df7fb2e40fc880f4878545",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30",
+                  "2001:db8:1::1/64"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB-DUAL",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/1",
+                  "poison-reverse": true
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            },
+            {
+              "family": "ipv6",
+              "id": "LAB-DUAL",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/1",
+                  "poison-reverse": false
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-rip-ethernet-extranet-left": {
     "native_sha256": "17cffe5b7b9afc87fd32f8d1c935812797ca0c9c4f76cd1d3440b1e6be696f9b",
     "statements": 20,
@@ -14063,6 +14125,165 @@
                   "sequence": 10
                 }
               ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-ip-poison-reverse-off": {
+    "native_sha256": "3aef19f58f7b8a642e48fcbb885c0e867a82427c7a435665a4f985839b2bac30",
+    "statements": 8,
+    "syntax_sha256": "78a516aa1ce2f09f4873ded0c206a9f8fcf2afc86af51d826cc30262579b3821",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB-RIP",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/1",
+                  "poison-reverse": false
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-ip-poison-reverse-on": {
+    "native_sha256": "bdbeb62fdba6f1108857f07c7c830a397eb0514ef91db9af3e2ebc6a445bd813",
+    "statements": 8,
+    "syntax_sha256": "0ff2bb668b35bba736474f14f781740c042616f1f6f4840e79c693ae1f7f7e28",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB-RIP",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/1",
+                  "poison-reverse": true
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-ip-poison-reverse-two-ports": {
+    "native_sha256": "e005b28169bfe395c8a4f839837aaae2ff5d8f079ec582341fea84bf24cc593c",
+    "statements": 13,
+    "syntax_sha256": "533f306db07f2e79439f90c04a800120aeca506b657d2b7a3d1040d2515ff761",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "Ethernet1/2",
+                "routed": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB-RIP",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/1",
+                  "poison-reverse": true
+                },
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/2",
+                  "poison-reverse": false
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
             }
           ]
         },
@@ -14588,6 +14809,102 @@
                 {
                   "enabled": true,
                   "name": "Ethernet1/18"
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ripng-poison-reverse-off": {
+    "native_sha256": "823f28f846f268e800ddeba1b5d4560f1f62ea2276eae56ec951e0f27634f3b0",
+    "statements": 8,
+    "syntax_sha256": "80477cf5dae3eeaa3755f1c846d0b027969fc1a7e2c5fd9711699c41a944ecc2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "LAB-RIPNG",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/1",
+                  "poison-reverse": false
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ripng-poison-reverse-on": {
+    "native_sha256": "fda75809bb6238d10c4ccbc10b378ac4682cf68d071485a4c0101b7576983097",
+    "statements": 8,
+    "syntax_sha256": "412776f9a4f40146356c5644524b6941348c8b8ac6b98e5279c499673a6e7060",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "LAB-RIPNG",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/1",
+                  "poison-reverse": true
                 }
               ],
               "syntax": "nxos",

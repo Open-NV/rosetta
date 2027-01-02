@@ -1300,6 +1300,9 @@ class Projection:
             if os == "eos" and line in {"vmtracer vmware-esx", "no vmtracer vmware-esx"}:
                 assign(cfg, "eos-vmtracer-vmware-esx", not line.startswith("no "))
                 return True
+            if os in {"ios", "iosxe"} and line in {"ip split-horizon", "no ip split-horizon"}:
+                assign(cfg, "ios-ip-split-horizon", not line.startswith("no "))
+                return True
             if os in cdp.PROFILES and cdp.bind(cfg, line):
                 return True
             if line in {"cdp", "no cdp", "cdp enable", "no cdp enable"} and os in management.CDP:

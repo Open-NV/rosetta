@@ -14,6 +14,8 @@ The [nested configuration lab](brace/) captured seven settings in both configura
 
 [NTP settings and service recovery](../../docs/vyos-ntp.md) checks the saved configuration, the time service and what happens when each timestamp setting is removed.
 
+See [the two-link RIPv2 experiment](rip_horizon/) for the split horizon and poison reverse test on a signed guest.
+
 ## Requirements
 
 - macOS with Python 3, Docker Desktop, and `curl`

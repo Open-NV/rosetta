@@ -1,0 +1,31 @@
+{
+  "opennv-sonic-frr-rip:rip-config": {
+    "protocol": [
+      {
+        "kind": "rip",
+        "network": [
+          "Ethernet0"
+        ],
+        "version": 2,
+        "split-horizon": [
+          {
+            "interface": "Ethernet0",
+            "mode": "poisoned-reverse"
+          }
+        ]
+      },
+      {
+        "kind": "ripng",
+        "network": [
+          "Ethernet0"
+        ],
+        "split-horizon": [
+          {
+            "interface": "Ethernet0",
+            "mode": "disabled"
+          }
+        ]
+      }
+    ]
+  }
+}

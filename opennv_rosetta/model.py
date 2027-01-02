@@ -692,6 +692,12 @@ def validate(candidate):
             arp_config["grat_arp"] = cfg["sonic-grat-arp"]
         if arp_config:
             sonic_proxy_arp.validate(row["name"], arp_config)
+        if "ios-ip-split-horizon" in cfg:
+            base, dot, tag = row["name"].partition(".")
+            if not re.fullmatch(ethernet.CATALYST, base) or (
+                dot and (not re.fullmatch(r"[1-9][0-9]{0,3}", tag) or int(tag) > 4094)
+            ):
+                raise ConfigError("Use IP split horizon on an Ethernet port or VLAN subinterface")
         if cdp.BINDING in cfg and not re.fullmatch(ethernet.CATALYST, row["name"]):
             raise ConfigError("CDP filtering requires a physical Ethernet port")
         if "eos-vmtracer-vmware-esx" in cfg and not re.fullmatch(

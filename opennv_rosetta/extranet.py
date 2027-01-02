@@ -242,6 +242,12 @@ def _interface_addresses(device, partner, issues):
         if cfg.get("enabled") is not True:
             issues.add("interface-not-explicitly-enabled")
         allowed = {"name", "description", "enabled"}
+        if (
+            partner.platform in CLASSIC
+            and name == partner.interface
+            and cfg.get("ios-ip-split-horizon") is True
+        ):
+            allowed.add("ios-ip-split-horizon")
         if partner.platform == "nxos" and not (name == partner.interface and parent):
             # no switchport belongs on the physical parent and the LANs.
             allowed.add("routed")
@@ -413,6 +419,8 @@ def _nxos_exchange(device, process, partner, peer):
 
     active = links[partner.interface]
     active_fields = {"name", "enabled", "route-filter-in", "route-filter-out"}
+    if active.get("poison-reverse") is False:
+        active_fields.add("poison-reverse")
     _require(active.keys() == active_fields)
     _require(active["enabled"] is True)
 
@@ -566,7 +574,12 @@ def _xr_exchange(device, process, partner, peer, issues):
     _require(len(links) == len(process["rip-interface"]) and set(links) == port_names)
     base = {"name", "enabled", "route-policy-in", "route-policy-out"}
     active = links[partner.interface]
-    _require(active.keys() == base | {"send-version", "receive-version"})
+    expected_fields = base | {"send-version", "receive-version"}
+    if active.get("split-horizon") is True:
+        expected_fields.add("split-horizon")
+    if active.get("poison-reverse") is False:
+        expected_fields.add("poison-reverse")
+    _require(active.keys() == expected_fields)
     _require(active["enabled"] is True)
     if active["send-version"] != "2" or active["receive-version"] != "2":
         issues.add("rip-version-mismatch")
@@ -611,6 +624,13 @@ def _sonic_exchange(device, frr, partner, peer, issues):
     (process,) = config.protocols
     _require(process.kind == "rip" and process.version == 2 and process.timers is not None)
     ports = _local_ports(device, partner)
+    if any(item.mode == "disabled" for item in process.split_horizon):
+        issues.add("rip-split-horizon-disabled")
+    if any(
+        item.mode in {"poisoned-reverse", "negated-poison-reverse"}
+        for item in process.split_horizon
+    ):
+        issues.add("rip-poison-reverse-peer-review-required")
     if set(process.networks) != ports | {partner.interface}:
         issues.add("rip-network-selection-mismatch")
     if set(process.passive_interfaces) != ports:
@@ -658,6 +678,14 @@ def _side(text, partner, peer, frr=None) -> tuple[set[str], _Timers | None]:
     elif frr is not None:
         return {"unexpected-frr-input"}, None
     report = check_device(partner.platform, text).candidate
+    # A dangerous setting must block even when both partners' allowlists agree.
+    risk = set(report.issues) & {
+        "rip-split-horizon-disabled",
+        "rip-poison-reverse-peer-review-required",
+        "xr-rip-poison-reverse-ignored",
+    }
+    if risk:
+        return risk, None
     if partner.platform == "iosxr":
         # Only these two generic review findings are examined by the XR
         # agreement-specific checks below. Keep every other finding blocking.

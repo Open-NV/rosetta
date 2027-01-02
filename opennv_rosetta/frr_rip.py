@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import ipaddress
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from graphlib import CycleError, TopologicalSorter
 
 from .model import ConfigError
 
@@ -45,6 +46,14 @@ class DistributeFilter:
 
 
 @dataclass(frozen=True)
+class SplitHorizon:
+    """One explicit split-horizon mode scoped to an interface and RIP family."""
+
+    interface: str
+    mode: str
+
+
+@dataclass(frozen=True)
 class RipProtocol:
     kind: str
     networks: tuple[str, ...]
@@ -52,6 +61,7 @@ class RipProtocol:
     timers: tuple[int, int, int] | None = None
     filters: tuple[DistributeFilter, ...] = ()
     version: int | None = None
+    split_horizon: tuple[SplitHorizon, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -215,6 +225,22 @@ def validate_frr_rip(config: FrrRipConfig) -> FrrRipConfig:
         if not set(protocol.passive_interfaces).issubset(interface_networks):
             raise _bad()
 
+        if not isinstance(protocol.split_horizon, tuple):
+            raise _bad()
+        seen_horizon_interfaces: set[str] = set()
+        for item in protocol.split_horizon:
+            if (
+                not isinstance(item, SplitHorizon)
+                or not _valid_interface(item.interface)
+                or item.interface not in interface_networks
+                or item.interface in seen_horizon_interfaces
+                or not isinstance(item.mode, str)
+                or item.mode
+                not in {"enabled", "disabled", "poisoned-reverse", "negated-poison-reverse"}
+            ):
+                raise _bad()
+            seen_horizon_interfaces.add(item.interface)
+
         if protocol.timers is not None:
             if (
                 not isinstance(protocol.timers, tuple)
@@ -252,7 +278,25 @@ def validate_frr_rip(config: FrrRipConfig) -> FrrRipConfig:
     }
     if set(list_index) != referenced:
         raise _bad()
+    _horizon_order(config)
     return config
+
+
+def _horizon_order(config):
+    """Each ordered family list must fit into a single sequence of port stanzas."""
+    order = TopologicalSorter()
+    for protocol in config.protocols:
+        previous = None
+        for item in protocol.split_horizon:
+            if previous is None:
+                order.add(item.interface)
+            else:
+                order.add(item.interface, previous)
+            previous = item.interface
+    try:
+        return tuple(order.static_order())
+    except CycleError:
+        raise _bad() from None
 
 
 def parse_frr_rip(text: str) -> FrrRipConfig:
@@ -267,6 +311,8 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
     protocols: list[RipProtocol] = []
     current_kind: str | None = None
     current: dict[str, object] | None = None
+    interface: str | None = None
+    horizon_rows: dict[str, dict[str, str]] = {}
     saw_router = False
     fpm = {}
 
@@ -276,8 +322,30 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
                 protocols.append(_build_protocol(current_kind, current))
                 current_kind = None
                 current = None
+            interface = None if raw.strip() == "!" else interface
             continue
         if raw.startswith(" "):
+            if interface is not None and current is None:
+                command = raw[1:]
+                if raw.startswith("  "):
+                    raise _bad()
+                match = re.fullmatch(
+                    r"(no )?(ip rip|ipv6 ripng) split-horizon( poisoned-reverse)?", command
+                )
+                if not match:
+                    raise _bad()
+                family = "rip" if match[2] == "ip rip" else "ripng"
+                if match[3]:
+                    # The same negation restores simple IPv4 split horizon but
+                    # disables IPv6 split horizon in the tested FRR release.
+                    mode = "negated-poison-reverse" if match[1] else "poisoned-reverse"
+                else:
+                    mode = "disabled" if match[1] else "enabled"
+                rows = horizon_rows.setdefault(interface, {})
+                if family in rows:
+                    raise _bad()
+                rows[family] = mode
+                continue
             if current is None or raw.startswith("  "):
                 raise _bad()
             command = raw[1:]
@@ -292,11 +360,12 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
         if raw != raw.strip():
             raise _bad()
         if raw.startswith(("fpm ", "no fpm ")):
-            if current is not None:
+            if current is not None or interface is not None:
                 raise _bad()
             _consume_fpm(raw, fpm)
             continue
         if raw in {"router rip", "router ripng"}:
+            interface = None
             if current is not None:
                 protocols.append(_build_protocol(current_kind, current))
             current_kind = "rip" if raw == "router rip" else "ripng"
@@ -309,8 +378,19 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
             }
             saw_router = True
             continue
+        if m := re.fullmatch(r"interface (\S+)", raw):
+            if current is not None:
+                protocols.append(_build_protocol(current_kind, current))
+                current_kind = None
+                current = None
+            if not _valid_interface(m[1]) or m[1] in horizon_rows:
+                raise _bad()
+            interface = m[1]
+            horizon_rows[interface] = {}
+            continue
         if saw_router:
             raise _bad()
+        interface = None
         family, name, sequence, action, prefix, ge, le = _parse_prefix_line(raw)
         key = (family, name)
         entry = PrefixEntry(sequence, action, prefix, ge, le)
@@ -323,6 +403,22 @@ def parse_frr_rip(text: str) -> FrrRipConfig:
         protocols.append(_build_protocol(current_kind, current))
     for (family, name), entries in list_entries.items():
         prefix_lists.append(PrefixList(family, name, tuple(entries)))
+    if any(not modes for modes in horizon_rows.values()):
+        raise _bad()
+    if horizon_rows:
+        protocol_kinds = {protocol.kind for protocol in protocols}
+        if any(not set(modes).issubset(protocol_kinds) for modes in horizon_rows.values()):
+            raise _bad()
+        updated = []
+        for protocol in protocols:
+            family = protocol.kind
+            horizons = tuple(
+                SplitHorizon(name, modes[family])
+                for name, modes in horizon_rows.items()
+                if family in modes
+            )
+            updated.append(replace(protocol, split_horizon=horizons))
+        protocols = updated
     return validate_frr_rip(
         FrrRipConfig(tuple(prefix_lists), tuple(protocols), FpmConfig(**fpm) if fpm else None)
     )
@@ -458,4 +554,19 @@ def render_frr_rip(config: FrrRipConfig) -> str:
                 "distribute-list prefix" if item.family == "ipv4" else "ipv6 distribute-list prefix"
             )
             lines.append(f" {command} {item.prefix_list} {item.direction} {item.interface}")
+    horizons: dict[str, list[tuple[str, str]]] = {}
+    for protocol in config.protocols:
+        for item in protocol.split_horizon:
+            horizons.setdefault(item.interface, []).append((protocol.kind, item.mode))
+    for interface in _horizon_order(config):
+        settings = horizons[interface]
+        lines.extend(("!", f"interface {interface}"))
+        for kind, mode in settings:
+            prefix = "ip rip" if kind == "rip" else "ipv6 ripng"
+            command = f"{prefix} split-horizon"
+            if mode in {"disabled", "negated-poison-reverse"}:
+                command = "no " + command
+            if mode in {"poisoned-reverse", "negated-poison-reverse"}:
+                command += " poisoned-reverse"
+            lines.append(" " + command)
     return "\n".join(lines) + "\n"

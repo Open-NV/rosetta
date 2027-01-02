@@ -648,6 +648,8 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     if profile == "iosxr":
         issues.update(ethernet.xr_mtu_review(port_configs))
     for port in port_configs:
+        if port.get("ios-ip-split-horizon") is False:
+            issues.add("rip-split-horizon-disabled")
         if "eos-vmtracer-vmware-esx" in port:
             issues.add("eos-vmtracer-image-and-vswitch-review-required")
         issues.update(catalyst_access.issues(port))
@@ -2038,6 +2040,19 @@ def _check(profile, text, implicit_vrfs, mirror_platform=None):
     ):
         issues.add("managed-ripng-release-vpn-and-policy-review-required")
     for process in rip.get("rip-process", []):
+        for scope in (process, *process.get("rip-interface", [])):
+            disabled = (
+                scope.get("split-horizon") is False or scope.get("split-horizon-mode") == "disable"
+            )
+            poison = (
+                scope.get("poison-reverse") or scope.get("split-horizon-mode") == "poison-reverse"
+            )
+            if disabled:
+                issues.add("rip-split-horizon-disabled")
+            if poison:
+                issues.add("rip-poison-reverse-peer-review-required")
+            if disabled and poison and profile == "iosxr":
+                issues.add("xr-rip-poison-reverse-ignored")
         if profile == "eos" and process["vrf"] != "default" and process.get("enabled") is True:
             # In cEOS, matching VRF configuration did not ensure connected routes appeared.
             issues.add("eos-rip-vrf-route-readiness-review-required")

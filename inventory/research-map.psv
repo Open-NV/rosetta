@@ -5159,3 +5159,37 @@ iosxe-sdwan-macsec-xpn256-lab-gigabitethernet1|MACsec policy
 eos-macsec-shared-policy-two-ports|MACsec policy
 eos-macsec-distinct-policies-two-ports|MACsec policy
 eos-macsec-xpn256-lab-ethernet2|MACsec policy
+ios-rip-ip-split-horizon-on|RIP and RIPng
+ios-rip-ip-split-horizon-off|RIP and RIPng
+ios-rip-ip-split-horizon-two-ports|RIP and RIPng
+ios-ripng-process-split-and-poison-on|RIP and RIPng
+ios-ripng-process-split-and-poison-off|RIP and RIPng
+ios-ripng-two-processes-two-ports|RIP and RIPng
+ios-rip-horizon-tagged-extranet|RIP and RIPng
+iosxe-rip-ip-split-horizon-on|RIP and RIPng
+iosxe-rip-ip-split-horizon-off|RIP and RIPng
+iosxe-rip-ip-split-horizon-two-ports|RIP and RIPng
+iosxe-ripng-process-split-and-poison-on|RIP and RIPng
+iosxe-ripng-process-split-and-poison-off|RIP and RIPng
+iosxe-ripng-two-processes-two-ports|RIP and RIPng
+iosxe-rip-horizon-tagged-extranet|RIP and RIPng
+nxos-rip-ip-poison-reverse-on|RIP and RIPng
+nxos-rip-ip-poison-reverse-off|RIP and RIPng
+nxos-rip-ip-poison-reverse-two-ports|RIP and RIPng
+nxos-ripng-poison-reverse-on|RIP and RIPng
+nxos-ripng-poison-reverse-off|RIP and RIPng
+nxos-rip-dual-stack-poison-reverse-contrast|RIP and RIPng
+iosxr-rip-split-horizon-disable|RIP and RIPng
+iosxr-rip-split-horizon-enable|RIP and RIPng
+iosxr-rip-poison-reverse|RIP and RIPng
+iosxr-rip-poison-and-split-two-ports|RIP and RIPng
+iosxr-rip-two-port-explicit-opposites|RIP and RIPng
+vyos-rip-horizon-off|RIP and RIPng
+vyos-rip-horizon-poison|RIP and RIPng
+vyos-rip-horizon-tagged|RIP and RIPng
+vyos-rip-horizon-port-modes|RIP and RIPng
+vyos-rip-horizon-filter-pair|RIP and RIPng
+vyos-ripng-horizon-disable|RIP and RIPng
+vyos-ripng-horizon-poison|RIP and RIPng
+vyos-ripng-horizon-mixed|RIP and RIPng
+vyos-ripng-horizon-dual|RIP and RIPng
