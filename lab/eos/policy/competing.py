@@ -173,42 +173,54 @@ def expected_paths(active):
 
 
 def project_bgp(output):
-    """Validate the labeled columns and associate continuation rows with the current prefix."""
-    if not invoke.valid_eos_response(output, NETWORK) or DENIED in output:
-        raise CampaignError("Missing default table or unexpected denied route")
-    header = re.findall(
-        r"(?m)^\s*Network\s+Next Hop\s+Metric\s+(AIGP\s+)?LocPref\s+Weight\s+Path\s*$", output
-    )
-    if len(header) != 1:
-        raise CampaignError("Missing BGP column headings")
+    """Only count valid external paths from this lab's two configured speakers."""
+    vrf = json.loads(output)["vrfs"]["default"]
+    entries = vrf["bgpRouteEntries"]
+    if (
+        vrf["vrf"] != "default"
+        or str(vrf["asn"]) != "64512"
+        or vrf["routerId"] != "192.0.2.101"
+        or not isinstance(entries, dict)
+        or entries.keys() - {NETWORK}
+    ):
+        raise CampaignError("Unexpected BGP table or unfiltered prefix")
+    if not entries:
+        return []
+    entry = entries[NETWORK]
+    paths = entry["bgpRoutePaths"]
+    if (
+        entry["address"] != "203.0.113.0"
+        or entry["maskLength"] != 25
+        or entry["totalPaths"] != len(paths)
+        or not 1 <= len(paths) <= 2
+    ):
+        raise CampaignError("Missing BGP paths or wrong destination")
     rows = []
-    prefix = None
-    for line in output.splitlines():
-        fields = line.split()
-        if not fields or "*" not in fields[0]:
-            continue
-        if fields[0] == "*" and len(fields) > 1 and fields[1] == "-":
-            continue  # status legend
-        status = fields.pop(0)
-        if fields and re.fullmatch(r">?E[cC]?", fields[0]):
-            status += fields.pop(0)
-        if fields and "/" in fields[0]:
-            prefix = fields.pop(0)
-        if prefix != NETWORK or not fields or fields[0] not in HOPS.values():
-            raise CampaignError("Unexpected BGP route")
-        hop = fields.pop(0)
-        metric = ["0", "-"] if header[0] else ["0"]
-        if fields[: len(metric)] != metric or fields[-1:] != ["i"]:
-            raise CampaignError("Unexpected origin, MED or AIGP")
-        tail = fields[len(metric) : -1]
-        if len(tail) < 3 or tail[1] != "0" or not all(s.isdecimal() for s in tail):
-            raise CampaignError("Unexpected local preference, weight or AS path")
+    for path in paths:
+        hop = path["nextHop"]
+        flags = path["routeType"]
+        peer = path["peerEntry"]
+        attrs = path["asPathEntry"]
+        if (
+            hop not in HOPS.values()
+            or not hop == peer["peerAddr"] == peer["peerRouterId"]
+            or flags["valid"] is not True
+            or flags["stale"] is not False
+            or flags["suppressed"] is not False
+            or type(flags["active"]) is not bool
+            or flags["origin"] != "Igp"
+            or path["med"] != 0
+            or path["weight"] != 0
+            or attrs["asPathType"] != "External"
+            or not re.fullmatch(r"(?:[0-9]+ )+i", attrs["asPath"])
+        ):
+            raise CampaignError("Unexpected path attributes or external peer")
         rows.append(
             {
                 "peer": hop,
-                "local_preference": int(tail[0]),
-                "as_path": [int(num) for num in tail[2:]],
-                "best": ">" in status,
+                "local_preference": path["localPreference"],
+                "as_path": [int(n) for n in attrs["asPath"].split()[:-1]],
+                "best": flags["active"],
             }
         )
     return sorted(rows, key=lambda row: row["peer"])
@@ -231,7 +243,7 @@ def route(output):
     if NETWORK not in routes:
         return None
     entry = routes[NETWORK]
-    if entry["routeType"].lower() not in ("ebgp", "bgp"):
+    if entry["routeType"] != "eBGP" or entry["routeAction"] != "forward":
         raise CampaignError("Missing BGP route type")
     (via,) = entry["vias"]
     return {"peer": via["nexthopAddr"], "interface": via["interface"]}
@@ -246,7 +258,7 @@ def forwarding(best):
 def observe(cid, active, best):
     until = time.monotonic() + 35
     while True:
-        bgp = table(cid, "show ip bgp")
+        bgp = table(cid, "show ip bgp | json")
         routes = table(cid, "show ip route | json")
         try:
             rows = project_bgp(bgp)
@@ -256,12 +268,9 @@ def observe(cid, active, best):
             raise CampaignError("Path selection has not converged")
         except (CampaignError, KeyError, ValueError):
             if time.monotonic() >= until:
-                # Retain only diagnostic lines about the synthetic prefixes in the private log.
-                for line in bgp.splitlines():
-                    if any(s in line for s in ("Network", NETWORK, DENIED, *HOPS.values())):
-                        print(line.strip()[:180], file=sys.stderr)
-                body = json.loads(routes)["vrfs"]["default"]
-                print(list(body), body.get("routes", {}).get(NETWORK), file=sys.stderr)
+                body = json.loads(bgp)["vrfs"]["default"]["bgpRouteEntries"]
+                print("BGP paths", str(body.get(NETWORK))[:2400], file=sys.stderr)
+                print("Has denied prefix", DENIED in body, file=sys.stderr)
                 raise
             time.sleep(1)
 
