@@ -1,0 +1,51 @@
+{
+  "captured_utc": "2027-01-02T16:10:45.774896+00:00",
+  "results": {
+    "hsrp-v1-interface": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "hsrp-v2-interface": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "iosxr-rpl-entry": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "iosxr-rpl-condition": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "ospf-control": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "route-map-control": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    }
+  },
+  "matched": true,
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "cases_sha256": "07d058d88005979722ab8013de2abd7d14bffe3124fd7dba6c9f0d2321c30f5f",
+  "network": "none",
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "read_only_root": true,
+  "image_user": "frr",
+  "entrypoint": "python3 isolated mode",
+  "command": "vtysh -C -f",
+  "config_db_applied": false,
+  "routing_daemons_started": false,
+  "traffic_generated": false,
+  "scope_limit": "Pinned SONiC VS packaged FRR parser only; this says nothing about other distributions, SONiC integration, CONFIG_DB, daemon operation, neighbors, or forwarding."
+}

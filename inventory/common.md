@@ -38,19 +38,19 @@ See the [BGP routing tables](../docs/nxos-bgp-vrf.md), [NAT rules](../docs/nat44
 
 | OS | Topic | Next check |
 |---|---|---|
-| [sonic](platforms/sonic.md) | RIP and RIPng | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
-| [sonic](platforms/sonic.md) | EIGRP | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
-| [sonic](platforms/sonic.md) | OSPFv3 | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
-| [sonic](platforms/sonic.md) | IS-IS | [Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build |
-| [ios](platforms/ios.md) | EVPN | Confirm platform and release support before spending lab time |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | IS-IS | Confirm platform and release support before spending lab time |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | VXLAN | Confirm platform and release support before spending lab time |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | EVPN | Confirm platform and release support before spending lab time |
-| [eos](platforms/eos.md) | FHRP HSRP | Confirm platform and release support before spending lab time |
-| [eos](platforms/eos.md) | EIGRP | Confirm platform and release support before spending lab time |
-| [eos](platforms/eos.md) | Routing Policy Language | Confirm platform and release support before spending lab time |
-| [sonic](platforms/sonic.md) | FHRP HSRP | Confirm platform and release support before spending lab time |
-| [sonic](platforms/sonic.md) | Routing Policy Language | Confirm platform and release support before spending lab time |
+| [sonic](platforms/sonic.md) | RIP and RIPng | [Files persisted, services absent](../lab/sonic/split/startup/README.md). Verify a supported startup path on the target build. Check the services, then test exchange, filters, withdrawal and traffic. |
+| [sonic](platforms/sonic.md) | EIGRP | [Files persisted, services absent](../lab/sonic/split/startup/README.md). Verify a supported SONiC configuration path and service startup, then test EIGRP exchange and withdrawal. |
+| [sonic](platforms/sonic.md) | OSPFv3 | [Files persisted, services absent](../lab/sonic/split/startup/README.md). Verify native startup on the target image, then compare IPv6 neighbors, route installation and withdrawal after a restart. |
+| [sonic](platforms/sonic.md) | IS-IS | [Files persisted, services absent](../lab/sonic/split/startup/README.md). Verify a supported startup path, adjacency and both address families, including route withdrawal and restoration. |
+| [ios](platforms/ios.md) | EVPN | Require explicit address-family support and a release-specific Ethernet VPN service attachment. [Reference](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/113563-vpls-6500-config.html) |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | IS-IS | Find an enrolled-edge template for a local process. Check Ethernet adjacency, route installation, redistribution and withdrawal independently. [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=30) |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | VXLAN | Verify local endpoint and VNI ownership, then compare packet encapsulation and decapsulation at the two endpoints. [Reference](https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xe/cedge/1721/Cisco-IOS-XE-vxlan.yang) |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | EVPN | Check route exchange and a local bridge attachment together. Confirm learned MAC movement and route withdrawal. [Reference](https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xe/cedge/1721/Cisco-IOS-XE-l2vpn.yang) |
+| [eos](platforms/eos.md) | FHRP HSRP | [Tested syntax rejected](../docs/common-platform-limits.md#eos). Require an EOS HSRP implementation and observe protocol messages, active and standby transitions and virtual MAC movement. |
+| [eos](platforms/eos.md) | EIGRP | [Tested syntax rejected](../docs/common-platform-limits.md#eos). Need a current EOS command reference or explicit release support statement. |
+| [eos](platforms/eos.md) | Routing Policy Language | [Tested syntax rejected](../docs/common-platform-limits.md#eos). Identify any native RPL syntax and compare parameter passing, nested policy disposition and fall-through independently of route maps. |
+| [sonic](platforms/sonic.md) | FHRP HSRP | [Tested syntax rejected](../docs/common-platform-limits.md#sonic). Verify HSRP daemon packaging, ConfigDB/YANG ownership, and failover behavior before adding HSRP cases. |
+| [sonic](platforms/sonic.md) | Routing Policy Language | [Tested syntax rejected](../docs/common-platform-limits.md#sonic). Define the intended policy language and verify its SONiC owner and round trip without importing XR-only RPL syntax. |
 
 ## How to test a change
 

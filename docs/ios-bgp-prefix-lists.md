@@ -34,7 +34,7 @@ rosetta check-bgp-filters iosxe_sdwan examples/managed-bgp-service-filters.cfg -
 | Configuration | What to look for |
 |---|---|
 | [IOS](../examples/ios-bgp-direct.cfg) | Eight routes exercise an early deny that overlaps a later permit, including both prefix length boundaries. |
-| [Standalone IOS XE](../lab/c8000v/bgp-direct-filters.cfg) | Ten routes check IPv4 in the default table and IPv6 in BLUE. The [virtual router procedure](../lab/c8000v/README.md#direct-bgp-neighbor-prefix-list-readback) checks which settings the router kept. |
+| [Standalone IOS XE](../lab/c8000v/bgp-direct-filters.cfg) | Ten routes check IPv4 in the default table and IPv6 in BLUE. The [second virtual router trial](../fixtures/captures/iosxe/c8000v-bgp-direct-filters/README.md) returned all 20 selected settings twice. |
 | [Managed IOS XE](../examples/managed-bgp-service-filters.cfg) | Five routes check a pair of route maps in service VPN 10. The separate maximum-prefix limit is counted but never simulated. Manager deployment remains unverified. |
 
 For [IOS](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) and [standalone IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html), use `neighbor ADDRESS prefix-list NAME in` for imports and `out` for exports. Include the peer's remote AS and a list of the matching address family. Use a global IPv4 neighbor, a unicast address family or a named VRF. Specify `vrf` in each test for a named routing table. Omitting it selects the default table.

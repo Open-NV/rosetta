@@ -10,7 +10,12 @@ from tools.replay_snippets import ROOT, main, select
 
 def test_common_roadmap_is_current_and_distinguishes_unconfirmed_support():
     data = (INVENTORY / "gaps.csv").read_text()
-    assert report(data) == (INVENTORY / "common.md").read_text()
+    roadmap = report(data)
+    assert roadmap == (INVENTORY / "common.md").read_text()
+    assert "Confirm platform and release support before spending lab time" not in roadmap
+    assert roadmap.count("Files persisted, services absent") == 4
+    assert "Tested syntax rejected" in roadmap
+    assert "enrolled-edge template" in roadmap
     scope = areas()
     assert {
         "VXLAN",

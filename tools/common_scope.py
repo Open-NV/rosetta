@@ -7,6 +7,11 @@ import io
 from collections import Counter
 from pathlib import Path
 
+if __package__:
+    from .research_notes import load as load_notes
+else:
+    from research_notes import load as load_notes
+
 INVENTORY = Path(__file__).resolve().parents[1] / "inventory"
 
 
@@ -98,15 +103,19 @@ def report(gaps):
             "|---|---|---|",
         ]
     )
+    notes = load_notes()
     for r in missing + uncertain:
         device = r["platform"]
-        action = (
-            "Confirm platform and release support before spending lab time"
-            if r["lab_plan"] == "?"
-            else "[Split files survived restart](../lab/sonic/split/startup/README.md). Verify service activation and native CONFIG_DB support on the target build"
-            if device == "sonic" and r.get("frr_file_examples")
-            else "Confirm native configuration on the target release"
-        )
+        note = notes.get((device, r["feature"]), {})
+        action = note.get("remaining", "Confirm native configuration on the target release.")
+        if r["lab_plan"] == "?" and "local-rejection" in r["local_observations"].split():
+            action = (
+                f"[Tested syntax rejected](../docs/common-platform-limits.md#{device}). {action}"
+            )
+        elif device == "sonic" and r.get("frr_file_examples"):
+            action = f"[Files persisted, services absent](../lab/sonic/split/startup/README.md). {action}"
+        elif note.get("source"):
+            action += f" [Reference]({note['source']})"
         lines.append(f"| [{device}](platforms/{device}.md) | {r['feature']} | {action} |")
     lines.extend(
         [

@@ -135,3 +135,21 @@ def test_modified_case_file_never_reaches_docker(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError):
         probe.probe()
+
+
+def test_pinned_sonic_parser_results_from_the_disposable_container():
+    recorded = json.loads(
+        (probe.ROOT / "fixtures/captures/sonic/applicability/observations.json").read_text()
+    )
+    assert recorded["build"] == probe.PIN["build_label"]
+    assert recorded["image_config_id"] == probe.IMAGE
+    assert recorded["archive_sha256"] == probe.PIN["artifact_sha256"]
+    assert recorded["cases_sha256"] == probe.CASES_SHA
+    assert recorded["command"] == "vtysh -C -f" and recorded["matched"] is True
+    assert recorded["results"] == {
+        case["id"]: expected_result(case) for case in json.loads(probe.CASES.read_text())
+    }
+    assert recorded["network"] == "none" and recorded["read_only_root"] is True
+    assert recorded["scope_limit"] == probe.LIMITATION
+    for key in ("config_db_applied", "routing_daemons_started", "traffic_generated"):
+        assert recorded[key] is False

@@ -176,6 +176,16 @@ def test_sensitive_material_and_images_are_not_in_new_fixtures():
             from lab.c8000v.replay_cdp_wire import replay as peer_replay
 
             assert counts(peer_replay(path.read_bytes())) == (5, 5)
+        elif path in {
+            FIXTURES / "captures/iosxe/c8000v-bgp-direct-filters/trial-1/projection.psv",
+            FIXTURES / "captures/iosxe/c8000v-bgp-direct-filters/trial-2/projection.psv",
+        }:
+            from lab.c8000v.replay_direct_filters import plan
+            from lab.c8000v.replay_routing import replay_rows
+
+            rows = replay_rows(path.read_bytes(), plan())
+            assert len(rows) == 20
+            assert all(r["observed"] for r in rows.values()) == (path.parent.name == "trial-2")
         elif path == FIXTURES / "captures/iosxe/c8000v-appnav/projection.psv":
             from lab.c8000v.replay_appnav import replay
 

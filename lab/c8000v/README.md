@@ -12,6 +12,8 @@ python -m lab.c8000v.replay_direct_filters "$ROSETTA_CACHE_DIR/captures/c8000v-b
 
 The [candidate](bgp-direct-filters.cfg) has separate inbound and outbound lists on a global IPv4 peer and a BLUE VRF IPv6 peer. The runner compares [20 selected settings](bgp-direct-filters.psv) in their parent sections across two readings of the running configuration. Replay reconstructs those lines, adds section endings, checks the regenerated configuration and tests ten route decisions offline. No peer connects in this test.
 
+The direct filter mode silences unsolicited console logging for this disposable boot. It takes up to five readings to find two consecutive, complete matches. Replay rejects any missing or changed selection in the final pair. The [two trials](../../fixtures/captures/iosxe/c8000v-bgp-direct-filters/README.md) include one incomplete result.
+
 ## Combined edge configuration
 
 The **edge** test checks [one Ethernet configuration](edge.cfg) in a single isolated boot. It combines inside and outside NAT roles, a named access list, interface overload, two port forwards, a default route and an inbound route map on one of two BGP peers. It also disables link traps on one port and link logging on the other.

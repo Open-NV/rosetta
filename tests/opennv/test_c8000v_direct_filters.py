@@ -1,7 +1,10 @@
-"""Exercise real nested readback code on a synthetic routing transcript."""
+"""Check scoped readback against synthetic transcripts and two isolated IOS XE trials."""
 
+import hashlib
+import json
 import shutil
 import subprocess
+from collections import Counter
 
 import pytest
 
@@ -124,3 +127,48 @@ puts "ok"
         ).stdout.strip()
         == "ok"
     )
+
+
+CAPTURES = DIR.parents[1] / "fixtures/captures/iosxe/c8000v-bgp-direct-filters"
+
+
+def test_first_trial_never_claims_unseen_ipv6_settings():
+    path = CAPTURES / "trial-1/projection.psv"
+    rows = lab.replay_rows(path.read_bytes(), lab.plan())
+    assert {k: v["grade"] for k, v in rows.items() if v["observed"] is None} == {
+        "blue-ipv6": "unstable",
+        "activate6": "unobserved",
+        "import6": "unobserved",
+        "export6": "unobserved",
+    }
+    with pytest.raises(ValueError, match="blue-ipv6"):
+        lab.verify(path)
+
+
+def test_second_trial_replays_the_two_complete_consecutive_readings():
+    trial = CAPTURES / "trial-2"
+    selected, grades, cases = lab.verify(trial / "projection.psv")
+    assert grades == {"input": 13, "alias": 7}
+    assert selected == (trial / "selected.cfg").read_text()
+    assert cases == 10
+
+
+@pytest.mark.parametrize("number", [1, 2])
+def test_capture_evidence_matches_each_trial(number):
+    trial = CAPTURES / f"trial-{number}"
+    metadata = json.loads((trial / "provenance.json").read_text())
+    raw = (trial / "projection.psv").read_bytes()
+    assert metadata["trial"] == number
+    assert hashlib.sha256(raw).hexdigest() == metadata["projection_sha256"]
+    assert metadata["source_sha256"]["lab/c8000v/bgp-direct-filters.psv"] == lab.SHA256
+    observed = lab.replay_rows(raw, lab.plan())
+    assert metadata["observations"] == Counter(r["grade"] for r in observed.values())
+    assert metadata["verified"] is (number == 2)
+    assert not metadata["peers_connected"] and not metadata["traffic_tested"]
+    scans = metadata["missing_by_scan"]
+    assert len(scans) == (2 if number == 1 else 4)
+    assert all(set(missing) <= observed.keys() for missing in scans)
+    for i, scan in enumerate(scans[-2:], 3):
+        assert scan == [
+            row.split("|")[0] for row in raw.decode().splitlines() if row.split("|")[i] == "absent"
+        ]
