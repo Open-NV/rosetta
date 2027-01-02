@@ -48,23 +48,42 @@ def accepted_and_denied(output: str) -> tuple[str | None, bool]:
     return accepted, denied_present
 
 
-def inbound_preference(output: str) -> int:
-    """Check LocPref on the selected peer path, independent of MED and weight."""
+def inbound_preference(output: str) -> dict:
+    """Match the labeled column on the unique selected test path, including optional AIGP."""
     row, denied = accepted_and_denied(output)
-    headers = [line.split() for line in output.splitlines() if "LocPref" in line.split()]
-    header = "Network Next Hop Metric LocPref Weight Path".split()
-    if (
-        headers != [header]
-        or not row
-        or denied
-        or len(peer_invoke.best_route_rows(output, ALLOWED_IN)) != 1
-    ):
-        raise PolicyError("Missing unique inbound path and preference columns")
+    if not row or denied or len(peer_invoke.best_route_rows(output, ALLOWED_IN)) != 1:
+        raise PolicyError("Missing unique inbound path")
     fields = row.split()
     path = fields[fields.index(ALLOWED_IN) + 1 :]
-    if len(path) != 6 or path[2] != "150" or path[4:] != ["64513", "i"]:
-        raise PolicyError("Unexpected inbound preference or AS path")
-    return int(path[2])
+    headers = [
+        line.split()
+        for line in output.splitlines()
+        if "Next Hop" in " ".join(line.split()) and "Weight" in line
+    ]
+    layouts = (
+        "Network Next Hop Metric LocPref Weight Path".split(),
+        "Network Next Hop Metric AIGP LocPref Weight Path".split(),
+    )
+    if len(headers) != 1 or headers[0] not in layouts:
+        # Only expose recognized labels and counts, never arbitrary CLI output.
+        labels = set(layouts[1] + ["AS", "LocPrf", "Prefix", "LocalPref", "MED"])
+        shape = [[field if field in labels else "?" for field in line] for line in headers]
+        raise PolicyError(f"Unexpected preference columns {shape}, path length {len(path)}")
+    aigp = "AIGP" in headers[0]
+    if (
+        len(path) != 6 + int(aigp)
+        or path[-4] != "150"
+        or path[-2:] != ["64513", "i"]
+        or any(part not in ("0", "-") for part in [*path[1:-4], path[-3]])
+    ):
+        raise PolicyError(
+            f"Unexpected inbound preference or AS path, AIGP={aigp}, path length {len(path)}"
+        )
+    return {
+        "header": " ".join(headers[0]),
+        "selected": " ".join([ALLOWED_IN, *path]),
+        "local_preference": int(path[-4]),
+    }
 
 
 def local_exports_selected(output: str) -> bool:
@@ -91,7 +110,7 @@ def save_evidence(fields: dict[str, object]) -> Path:
         )
     )
     mode = "policy-continue" if fields.get("inbound_rechecked_after_export") else "policy"
-    if "inbound_local_preferences" in fields:
+    if "inbound_path_samples" in fields:
         mode = "policy-preference"
     if "community_selector" in fields:
         selector = fields["community_selector"]
@@ -218,7 +237,7 @@ def run(
                     if continuation or med or preference
                     else {}
                 ),
-                **({"inbound_local_preferences": preferences} if preference else {}),
+                **({"inbound_path_samples": preferences} if preference else {}),
                 **({"exported_med": 75} if med else {}),
                 **(
                     {

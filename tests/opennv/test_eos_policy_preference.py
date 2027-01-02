@@ -88,9 +88,15 @@ def test_reject_preference_in_wrong_field_or_on_wrong_route(table):
 
 
 def test_extract_selected_preference_and_keep_separate_capture(tmp_path, monkeypatch):
-    assert invoke.inbound_preference(HEADER + ROW) == 150
+    plain = invoke.inbound_preference(HEADER + ROW)
+    assert plain["local_preference"] == 150
+    assert plain["selected"] == ROW.split("Ec ", 1)[1].strip()
+    extended = HEADER.replace("Metric", "Metric AIGP") + ROW.replace("0 150", "0 - 150")
+    assert invoke.inbound_preference(extended)["local_preference"] == 150
+    with pytest.raises(invoke.PolicyError):
+        invoke.inbound_preference(extended.replace("0 - 150", "0 150 100"))
     monkeypatch.setenv("ROSETTA_CACHE_DIR", str(tmp_path))
     assert (
-        invoke.save_evidence({"inbound_local_preferences": [150, 150]}).parent
+        invoke.save_evidence({"inbound_path_samples": [plain, plain]}).parent
         == tmp_path / "policy-preference"
     )
