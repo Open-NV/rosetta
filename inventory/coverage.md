@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [318](../fixtures/typed/iosxe_sdwan.json) | [357](../fixtures/research/iosxe_sdwan.json) | 336 | 0 | 110 |
 | nxos | [249](../fixtures/typed/nxos.json) | [533](../fixtures/research/nxos.json) | 510 | 0 | 155 |
 | iosxr | [192](../fixtures/typed/iosxr.json) | [604](../fixtures/research/iosxr.json) | 529 | 52 | 149 |
-| eos | [274](../fixtures/typed/eos.json) | [724](../fixtures/research/eos.json) | 705 | 0 | 175 |
+| eos | [274](../fixtures/typed/eos.json) | [725](../fixtures/research/eos.json) | 706 | 0 | 175 |
 | sonic | [147](../fixtures/typed/sonic.json) | [789](../fixtures/research/sonic.json) | 777 | 0 | 213 |
 | vyos | [260](../fixtures/typed/vyos.json) | [691](../fixtures/research/vyos.json) | 680 | 0 | 191 |
 
@@ -3818,6 +3818,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-port-events-mixed | interface-link-traps | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
 | eos-port-events-reset | interface-link-traps | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
 | eos-port-events-status | interface-link-traps | Typed | [Source](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189) |
+| eos-bgp-inbound-policy-complete | bgp-policy | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 
 ## sonic
 

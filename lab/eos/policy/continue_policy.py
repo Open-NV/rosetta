@@ -84,6 +84,11 @@ def selected_config(running, med=False, selector=None):
     wanted.extend((bgp, child) for child in ATTACHMENTS)
     if selector is not None:
         wanted.append((bgp, selector_line(selector)))
+    return scoped_policy(running, wanted)
+
+
+def scoped_policy(running, wanted):
+    """Require exact policy lines under the expected parent, regardless of stanza order."""
     seen = []
     parent = None
     for raw in running.splitlines():

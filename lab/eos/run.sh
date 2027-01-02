@@ -175,6 +175,7 @@ Commands:
   peer     run routing mode with one isolated local BGP speaker and withdrawal
   bgp-reflector  check two iBGP clients and withdrawals after OpenConfig conversion
   bgp-openconfig  exchange routes with an IOS XE peer translated through OpenConfig
+  policy-preference check local preference on accepted routes and verify outbound filtering
   policy-continue check BGP route-map next and numbered jumps with a single isolated peer
   limit-hard        test a three-prefix eBGP ceiling and the fourth route
   limit-count       add an absolute two-route warning limit
@@ -719,7 +720,7 @@ run_configuration() {
     translated_policy=1
     mode=policy
   fi
-  if [[ "$mode" == 'policy' || "$mode" == 'policy-continue' || "$mode" == 'policy-med' || "$mode" == 'policy-standard' || "$mode" == 'policy-extended' ]]; then
+  if [[ "$mode" == 'policy' || "$mode" == 'policy-preference' || "$mode" == 'policy-continue' || "$mode" == 'policy-med' || "$mode" == 'policy-standard' || "$mode" == 'policy-extended' ]]; then
     local policy_dir="$CAPTURE_DIR/$mode"
     mkdir -p "$policy_dir"
     chmod 700 "$policy_dir"
@@ -1029,7 +1030,7 @@ start_container() {
   if [[ "$scenario" == dcbx || "$scenario" == lldp || "$scenario" == vmtracer || "$scenario" == extranet || "$scenario" == extranet-offset ]]; then mode=rip-peer; fi
   if [[ "$scenario" == l2_forwarding || "$scenario" == link-alerts ]]; then mode=ethernet-security; fi
   if [[ "$scenario" == bgp-openconfig || "$scenario" == bgp-reflector ]]; then mode=peer; fi
-  if [[ "$scenario" == policy-openconfig ]]; then mode=policy; fi
+  if [[ "$scenario" == policy-openconfig || "$scenario" == policy-preference ]]; then mode=policy; fi
   if [[ "$scenario" == ipv6-filter-restart ]]; then mode=ipv6-policy; fi
   if [[ "$scenario" == ztp-boot ]]; then mode=views; fi
   if [[ "$scenario" == campaign-esi || "$scenario" == campaign-esi-replay ]]; then mode=campaign-fabric; fi
@@ -1325,6 +1326,7 @@ case "$command_name" in
   bgp-openconfig) start_container bgp-openconfig ;;
   policy) start_container policy ;;
   policy-openconfig) start_container policy-openconfig ;;
+  policy-preference) start_container policy-preference ;;
   policy-continue) start_container policy-continue ;;
   policy-med) start_container policy-med ;;
   policy-standard) start_container policy-standard ;;

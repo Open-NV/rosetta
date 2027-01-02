@@ -1021,7 +1021,7 @@
       "opennv-rosetta:device": {
         "system": {
           "config": {
-            "eos-motd-text": "R\u00e9seau de test\nAcceso autorizado\n\u8a66\u9a13\u74b0\u5883"
+            "eos-motd-text": "Réseau de test\nAcceso autorizado\n試験環境"
           }
         }
       }
@@ -2989,6 +2989,84 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "eos-bgp-inbound-policy-complete": {
+    "native_sha256": "290392ca6dac19f93486c4be57459d760796eea872f3d23867d6c0fae5eade61",
+    "statements": 11,
+    "syntax_sha256": "bf5c58ad0987a9a40761f2ec18236759c0947c69b7bb8be3dd3552a430279129",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "peer-controls": {
+                    "profile": "eos",
+                    "route-map-in": "LAB-PEER-IN",
+                    "route-map-out": "LAB-EOS-OUT"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-PEER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/25",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "LAB-EOS-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/25",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-PEER-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 150,
+                  "match-ipv4-prefix-list": "LAB-PEER-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "LAB-EOS-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-EOS-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
         }
       }
     }

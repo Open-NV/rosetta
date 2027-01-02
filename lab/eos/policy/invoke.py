@@ -48,6 +48,25 @@ def accepted_and_denied(output: str) -> tuple[str | None, bool]:
     return accepted, denied_present
 
 
+def inbound_preference(output: str) -> int:
+    """Check LocPref on the selected peer path, independent of MED and weight."""
+    row, denied = accepted_and_denied(output)
+    headers = [line.split() for line in output.splitlines() if "LocPref" in line.split()]
+    header = "Network Next Hop Metric LocPref Weight Path".split()
+    if (
+        headers != [header]
+        or not row
+        or denied
+        or len(peer_invoke.best_route_rows(output, ALLOWED_IN)) != 1
+    ):
+        raise PolicyError("Missing unique inbound path and preference columns")
+    fields = row.split()
+    path = fields[fields.index(ALLOWED_IN) + 1 :]
+    if len(path) != 6 or path[2] != "150" or path[4:] != ["64513", "i"]:
+        raise PolicyError("Unexpected inbound preference or AS path")
+    return int(path[2])
+
+
 def local_exports_selected(output: str) -> bool:
     return (
         peer_invoke.valid_eos_response(output, ALLOWED_OUT)
@@ -72,6 +91,8 @@ def save_evidence(fields: dict[str, object]) -> Path:
         )
     )
     mode = "policy-continue" if fields.get("inbound_rechecked_after_export") else "policy"
+    if "inbound_local_preferences" in fields:
+        mode = "policy-preference"
     if "community_selector" in fields:
         selector = fields["community_selector"]
         if selector not in ("standard", "extended"):
@@ -122,7 +143,11 @@ def worker_source(med: bool = False, selector: str | None = None) -> str:
 
 
 def run(
-    cid: str, continuation: bool = False, med: bool = False, selector: str | None = None
+    cid: str,
+    continuation: bool = False,
+    med: bool = False,
+    selector: str | None = None,
+    preference: bool = False,
 ) -> int:
     peer_invoke.verify_container(cid)
     proc: subprocess.Popen[bytes] | None = None
@@ -150,14 +175,17 @@ def run(
             time.sleep(1)
         else:
             raise PolicyError("inbound policy or local export candidates did not match")
+        preferences = [inbound_preference(output)] if preference else []
         peer_invoke.control(proc, "CHECK_INBOUND")
         peer_invoke.next_event(events, "export_policy_verified", 15)
 
-        if continuation or med:
+        if continuation or med or preference:
             stable = query(cid, ALLOWED_IN)
             selected, denied = accepted_and_denied(stable)
             if not selected or denied or not local_exports_selected(stable):
                 raise PolicyError("policy changed before the peer withdrawal")
+            if preference:
+                preferences.append(inbound_preference(stable))
 
         peer_invoke.control(proc, "WITHDRAW")
         peer_invoke.next_event(events, "withdraw_sent", 5)
@@ -185,7 +213,12 @@ def run(
             raise PolicyError("peer worker did not exit cleanly")
         saved = save_evidence(
             {
-                **({"inbound_rechecked_after_export": True} if continuation or med else {}),
+                **(
+                    {"inbound_rechecked_after_export": True}
+                    if continuation or med or preference
+                    else {}
+                ),
+                **({"inbound_local_preferences": preferences} if preference else {}),
                 **({"exported_med": 75} if med else {}),
                 **(
                     {
@@ -233,13 +266,14 @@ def main() -> int:
     if len(sys.argv) not in (2, 3) or sys.argv[2:] not in (
         [],
         ["policy"],
+        ["policy-preference"],
         ["policy-continue"],
         ["policy-med"],
         ["policy-standard"],
         ["policy-extended"],
     ):
         print(
-            "Usage: invoke.py OWNED_CONTAINER_ID [policy|policy-continue|policy-med|policy-standard|policy-extended]",
+            "Usage: invoke.py OWNED_CONTAINER_ID [policy|policy-preference|policy-continue|policy-med|policy-standard|policy-extended]",
             file=sys.stderr,
         )
         return 2
@@ -254,6 +288,7 @@ def main() -> int:
             sys.argv[2:] == ["policy-continue"],
             sys.argv[2:] == ["policy-med"] or selector is not None,
             selector,
+            preference=sys.argv[2:] == ["policy-preference"],
         )
     except (PolicyError, peer_invoke.CheckError, OSError, subprocess.SubprocessError) as exc:
         detail = (

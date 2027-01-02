@@ -5066,5 +5066,12 @@
     "source": "https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=2189",
     "assumption": "Preserve the documented 4.17.2F spelling on import. Check the installed EOS version before applying.",
     "native": "interface Ethernet1\n no snmp trap link-status\n"
+  },
+  {
+    "id": "eos-bgp-inbound-policy-complete",
+    "feature": "bgp-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Use a private eBGP peer to verify local preference 150 only on the matching inbound prefix. Check the separate export filter and withdrawal on a live session.",
+    "native": "ip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25\nip prefix-list LAB-EOS-OUT seq 10 permit 198.51.100.0/25\nroute-map LAB-PEER-IN permit 10\n   match ip address prefix-list LAB-PEER-IN\n   set local-preference 150\nroute-map LAB-EOS-OUT permit 10\n   match ip address prefix-list LAB-EOS-OUT\nrouter bgp 64512\n   neighbor 192.0.2.102 remote-as 64513\n   neighbor 192.0.2.102 route-map LAB-PEER-IN in\n   neighbor 192.0.2.102 route-map LAB-EOS-OUT out\n"
   }
 ]

@@ -75,17 +75,46 @@ EXPECTED = {
 }
 
 
+def preference_steps():
+    """Guard Rosetta's rendered policy against the exact commands for the isolated peer."""
+    import json
+
+    from opennv_rosetta import parse, translate
+
+    source = Path(__file__).resolve().parents[3] / "fixtures/research/eos.json"
+    native = next(
+        item["native"]
+        for item in json.loads(source.read_text())
+        if item["id"] == "eos-bgp-inbound-policy-complete"
+    )
+    rendered = translate("eos", parse("eos", native))
+    plan = STEPS.copy()
+    first = plan.index(("ip prefix-list LAB-PEER-IN seq 10 permit 203.0.113.0/25", "global"))
+    plan.insert(
+        plan.index(("match ip address prefix-list LAB-PEER-IN", "route-map")) + 1,
+        ("set local-preference 150", "route-map"),
+    )
+    # Router ID and network originations belong to the surrounding lab.
+    end = plan.index(("address-family ipv4", "bgp-af"))
+    approved = [line for line, _ in plan[first:end] if not line.startswith("router-id ")]
+    actual = ["exit" if line == "!" else line.strip() for line in rendered.splitlines()]
+    if actual != approved + ["exit"]:
+        raise ValueError("Rendered policy differs from the isolated guest plan")
+    return plan
+
+
 def main() -> int:
     if len(sys.argv) not in (3, 4) or sys.argv[3:] not in (
         [],
         ["policy"],
+        ["policy-preference"],
         ["policy-continue"],
         ["policy-med"],
         ["policy-standard"],
         ["policy-extended"],
     ):
         print(
-            "Usage: session.py CONTAINER_ID CAPTURE_DIR [policy|policy-continue|policy-med|policy-standard|policy-extended]",
+            "Usage: session.py CONTAINER_ID CAPTURE_DIR [policy|policy-preference|policy-continue|policy-med|policy-standard|policy-extended]",
             file=sys.stderr,
         )
         return 2
@@ -98,7 +127,8 @@ def main() -> int:
     selector = continue_policy.MODES.get(sys.argv[3]) if len(sys.argv) == 4 else None
     med = sys.argv[3:] == ["policy-med"] or selector is not None
     continuation = med or sys.argv[3:] == ["policy-continue"]
-    plan = STEPS
+    preference = sys.argv[3:] == ["policy-preference"]
+    plan = preference_steps() if preference else STEPS
     if continuation:
         plan = continue_policy.steps(STEPS, med=med, selector=selector)
     del cid  # CliPty owns the exact guest identity checks used by the lab.
@@ -130,6 +160,8 @@ def main() -> int:
             else line
             for line in EXPECTED
         }
+        if preference:
+            expected.add("set local-preference 150")
         session.command("configure", "global", initial_name)
         candidate = []
         for index, (command, mode) in enumerate(steps, start=1):
@@ -155,6 +187,17 @@ def main() -> int:
         }
         if expected != readback:
             raise RuntimeError("allowlisted policy readback did not match exactly")
+        if preference:
+            wanted = []
+            parent = None
+            for line, mode in plan:
+                if line.startswith(("route-map ", "ip prefix-list ", "router bgp ")):
+                    wanted.append((None, line))
+                    parent = line
+                elif mode == "route-map" or mode == "bgp" and line.startswith("neighbor "):
+                    wanted.append((parent, line))
+            scoped = continue_policy.scoped_policy(running, wanted)
+            (root / "preference.cfg").write_text(scoped, encoding="ascii")
         if continuation:
             scoped = continue_policy.selected_config(running, med=med, selector=selector)
             verified = root / (

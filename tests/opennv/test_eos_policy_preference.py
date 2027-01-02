@@ -1,0 +1,96 @@
+"""Keep the inbound action tied to the right peer, prefix, and direction."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from lab.eos.policy import invoke, session
+from opennv_rosetta import ROOT, ConfigError, check_device, parse, translate
+from opennv_rosetta.references import check_references
+
+BASE = Path(__file__).resolve().parents[2]
+EXAMPLES = {
+    row["id"]: row["native"]
+    for row in json.loads((BASE / "fixtures/research/eos.json").read_text())
+    if row["id"] in {"eos-prefix-list-route-map", "eos-bgp-inbound-policy-complete"}
+}
+CONFIG = EXAMPLES["eos-bgp-inbound-policy-complete"]
+HEADER = "Network Next Hop Metric LocPref Weight Path\n"
+ROW = "* >Ec 203.0.113.0/25 192.0.2.102 0 150 0 64513 i\n"
+
+
+def test_retain_original_fragment_and_demonstrate_exact_missing_context():
+    fragment = EXAMPLES["eos-prefix-list-route-map"]
+    with pytest.raises(ConfigError):
+        parse("eos", fragment)
+    completed = fragment.replace(
+        "router bgp 64512\n", "router bgp 64512\n   neighbor 198.51.100.1 remote-as 64513\n"
+    )
+    model = parse("eos", completed)
+    assert parse("eos", translate("eos", model)) == model
+    assert not check_references(model)
+
+
+def test_complete_peer_has_distinct_policies_and_preference_only_on_import():
+    model = parse("eos", CONFIG)
+    assert not check_references(model)
+    assert parse("eos", translate("eos", model)) == model
+    bgp = model[ROOT]["routing"]["bgp"]
+    assert bgp["config"]["local-as"] == 64512
+    (peer,) = bgp["neighbor"]
+    assert peer["address"] == "192.0.2.102"
+    assert peer["config"]["remote-as"] == 64513
+    controls = peer["config"]["peer-controls"]
+    assert (controls["route-map-in"], controls["route-map-out"]) == ("LAB-PEER-IN", "LAB-EOS-OUT")
+    maps = {m["name"]: m["statement"][0] for m in model[ROOT]["routing-policy"]["route-map"]}
+    assert maps["LAB-PEER-IN"]["local-preference"] == 150
+    assert "local-preference" not in maps["LAB-EOS-OUT"]
+    steps = session.preference_steps()
+    assert len(steps) == len(session.STEPS) + 1
+    assert steps[steps.index(("match ip address prefix-list LAB-PEER-IN", "route-map")) + 1] == (
+        "set local-preference 150",
+        "route-map",
+    )
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("local-preference 150", "local-preference 100"),
+        ("203.0.113.0/25", "203.0.113.0/24"),
+        ("remote-as 64513", "remote-as 64514"),
+        ("route-map LAB-PEER-IN in", "route-map LAB-EOS-OUT in"),
+    ],
+)
+def test_device_comparison_detects_policy_drift(old, new):
+    result = check_device("eos", CONFIG, readback=CONFIG.replace(old, new))
+    assert result.comparison == "different"
+    assert result.changed_fields
+
+
+@pytest.mark.parametrize(
+    "table",
+    [
+        HEADER + ROW.replace("0 150 0", "150 100 0"),
+        HEADER + ROW.replace("0 150 0", "0 100 150"),
+        HEADER + ROW.replace("64513", "64514"),
+        HEADER + ROW.replace("192.0.2.102", "192.0.2.101"),
+        HEADER + ROW + ROW,
+        HEADER + ROW + ROW.replace("203.0.113.0", "203.0.113.128"),
+        HEADER.replace("Metric LocPref", "LocPref Metric") + ROW,
+        HEADER + ROW.replace(">", " "),
+    ],
+)
+def test_reject_preference_in_wrong_field_or_on_wrong_route(table):
+    with pytest.raises(invoke.PolicyError):
+        invoke.inbound_preference(table)
+
+
+def test_extract_selected_preference_and_keep_separate_capture(tmp_path, monkeypatch):
+    assert invoke.inbound_preference(HEADER + ROW) == 150
+    monkeypatch.setenv("ROSETTA_CACHE_DIR", str(tmp_path))
+    assert (
+        invoke.save_evidence({"inbound_local_preferences": [150, 150]}).parent
+        == tmp_path / "policy-preference"
+    )
